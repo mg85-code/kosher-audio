@@ -52,8 +52,14 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
 .art svg{width:30px;height:30px}
 .t{font-weight:700;font-size:16.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .s{color:var(--mute);font-size:14px;margin-top:4px}
-.fmts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.fmt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px;border-radius:14px;background:var(--soft);border:1.5px solid transparent;transition:transform .12s,border-color .15s,background .15s}
+.fmts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+.fh{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--mute)}
+.fh button{display:flex;align-items:center;gap:4px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--acc);font-weight:600}
+.fh svg{width:18px;height:18px}
+.info{margin:0 0 4px;padding:0;list-style:none}
+.info li{padding:11px 0;border-bottom:1px solid var(--line);line-height:1.4;font-size:15px}.info li:last-child{border:0}
+.info b{display:block;font-size:16px}.info span{color:var(--mute)}
+.fmt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px;position:relative;border-radius:14px;background:var(--soft);border:1.5px solid transparent;transition:transform .12s,border-color .15s,background .15s}
 .fmt:hover{border-color:var(--acc)}.fmt:active{transform:scale(.97)}
 .fmt svg{color:var(--acc);margin-bottom:4px}
 .fmt b{font-size:17px}.fmt span{font-size:12.5px;color:var(--mute)}
@@ -61,8 +67,15 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
 .orig{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--mute)}
 .orig a{color:var(--acc);font-weight:600;text-decoration:none}
 .prog{margin-top:16px}
-.bar{height:10px;border-radius:99px;background:var(--bar);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .2s}
+.bar{height:14px;border-radius:99px;background:var(--bar);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#fff));border-radius:99px;transition:width .35s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;min-width:14px}
+.bar i:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:shine 1.3s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.steps{display:flex;gap:6px;margin-bottom:10px}
+.steps span{flex:1;text-align:center;font-size:12.5px;padding:6px 0;border-radius:99px;background:var(--soft);color:var(--mute);transition:.25s}
+.steps span.on{background:var(--acc);color:var(--accink);font-weight:650}.steps span.dn{color:var(--acc)}
+.big{font-size:26px;font-weight:750;text-align:center;margin:12px 0 2px;font-variant-numeric:tabular-nums}
+.eta{text-align:center;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
 .pl{display:flex;justify-content:space-between;margin-top:8px;font-size:14px;color:var(--mute)}
 .done{margin-top:16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
 .done .ok{display:flex;align-items:center;gap:8px;font-weight:650}.done .ok svg{color:var(--acc)}
@@ -131,6 +144,7 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-app" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 </defs></svg>
 
@@ -172,6 +186,12 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
   <div class="vn hide" id="fbVn"></div>
   <div class="row"><button class="mic" id="bMic" aria-label="Record voice note"><svg><use href="#i-mic"/></svg></button><div class="grow"></div><button class="go" id="bSend">Send</button></div>
 </div>
+<div class="sheet" id="infoSheet" role="dialog" aria-label="Formats"><h2>Which format?</h2><ul class="info">
+<li><b>MP3 Small</b><span>Made for talking. Smallest file, fastest to make. Plays everywhere. Not for music.</span></li>
+<li><b>MP3 Standard</b><span>Good for shiurim and podcasts. Plays on every phone, car and computer.</span></li>
+<li><b>MP3 High</b><span>Clearer sound and about 50% bigger. Worth it for music or noisy recordings.</span></li>
+<li><b>M4A</b><span>Not just for iPhone: it plays on iPhone, Android and computers. Same quality as MP3 Standard in a slightly smaller file. A few old car radios and players can't play it.</span></li>
+</ul><div class="row"><div class="grow"></div><button class="go" id="bInfoOk">Got it</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -261,8 +281,9 @@ function showEpisode() {
   const art = d.image ? '<img class="art" src="' + esc(d.image) + '" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<div class=art><svg><use href=#i-note /></svg></div>\'">' : '<div class="art"><svg><use href="#i-note"/></svg></div>';
   const sub = [d.show, fmtDur(d.duration), d.size ? fmtMB(d.size) : ''].filter(Boolean).join(' · ');
   out.innerHTML = '<div class="card"><div class="meta">' + art + '<div><div class="t">' + esc(d.title) + '</div><div class="s">' + esc(sub) + '</div></div></div>' +
-    '<div class="fmts" id="fmts"><button class="fmt" data-f="mp3-128"><svg><use href="#i-dl"/></svg><b>MP3</b><span>Standard</span></button><button class="fmt" data-f="mp3-192"><svg><use href="#i-dl"/></svg><b>MP3</b><span>High</span></button><button class="fmt" data-f="m4a"><svg><use href="#i-dl"/></svg><b>M4A</b><span>iPhone friendly</span></button></div>' +
+    '<div class="fh"><span>Format</span><button type="button" id="bInfo"><svg><use href="#i-info"/></svg>Which one?</button></div><div class="fmts" id="fmts"><button class="fmt" data-f="mp3-64"><svg><use href="#i-dl"/></svg><b>MP3 Small</b><span>Voice, fastest</span></button><button class="fmt" data-f="mp3-128"><svg><use href="#i-dl"/></svg><b>MP3</b><span>Standard</span></button><button class="fmt" data-f="mp3-192"><svg><use href="#i-dl"/></svg><b>MP3 High</b><span>Best quality</span></button><button class="fmt" data-f="m4a"><svg><use href="#i-dl"/></svg><b>M4A</b><span>Small, all phones</span></button></div>' +
     '<span class="orig">Or <a href="' + proxied(d.audio, '&dl=1&name=' + encodeURIComponent(safeName(d.title))) + '" id="aOrig" download>get the original file</a> (instant)</span><div id="pz"></div></div>';
+  $('bInfo').onclick = () => openInfo();
   $('fmts').onclick = e => { const b = e.target.closest('.fmt'); if (b) convert(b.dataset.f); };
   $('aOrig').onclick = () => stat('downloads');
 }
@@ -289,25 +310,33 @@ async function convert(f) {
   if (busy) return; busy = true;
   const d = cur, pz = $('pz'); const fm = $('fmts');
   fm.querySelectorAll('button').forEach(b => b.disabled = true);
-  const prog = (label, p, right) => { pz.innerHTML = '<div class="prog"><div class="bar"><i style="width:' + Math.round(p * 100) + '%"></i></div><div class="pl"><span>' + label + '</span><span>' + (right || Math.round(p * 100) + '%') + '</span></div></div>'; };
+  const t0 = Date.now(); let stage = 0, sT = Date.now();
+  const fmtT = s => s < 60 ? Math.max(1, Math.round(s)) + ' sec' : Math.floor(s / 60) + ' min ' + String(Math.round(s % 60)).padStart(2, '0') + ' sec';
+  const prog = (st, p, eta, extra) => {
+    if (st !== stage) { stage = st; sT = Date.now(); }
+    const pct = Math.round(p * 100);
+    const names = ['Fetching', 'Converting', 'Ready'];
+    pz.innerHTML = '<div class="prog"><div class="steps">' + names.map((n, i) => '<span class="' + (i < st ? 'dn' : i === st ? 'on' : '') + '">' + n + '</span>').join('') + '</div><div class="bar"><i style="width:' + pct + '%"></i></div><div class="big">' + pct + '%</div><div class="eta">' + (eta ? 'About ' + fmtT(eta) + ' left' : 'Starting') + (extra ? ' · ' + extra : '') + '</div></div>';
+  };
   const fail = (m) => { pz.innerHTML = '<div class="err">' + esc(m) + '</div>'; fm.querySelectorAll('button').forEach(b => b.disabled = false); busy = false; };
   try {
-    prog('Fetching', 0, '');
+    prog(0, 0, 0);
     const url = proxied(d.audio);
     const resp = await fetch(url);
     if (!resp.ok) return fail(resp.status === 415 ? "That link isn't a plain audio file." : 'Could not fetch the audio. Try the original file link.');
     const total = +resp.headers.get('content-length') || d.size || 0;
     if (total && total > MAXMB * 1048576) return fail('This file is ' + fmtMB(total) + '. Converting works up to ' + MAXMB + ' MB on a phone. Use "original file" instead.');
     const rd = resp.body.getReader(); const chunks = []; let got = 0;
-    for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; if (got > MAXMB * 1048576) { rd.cancel(); return fail('This file is too big to convert here. Use "original file" instead.'); } prog('Fetching', total ? Math.min(got / total, 1) * 0.3 : 0.15, fmtMB(got)); }
+    for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; if (got > MAXMB * 1048576) { rd.cancel(); return fail('This file is too big to convert here. Use "original file" instead.'); } { const el = (Date.now() - t0) / 1000, sp = got / Math.max(el, 0.5); prog(0, total ? Math.min(got / total, 1) * 0.3 : 0.15, total && el > 1.5 ? (total - got) / sp + total / 1048576 * 0.9 : 0, fmtMB(got) + (total ? ' of ' + fmtMB(total) : '') + ' · ' + (sp / 1048576).toFixed(1) + ' MB/s'); } }
     const buf = new Uint8Array(got); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
-    prog('Getting ready', 0.3, '');
+    prog(1, 0.3, 0, 'Loading converter');
     const ffm = await loadFF();
     const [kind, br] = f.split('-'); const ext = kind === 'mp3' ? 'mp3' : 'm4a';
-    const onp = ({ progress }) => prog('Converting', 0.3 + Math.max(0, Math.min(progress, 1)) * 0.7);
+    let cT = Date.now();
+    const onp = ({ progress }) => { const p = Math.max(0, Math.min(progress, 1)); const el = (Date.now() - cT) / 1000; prog(1, 0.3 + p * 0.7, p > 0.03 ? el / p * (1 - p) : 0, Math.round(p * 100) + '% converted'); };
     ffm.on('progress', onp);
     await ffm.writeFile('in', buf);
-    const args = ['-i', 'in', '-vn', '-map_metadata', '-1', ...(kind === 'mp3' ? ['-c:a', 'libmp3lame', '-b:a', (br || '128') + 'k'] : ['-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart']), 'out.' + ext];
+    const args = ['-i', 'in', '-vn', '-map_metadata', '-1', ...(kind === 'mp3' ? ['-c:a', 'libmp3lame', ...(br === '64' ? ['-ac', '1', '-ar', '22050'] : []), '-b:a', (br || '128') + 'k'] : ['-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart']), 'out.' + ext];
     const code = await ffm.exec(args);
     ffm.off('progress', onp);
     if (code !== 0) { try { await ffm.deleteFile('in'); } catch (e) {} return fail('Could not convert this file. Try the original file.'); }
@@ -315,7 +344,7 @@ async function convert(f) {
     try { await ffm.deleteFile('in'); await ffm.deleteFile('out.' + ext); } catch (e) {}
     const blob = new Blob([data], { type: ext === 'mp3' ? 'audio/mpeg' : 'audio/mp4' });
     const href = URL.createObjectURL(blob); const name = safeName(d.title) + '.' + ext;
-    pz.innerHTML = '<div class="done"><div class="ok"><svg><use href="#i-check"/></svg>Ready · ' + fmtMB(blob.size) + '</div><a class="btn2" id="aSave" href="' + href + '" download="' + esc(name) + '"><svg><use href="#i-dl"/></svg>Save ' + ext.toUpperCase() + '</a></div>';
+    prog(2, 1, 0); pz.innerHTML = '<div class="done"><div class="ok"><svg><use href="#i-check"/></svg>Ready · ' + fmtMB(blob.size) + '</div><a class="btn2" id="aSave" href="' + href + '" download="' + esc(name) + '"><svg><use href="#i-dl"/></svg>Save ' + ext.toUpperCase() + '</a></div>';
     $('aSave').onclick = () => stat('downloads');
     $('aSave').click();
     stat('downloads');
@@ -338,8 +367,11 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 
 /* ---------- feedback ---------- */
 const sheet = $('fbSheet'), sbg = $('sbg');
+const infoSheet = $('infoSheet');
 const openSheet = on => { sheet.classList.toggle('on', on); sbg.classList.toggle('on', on); if (on) setTimeout(() => $('fbText').focus(), 220); };
-$('bFb').onclick = () => openSheet(true); sbg.onclick = () => openSheet(false);
+function openInfo(on = true) { infoSheet.classList.toggle('on', on); sbg.classList.toggle('on', on); }
+$('bInfoOk').onclick = () => openInfo(false);
+$('bFb').onclick = () => openSheet(true); sbg.onclick = () => { openSheet(false); openInfo(false); };
 let rec = null, audioData = '';
 $('bMic').onclick = async () => {
   if (rec) { rec.stop(); return; }
