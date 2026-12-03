@@ -1,0 +1,7 @@
+name = "kosher-audio-api"
+main = "index.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+[[kv_namespaces]]
+binding = "FEEDBACK"
+id = "e780d67cb48748bf971ccc78569157f9"
