@@ -222,7 +222,9 @@ export default {
       }
       if (url.pathname === '/api/count') {
         const n = +(await env.FEEDBACK.get('count:feedback')) || 0;
-        return json(req, { feedbackCount: n, responses: n });
+        const cr = json(req, { feedbackCount: n, responses: n });
+        cr.headers.set('access-control-allow-origin', '*');
+        return cr;
       }
       if (url.pathname === '/api/admin/feedback') {
         if (!(await isOwner(req))) return json(req, { error: 'owner only' }, 401);
