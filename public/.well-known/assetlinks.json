@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.web.kosher_audio.twa",
+        "sha256_cert_fingerprints": ["69:EF:FD:5B:3A:C2:2A:C1:57:40:EC:86:86:B2:F3:62:B2:76:42:AB:ED:01:5E:38:7B:61:43:27:15:F5:39:A8"]
+      }
+    }]
