@@ -8,7 +8,7 @@ Paste a podcast / Spotify podcast episode / Apple Podcasts / RSS / direct audio 
 Songs from music services (Spotify tracks, Apple Music) are DRM locked and refused with a plain message. YouTube and SoundCloud are refused (need a paid server, and terms).
 
 ## Stack
-- `public/index.html`: whole front end (no build). Hash route `#/owner` = private owner view (Google sign in, mendelgoldstein85@gmail.com only).
+- `public/index.html`: whole front end (no build). Hash route `#/owner` = private owner view (email and password sign in, mendelgoldstein85@gmail.com only).
 - `public/vendor/`: ffmpeg.wasm 0.12 (single thread, same origin) for in-browser conversion. Convert limit 110 MB; bigger files use "original file".
 - `public/sw.js`, `manifest.webmanifest`, icons: installable PWA.
 - `worker/index.js`: resolves links (Spotify page meta -> show's public feed via Apple iTunes search -> episode enclosure), streams audio with CORS (`/api/file`), stores feedback in KV, counts, owner endpoints. When iTunes rate limits the Worker IP, the Worker returns `needlookup`/`needapple` and the browser does the iTunes lookup itself.
@@ -20,7 +20,7 @@ Songs from music services (Spotify tracks, Apple Music) are DRM locked and refus
 - Allowed web origins are in `worker/index.js` (ALLOWED_ORIGINS).
 
 ## Owner / counts
-- Private: `GET/DELETE /api/admin/feedback` needs a Firebase ID token (Google, project map-for-rabbi-goldstein) for mendelgoldstein85@gmail.com.
+- Private: `GET/DELETE /api/admin/feedback` needs a Firebase ID token (email+password sign in, project map-for-rabbi-goldstein) for mendelgoldstein85@gmail.com, uid pinned in worker/index.js. Same account as the Rebbe's Waze login; "Set or reset password" on the owner page sends the reset email.
 - Public counts only: `GET /api/count` -> `{"feedbackCount":N,"responses":N}` (My Apps launcher badge). Never returns contents.
 - Feedback can include a voice note (data URL, ~2.5 MB max). No names, emails or phone numbers are collected.
 - Stats (visits, downloads, shares): `POST /api/stat`, shown in the owner view.

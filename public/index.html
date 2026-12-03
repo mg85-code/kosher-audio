@@ -371,7 +371,13 @@ async function ownerView() {
   const [{ initializeApp }, A] = await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'), import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js')]);
   const app = initializeApp(FBCFG, 'ka'); fbAuth = A.getAuth(app);
   A.onAuthStateChanged(fbAuth, async u => {
-    if (!u) { $('ownerSub').textContent = 'Owner sign in'; body.innerHTML = '<div class="card" style="text-align:center"><button class="btn2" id="bSign">Sign in with Google</button></div>'; $('bSign').onclick = () => A.signInWithPopup(fbAuth, new A.GoogleAuthProvider()).catch(e => toast('Sign in failed')); return; }
+    if (!u) {
+      $('ownerSub').textContent = 'Owner sign in';
+      body.innerHTML = '<div class="card"><form id="oform" autocomplete="on"><div class="sm" style="margin-top:0"><input id="oEmail" type="email" name="email" autocomplete="username" placeholder="Email" value="mendelgoldstein85@gmail.com"></div><div class="sm"><input id="oPass" type="password" name="password" autocomplete="current-password" placeholder="Password"></div><div class="row"><button type="button" class="del" id="oReset" style="color:var(--mute)">Set or reset password</button><div class="grow"></div><button class="go" type="submit">Sign in</button></div></form></div>';
+      $('oform').onsubmit = e => { e.preventDefault(); A.signInWithEmailAndPassword(fbAuth, $('oEmail').value.trim(), $('oPass').value).catch(() => toast('Wrong email or password')); };
+      $('oReset').onclick = () => { const em = $('oEmail').value.trim(); if (!em) return; A.sendPasswordResetEmail(fbAuth, em).then(() => toast('Check your email'), () => toast('Could not send')); };
+      return;
+    }
     const tok = await u.getIdToken();
     const r = await fetch(API + '/api/admin/feedback', { headers: { authorization: 'Bearer ' + tok } });
     if (!r.ok) { $('ownerSub').textContent = 'Not the owner account'; body.innerHTML = '<div class="card"><button class="btn2" id="bOut">Sign out</button></div>'; $('bOut').onclick = () => A.signOut(fbAuth); return; }

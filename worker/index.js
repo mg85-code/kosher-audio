@@ -182,6 +182,7 @@ async function proxy(req, url) {
 }
 
 const OWNER_EMAIL = 'mendelgoldstein85@gmail.com';
+const OWNER_UID = 'fWF24I0zj5YuNp12g1lL0lwg9Fh2';
 const PROJECT = 'map-for-rabbi-goldstein';
 let jwks = null, jwksAt = 0;
 const b64 = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -197,7 +198,7 @@ async function isOwner(req) {
     const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
     const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64(sig), new TextEncoder().encode(h + '.' + p));
     const now = Date.now() / 1000;
-    return ok && pay.aud === PROJECT && pay.iss === 'https://securetoken.google.com/' + PROJECT && pay.exp > now && pay.email === OWNER_EMAIL && pay.email_verified === true && pay.firebase && pay.firebase.sign_in_provider === 'google.com';
+    return ok && pay.aud === PROJECT && pay.iss === 'https://securetoken.google.com/' + PROJECT && pay.exp > now && pay.email === OWNER_EMAIL && pay.sub === OWNER_UID && pay.firebase && pay.firebase.sign_in_provider === 'password';
   } catch (e) { return false; }
 }
 
