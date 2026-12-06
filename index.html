@@ -165,6 +165,74 @@ main>h2.sec:first-child{margin-top:14px}
 body.fb-open{overflow:hidden}
 .fblink{background:none; border:none; color:var(--green); font-size:12.5px; text-decoration:underline; padding:2px 0; font-family:inherit}
 @keyframes kapop{ from{ transform:translateY(10px) scale(.98); opacity:0 } to{ transform:none; opacity:1 } }
+.greet{font-size:21px; font-weight:bold; color:var(--green); margin:16px 0 12px; letter-spacing:.2px}
+.jbgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:4px}
+.jbtile{position:relative; display:flex; align-items:center; gap:10px; min-width:0; background:var(--card);
+  border:1px solid var(--line); border-radius:12px; padding:8px 30px 8px 8px; min-height:64px;
+  cursor:pointer; box-shadow:0 1px 3px rgba(10,28,44,.07)}
+.jbtile img{width:48px; height:48px; border-radius:8px; object-fit:cover; flex:none; background:#eee5cf}
+.jbtile .jbt{flex:1; min-width:0}
+.jbtile .t{font-weight:bold; font-size:13.5px; line-height:1.25;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.jbtile .s{font-size:11.5px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rmbtn{position:absolute; top:1px; right:1px; width:36px; height:36px; border:none; background:transparent;
+  color:var(--muted); font-size:13px; border-radius:50%; display:flex; align-items:center; justify-content:center; padding:0}
+.ep .rmbtn{position:static; width:38px; height:38px; flex:none; align-self:center}
+.pbar{height:3px; background:var(--line); border-radius:2px; margin-top:7px; overflow:hidden}
+.pbar i{display:block; height:100%; background:var(--gold); border-radius:2px}
+.pld{color:#97742a; font-weight:bold}
+#fp{position:fixed; inset:0; z-index:60; display:none; flex-direction:column; overflow-y:auto;
+  background:linear-gradient(180deg, var(--green2), var(--green) 58%); color:#fdf9ee;
+  padding:calc(10px + env(safe-area-inset-top)) 22px calc(16px + env(safe-area-inset-bottom))}
+#fp.show{display:flex; animation:fpup .25s ease-out}
+@keyframes fpup{ from{ transform:translateY(26px); opacity:.35 } to{ transform:none; opacity:1 } }
+body.fp-open{overflow:hidden}
+.fp-top{display:flex; align-items:center; justify-content:space-between}
+#fpClose{background:none; border:none; color:#fdf9ee; width:44px; height:44px; font-size:19px; padding:0}
+.fp-label{font-size:11.5px; letter-spacing:1.8px; text-transform:uppercase; color:var(--gold2)}
+.fp-topsp{width:44px; flex:none}
+.fp-artwrap{display:flex; justify-content:center; margin:18px 0 16px}
+#fpImg{width:min(72vw,310px); height:min(72vw,310px); object-fit:cover; border-radius:16px;
+  box-shadow:0 14px 34px rgba(0,0,0,.42); background:#24455c}
+.fp-t{font-size:19px; font-weight:bold; line-height:1.3; text-align:center;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.fp-s{display:block; margin:4px auto 0; background:none; border:none; color:var(--gold2);
+  font-size:14.5px; font-family:inherit; padding:8px 12px; min-height:44px; max-width:100%;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fp-seekrow{margin-top:10px}
+#fpSeek{width:100%; accent-color:var(--gold); height:28px}
+.fp-times{display:flex; justify-content:space-between; font-size:12px; color:var(--gold2); margin-top:1px}
+.fp-ctl{display:flex; align-items:center; justify-content:center; gap:24px; margin-top:6px}
+.fp-ctl button{background:none; border:none; color:#fdf9ee; font-size:16px; min-width:54px; min-height:54px; font-family:inherit}
+.fp-ctl .main{width:70px; height:70px; min-width:70px; border-radius:50%; background:var(--gold); color:var(--green);
+  font-size:25px; display:flex; align-items:center; justify-content:center}
+.fp-row{display:flex; gap:8px; margin-top:auto; padding-top:16px}
+.fp-row>button{flex:1; background:rgba(253,249,238,.08); border:1px solid rgba(232,207,122,.28); border-radius:12px;
+  color:#fdf9ee; padding:8px 4px; min-height:58px; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:1px; font-size:13.5px; font-family:inherit}
+.fp-row small{font-size:9.5px; letter-spacing:1.3px; text-transform:uppercase; color:var(--gold2)}
+#fpSpeedSlot #speedSheet{border-bottom:none; border-top:1px solid rgba(232,207,122,.35); margin:12px 0 0; padding:10px 0 2px}
+#sleepSheet{border-top:1px solid rgba(232,207,122,.35); margin-top:12px; padding:12px 0 2px}
+#sleepSheet .ss-t{text-align:center; font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--gold2)}
+.ss-opts{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px}
+.ss-opts button{border:1px solid var(--gold); background:transparent; color:#fdf9ee; border-radius:999px;
+  padding:10px 15px; min-height:44px; font-size:13.5px; font-family:inherit}
+.ss-opts button.on{background:var(--gold); color:var(--green); font-weight:bold}
+#qv{position:fixed; inset:0; z-index:65; background:var(--paper); display:flex; flex-direction:column}
+#qv.hidden{display:none}
+.qv-head{display:flex; align-items:center; justify-content:space-between; background:var(--green); color:#fdf9ee;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 12px}
+.qv-head b{font-size:16.5px}
+#qvClose{background:none; border:none; color:#fdf9ee; width:44px; height:44px; font-size:19px; padding:0}
+.qv-body{flex:1; overflow-y:auto; padding:2px 16px 30px}
+.qvnow{background:#fff; border:1px solid var(--gold); border-radius:12px; padding:12px 10px}
+.qvrow{cursor:pointer}
+#toast{position:fixed; left:50%; transform:translateX(-50%); bottom:186px; z-index:80; background:var(--green);
+  color:#fdf9ee; border-radius:999px; padding:9px 10px 9px 18px; display:flex; gap:10px; align-items:center;
+  box-shadow:0 8px 22px rgba(10,28,44,.38); font-size:14px; max-width:92vw}
+#toastMsg{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#toastAct{background:rgba(232,207,122,.16); border:1px solid rgba(232,207,122,.5); color:var(--gold2);
+  font-weight:bold; font-size:13.5px; border-radius:999px; padding:8px 14px; min-height:38px; font-family:inherit}
 footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4px; line-height:1.6}
 </style>
 </head>
@@ -208,6 +276,49 @@ footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4
   </div>
   <div class="seekrow"><span id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="1000" value="0"><span id="pDur">0:00</span></div>
 </div>
+<div id="fp" aria-hidden="true">
+  <div class="fp-top">
+    <button id="fpClose" type="button" aria-label="Minimize player"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>
+    <div class="fp-label">Now Playing</div>
+    <div class="fp-topsp"></div>
+  </div>
+  <div class="fp-artwrap"><img id="fpImg" alt=""></div>
+  <div class="fp-t" id="fpTitle"></div>
+  <button type="button" class="fp-s" id="fpShow"></button>
+  <div id="fpSpeedSlot"></div>
+  <div id="sleepSheet" class="hidden">
+    <div class="ss-t">Sleep timer</div>
+    <div class="ss-opts">
+      <button type="button" data-sleep="off">Off</button>
+      <button type="button" data-sleep="5">5 min</button>
+      <button type="button" data-sleep="15">15 min</button>
+      <button type="button" data-sleep="30">30 min</button>
+      <button type="button" data-sleep="45">45 min</button>
+      <button type="button" data-sleep="60">60 min</button>
+      <button type="button" data-sleep="end">End of episode</button>
+    </div>
+  </div>
+  <div class="fp-seekrow"><input type="range" id="fpSeek" min="0" max="1000" value="0" aria-label="Seek"><div class="fp-times"><span id="fpCur">0:00</span><span id="fpRem">-0:00</span></div></div>
+  <div class="fp-ctl">
+    <button id="fpBack" type="button" title="Back 15 seconds">&#8634; 15</button>
+    <button id="fpPlay" type="button" class="main" title="Play or pause">&#9654;</button>
+    <button id="fpFwd" type="button" title="Forward 30 seconds">30 &#8635;</button>
+  </div>
+  <div class="fp-row">
+    <button id="fpSpeed" type="button"><span id="fpSpeedLbl">1.0x</span><small>Speed</small></button>
+    <button id="fpSleep" type="button"><span id="fpSleepLbl">Off</span><small>Sleep timer</small></button>
+    <button id="fpQueue" type="button"><span>Up Next</span><small>Queue</small></button>
+  </div>
+</div>
+<div id="qv" class="hidden">
+  <div class="qv-head">
+    <button id="qvClose" type="button" aria-label="Close queue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <b>Up Next</b>
+    <div class="fp-topsp"></div>
+  </div>
+  <div class="qv-body" id="qvBody"></div>
+</div>
+<div id="toast" class="hidden"><span id="toastMsg"></span><button id="toastAct" type="button" class="hidden">Undo</button></div>
 <div class="fchat" id="fchat" role="dialog" aria-label="Feedback">
   <div class="fch"><div><b>Feedback</b><small>Goes straight to the developer</small></div><button type="button" class="fcx" id="fx" aria-label="Close feedback">✕</button></div>
   <div class="fmsgs" id="chat"><div class="bub bot">Hi! Tell me what you think of Kosher Audio, or what you wish it had. Tap the mic to leave a voice note.</div></div>
@@ -228,7 +339,8 @@ const store = {
   set(v){ try{ localStorage.setItem("kosherAudioLib", JSON.stringify(v)); }catch(e){}
     try{ if(!window.__kaApplying){ localStorage.setItem("kosherAudioLibUpdated", String(Date.now())); if(window.KA_onLocalChange) window.KA_onLocalChange(); } }catch(e){} }
 };
-let lib = Object.assign({follows:[], saved:[], recent:[], progress:{}, lastVisit:0, prevVisit:0}, store.get());
+let lib = Object.assign({follows:[], saved:[], recent:[], progress:{}, played:{}, lastVisit:0, prevVisit:0}, store.get());
+if(!lib.played || typeof lib.played !== "object") lib.played = {};
 if(lib.lastVisit){ lib.prevVisit = lib.lastVisit; }
 window.__kaApplying = true; lib.lastVisit = Date.now(); store.set(lib); window.__kaApplying = false;
 
@@ -267,17 +379,37 @@ function showCard(s){
     <div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
     <span class="tag">${esc(s.category)}</span></button>`;
 }
+function fmtLeft(s){
+  s = Math.max(0, Math.round(s || 0));
+  const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
+  if(h) return h + "h " + m + "m left";
+  return Math.max(1, Math.round(s / 60)) + " min left";
+}
+function epDur(ep, pos){
+  if(pos && pos.d) return pos.d;
+  const d = parseInt(ep.duration, 10);
+  return isNaN(d) ? 0 : d;
+}
+function isInProgress(id){
+  if(lib.played[id]) return false;
+  const p = lib.progress[id];
+  return !!(p && p.t > 20 && p.d && (p.d - p.t) > 30);
+}
 function epRow(show, ep, opts={}){
   const saved = lib.saved.includes(ep.id);
   const pos = lib.progress[ep.id];
-  const resume = pos && pos.t > 20 && pos.d && (pos.d - pos.t) > 30;
+  const played = !!lib.played[ep.id];
+  const dur = epDur(ep, pos);
+  const inProg = !played && pos && pos.t > 20 && dur && (dur - pos.t) > 30;
+  const pct = inProg ? Math.min(100, Math.max(2, Math.round(pos.t / dur * 100))) : 0;
   const dClean = cleanText(ep.description);
-  return `<div class="ep">
+  return `<div class="ep"${opts.removable ? ` data-lp="${ep.id}"` : ""}>
     <img loading="lazy" src="${esc(ep.image||show.image)}" alt="" ${ep.image && show.image && ep.image!==show.image ? `data-fb="${esc(show.image)}"` : ""} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(ep.title)}${opts.markNew && isNew(ep) ? '<span class="newdot">NEW</span>' : ''}</div>
-    <div class="m">${esc(show.title)} · ${fmtDate(ep.date)}${ep.duration? " · "+fmtT(ep.duration):""}${resume? " · Continue from "+fmtT(pos.t):""}</div>
-    ${dClean? `<div class="d">${esc(dClean)}</div>`:""}</div>
+    <div class="m">${esc(show.title)} · ${fmtDate(ep.date)}${ep.duration? " · "+fmtT(ep.duration):""}${played? ' · <span class="pld">Played</span>' : inProg? " · "+fmtLeft(dur - pos.t) : ""}</div>
+    ${dClean? `<div class="d">${esc(dClean)}</div>`:""}${inProg? `<div class="pbar"><i style="width:${pct}%"></i></div>`:""}</div>
     <div class="acts">
+      ${opts.removable? `<button class="rmbtn" data-remove="${ep.id}" title="Remove from this list" aria-label="Remove from this list">✕</button>`:""}
       <button class="iconbtn ${saved?"saved":""}" data-save="${ep.id}" title="Save episode">${saved?"★":"☆"}</button>
       <button class="iconbtn play" data-play="${ep.id}" title="Play">▶</button>
     </div></div>`;
@@ -293,12 +425,36 @@ function render(){
   else if(tab==="new") renderNew();
   else if(tab==="library") renderLibrary();
 }
+function greeting(){
+  const h = new Date().getHours();
+  if(h >= 5 && h < 12) return "Good morning";
+  if(h >= 12 && h < 18) return "Good afternoon";
+  return "Good evening";
+}
+function jumpBackIn(){
+  const seen = {}, out = [];
+  for(const id of lib.recent){
+    const x = epById(id);
+    if(!x || !inSection(x.show) || seen[x.show.id]) continue;
+    seen[x.show.id] = 1; out.push(x);
+    if(out.length >= 6) break;
+  }
+  return out;
+}
+function jbTile(x){
+  return `<div class="jbtile" data-play="${x.ep.id}" data-lp="${x.ep.id}" role="button" aria-label="Play ${esc(x.ep.title)}">
+    <img loading="lazy" src="${esc(x.ep.image||x.show.image)}" alt="" ${x.ep.image && x.show.image && x.ep.image!==x.show.image ? `data-fb="${esc(x.show.image)}"` : ""} onerror="imgErr(this)">
+    <div class="jbt"><div class="t">${esc(x.ep.title)}</div><div class="s">${esc(x.show.title)}</div></div>
+    <button class="rmbtn" data-remove="${x.ep.id}" title="Remove from this list" aria-label="Remove from this list">✕</button></div>`;
+}
 function renderHome(){
   const recent = allEpisodes().slice(0,12);
-  const cont = lib.recent.map(id=>epById(id)).filter(x=>x && inSection(x.show)).slice(0,5);
-  let h = "";
+  const jb = jumpBackIn();
+  const cont = lib.recent.map(id=>epById(id)).filter(x=>x && inSection(x.show) && isInProgress(x.ep.id)).slice(0,5);
+  let h = `<div class="greet">${greeting()}</div>`;
+  if(jb.length){ h += `<div class="jbgrid">` + jb.map(jbTile).join("") + `</div>`; }
   if(cont.length){ h += `<h2 class="sec">Continue Listening</h2><div class="eplist">` +
-    cont.map(x=>epRow(x.show,x.ep)).join("") + `</div>`; }
+    cont.map(x=>epRow(x.show,x.ep,{removable:true})).join("") + `</div>`; }
   h += `<h2 class="sec">Latest Episodes</h2><div class="eplist">` +
     recent.map(x=>epRow(x.show,x.ep,{markNew:true})).join("") + `</div>`;
   main.innerHTML = h || `<p class="empty">No shows in this section yet.</p>`;
@@ -359,7 +515,7 @@ function renderShow(id){
 
 /* ---------- hooks for the account/sync script ---------- */
 window.KA_getState = function(){
-  return { follows: lib.follows, saved: lib.saved, recent: lib.recent, progress: lib.progress,
+  return { follows: lib.follows, saved: lib.saved, recent: lib.recent, progress: lib.progress, played: lib.played,
     speed: (typeof curSpeed === "number") ? curSpeed : 1 };
 };
 window.KA_setState = function(st){
@@ -369,6 +525,7 @@ window.KA_setState = function(st){
   if(Array.isArray(st.saved)) lib.saved = st.saved;
   if(Array.isArray(st.recent)) lib.recent = st.recent;
   if(st.progress && typeof st.progress === "object") lib.progress = st.progress;
+  if(st.played && typeof st.played === "object") lib.played = st.played;
   if(typeof st.speed === "number" && st.speed >= 0.5 && st.speed <= 3) lib.speed = st.speed;
   store.set(lib);
   window.__kaApplying = false;
@@ -387,6 +544,7 @@ function applySpeed(v, save){
   curSpeed = Math.min(3, Math.max(0.5, Math.round(v * 20) / 20));
   audio.playbackRate = curSpeed;
   $("#speedBtn").textContent = fmtSpeed(curSpeed);
+  const fsl = document.getElementById("fpSpeedLbl"); if(fsl) fsl.textContent = fmtSpeed(curSpeed);
   $("#speedVal").textContent = fmtSpeed(curSpeed);
   const sl = $("#speedSlider");
   if(document.activeElement !== sl) sl.value = curSpeed;
@@ -397,6 +555,7 @@ function playEp(id){
   const x = epById(id); if(!x) return;
   if(cur && cur.ep.id === id){ togglePlay(); return; }
   cur = x;
+  if(lib.played[id]){ delete lib.played[id]; store.set(lib); }
   audio.src = x.ep.audio; audio.playbackRate = curSpeed;
   const pos = lib.progress[id];
   audio.play().then(()=>{ if(pos && pos.t > 10 && (!pos.d || pos.d - pos.t > 30)){ try{ audio.currentTime = pos.t; }catch(e){} } }).catch(()=>{});
@@ -409,6 +568,7 @@ function playEp(id){
   $("#pTitle").textContent = x.ep.title;
   $("#pShow").textContent = x.show.title;
   $("#pPlay").textContent = "❚❚";
+  syncFP();
   lib.recent = [id, ...lib.recent.filter(r=>r!==id)].slice(0,40); store.set(lib);
   if("mediaSession" in navigator){ try{
     navigator.mediaSession.metadata = new MediaMetadata({title:x.ep.title, artist:x.show.title, album:"Kosher Audio",
@@ -416,19 +576,30 @@ function playEp(id){
   }catch(e){} }
 }
 function togglePlay(){ if(!cur) return; if(audio.paused){ audio.play(); } else { audio.pause(); } }
-audio.addEventListener("play", ()=> $("#pPlay").textContent = "❚❚");
-audio.addEventListener("pause", ()=>{ $("#pPlay").textContent = "▶"; saveProgress(); });
+audio.addEventListener("play", ()=>{ $("#pPlay").textContent = "❚❚"; $("#fpPlay").textContent = "❚❚"; });
+audio.addEventListener("pause", ()=>{ $("#pPlay").textContent = "▶"; $("#fpPlay").textContent = "▶"; saveProgress(); });
 audio.addEventListener("timeupdate", ()=>{
   if(!cur || !audio.duration) return;
   $("#pSeek").value = Math.floor(audio.currentTime / audio.duration * 1000);
   $("#pCur").textContent = fmtT(audio.currentTime); $("#pDur").textContent = fmtT(audio.duration);
+  syncFPSeek();
 });
-audio.addEventListener("loadedmetadata", ()=>{ $("#pDur").textContent = fmtT(audio.duration); });
-audio.addEventListener("ended", ()=>{ saveProgress(true); });
+audio.addEventListener("loadedmetadata", ()=>{ $("#pDur").textContent = fmtT(audio.duration); syncFPSeek(); });
+audio.addEventListener("ended", ()=>{
+  saveProgress(true);
+  if(sleepMode === "end"){ clearSleep(); return; }
+  const nxt = queueNextEp();
+  if(nxt) playEp(nxt.id);
+});
 setInterval(saveProgress, 5000);
+function markPlayed(id){
+  if(!id) return;
+  lib.played[id] = true;
+  delete lib.progress[id];
+}
 function saveProgress(finished){
   if(!cur || !audio.duration) return;
-  if(finished){ delete lib.progress[cur.ep.id]; }
+  if(finished || audio.currentTime >= audio.duration * 0.95){ markPlayed(cur.ep.id); }
   else lib.progress[cur.ep.id] = {t: Math.floor(audio.currentTime), d: Math.floor(audio.duration)};
   store.set(lib);
 }
@@ -449,9 +620,225 @@ $("#speedTicks").addEventListener("click", e=>{
   applySpeed(parseFloat(b.dataset.speed), true);
 });
 applySpeed(curSpeed, false);
+/* ---------- toast (small, with optional Undo) ---------- */
+let toastTO = null;
+function kaToast(msgText, actLabel, actFn){
+  const t = $("#toast"); if(!t) return;
+  $("#toastMsg").textContent = msgText;
+  const b = $("#toastAct");
+  if(actLabel){ b.textContent = actLabel; b.classList.remove("hidden");
+    b.onclick = ()=>{ t.classList.add("hidden"); if(actFn) actFn(); }; }
+  else { b.classList.add("hidden"); b.onclick = null; }
+  t.classList.remove("hidden");
+  if(toastTO) clearTimeout(toastTO);
+  toastTO = setTimeout(()=> t.classList.add("hidden"), 4500);
+}
+window.kaToast = kaToast;
+
+/* ---------- remove from Continue Listening / Jump Back In ---------- */
+function removeFromRecent(id){
+  const x = epById(id); if(!x) return;
+  const recentBak = lib.recent.slice();
+  const progBak = lib.progress[id];
+  lib.recent = lib.recent.filter(r=>r!==id);
+  delete lib.progress[id];
+  store.set(lib); render();
+  const title = x.ep.title.length > 40 ? x.ep.title.slice(0, 40) + "…" : x.ep.title;
+  kaToast("Removed: " + title, "Undo", ()=>{
+    lib.recent = recentBak;
+    if(progBak) lib.progress[id] = progBak;
+    store.set(lib); render();
+  });
+}
+
+/* ---------- long-press to remove ---------- */
+let lpTimer = null, lpFiredAt = 0;
+document.addEventListener("pointerdown", e=>{
+  const t = e.target.closest && e.target.closest("[data-lp]");
+  if(!t || (e.target.closest && e.target.closest("[data-remove]"))) return;
+  const id = t.dataset.lp;
+  if(lpTimer) clearTimeout(lpTimer);
+  lpTimer = setTimeout(()=>{ lpTimer = null; lpFiredAt = Date.now(); removeFromRecent(id); }, 550);
+});
+["pointerup","pointercancel","pointermove","pointerleave"].forEach(evName=>{
+  document.addEventListener(evName, ()=>{ if(lpTimer){ clearTimeout(lpTimer); lpTimer = null; } }, {passive:true});
+});
+document.addEventListener("contextmenu", e=>{
+  if(e.target.closest && e.target.closest("[data-lp]")) e.preventDefault();
+});
+
+/* ---------- Up Next queue ---------- */
+function queueNextEp(){
+  if(!cur) return null;
+  const eps = cur.show.episodes;
+  const i = eps.findIndex(e=>e.id===cur.ep.id);
+  return (i >= 0 && i < eps.length - 1) ? eps[i + 1] : null;
+}
+function queueUpcoming(){
+  if(!cur) return [];
+  const eps = cur.show.episodes;
+  const i = eps.findIndex(e=>e.id===cur.ep.id);
+  return i >= 0 ? eps.slice(i + 1) : [];
+}
+function renderQueue(){
+  const body = $("#qvBody"); if(!body) return;
+  if(!cur){ body.innerHTML = `<p class="empty">Nothing is playing right now.</p>`; return; }
+  const up = queueUpcoming();
+  let h = `<h2 class="sec">Now Playing</h2><div class="eplist"><div class="ep qvnow">
+    <img src="${esc(cur.ep.image||cur.show.image)}" alt="" ${cur.ep.image && cur.show.image && cur.ep.image!==cur.show.image ? `data-fb="${esc(cur.show.image)}"` : ""} onerror="imgErr(this)">
+    <div class="b"><div class="t">${esc(cur.ep.title)}</div><div class="m">${esc(cur.show.title)}</div></div></div></div>`;
+  h += `<h2 class="sec">Up Next</h2>`;
+  h += up.length ? `<div class="eplist">` + up.map(e=>`<div class="ep qvrow" data-play="${e.id}">
+      <img loading="lazy" src="${esc(e.image||cur.show.image)}" alt="" ${e.image && cur.show.image && e.image!==cur.show.image ? `data-fb="${esc(cur.show.image)}"` : ""} onerror="imgErr(this)">
+      <div class="b"><div class="t">${esc(e.title)}</div><div class="m">${esc(cur.show.title)} · ${fmtDate(e.date)}${e.duration? " · "+fmtT(e.duration):""}</div></div>
+      <div class="acts"><span class="iconbtn play">▶</span></div></div>`).join("") + `</div>`
+    : `<p class="empty">This is the last episode in the list.</p>`;
+  body.innerHTML = h;
+}
+function openQueue(){ if(!cur) return; renderQueue(); $("#qv").classList.remove("hidden"); }
+function closeQueue(){ $("#qv").classList.add("hidden"); }
+$("#qvClose").addEventListener("click", closeQueue);
+$("#qvBody").addEventListener("click", e=>{
+  if(e.target.closest && e.target.closest("[data-play]")) setTimeout(()=>{ closeQueue(); syncFP(); }, 60);
+});
+
+/* ---------- sleep timer ---------- */
+let sleepMode = null, sleepMins = 0, sleepTO = null;
+function updateSleepUI(){
+  const lbl = $("#fpSleepLbl"); if(!lbl) return;
+  lbl.textContent = sleepMode === "min" ? sleepMins + " min" : sleepMode === "end" ? "End of episode" : "Off";
+  document.querySelectorAll("#sleepSheet [data-sleep]").forEach(b=>{
+    const v = b.dataset.sleep;
+    b.classList.toggle("on", (v === "off" && !sleepMode) || (v === "end" && sleepMode === "end") ||
+      (sleepMode === "min" && parseInt(v, 10) === sleepMins));
+  });
+}
+function setSleep(mode, mins){
+  if(sleepTO){ clearTimeout(sleepTO); sleepTO = null; }
+  sleepMode = mode; sleepMins = mins || 0;
+  if(mode === "min"){
+    sleepTO = setTimeout(()=>{
+      sleepTO = null; sleepMode = null; sleepMins = 0;
+      audio.pause(); updateSleepUI();
+      kaToast("Sleep timer finished. Playback paused.");
+    }, sleepMins * 60000);
+  }
+  updateSleepUI();
+}
+function clearSleep(){
+  if(sleepTO){ clearTimeout(sleepTO); sleepTO = null; }
+  sleepMode = null; sleepMins = 0; updateSleepUI();
+}
+$("#sleepSheet").addEventListener("click", e=>{
+  const b = e.target.closest("[data-sleep]"); if(!b) return;
+  const v = b.dataset.sleep;
+  if(v === "off") clearSleep();
+  else if(v === "end") setSleep("end", 0);
+  else setSleep("min", parseInt(v, 10));
+  $("#sleepSheet").classList.add("hidden");
+});
+
+/* ---------- full-screen player ---------- */
+const playerEl = $("#player");
+function syncFPSeek(){
+  if(!cur || !audio.duration) return;
+  const s = $("#fpSeek");
+  if(document.activeElement !== s) s.value = Math.floor(audio.currentTime / audio.duration * 1000);
+  $("#fpCur").textContent = fmtT(audio.currentTime);
+  $("#fpRem").textContent = "-" + fmtT(Math.max(0, audio.duration - audio.currentTime));
+}
+function syncFP(){
+  if(!cur) return;
+  const img = $("#fpImg");
+  if(cur.ep.image && cur.show.image && cur.ep.image !== cur.show.image) img.setAttribute("data-fb", cur.show.image);
+  else img.removeAttribute("data-fb");
+  img.onerror = function(){ window.imgErr(img); };
+  const src = cur.ep.image || cur.show.image;
+  if(img.getAttribute("src") !== src) img.src = src;
+  $("#fpTitle").textContent = cur.ep.title;
+  $("#fpShow").textContent = cur.show.title;
+  $("#fpPlay").textContent = audio.paused ? "▶" : "❚❚";
+  $("#fpSpeedLbl").textContent = fmtSpeed(curSpeed);
+  updateSleepUI();
+  syncFPSeek();
+}
+function openFP(){
+  if(!cur) return;
+  syncFP();
+  $("#fp").classList.add("show");
+  $("#fp").setAttribute("aria-hidden", "false");
+  document.body.classList.add("fp-open");
+}
+function closeFP(){
+  $("#fp").classList.remove("show");
+  $("#fp").setAttribute("aria-hidden", "true");
+  document.body.classList.remove("fp-open");
+  const ss = $("#speedSheet");
+  if(ss.parentElement !== playerEl) playerEl.insertBefore(ss, playerEl.firstChild);
+  ss.classList.add("hidden");
+  $("#sleepSheet").classList.add("hidden");
+  closeQueue();
+}
+playerEl.addEventListener("click", e=>{
+  if(e.target.closest("button, input, a, #speedSheet")) return;
+  openFP();
+});
+$("#fpClose").addEventListener("click", closeFP);
+$("#fpPlay").addEventListener("click", togglePlay);
+$("#fpBack").addEventListener("click", ()=>{ audio.currentTime = Math.max(0, audio.currentTime - 15); });
+$("#fpFwd").addEventListener("click", ()=>{ audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 30); });
+$("#fpSeek").addEventListener("input", e=>{ if(audio.duration) audio.currentTime = audio.duration * e.target.value / 1000; });
+$("#fpShow").addEventListener("click", ()=>{
+  if(!cur) return;
+  const id = cur.show.id;
+  closeFP(); openShowId = id; render();
+});
+$("#fpSpeed").addEventListener("click", ()=>{
+  const ss = $("#speedSheet"), slot = $("#fpSpeedSlot");
+  if(ss.parentElement !== slot) slot.appendChild(ss);
+  ss.classList.toggle("hidden");
+  $("#sleepSheet").classList.add("hidden");
+});
+$("#fpSleep").addEventListener("click", ()=>{
+  $("#sleepSheet").classList.toggle("hidden");
+  const ss = $("#speedSheet");
+  if(ss.parentElement === $("#fpSpeedSlot")) ss.classList.add("hidden");
+  updateSleepUI();
+});
+$("#fpQueue").addEventListener("click", openQueue);
+let fpTouchY = null;
+$("#fp").addEventListener("touchstart", e=>{ fpTouchY = e.touches[0].clientY; }, {passive:true});
+$("#fp").addEventListener("touchend", e=>{
+  if(fpTouchY === null) return;
+  const dy = e.changedTouches[0].clientY - fpTouchY;
+  fpTouchY = null;
+  if(dy > 70 && $("#fp").scrollTop <= 0) closeFP();
+}, {passive:true});
+document.addEventListener("keydown", e=>{
+  if(e.key !== "Escape") return;
+  if(!$("#qv").classList.contains("hidden")) closeQueue();
+  else if($("#fp").classList.contains("show")) closeFP();
+});
+
+/* ---------- hooks for the test harness ---------- */
+window.__kaPlayerTest = {
+  playEp: playEp, togglePlay: togglePlay,
+  openFP: openFP, closeFP: closeFP,
+  setSleep: setSleep, clearSleep: clearSleep,
+  sleepState: function(){ return { mode: sleepMode, mins: sleepMins }; },
+  nextUp: function(){ const n = queueNextEp(); return n ? n.id : null; },
+  upcoming: function(){ return queueUpcoming().map(e=>e.id); },
+  removeFromRecent: removeFromRecent,
+  isPlayed: function(id){ return !!lib.played[id]; },
+  greeting: greeting,
+  curId: function(){ return cur ? cur.ep.id : null; },
+  renderQueue: renderQueue
+};
 
 /* ---------- events ---------- */
 document.addEventListener("click", e=>{
+  if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
+  const rm = e.target.closest("[data-remove]"); if(rm){ removeFromRecent(rm.dataset.remove); return; }
   const play = e.target.closest("[data-play]"); if(play){ playEp(play.dataset.play); return; }
   const save = e.target.closest("[data-save]"); if(save){
     const id = save.dataset.save;
