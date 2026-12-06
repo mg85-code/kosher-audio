@@ -2,7 +2,7 @@
 /* Kosher Audio service worker: app shell cache + offline downloads.
    Versioned shell cache; the downloads cache (ka-downloads-v1) is owned by
    the page and is never deleted here. */
-const SHELL = "ka-shell-v9";
+const SHELL = "ka-shell-v10";
 const DL = "ka-downloads-v1";
 const CORE = ["./", "./index.html", "./episodes.json", "./manifest.webmanifest", "./icon.svg"];
 

@@ -108,6 +108,8 @@ main>h2.sec:first-child{margin-top:14px}
 .bigbtn{background:var(--green); color:#fdf9ee; border:none; border-radius:999px;
   padding:12px 24px; min-height:48px; font-size:15px}
 .bigbtn.following{background:#fff; color:var(--green); border:1.5px solid var(--green)}
+a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-decoration:none}
+.apkcard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 16px; text-align:center}
 .backbtn{background:none; border:none; color:var(--green); font-size:15px; padding:12px 0; min-height:44px; font-weight:bold}
 .empty{color:var(--muted); font-size:14.5px; padding:14px 0; margin:0; line-height:1.55}
 #player{position:fixed; left:10px; right:10px; bottom:calc(64px + env(safe-area-inset-bottom)); z-index:40; background:var(--green); color:#fdf9ee;
@@ -655,6 +657,9 @@ function renderLibrary(){
   const sav = lib.saved.map(id=>epById(id)).filter(x=>x && inSection(x.show));
   const rec = lib.recent.map(id=>epById(id)).filter(x=>x && inSection(x.show)).slice(0,12);
   let h = `<h2 class="sec">Account</h2><div id="kaAcctSlot"><p class="empty">Loading account...</p></div>`;
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
+  if(!isIOS && !inApp) h += `<h2 class="sec">Android App</h2><div class="apkcard"><p class="acctnote">The full Kosher Audio app for Android phones. Free, direct from us, no Play Store needed. Your phone may ask to allow the install, that is normal.</p><a class="bigbtn" href="https://mg85-code.github.io/kosher-audio/dl/kosher-audio.apk">Get the Android app</a></div>`;
   h += `<h2 class="sec">Followed Shows</h2>`;
   h += fol.length ? `<div class="grid">` + fol.map(showCard).join("") + `</div>` : `<p class="empty">Shows you follow will live here.</p>`;
   h += `<h2 class="sec">Saved Episodes</h2>`;
