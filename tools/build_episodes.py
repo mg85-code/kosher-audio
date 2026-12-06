@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog.json"
 OUT = ROOT / "episodes.json"
-MAX_EPISODES = 15
+MAX_EPISODES = 5
 UA = {"User-Agent": "Mozilla/5.0 (KosherAudio/1.0; +https://mg85-code.github.io/kosher-audio/)"}
 IT = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 
