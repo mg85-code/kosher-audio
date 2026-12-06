@@ -17,6 +17,12 @@
 <meta name="twitter:description" content="The only free Frum podcasts app. 110+ frum podcasts: shiurim, Chassidus, halacha, history and interviews, with men's and women's sections.">
 <meta name="twitter:image" content="https://mg85-code.github.io/kosher-audio/og-card.jpg">
 <meta name="theme-color" content="#0e2a40">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{
   --green:#0e2a40; --green2:#1d435f; --gold:#c9a227; --gold2:#e8cf7a;
@@ -235,6 +241,29 @@ body.fp-open{overflow:hidden}
 #toastAct{background:rgba(232,207,122,.16); border:1px solid rgba(232,207,122,.5); color:var(--gold2);
   font-weight:bold; font-size:13.5px; border-radius:999px; padding:8px 14px; min-height:38px; font-family:inherit}
 footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4px; line-height:1.6}
+nav.tabs button{position:relative}
+.tabbadge{position:absolute; top:5px; right:calc(50% - 22px); background:#b03a2e; color:#fff;
+  font-size:10px; font-weight:bold; min-width:18px; height:18px; border-radius:9px;
+  display:flex; align-items:center; justify-content:center; padding:0 5px; line-height:1}
+.cntline{color:var(--muted); font-size:13px; margin:10px 0 0; line-height:1.5}
+.morewrap{display:flex; justify-content:center; padding:18px 0 6px}
+.ctlrow{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 2px}
+.ctlrow button{padding:10px 16px; min-height:44px; border-radius:999px; border:1px solid var(--line);
+  background:var(--card); color:var(--green); font-size:14px; font-family:inherit}
+.ctlrow button.on{background:var(--green); color:#fdf9ee}
+.fp-row2{margin-top:8px; padding-top:0}
+#epSheet{position:fixed; inset:0; z-index:90; display:none}
+#epSheet.show{display:block}
+#epSheet .scrim{position:absolute; inset:0; background:rgba(10,28,44,.45)}
+#epSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--paper);
+  border-radius:18px 18px 0 0; padding:16px 18px calc(16px + env(safe-area-inset-bottom));
+  max-width:860px; margin:0 auto; animation:fpup .22s ease-out}
+#epSheet .sh-t{font-weight:bold; font-size:15.5px; color:var(--green); line-height:1.3;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+#epSheet .sh-s{font-size:12.5px; color:var(--muted); margin:3px 0 6px}
+#epSheet .sh-act{display:flex; align-items:center; width:100%; background:var(--card);
+  border:1px solid var(--line); border-radius:12px; padding:14px 16px; min-height:52px;
+  font-size:15px; color:var(--green); margin-top:8px; text-align:left; font-family:inherit}
 </style>
 </head>
 <body>
@@ -256,7 +285,7 @@ footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4
 <nav class="tabs" id="tabs">
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Home</button>
   <button data-tab="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="1.4" fill="currentColor"/><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="5" cy="18" r="1.4" fill="currentColor"/><path d="M9.5 6H20M9.5 12H20M9.5 18H20"/></svg>Browse</button>
-  <button data-tab="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="2.6"/></svg>New</button>
+  <button data-tab="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="2.6"/></svg>New<span class="tabbadge hidden" id="newBadge"></span></button>
   <button data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6"/></svg>Library</button>
 </nav>
 <div id="player" class="hidden">
@@ -310,6 +339,11 @@ footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4
     <button id="fpSleep" type="button"><span id="fpSleepLbl">Off</span><small>Sleep timer</small></button>
     <button id="fpQueue" type="button"><span>Up Next</span><small>Queue</small></button>
   </div>
+  <div class="fp-row fp-row2">
+    <button id="fpBookmark" type="button"><span>Bookmark</span><small>This moment</small></button>
+    <button id="fpDownload" type="button"><span id="fpDlLbl">Download</span><small>For offline</small></button>
+    <button id="fpShare" type="button"><span>Share</span><small>Episode</small></button>
+  </div>
 </div>
 <div id="qv" class="hidden">
   <div class="qv-head">
@@ -329,6 +363,17 @@ footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4
       <button type="button" class="fmic" id="fm" aria-label="Voice note" title="Voice note: tap to record, tap again to stop, then send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
     </div></div>
 </div>
+<div id="epSheet" aria-hidden="true">
+  <div class="scrim" data-sheetclose="1"></div>
+  <div class="sheet">
+    <div class="sh-t" id="shTitle"></div>
+    <div class="sh-s" id="shShow"></div>
+    <button type="button" class="sh-act" id="shDownload">Download episode</button>
+    <button type="button" class="sh-act" id="shShare">Share episode</button>
+    <button type="button" class="sh-act" id="shSave">Save episode</button>
+    <button type="button" class="sh-act" id="shCancel">Cancel</button>
+  </div>
+</div>
 <audio id="audio" preload="none"></audio>
 
 <script>
@@ -340,8 +385,12 @@ const store = {
   set(v){ try{ localStorage.setItem("kosherAudioLib", JSON.stringify(v)); }catch(e){}
     try{ if(!window.__kaApplying){ localStorage.setItem("kosherAudioLibUpdated", String(Date.now())); if(window.KA_onLocalChange) window.KA_onLocalChange(); } }catch(e){} }
 };
-let lib = Object.assign({follows:[], saved:[], recent:[], progress:{}, played:{}, lastVisit:0, prevVisit:0}, store.get());
+let lib = Object.assign({follows:[], saved:[], recent:[], progress:{}, played:{}, bookmarks:[], prefs:{sort:"new", hidePlayed:false}, lastVisit:0, prevVisit:0}, store.get());
 if(!lib.played || typeof lib.played !== "object") lib.played = {};
+if(!Array.isArray(lib.bookmarks)) lib.bookmarks = [];
+if(!lib.prefs || typeof lib.prefs !== "object") lib.prefs = {sort:"new", hidePlayed:false};
+if(lib.prefs.sort !== "old") lib.prefs.sort = "new";
+lib.prefs.hidePlayed = !!lib.prefs.hidePlayed;
 if(lib.lastVisit){ lib.prevVisit = lib.lastVisit; }
 window.__kaApplying = true; lib.lastVisit = Date.now(); store.set(lib); window.__kaApplying = false;
 
@@ -373,6 +422,82 @@ function inSection(show){ return section==="both" ? true : (show.audience===sect
 function showById(id){ return DATA.shows.find(s=>s.id===id); }
 function epById(id){ for(const s of DATA.shows){ const e=s.episodes.find(e=>e.id===id); if(e) return {show:s, ep:e}; } return null; }
 function isNew(ep){ return lib.prevVisit && ep.date && (new Date(ep.date+"T23:59:59").getTime() > lib.prevVisit); }
+
+/* ---------- downloads (offline, this device only) ---------- */
+const DL_CACHE = "ka-downloads-v1";
+let dlMeta = {};
+try{ dlMeta = JSON.parse(localStorage.getItem("kosherAudioDownloads")||"{}"); }catch(e){ dlMeta = {}; }
+if(!dlMeta || typeof dlMeta !== "object" || Array.isArray(dlMeta)) dlMeta = {};
+function dlSave(){ try{ localStorage.setItem("kosherAudioDownloads", JSON.stringify(dlMeta)); }catch(e){} }
+function fmtSize(b){
+  if(!b) return "0 MB";
+  if(b >= 1048576) return (Math.round(b / 104857.6) / 10) + " MB";
+  return Math.max(1, Math.round(b / 1024)) + " KB";
+}
+function isDownloaded(id){ return !!dlMeta[id]; }
+function downloadEp(id){
+  const x = epById(id); if(!x) return Promise.resolve(false);
+  if(dlMeta[id]){ kaToast("Already downloaded. Find it in your Library."); return Promise.resolve(true); }
+  if(!("caches" in window) || !window.fetch){ kaToast("Downloads are not available in this browser."); return Promise.resolve(false); }
+  const t = x.ep.title.length > 42 ? x.ep.title.slice(0, 42) + "\u2026" : x.ep.title;
+  kaToast("Downloading: " + t);
+  return fetch(x.ep.audio).then(r=>{ if(!r.ok) throw new Error("http " + r.status); return r.blob(); })
+    .then(blob=> caches.open(DL_CACHE)
+      .then(c=> c.put(x.ep.audio, new Response(blob, {headers: {"Content-Type": blob.type || "audio/mpeg"}})))
+      .then(()=> blob))
+    .then(blob=>{
+      dlMeta[id] = {size: blob.size, title: x.ep.title, showTitle: x.show.title, audio: x.ep.audio, at: Date.now()};
+      dlSave(); syncDlUI(); render();
+      kaToast("Downloaded. It will play offline.");
+      return true;
+    })
+    .catch(()=>{ kaToast("This show does not allow downloads."); return false; });
+}
+function deleteDownload(id){
+  const m = dlMeta[id];
+  delete dlMeta[id]; dlSave();
+  const done = ()=>{ syncDlUI(); render(); kaToast("Download deleted."); };
+  if(m && m.audio && "caches" in window){
+    caches.open(DL_CACHE).then(c=> c.delete(m.audio)).then(done, done);
+  } else done();
+}
+function dlResolveSrc(ep){
+  if(!dlMeta[ep.id] || !("caches" in window)) return Promise.resolve(ep.audio);
+  return caches.open(DL_CACHE).then(c=> c.match(ep.audio)).then(r=>{
+    if(!r) return ep.audio;
+    return r.blob().then(b=>{
+      if(window.__kaObjUrl) URL.revokeObjectURL(window.__kaObjUrl);
+      window.__kaObjUrl = URL.createObjectURL(b);
+      return window.__kaObjUrl;
+    });
+  }).catch(()=> ep.audio);
+}
+function syncDlUI(){
+  const l = document.getElementById("fpDlLbl");
+  if(l && typeof cur !== "undefined" && cur) l.textContent = dlMeta[cur.ep.id] ? "Downloaded" : "Download";
+}
+function dlRow(d){
+  const img = d.x ? (d.x.ep.image || d.x.show.image) : "";
+  const fb = d.x && d.x.ep.image && d.x.show.image && d.x.ep.image !== d.x.show.image ? ` data-fb="${esc(d.x.show.image)}"` : "";
+  return `<div class="ep">
+    <img loading="lazy" src="${esc(img)}" alt=""${fb} onerror="imgErr(this)">
+    <div class="b"><div class="t">${esc(d.x ? d.x.ep.title : (d.meta.title || "Episode"))}</div>
+    <div class="m">${esc(d.x ? d.x.show.title : (d.meta.showTitle || ""))} \u00B7 ${fmtSize(d.meta.size || 0)} \u00B7 Downloaded</div></div>
+    <div class="acts">
+      <button class="iconbtn" data-dldel="${d.id}" title="Delete download" aria-label="Delete download">\u2715</button>
+      ${d.x ? `<button class="iconbtn play" data-play="${d.id}" title="Play">\u25B6</button>` : ""}
+    </div></div>`;
+}
+function bmRow(o){
+  return `<div class="ep">
+    <img loading="lazy" src="${esc(o.x.ep.image || o.x.show.image)}" alt="" ${o.x.ep.image && o.x.show.image && o.x.ep.image !== o.x.show.image ? `data-fb="${esc(o.x.show.image)}"` : ""} onerror="imgErr(this)">
+    <div class="b"><div class="t">${esc(o.x.ep.title)}</div>
+    <div class="m">${esc(o.x.show.title)} \u00B7 Bookmark at ${fmtT(o.b.t)}</div></div>
+    <div class="acts">
+      <button class="iconbtn" data-bmdel="${o.i}" title="Delete bookmark" aria-label="Delete bookmark">\u2715</button>
+      <button class="iconbtn play" data-bmplay="${o.i}" title="Play from bookmark">\u25B6</button>
+    </div></div>`;
+}
 
 function showCard(s){
   return `<button class="showcard" data-open="${s.id}">
@@ -407,18 +532,44 @@ function epRow(show, ep, opts={}){
   return `<div class="ep"${opts.removable ? ` data-lp="${ep.id}"` : ""}>
     <img loading="lazy" src="${esc(ep.image||show.image)}" alt="" ${ep.image && show.image && ep.image!==show.image ? `data-fb="${esc(show.image)}"` : ""} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(ep.title)}${opts.markNew && isNew(ep) ? '<span class="newdot">NEW</span>' : ''}</div>
-    <div class="m">${esc(show.title)} · ${fmtDate(ep.date)}${ep.duration? " · "+fmtT(ep.duration):""}${played? ' · <span class="pld">Played</span>' : inProg? " · "+fmtLeft(dur - pos.t) : ""}</div>
+    <div class="m">${esc(show.title)} · ${fmtDate(ep.date)}${ep.duration? " · "+fmtT(ep.duration):""}${played? ' · <span class="pld">Played</span>' : inProg? " · "+fmtLeft(dur - pos.t) : ""}${dlMeta[ep.id] ? ' · <span class="pld">Downloaded</span>' : ""}</div>
     ${dClean? `<div class="d">${esc(dClean)}</div>`:""}${inProg? `<div class="pbar"><i style="width:${pct}%"></i></div>`:""}</div>
     <div class="acts">
       ${opts.removable? `<button class="rmbtn" data-remove="${ep.id}" title="Remove from this list" aria-label="Remove from this list">✕</button>`:""}
       <button class="iconbtn ${saved?"saved":""}" data-save="${ep.id}" title="Save episode">${saved?"★":"☆"}</button>
+      ${opts.removable ? "" : `<button class="iconbtn" data-menu="${ep.id}" title="More actions" aria-label="More actions">\u22EF</button>`}
       <button class="iconbtn play" data-play="${ep.id}" title="Play">▶</button>
     </div></div>`;
 }
 function allEpisodes(){ const out=[]; for(const s of DATA.shows) if(inSection(s)) for(const e of s.episodes) out.push({show:s, ep:e});
   out.sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")); return out; }
 
+function setHash(h){
+  try{ history.replaceState(null, "", h ? h : location.pathname + location.search); }catch(e){}
+}
+function applyHash(){
+  const m = String(location.hash || "").match(/^#\/(show|ep)\/([A-Za-z0-9\-_:.]+)/);
+  if(!m) return;
+  if(m[1] === "show"){ if(showById(m[2])) openShowId = m[2]; }
+  else { const x = epById(m[2]); if(x) openShowId = x.show.id; }
+}
+function newForYouCount(){
+  if(!lib.follows.length) return 0;
+  let n = 0;
+  for(const s of DATA.shows){
+    if(!lib.follows.includes(s.id) || !inSection(s)) continue;
+    for(const e of s.episodes) if(isNew(e)) n++;
+  }
+  return n;
+}
+function updateNewBadge(){
+  const b = document.getElementById("newBadge"); if(!b) return;
+  const n = newForYouCount();
+  b.textContent = n > 99 ? "99+" : String(n);
+  b.classList.toggle("hidden", !n);
+}
 function render(){
+  updateNewBadge();
   if(openShowId){ renderShow(openShowId); return; }
   if(query){ renderSearch(); return; }
   if(tab==="home") renderHome();
@@ -456,16 +607,22 @@ function renderHome(){
   if(jb.length){ h += `<div class="jbgrid">` + jb.map(jbTile).join("") + `</div>`; }
   if(cont.length){ h += `<h2 class="sec">Continue Listening</h2><div class="eplist">` +
     cont.map(x=>epRow(x.show,x.ep,{removable:true})).join("") + `</div>`; }
+  const nfy = lib.follows.length ? allEpisodes().filter(x=> lib.follows.includes(x.show.id) && isNew(x.ep)).slice(0, 6) : [];
+  if(nfy.length){ h += `<h2 class="sec">New For You</h2><div class="eplist">` +
+    nfy.map(x=>epRow(x.show,x.ep,{markNew:true})).join("") + `</div>`; }
   h += `<h2 class="sec">Latest Episodes</h2><div class="eplist">` +
     recent.map(x=>epRow(x.show,x.ep,{markNew:true})).join("") + `</div>`;
   main.innerHTML = h || `<p class="empty">No shows in this section yet.</p>`;
 }
+let browseShown = 60;
 function renderBrowse(){
   const cats = ["All", ...new Set(DATA.shows.map(s=>s.category))];
   const shows = DATA.shows.filter(s=> inSection(s) && (category==="All" || s.category===category));
+  const vis = shows.slice(0, browseShown);
   main.innerHTML = `<div class="chips">` + cats.map(c=>
     `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)}</button>`).join("") + `</div>` +
-    `<div class="grid">` + shows.map(showCard).join("") + `</div>` +
+    `<div class="grid">` + vis.map(showCard).join("") + `</div>` +
+    (shows.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="browse">Show more (${shows.length - vis.length} more)</button></div>` : "") +
     (shows.length? "" : `<p class="empty">No shows in this category yet.</p>`);
 }
 function renderNew(){
@@ -486,6 +643,19 @@ function renderLibrary(){
   h += fol.length ? `<div class="grid">` + fol.map(showCard).join("") + `</div>` : `<p class="empty">Shows you follow will live here.</p>`;
   h += `<h2 class="sec">Saved Episodes</h2>`;
   h += sav.length ? `<div class="eplist">` + sav.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Tap the star on any episode to save it here.</p>`;
+  h += `<h2 class="sec">Downloads</h2>`;
+  const dls = Object.keys(dlMeta).map(id=>({id, meta: dlMeta[id], x: epById(id)})).sort((a,b)=> (b.meta.at || 0) - (a.meta.at || 0));
+  if(dls.length){
+    const tot = dls.reduce((a,d)=> a + (d.meta.size || 0), 0);
+    h += `<p class="cntline">${dls.length} episode${dls.length > 1 ? "s" : ""} \u00B7 ${fmtSize(tot)} on this device</p><div class="eplist">` +
+      dls.map(dlRow).join("") + `</div>`;
+  } else {
+    h += `<p class="empty">Downloaded episodes play offline. Tap the \u22EF button on any episode to download it.</p>`;
+  }
+  h += `<h2 class="sec">Bookmarks</h2>`;
+  const bms = (lib.bookmarks || []).map((b,i)=>({b, i, x: epById(b.id)})).filter(o=> o.x);
+  h += bms.length ? `<div class="eplist">` + bms.map(bmRow).join("") + `</div>`
+    : `<p class="empty">While an episode plays, tap Bookmark in the full player to save a moment here.</p>`;
   h += `<h2 class="sec">Recently Played</h2>`;
   h += rec.length ? `<div class="eplist">` + rec.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Episodes you play will appear here.</p>`;
   h += `<h2 class="sec">Feedback</h2><p class="empty">Tell us what you think of Kosher Audio, or what you wish it had. You can type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`;
@@ -493,30 +663,47 @@ function renderLibrary(){
 }
 function renderSearch(){
   const q = query.toLowerCase();
-  const shows = DATA.shows.filter(s=> inSection(s) && (s.title.toLowerCase().includes(q) || s.author.toLowerCase().includes(q) || s.category.toLowerCase().includes(q)));
-  const eps = allEpisodes().filter(x=> x.ep.title.toLowerCase().includes(q) || x.ep.description.toLowerCase().includes(q) || x.show.title.toLowerCase().includes(q)).slice(0,25);
+  const showsAll = DATA.shows.filter(s=> inSection(s) && (s.title.toLowerCase().includes(q) || s.author.toLowerCase().includes(q) || s.category.toLowerCase().includes(q)));
+  const epsAll = allEpisodes().filter(x=> x.ep.title.toLowerCase().includes(q) || x.ep.description.toLowerCase().includes(q) || x.show.title.toLowerCase().includes(q));
+  const shows = showsAll.slice(0, 40), eps = epsAll.slice(0, 25);
   let h = "";
-  if(shows.length) h += `<h2 class="sec">Shows</h2><div class="grid">` + shows.map(showCard).join("") + `</div>`;
-  if(eps.length) h += `<h2 class="sec">Episodes</h2><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep)).join("") + `</div>`;
+  if(showsAll.length || epsAll.length)
+    h += `<p class="cntline">${showsAll.length} show${showsAll.length === 1 ? "" : "s"} \u00B7 ${epsAll.length} episode${epsAll.length === 1 ? "" : "s"} match \u201C${esc(query)}\u201D</p>`;
+  if(shows.length) h += `<h2 class="sec">Shows</h2><div class="grid">` + shows.map(showCard).join("") + `</div>` +
+    (showsAll.length > shows.length ? `<p class="cntline">Showing the first ${shows.length} shows. Try a more specific search.</p>` : "");
+  if(eps.length) h += `<h2 class="sec">Episodes</h2><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep)).join("") + `</div>` +
+    (epsAll.length > eps.length ? `<p class="cntline">Showing the first ${eps.length} episodes. Try a more specific search.</p>` : "");
   main.innerHTML = h || `<p class="empty">Nothing found for "${esc(query)}".</p>`;
 }
-function renderShow(id){
+let showShown = 20;
+function renderShow(id, keepScroll){
   const s = showById(id); if(!s){ openShowId=null; render(); return; }
   const following = lib.follows.includes(s.id);
-  main.innerHTML = `<button class="backbtn" data-back="1">← Back</button>
+  let eps = s.episodes.slice();
+  eps.sort((a,b)=> lib.prefs.sort === "old" ? (a.date||"").localeCompare(b.date||"") : (b.date||"").localeCompare(a.date||""));
+  if(lib.prefs.hidePlayed) eps = eps.filter(e=> !lib.played[e.id]);
+  const vis = eps.slice(0, showShown);
+  main.innerHTML = `<button class="backbtn" data-back="1">\u2190 Back</button>
     <div class="showhead"><img src="${esc(s.image)}" alt="" onerror="imgErr(this)">
     <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
     <span class="tag">${esc(s.category)}</span> <span class="tag">${s.audience==="both"?"For Everyone":s.audience==="men"?"Men":"Women"}</span>
     <div style="margin-top:12px"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div></div>
     <p class="showdesc">${esc(cleanText(s.description))}</p>
+    <div class="ctlrow">
+      <button type="button" data-sort="1" class="${lib.prefs.sort === "old" ? "" : "on"}">${lib.prefs.sort === "old" ? "Oldest first" : "Newest first"}</button>
+      <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}">Hide played</button>
+    </div>
     <h2 class="sec">Episodes</h2><div class="eplist">` +
-    s.episodes.map(e=>epRow(s,e,{markNew:true})).join("") + `</div>`;
-  window.scrollTo(0,0);
+    vis.map(e=>epRow(s,e,{markNew:true})).join("") + `</div>` +
+    (eps.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="show">Show more (${eps.length - vis.length} more)</button></div>` : "") +
+    (eps.length ? "" : `<p class="empty">Nothing to show here with these settings.</p>`);
+  if(!keepScroll) window.scrollTo(0,0);
 }
 
 /* ---------- hooks for the account/sync script ---------- */
 window.KA_getState = function(){
   return { follows: lib.follows, saved: lib.saved, recent: lib.recent, progress: lib.progress, played: lib.played,
+    bookmarks: lib.bookmarks, prefs: lib.prefs,
     speed: (typeof curSpeed === "number") ? curSpeed : 1 };
 };
 window.KA_setState = function(st){
@@ -527,6 +714,11 @@ window.KA_setState = function(st){
   if(Array.isArray(st.recent)) lib.recent = st.recent;
   if(st.progress && typeof st.progress === "object") lib.progress = st.progress;
   if(st.played && typeof st.played === "object") lib.played = st.played;
+  if(Array.isArray(st.bookmarks)) lib.bookmarks = st.bookmarks;
+  if(st.prefs && typeof st.prefs === "object"){
+    if(st.prefs.sort === "old" || st.prefs.sort === "new") lib.prefs.sort = st.prefs.sort;
+    lib.prefs.hidePlayed = !!st.prefs.hidePlayed;
+  }
   if(typeof st.speed === "number" && st.speed >= 0.5 && st.speed <= 3) lib.speed = st.speed;
   store.set(lib);
   window.__kaApplying = false;
@@ -554,6 +746,7 @@ function applySpeed(v, save){
 }
 /* ---------- playback failure handling ---------- */
 let loadSeq = 0, failedLoad = -1, confirmedLoad = -1, skipArmed = true, watchdogTO = null, lastPlayAt = 0;
+let pendingSeek = null;
 function armWatchdog(myLoad){
   if(watchdogTO) clearTimeout(watchdogTO);
   watchdogTO = setTimeout(()=>{
@@ -594,13 +787,20 @@ function playEp(id, auto){
   const x = epById(id); if(!x) return;
   if(cur && cur.ep.id === id){ togglePlay(); return; }
   cur = x;
+  setHash("#/ep/" + id);
   if(lib.played[id]){ delete lib.played[id]; store.set(lib); }
   loadSeq++; failedLoad = -1; confirmedLoad = -1; skipArmed = !auto; lastPlayAt = Date.now();
   const myLoad = loadSeq;
-  audio.src = x.ep.audio; audio.playbackRate = curSpeed;
   const pos = lib.progress[id];
-  audio.play().then(()=>{ if(pos && pos.t > 10 && (!pos.d || pos.d - pos.t > 30)){ try{ audio.currentTime = pos.t; }catch(e){} } }).catch(()=>{ playFailed(myLoad); });
-  armWatchdog(myLoad);
+  dlResolveSrc(x.ep).then(src=>{
+    if(myLoad !== loadSeq) return;
+    audio.src = src; audio.playbackRate = curSpeed;
+    audio.play().then(()=>{
+      if(pendingSeek && pendingSeek.id === id){ try{ audio.currentTime = pendingSeek.t; }catch(e){} pendingSeek = null; }
+      else if(pos && pos.t > 10 && (!pos.d || pos.d - pos.t > 30)){ try{ audio.currentTime = pos.t; }catch(e){} }
+    }).catch(()=>{ playFailed(myLoad); });
+    armWatchdog(myLoad);
+  });
   $("#player").classList.remove("hidden");
   const pImgEl = $("#pImg");
   if(x.ep.image && x.show.image && x.ep.image !== x.show.image) pImgEl.setAttribute("data-fb", x.show.image);
@@ -626,7 +826,10 @@ audio.addEventListener("timeupdate", ()=>{
   $("#pCur").textContent = fmtT(audio.currentTime); $("#pDur").textContent = fmtT(audio.duration);
   syncFPSeek();
 });
-audio.addEventListener("loadedmetadata", ()=>{ $("#pDur").textContent = fmtT(audio.duration); syncFPSeek(); });
+audio.addEventListener("loadedmetadata", ()=>{
+  $("#pDur").textContent = fmtT(audio.duration); syncFPSeek();
+  if(pendingSeek && cur && pendingSeek.id === cur.ep.id){ try{ audio.currentTime = pendingSeek.t; }catch(e){} pendingSeek = null; }
+});
 audio.addEventListener("ended", ()=>{
   saveProgress(true);
   if(sleepMode === "end"){ clearSleep(); return; }
@@ -809,6 +1012,7 @@ function syncFP(){
   $("#fpSpeedLbl").textContent = fmtSpeed(curSpeed);
   updateSleepUI();
   syncFPSeek();
+  syncDlUI();
 }
 function openFP(){
   if(!cur) return;
@@ -839,7 +1043,7 @@ $("#fpSeek").addEventListener("input", e=>{ if(audio.duration) audio.currentTime
 $("#fpShow").addEventListener("click", ()=>{
   if(!cur) return;
   const id = cur.show.id;
-  closeFP(); openShowId = id; render();
+  closeFP(); openShowId = id; showShown = 20; setHash("#/show/" + id); render();
 });
 $("#fpSpeed").addEventListener("click", ()=>{
   const ss = $("#speedSheet"), slot = $("#fpSpeedSlot");
@@ -854,6 +1058,68 @@ $("#fpSleep").addEventListener("click", ()=>{
   updateSleepUI();
 });
 $("#fpQueue").addEventListener("click", openQueue);
+
+/* ---------- share, bookmarks, episode action sheet ---------- */
+function epLink(id){ return location.origin + location.pathname + "#/ep/" + id; }
+function shareEp(id){
+  const x = epById(id); if(!x) return;
+  const url = epLink(id);
+  const text = "\u201C" + x.ep.title + "\u201D on " + x.show.title + " \u00B7 Kosher Audio";
+  if(navigator.share){ navigator.share({title: x.ep.title, text: text, url: url}).catch(()=>{}); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text + " " + url)
+      .then(()=> kaToast("Link copied. Share it anywhere."), ()=> kaToast(url));
+  } else kaToast(url);
+}
+function addBookmark(){
+  if(!cur) return;
+  const t = Math.floor(audio.currentTime || 0);
+  lib.bookmarks = [{id: cur.ep.id, t: t, at: Date.now()},
+    ...lib.bookmarks.filter(b=> !(b.id === cur.ep.id && Math.abs(b.t - t) < 10))].slice(0, 100);
+  store.set(lib);
+  kaToast("Bookmarked at " + fmtT(t) + ". Find it in your Library.");
+}
+$("#fpBookmark").addEventListener("click", addBookmark);
+$("#fpShare").addEventListener("click", ()=>{ if(cur) shareEp(cur.ep.id); });
+$("#fpDownload").addEventListener("click", ()=>{
+  if(!cur) return;
+  if(dlMeta[cur.ep.id]) kaToast("Already downloaded. Manage downloads in your Library.");
+  else downloadEp(cur.ep.id);
+});
+let sheetEpId = null;
+function syncSheet(){
+  if(!sheetEpId) return;
+  $("#shDownload").textContent = dlMeta[sheetEpId] ? "Downloaded \u00B7 in your Library" : "Download episode";
+  $("#shSave").textContent = lib.saved.includes(sheetEpId) ? "Saved \u00B7 tap to remove" : "Save episode";
+}
+function openSheet(id){
+  const x = epById(id); if(!x) return;
+  sheetEpId = id;
+  $("#shTitle").textContent = x.ep.title;
+  $("#shShow").textContent = x.show.title;
+  syncSheet();
+  $("#epSheet").classList.add("show");
+  $("#epSheet").setAttribute("aria-hidden", "false");
+}
+function closeSheet(){
+  $("#epSheet").classList.remove("show");
+  $("#epSheet").setAttribute("aria-hidden", "true");
+  sheetEpId = null;
+}
+$("#shDownload").addEventListener("click", ()=>{
+  const id = sheetEpId; closeSheet();
+  if(!id) return;
+  if(dlMeta[id]) kaToast("Already downloaded. Find it in your Library.");
+  else downloadEp(id);
+});
+$("#shShare").addEventListener("click", ()=>{ const id = sheetEpId; closeSheet(); if(id) shareEp(id); });
+$("#shSave").addEventListener("click", ()=>{
+  const id = sheetEpId; closeSheet(); if(!id) return;
+  lib.saved = lib.saved.includes(id) ? lib.saved.filter(x=>x!==id) : [id, ...lib.saved];
+  store.set(lib); render();
+});
+$("#shCancel").addEventListener("click", closeSheet);
+$("#epSheet").addEventListener("click", e=>{ if(e.target.closest("[data-sheetclose]")) closeSheet(); });
 let fpTouchY = null;
 $("#fp").addEventListener("touchstart", e=>{ fpTouchY = e.touches[0].clientY; }, {passive:true});
 $("#fp").addEventListener("touchend", e=>{
@@ -864,7 +1130,8 @@ $("#fp").addEventListener("touchend", e=>{
 }, {passive:true});
 document.addEventListener("keydown", e=>{
   if(e.key !== "Escape") return;
-  if(!$("#qv").classList.contains("hidden")) closeQueue();
+  if($("#epSheet").classList.contains("show")) closeSheet();
+  else if(!$("#qv").classList.contains("hidden")) closeQueue();
   else if($("#fp").classList.contains("show")) closeFP();
 });
 
@@ -882,29 +1149,66 @@ window.__kaPlayerTest = {
   isPlayed: function(id){ return !!lib.played[id]; },
   greeting: greeting,
   curId: function(){ return cur ? cur.ep.id : null; },
-  renderQueue: renderQueue
+  renderQueue: renderQueue,
+  downloadEp: downloadEp,
+  deleteDownload: deleteDownload,
+  isDownloaded: isDownloaded,
+  dlCount: function(){ return Object.keys(dlMeta).length; },
+  shareEp: shareEp,
+  addBookmark: addBookmark,
+  bookmarks: function(){ return lib.bookmarks; },
+  prefs: function(){ return lib.prefs; },
+  openSheet: openSheet,
+  closeSheet: closeSheet,
+  setPendingSeek: function(id, t){ pendingSeek = {id: id, t: t}; },
+  newForYouCount: newForYouCount
 };
 
 /* ---------- events ---------- */
 document.addEventListener("click", e=>{
   if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
+  const menu = e.target.closest("[data-menu]"); if(menu){ openSheet(menu.dataset.menu); return; }
+  const dld = e.target.closest("[data-dldel]"); if(dld){ deleteDownload(dld.dataset.dldel); return; }
+  const bmp = e.target.closest("[data-bmplay]"); if(bmp){
+    const b = (lib.bookmarks || [])[parseInt(bmp.dataset.bmplay, 10)];
+    if(b){
+      if(cur && cur.ep.id === b.id){
+        try{ audio.currentTime = b.t; }catch(err){}
+        if(audio.paused) audio.play().catch(()=>{ playFailed(loadSeq, true); });
+      } else { pendingSeek = {id: b.id, t: b.t}; playEp(b.id); }
+    }
+    return; }
+  const bmd = e.target.closest("[data-bmdel]"); if(bmd){
+    lib.bookmarks.splice(parseInt(bmd.dataset.bmdel, 10), 1);
+    store.set(lib); render(); return; }
+  const more = e.target.closest("[data-more]"); if(more){
+    if(more.dataset.more === "browse"){ browseShown += 60; render(); }
+    else if(more.dataset.more === "show"){ showShown += 20; renderShow(openShowId, true); }
+    return; }
+  const srt = e.target.closest("[data-sort]"); if(srt){
+    lib.prefs.sort = lib.prefs.sort === "old" ? "new" : "old";
+    showShown = 20; store.set(lib); render(); return; }
+  const hp = e.target.closest("[data-hideplayed]"); if(hp){
+    lib.prefs.hidePlayed = !lib.prefs.hidePlayed;
+    showShown = 20; store.set(lib); render(); return; }
   const rm = e.target.closest("[data-remove]"); if(rm){ removeFromRecent(rm.dataset.remove); return; }
   const play = e.target.closest("[data-play]"); if(play){ playEp(play.dataset.play); return; }
   const save = e.target.closest("[data-save]"); if(save){
     const id = save.dataset.save;
     lib.saved = lib.saved.includes(id) ? lib.saved.filter(x=>x!==id) : [id, ...lib.saved];
     store.set(lib); render(); return; }
-  const open = e.target.closest("[data-open]"); if(open){ openShowId = open.dataset.open; render(); return; }
+  const open = e.target.closest("[data-open]"); if(open){ openShowId = open.dataset.open; showShown = 20; setHash("#/show/" + openShowId); render(); return; }
   const fol = e.target.closest("[data-follow]"); if(fol){
     const id = fol.dataset.follow;
     lib.follows = lib.follows.includes(id) ? lib.follows.filter(x=>x!==id) : [id, ...lib.follows];
     store.set(lib); render(); return; }
-  if(e.target.closest("[data-back]")){ openShowId = null; render(); return; }
-  const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; render(); return; }
+  if(e.target.closest("[data-back]")){ openShowId = null; setHash(""); render(); return; }
+  const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; browseShown = 60; render(); return; }
 });
 $("#sections").addEventListener("click", e=>{
   const b = e.target.closest("[data-sec]"); if(!b) return;
   section = b.dataset.sec;
+  browseShown = 60;
   document.querySelectorAll("#sections button").forEach(x=>x.classList.toggle("on", x===b));
   render();
 });
@@ -920,8 +1224,31 @@ $("#search").addEventListener("input", e=>{
   searchTimer = setTimeout(()=>{ query = e.target.value.trim(); openShowId = null; render(); }, 180);
 });
 
-fetch("episodes.json").then(r=>r.json()).then(d=>{ DATA = d; render(); })
+fetch("episodes.json").then(r=>r.json()).then(d=>{ DATA = d; applyHash(); render(); })
   .catch(()=>{ main.innerHTML = `<p class="empty">Could not load the podcast list. Please check your connection and reload.</p>`; });
+
+/* ---------- service worker (app shell + offline) ---------- */
+if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
+  window.addEventListener("load", ()=>{
+    let swWanted = false;
+    navigator.serviceWorker.register("sw.js").then(reg=>{
+      reg.addEventListener("updatefound", ()=>{
+        const nw = reg.installing; if(!nw) return;
+        nw.addEventListener("statechange", ()=>{
+          if(nw.state === "installed" && navigator.serviceWorker.controller){
+            kaToast("A new version of Kosher Audio is ready.", "Reload", ()=>{
+              swWanted = true;
+              if(reg.waiting) reg.waiting.postMessage("SKIP_WAITING");
+            });
+          }
+        });
+      });
+      navigator.serviceWorker.addEventListener("controllerchange", ()=>{
+        if(swWanted){ swWanted = false; location.reload(); }
+      });
+    }).catch(()=>{});
+  });
+}
 </script>
 
 <script>
