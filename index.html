@@ -125,6 +125,15 @@ main>h2.sec:first-child{margin-top:14px}
 #speedSheet .ticks button{background:none; border:none; color:var(--gold2); font-size:11px; padding:3px 2px; font-family:inherit}
 #speedSheet .ticks button.on{color:#fdf9ee; font-weight:bold}
 .hidden{display:none !important}
+.acctcard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+.acctcard input{width:100%; padding:12px 14px; min-height:46px; border-radius:10px; border:1.5px solid var(--line);
+  font-size:15px; font-family:inherit; margin-bottom:10px; background:#fff; color:var(--ink)}
+.acctrow{display:flex; gap:8px; flex-wrap:wrap}
+.gbtn{background:#fff; color:var(--green); border:1.5px solid var(--green); border-radius:999px;
+  padding:12px 20px; min-height:48px; font-size:15px}
+.acctmsg{font-size:13.5px; color:#8a5a2b; margin-top:10px; line-height:1.45}
+.acctwho{font-size:14.5px; margin:0 0 8px; line-height:1.45}
+.acctnote{font-size:13.5px; color:var(--muted); line-height:1.55; margin:0 0 12px}
 
 /* feedback chat (same pattern as Chitas / AI Finds) */
 .fchat{position:fixed; z-index:120; display:none; flex-direction:column; background:var(--paper); inset:0; animation:kapop .22s ease-out}
@@ -216,11 +225,12 @@ const $ = s => document.querySelector(s);
 const main = $("#main");
 const store = {
   get(){ try{ return JSON.parse(localStorage.getItem("kosherAudioLib")||"{}"); }catch(e){ return {}; } },
-  set(v){ try{ localStorage.setItem("kosherAudioLib", JSON.stringify(v)); }catch(e){} }
+  set(v){ try{ localStorage.setItem("kosherAudioLib", JSON.stringify(v)); }catch(e){}
+    try{ if(!window.__kaApplying){ localStorage.setItem("kosherAudioLibUpdated", String(Date.now())); if(window.KA_onLocalChange) window.KA_onLocalChange(); } }catch(e){} }
 };
 let lib = Object.assign({follows:[], saved:[], recent:[], progress:{}, lastVisit:0, prevVisit:0}, store.get());
 if(lib.lastVisit){ lib.prevVisit = lib.lastVisit; }
-lib.lastVisit = Date.now(); store.set(lib);
+window.__kaApplying = true; lib.lastVisit = Date.now(); store.set(lib); window.__kaApplying = false;
 
 let DATA = {shows:[]};
 let section = "both", tab = "home", category = "All", query = "", openShowId = null;
@@ -229,6 +239,23 @@ const esc = s => String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;"
 function fmtT(s){ s=Math.max(0,Math.floor(s||0)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60;
   return h? h+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0") : m+":"+String(x).padStart(2,"0"); }
 function fmtDate(d){ if(!d) return ""; const dt=new Date(d+"T12:00:00"); return dt.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}); }
+const KA_LOGO_TILE = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='#c9a227'/><path d='M4 15v-2a8 8 0 0 1 16 0v2' fill='none' stroke='#0e2a40' stroke-width='1.8' stroke-linecap='round'/><rect x='2.6' y='14' width='3.6' height='6' rx='1.6' fill='#0e2a40'/><rect x='17.8' y='14' width='3.6' height='6' rx='1.6' fill='#0e2a40'/><path d='M12 11.2c-1.5-1.1-3.4-1.5-5.2-1.1v6.2c1.8-.4 3.7 0 5.2 1.1 1.5-1.1 3.4-1.5 5.2-1.1V10.1c-1.8-.4-3.7 0-5.2 1.1z' fill='#0e2a40'/></svg>");
+window.KA_LOGO_TILE = KA_LOGO_TILE;
+window.imgErr = function(img){
+  var fb = img.getAttribute && img.getAttribute("data-fb");
+  if(fb){ img.removeAttribute("data-fb"); img.src = fb; return; }
+  img.onerror = null; img.src = KA_LOGO_TILE;
+};
+function cleanText(s){
+  return String(s || "")
+    .replace(/https?:\/\/\S+/gi, " ")
+    .replace(/www\.\S+/gi, " ")
+    .replace(/\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|fm|tv|be|ly|me|co)\/\S*/gi, " ")
+    .replace(/watch\s+on\s+youtube\s*:?/gi, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,!?;:])/g, "$1")
+    .trim();
+}
 function inSection(show){ return section==="both" ? true : (show.audience===section || show.audience==="both"); }
 function showById(id){ return DATA.shows.find(s=>s.id===id); }
 function epById(id){ for(const s of DATA.shows){ const e=s.episodes.find(e=>e.id===id); if(e) return {show:s, ep:e}; } return null; }
@@ -236,7 +263,7 @@ function isNew(ep){ return lib.prevVisit && ep.date && (new Date(ep.date+"T23:59
 
 function showCard(s){
   return `<button class="showcard" data-open="${s.id}">
-    <img loading="lazy" src="${esc(s.image)}" alt="" onerror="this.style.visibility='hidden'">
+    <img loading="lazy" src="${esc(s.image)}" alt="" onerror="imgErr(this)">
     <div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
     <span class="tag">${esc(s.category)}</span></button>`;
 }
@@ -244,11 +271,12 @@ function epRow(show, ep, opts={}){
   const saved = lib.saved.includes(ep.id);
   const pos = lib.progress[ep.id];
   const resume = pos && pos.t > 20 && pos.d && (pos.d - pos.t) > 30;
+  const dClean = cleanText(ep.description);
   return `<div class="ep">
-    <img loading="lazy" src="${esc(ep.image||show.image)}" alt="" onerror="this.style.visibility='hidden'">
+    <img loading="lazy" src="${esc(ep.image||show.image)}" alt="" ${ep.image && show.image && ep.image!==show.image ? `data-fb="${esc(show.image)}"` : ""} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(ep.title)}${opts.markNew && isNew(ep) ? '<span class="newdot">NEW</span>' : ''}</div>
     <div class="m">${esc(show.title)} · ${fmtDate(ep.date)}${ep.duration? " · "+fmtT(ep.duration):""}${resume? " · Continue from "+fmtT(pos.t):""}</div>
-    ${ep.description? `<div class="d">${esc(ep.description)}</div>`:""}</div>
+    ${dClean? `<div class="d">${esc(dClean)}</div>`:""}</div>
     <div class="acts">
       <button class="iconbtn ${saved?"saved":""}" data-save="${ep.id}" title="Save episode">${saved?"★":"☆"}</button>
       <button class="iconbtn play" data-play="${ep.id}" title="Play">▶</button>
@@ -296,7 +324,8 @@ function renderLibrary(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const sav = lib.saved.map(id=>epById(id)).filter(x=>x && inSection(x.show));
   const rec = lib.recent.map(id=>epById(id)).filter(x=>x && inSection(x.show)).slice(0,12);
-  let h = `<h2 class="sec">Followed Shows</h2>`;
+  let h = `<h2 class="sec">Account</h2><div id="kaAcctSlot"><p class="empty">Loading account...</p></div>`;
+  h += `<h2 class="sec">Followed Shows</h2>`;
   h += fol.length ? `<div class="grid">` + fol.map(showCard).join("") + `</div>` : `<p class="empty">Shows you follow will live here.</p>`;
   h += `<h2 class="sec">Saved Episodes</h2>`;
   h += sav.length ? `<div class="eplist">` + sav.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Tap the star on any episode to save it here.</p>`;
@@ -318,15 +347,36 @@ function renderShow(id){
   const s = showById(id); if(!s){ openShowId=null; render(); return; }
   const following = lib.follows.includes(s.id);
   main.innerHTML = `<button class="backbtn" data-back="1">← Back</button>
-    <div class="showhead"><img src="${esc(s.image)}" alt="" onerror="this.style.visibility='hidden'">
+    <div class="showhead"><img src="${esc(s.image)}" alt="" onerror="imgErr(this)">
     <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
     <span class="tag">${esc(s.category)}</span> <span class="tag">${s.audience==="both"?"For Everyone":s.audience==="men"?"Men":"Women"}</span>
     <div style="margin-top:12px"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div></div>
-    <p class="showdesc">${esc(s.description)}</p>
+    <p class="showdesc">${esc(cleanText(s.description))}</p>
     <h2 class="sec">Episodes</h2><div class="eplist">` +
     s.episodes.map(e=>epRow(s,e,{markNew:true})).join("") + `</div>`;
   window.scrollTo(0,0);
 }
+
+/* ---------- hooks for the account/sync script ---------- */
+window.KA_getState = function(){
+  return { follows: lib.follows, saved: lib.saved, recent: lib.recent, progress: lib.progress,
+    speed: (typeof curSpeed === "number") ? curSpeed : 1 };
+};
+window.KA_setState = function(st){
+  if(!st) return;
+  window.__kaApplying = true;
+  if(Array.isArray(st.follows)) lib.follows = st.follows;
+  if(Array.isArray(st.saved)) lib.saved = st.saved;
+  if(Array.isArray(st.recent)) lib.recent = st.recent;
+  if(st.progress && typeof st.progress === "object") lib.progress = st.progress;
+  if(typeof st.speed === "number" && st.speed >= 0.5 && st.speed <= 3) lib.speed = st.speed;
+  store.set(lib);
+  window.__kaApplying = false;
+  applySpeed(lib.speed || 1, false);
+  render();
+};
+window.KA_localUpdated = function(){ try{ return parseInt(localStorage.getItem("kosherAudioLibUpdated") || "0", 10) || 0; }catch(e){ return 0; } };
+window.KA_setLocalUpdated = function(ms){ try{ localStorage.setItem("kosherAudioLibUpdated", String(ms)); }catch(e){} };
 
 /* ---------- player ---------- */
 const audio = $("#audio");
@@ -351,7 +401,11 @@ function playEp(id){
   const pos = lib.progress[id];
   audio.play().then(()=>{ if(pos && pos.t > 10 && (!pos.d || pos.d - pos.t > 30)){ try{ audio.currentTime = pos.t; }catch(e){} } }).catch(()=>{});
   $("#player").classList.remove("hidden");
-  $("#pImg").src = x.ep.image || x.show.image;
+  const pImgEl = $("#pImg");
+  if(x.ep.image && x.show.image && x.ep.image !== x.show.image) pImgEl.setAttribute("data-fb", x.show.image);
+  else pImgEl.removeAttribute("data-fb");
+  pImgEl.onerror = function(){ window.imgErr(pImgEl); };
+  pImgEl.src = x.ep.image || x.show.image;
   $("#pTitle").textContent = x.ep.title;
   $("#pShow").textContent = x.show.title;
   $("#pPlay").textContent = "❚❚";
@@ -543,6 +597,233 @@ fetch("episodes.json").then(r=>r.json()).then(d=>{ DATA = d; render(); })
       });
     }).then(function () { fbSending = false; }, function () { fbSending = false; });
   });
+})();
+</script>
+
+<script>
+/* ---------- account + cloud sync (learning-tracker-ca12f, app "kosher") ----------
+   Local-first: Kosher Audio works fully signed out. When signed in, the
+   library (followed shows, saved episodes, recently played, resume
+   positions, playback speed) syncs through kosherUsers/{uid}, the same
+   pattern as the Chavrusa Timer. Also maintains the public dashboard
+   counters in kosherStats/counts: visits +1 on load, accounts +1 when an
+   account doc is first created, and a true recount when the admin signs in. */
+(function () {
+  "use strict";
+  var CFG = {apiKey:"AIzaSyCOf7YXC2Zi10BxPcRpS0zZ8Q1uPuqmCAc",authDomain:"learning-tracker-ca12f.firebaseapp.com",projectId:"learning-tracker-ca12f",storageBucket:"learning-tracker-ca12f.firebasestorage.app",messagingSenderId:"823203705737",appId:"1:823203705737:web:0fa13036537fd34521a758"};
+  var ADMIN_UID = "r8JNkCKeq5c5bSquMuyVwbJasgI3";
+  window.KASYNC = { on: true, user: null, status: "" };
+  function encode(state, updatedMs, name) { return { data: JSON.stringify(state), name: name || "", updated: updatedMs }; }
+  function decode(docData) {
+    if (!docData || typeof docData.data !== "string") return null;
+    try { return JSON.parse(docData.data); } catch (e) { return null; }
+  }
+  function decide(localUpdated, cloudUpdated) { return cloudUpdated > localUpdated ? "pull" : "push"; }
+  window.__kaSyncTest = { encode: encode, decode: decode, decide: decide };
+  function escH(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function cleanErr(e) {
+    var code = (e && e.code) || "";
+    var map = {
+      "auth/invalid-credential": "Email or password is not correct.",
+      "auth/user-not-found": "No account with that email yet. Tap Create account.",
+      "auth/wrong-password": "Email or password is not correct.",
+      "auth/email-already-in-use": "That email already has an account. Tap Sign in.",
+      "auth/weak-password": "Password is too short. Use at least 6 characters.",
+      "auth/invalid-email": "That email address does not look right.",
+      "auth/operation-not-allowed": "That sign-in method is not ready yet. Please use email for now.",
+      "auth/operation-not-supported-in-this-environment": "Google sign-in is not ready yet. Please use email for now.",
+      "auth/admin-restricted-operation": "Google sign-in is not ready yet. Please use email for now.",
+      "auth/unauthorized-domain": "This site is not approved for sign-in yet."
+    };
+    if (map[code]) return map[code];
+    return (e && e.message ? e.message : String(e)).replace("Firebase: ", "");
+  }
+  function storedName() { try { return localStorage.getItem("kosherAudioName") || ""; } catch (e) { return ""; } }
+  function setStoredName(n) { try { localStorage.setItem("kosherAudioName", n || ""); } catch (e) {} }
+  function pushName(u) { return (u && u.displayName) || storedName() || (u && u.email ? u.email.split("@")[0] : ""); }
+
+  var FB = null, userRef = null, countsRef = null, pushTimer = null, countedUid = "";
+  var draft = { name: storedName(), email: "", pass: "" };
+  var acctMsg = "", acctStatus = "", paintedFor = null;
+  function status(t) {
+    acctStatus = t; window.KASYNC.status = t;
+    var el = document.getElementById("kaAcctStatus"); if (el) el.textContent = t;
+  }
+  function msg(t) {
+    acctMsg = t || "";
+    var el = document.getElementById("kaAcctMsg"); if (el) el.textContent = acctMsg;
+  }
+  function pushNow() {
+    if (!FB || !userRef || !FB.auth.currentUser) return Promise.resolve();
+    var state = window.KA_getState(); if (!state) return Promise.resolve();
+    var ms = Date.now();
+    return FB.F.setDoc(userRef, encode(state, ms, pushName(FB.auth.currentUser))).then(function () {
+      window.KA_setLocalUpdated(ms);
+    });
+  }
+  function push() {
+    if (!FB || !userRef || !FB.auth.currentUser) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(function () {
+      pushNow().then(function () { status("Synced"); }).catch(function () { status("Offline, will retry"); });
+    }, 800);
+  }
+  window.KA_onLocalChange = push;
+  function bumpAccounts() {
+    if (!FB || !countsRef) return;
+    FB.F.updateDoc(countsRef, { accounts: FB.F.increment(1), updated: FB.F.serverTimestamp() }).catch(function () {});
+  }
+  function recountAccounts() {
+    if (!FB || !countsRef) return;
+    FB.F.getCountFromServer(FB.F.collection(FB.db, "kosherUsers")).then(function (res) {
+      var n = res.data().count;
+      return FB.F.setDoc(countsRef, { accounts: n, updated: FB.F.serverTimestamp() }, { merge: true });
+    }).catch(function () {});
+  }
+  function needFb() {
+    if (FB) return false;
+    msg("Still connecting. Please try again in a moment.");
+    return true;
+  }
+  function paintAcct() {
+    var slot = document.getElementById("kaAcctSlot");
+    if (!slot) { paintedFor = null; return; }
+    var u = window.KASYNC.user;
+    var key = u ? u.uid : "out";
+    if (paintedFor === key && slot.querySelector(".acctcard")) return;
+    paintedFor = key;
+    if (u) {
+      slot.innerHTML = '<div class="acctcard"><p class="acctwho">Signed in as <b>' +
+        escH(u.displayName ? u.displayName + " · " : "") + escH(u.email || "") + '</b></p>' +
+        '<p class="acctnote">Your followed shows, saved episodes and listening place sync to your account on every device.</p>' +
+        '<div class="acctrow"><button type="button" class="gbtn" id="kaSignOut">Sign out</button></div>' +
+        '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div></div>";
+      document.getElementById("kaSignOut").addEventListener("click", function () { if (FB) FB.A.signOut(FB.auth); });
+      return;
+    }
+    slot.innerHTML = '<div class="acctcard">' +
+      '<p class="acctnote">Sign in to keep your followed shows, saved episodes and listening place in sync on all your devices. Kosher Audio works without an account too.</p>' +
+      '<input id="kaName" type="text" placeholder="Your name (for a new account)" autocomplete="name" value="' + escH(draft.name) + '">' +
+      '<input id="kaEmail" type="email" placeholder="Email" autocomplete="email" value="' + escH(draft.email) + '">' +
+      '<input id="kaPass" type="password" placeholder="Password" autocomplete="current-password" value="' + escH(draft.pass) + '">' +
+      '<div class="acctrow"><button type="button" class="bigbtn" id="kaSignIn">Sign in</button>' +
+      '<button type="button" class="gbtn" id="kaSignUp">Create account</button></div>' +
+      '<div style="margin-top:8px"><button type="button" class="gbtn" id="kaGoogle" style="width:100%">Sign in with Google</button></div>' +
+      '<div style="margin-top:6px"><button type="button" class="fblink" id="kaForgot">Forgot password</button></div>' +
+      '<div class="acctmsg" id="kaAcctMsg">' + escH(acctMsg) + '</div>' +
+      '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div></div>";
+    document.getElementById("kaName").addEventListener("input", function (e) { draft.name = e.target.value; });
+    document.getElementById("kaEmail").addEventListener("input", function (e) { draft.email = e.target.value; });
+    document.getElementById("kaPass").addEventListener("input", function (e) { draft.pass = e.target.value; });
+    document.getElementById("kaSignIn").addEventListener("click", function () {
+      if (needFb()) return;
+      msg("");
+      FB.A.signInWithEmailAndPassword(FB.auth, draft.email.trim(), draft.pass)
+        .catch(function (e) { msg(cleanErr(e)); });
+    });
+    document.getElementById("kaSignUp").addEventListener("click", function () {
+      if (needFb()) return;
+      msg("");
+      var n = draft.name.trim();
+      FB.A.createUserWithEmailAndPassword(FB.auth, draft.email.trim(), draft.pass)
+        .then(function (c) {
+          if (n) {
+            setStoredName(n);
+            try { FB.A.updateProfile(c.user, { displayName: n }); } catch (e) {}
+          }
+        })
+        .catch(function (e) { msg(cleanErr(e)); });
+    });
+    document.getElementById("kaGoogle").addEventListener("click", function () {
+      if (needFb()) return;
+      msg("");
+      var provider = new FB.A.GoogleAuthProvider();
+      FB.A.signInWithPopup(FB.auth, provider).catch(function (e) {
+        var code = e && e.code ? e.code : "";
+        if (code === "auth/popup-blocked" || code === "auth/popup-closed-by-user" ||
+            code === "auth/cancelled-popup-request" || code === "auth/operation-not-supported-in-this-environment") {
+          FB.A.signInWithRedirect(FB.auth, provider).catch(function (e2) { msg(cleanErr(e2)); });
+        } else {
+          msg(cleanErr(e));
+        }
+      });
+    });
+    document.getElementById("kaForgot").addEventListener("click", function () {
+      if (needFb()) return;
+      var em = draft.email.trim();
+      if (!em) { msg("Type your email above first, then tap Forgot password."); return; }
+      FB.A.sendPasswordResetEmail(FB.auth, em)
+        .then(function () { msg("Reset email sent."); })
+        .catch(function (e) { msg(cleanErr(e)); });
+    });
+  }
+  var mainEl = document.getElementById("main");
+  if (mainEl && window.MutationObserver) {
+    new MutationObserver(function () { paintAcct(); }).observe(mainEl, { childList: true });
+  }
+  paintAcct();
+
+  (async function () {
+    try {
+      var B = "https://www.gstatic.com/firebasejs/10.12.0/";
+      var mods = await Promise.all([
+        import(B + "firebase-app.js"),
+        import(B + "firebase-auth.js"),
+        import(B + "firebase-firestore.js")
+      ]);
+      var app = mods[0].initializeApp(CFG, "kosher");
+      var A = mods[1], F = mods[2];
+      var auth = A.getAuth(app), db = F.getFirestore(app);
+      FB = { A: A, F: F, auth: auth, db: db };
+      countsRef = F.doc(db, "kosherStats", "counts");
+      // Count this visit in the public dashboard counters. Silent on failure.
+      F.updateDoc(countsRef, { visits: F.increment(1), updated: F.serverTimestamp() }).catch(function () {});
+      A.getRedirectResult(auth).catch(function (e) { msg(cleanErr(e)); });
+      A.onAuthStateChanged(auth, async function (u) {
+        window.KASYNC.user = u;
+        paintedFor = null;
+        paintAcct();
+        if (!u) { userRef = null; status(""); return; }
+        status("Syncing...");
+        userRef = F.doc(db, "kosherUsers", u.uid);
+        try {
+          var snap = await F.getDoc(userRef);
+          if (snap.exists()) {
+            var d = snap.data();
+            if (decide(window.KA_localUpdated(), d.updated || 0) === "pull") {
+              var st = decode(d);
+              if (st) window.KA_setState(st);
+              window.KA_setLocalUpdated(d.updated || 0);
+            }
+            status("Synced");
+          } else {
+            // First time this account uses Kosher Audio: adopt the Google
+            // profile name if no name is stored yet, count the new account,
+            // and save the local library to the cloud.
+            var isGoogle = false;
+            var pd = u.providerData || [];
+            for (var i = 0; i < pd.length; i++) { if (pd[i].providerId === "google.com") isGoogle = true; }
+            if (isGoogle && u.displayName && !storedName()) setStoredName(u.displayName);
+            if (countedUid !== u.uid) { countedUid = u.uid; bumpAccounts(); }
+            await pushNow();
+            status("Synced");
+          }
+        } catch (e) { status("Offline, will retry"); }
+        if (u.uid === ADMIN_UID) recountAccounts();
+        F.onSnapshot(userRef, function (sn) {
+          if (!sn.exists() || sn.metadata.hasPendingWrites) return;
+          var dd = sn.data();
+          if ((dd.updated || 0) > window.KA_localUpdated()) {
+            var st2 = decode(dd);
+            if (st2) window.KA_setState(st2);
+            window.KA_setLocalUpdated(dd.updated || 0);
+          }
+        });
+      });
+    } catch (e) {
+      status("Sync unavailable on this device");
+    }
+  })();
 })();
 </script>
 </body>
