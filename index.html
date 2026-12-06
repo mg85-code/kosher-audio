@@ -25,6 +25,7 @@ header.top{position:sticky; top:0; z-index:30; background:var(--green); color:#f
   display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:bold}
 .brand h1{font-size:21px; margin:0; letter-spacing:.4px}
 .brand small{display:block; font-size:11.5px; color:var(--gold2); letter-spacing:1.2px; text-transform:uppercase}
+.brand .tagline{font-size:12.5px; color:var(--gold2); font-style:italic; margin-top:2px; letter-spacing:.2px}
 .searchrow{margin-top:10px}
 .searchrow input{width:100%; padding:10px 14px; border-radius:999px; border:none; font-size:15px;
   font-family:inherit; background:#fdf9ee; color:var(--ink); outline:none}
@@ -108,6 +109,37 @@ h2.sec{font-size:18px; color:var(--green); margin:20px 0 10px; border-bottom:2px
 #player input[type=range]{flex:1; accent-color:var(--gold); height:22px}
 #speedBtn{border:1px solid var(--gold); border-radius:6px; font-size:12px !important; min-width:42px !important}
 .hidden{display:none !important}
+
+/* feedback chat (same pattern as Chitas / AI Finds) */
+.fchat{position:fixed; z-index:120; display:none; flex-direction:column; background:var(--paper); inset:0; animation:kapop .22s ease-out}
+.fchat.show{display:flex}
+@media (min-width:700px){ .fchat{ inset:auto 24px 24px auto; width:400px; height:min(600px, calc(100vh - 48px)); border:2px solid var(--gold); border-radius:18px; overflow:hidden; box-shadow:0 24px 70px rgba(20,40,25,.45) } }
+.fch{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; border-bottom:1px solid var(--line); background:var(--card); padding-top:calc(14px + env(safe-area-inset-top))}
+.fch b{font-size:20px; display:block; color:var(--green)}
+.fch small{color:var(--muted); font-size:12.5px}
+.fcx{border:1px solid var(--line); background:var(--paper); color:var(--green); width:40px; height:40px; border-radius:20px; font-size:16px; padding:0; display:grid; place-items:center}
+.fmsgs{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px}
+.bub{max-width:82%; padding:10px 13px; border-radius:16px; font-size:15px; overflow-wrap:anywhere; animation:kapop .25s ease both}
+.bub.bot{background:var(--card); border:1px solid var(--line); border-bottom-left-radius:5px; align-self:flex-start}
+.bub.me{background:var(--green); color:#fdf9ee; border-bottom-right-radius:5px; align-self:flex-end}
+.bub audio{display:block; margin-top:6px; max-width:200px; height:34px}
+.fcomposer{padding:10px 14px calc(12px + env(safe-area-inset-bottom)); background:var(--card); border-top:1px solid var(--line)}
+.finput{display:flex; align-items:flex-end; gap:6px; background:var(--paper); border:1.5px solid var(--gold); border-radius:26px; padding:4px 5px 4px 16px}
+.finput textarea{flex:1; border:0; outline:0; resize:none; font:inherit; font-size:16px; padding:10px 0; max-height:110px; min-height:44px; background:transparent; color:var(--ink)}
+.finput button{width:42px; height:42px; min-height:0; border-radius:50%; border:0; display:grid; place-items:center; flex:none; padding:0}
+.fmic{background:var(--gold); color:var(--green)}
+.fmic.rec{background:#9a4a34; color:#fff; animation:kapulse 1.2s infinite}
+.fsend{background:var(--green); color:#fdf9ee}
+@keyframes kapulse{ 50%{ box-shadow:0 0 0 6px rgba(154,74,52,.18) } }
+.recbar{display:none; align-items:center; gap:9px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:8px 11px; font-size:13.5px; margin-bottom:8px}
+.recbar.show{display:flex}
+.recbar .dot{width:9px; height:9px; border-radius:5px; background:#c0392b; animation:kapulse 1.2s infinite; flex:none}
+.recbar audio{height:32px; max-width:170px}
+.recbar .cx{margin-left:auto; background:none; border:0; color:#9a4a34; font-size:13px; min-height:2rem; flex:none}
+.hp{position:absolute; left:-9999px}
+body.fb-open{overflow:hidden}
+.fblink{background:none; border:none; color:var(--green); font-size:12.5px; text-decoration:underline; padding:2px 0; font-family:inherit}
+@keyframes kapop{ from{ transform:translateY(10px) scale(.98); opacity:0 } to{ transform:none; opacity:1 } }
 footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4px; line-height:1.6}
 </style>
 </head>
@@ -115,7 +147,7 @@ footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4
 <header class="top">
   <div class="brand">
     <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1e4634" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="2.6" y="14" width="3.6" height="6" rx="1.6" fill="#1e4634"/><rect x="17.8" y="14" width="3.6" height="6" rx="1.6" fill="#1e4634"/><path d="M12 11.2c-1.5-1.1-3.4-1.5-5.2-1.1v6.2c1.8-.4 3.7 0 5.2 1.1 1.5-1.1 3.4-1.5 5.2-1.1V10.1c-1.8-.4-3.7 0-5.2 1.1z" fill="#1e4634" stroke="none"/><path d="M12 11.2v6.1" stroke="#c9a227" stroke-width="1"/></svg></div>
-    <div><h1>Kosher Audio</h1><small>Frum podcasts · Spoken word only</small></div>
+    <div><h1>Kosher Audio</h1><small>Frum podcasts · Spoken word only</small><div class="tagline">The only free Frum podcasts app.</div></div>
   </div>
   <div class="searchrow"><input id="search" type="search" placeholder="Search shows, speakers, episodes..." aria-label="Search"></div>
   <div class="sections" id="sections">
@@ -125,7 +157,7 @@ footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4
   </div>
 </header>
 <main id="main"><p class="empty">Loading podcasts...</p></main>
-<footer>Kosher Audio is free. All audio streams directly from each podcast's own publisher.<br>New episodes are added automatically every day.</footer>
+<footer>Kosher Audio is free. All audio streams directly from each podcast's own publisher.<br>New episodes are added automatically every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button></footer>
 
 <nav class="tabs" id="tabs">
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Home</button>
@@ -145,6 +177,15 @@ footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4
     </div>
   </div>
   <div class="seekrow"><span id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="1000" value="0"><span id="pDur">0:00</span></div>
+</div>
+<div class="fchat" id="fchat" role="dialog" aria-label="Feedback">
+  <div class="fch"><div><b>Feedback</b><small>Goes straight to the developer</small></div><button type="button" class="fcx" id="fx" aria-label="Close feedback">✕</button></div>
+  <div class="fmsgs" id="chat"><div class="bub bot">Hi! Tell me what you think of Kosher Audio, or what you wish it had. Tap the mic to leave a voice note.</div></div>
+  <div class="fcomposer"><div class="recbar" id="recbar"></div><input class="hp" id="fh" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div class="finput"><textarea id="ft" rows="1" maxlength="900" placeholder="Type your feedback" aria-label="Your feedback"></textarea>
+      <button type="button" class="fsend" id="fs" style="display:none" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+      <button type="button" class="fmic" id="fm" aria-label="Voice note" title="Voice note: tap to record, tap again to stop, then send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
+    </div></div>
 </div>
 <audio id="audio" preload="none"></audio>
 
@@ -261,6 +302,7 @@ function renderLibrary(){
   h += sav.length ? `<div class="eplist">` + sav.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Tap the star on any episode to save it here.</p>`;
   h += `<h2 class="sec">Recently Played</h2>`;
   h += rec.length ? `<div class="eplist">` + rec.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Episodes you play will appear here.</p>`;
+  h += `<h2 class="sec">Feedback</h2><p class="empty">Tell us what you think of Kosher Audio, or what you wish it had. You can type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`;
   main.innerHTML = h;
 }
 function renderSearch(){
@@ -367,6 +409,119 @@ $("#search").addEventListener("input", e=>{
 
 fetch("episodes.json").then(r=>r.json()).then(d=>{ DATA = d; render(); })
   .catch(()=>{ main.innerHTML = `<p class="empty">Could not load the podcast list. Please check your connection and reload.</p>`; });
+</script>
+
+<script>
+/* ---------- feedback chat (same approach and storage as Chitas / AI Finds) ---------- */
+(function () {
+  "use strict";
+  var FLAG_RE = /\b(fuck(?:ing|ed)?|shit(?:ty)?|bitch|asshole|bastard|dick|cunt|whore|slut|nazi|kike|retard(?:ed)?|scam|fraud|sucks|garbage|hate (?:this|it)|piece of junk)\b|\u05d6\u05d5\u05e0\u05d4|\u05e9\u05e8\u05de\u05d5\u05d8\u05d4|\u05d7\u05d0\u05e8\u05d4|\u05e9\u05de\u05d5\u05e7|\u05e7\u05d0\u05e7\u05e2/i;
+  var CFG = {"projectId":"my-apps-33331","appId":"1:894812263925:web:2eadad69b340f4141efcbc","apiKey":"AIzaSyBOGMesB7arLJa3SxAsqnMeVs1LjyZmBsI","authDomain":"ai-finds.web.app"};
+  function $(id) { return document.getElementById(id); }
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var fbRec = null, fbBlob = null, fbTimer = null, fbStream = null, fbChunks = [], fbSec = 0, fbSending = false;
+  var fbp = null;
+  function fbInit() {
+    if (fbp) return fbp;
+    var B = "https://www.gstatic.com/firebasejs/10.12.0/";
+    fbp = Promise.all([import(B + "firebase-app.js"), import(B + "firebase-auth.js"), import(B + "firebase-firestore.js")]).then(function (m) {
+      var app = m[0].initializeApp(CFG, "kafb");
+      return { U: m[1], F: m[2], auth: m[1].getAuth(app), db: m[2].getFirestore(app) };
+    });
+    fbp.catch(function () { fbp = null; });
+    return fbp;
+  }
+  function fbPayload(x, text, audio) {
+    var dc = { text: ("[Kosher Audio] " + text).slice(0, 1000), name: "", createdAt: x.F.serverTimestamp() };
+    if (audio) dc.audio = audio;
+    if (FLAG_RE.test(text)) dc.flagged = true;
+    return dc;
+  }
+  window.__kaFbTest = { payload: fbPayload, FLAG_RE: FLAG_RE };
+  function recUI() {
+    var bar = $("recbar"), mic = $("fm"); if (!bar) return;
+    if (fbRec) {
+      bar.className = "recbar show";
+      bar.innerHTML = '<span class="dot"></span><span id="recl">Recording\u2026 0:00</span><button type="button" class="cx" id="rcx">Cancel</button>';
+      $("rcx").onclick = function () { recStop(true); };
+    } else if (fbBlob) {
+      bar.className = "recbar show";
+      bar.innerHTML = '<b>Voice note ready</b><audio controls src="' + URL.createObjectURL(fbBlob) + '"></audio><button type="button" class="cx" id="rcx">Remove</button>';
+      $("rcx").onclick = function () { fbBlob = null; recUI(); syncBtns(); };
+    } else { bar.className = "recbar"; bar.innerHTML = ""; }
+    if (mic) mic.classList.toggle("rec", !!fbRec);
+    syncBtns();
+  }
+  function syncBtns() {
+    var ft = $("ft"); if (!ft) return;
+    var has = !!ft.value.trim() || !!fbBlob;
+    $("fs").style.display = has ? "grid" : "none";
+    $("fm").style.display = has && !fbRec ? "none" : "grid";
+  }
+  function recStart() {
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      fbStream = stream; fbChunks = []; fbSec = 0;
+      fbRec = new MediaRecorder(stream, { audioBitsPerSecond: 24000 });
+      fbRec.ondataavailable = function (e) { if (e.data && e.data.size) fbChunks.push(e.data); };
+      fbRec.onstop = function () {
+        var t = fbRec && fbRec.mimeType, keep = fbRec && fbRec._keep;
+        fbRec = null; clearInterval(fbTimer);
+        if (fbStream) { fbStream.getTracks().forEach(function (x) { x.stop(); }); fbStream = null; }
+        if (keep) fbBlob = new Blob(fbChunks, { type: t || "audio/webm" });
+        recUI();
+      };
+      fbRec._keep = true; fbRec.start(); recUI();
+      fbTimer = setInterval(function () {
+        fbSec++; var e = $("recl");
+        if (e) e.textContent = "Recording\u2026 " + Math.floor(fbSec / 60) + ":" + String(fbSec % 60).padStart(2, "0");
+        if (fbSec >= 90) recStop(false);
+      }, 1000);
+    }).catch(function () { fbRec = null; recUI(); addBub("bot", "Could not use the microphone."); });
+  }
+  function recStop(discard) {
+    if (fbRec && fbRec.state !== "inactive") { fbRec._keep = !discard; try { fbRec.stop(); } catch (e) {} }
+    else { clearInterval(fbTimer); if (discard && fbStream) { fbStream.getTracks().forEach(function (x) { x.stop(); }); fbStream = null; } fbRec = null; if (discard) recUI(); }
+  }
+  function blobUrl(b) { return new Promise(function (r, j) { var f = new FileReader(); f.onload = function () { r(f.result); }; f.onerror = j; f.readAsDataURL(b); }); }
+  function closeFb() { recStop(true); fbBlob = null; $("fchat").classList.remove("show"); document.body.classList.remove("fb-open"); }
+  function openFb() {
+    $("fchat").classList.add("show"); document.body.classList.add("fb-open");
+    recUI(); $("ft").focus();
+  }
+  function addBub(cls, html) { var ch = $("chat"); ch.insertAdjacentHTML("beforeend", '<div class="bub ' + cls + '">' + html + "</div>"); ch.scrollTop = ch.scrollHeight; }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-feedback]")) openFb(); });
+  $("fx").addEventListener("click", closeFb);
+  var ft = $("ft");
+  ft.addEventListener("input", function () { syncBtns(); ft.style.height = "auto"; ft.style.height = Math.min(ft.scrollHeight, 110) + "px"; });
+  ft.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("fs").click(); } });
+  $("fm").addEventListener("click", function () { if (fbRec) recStop(false); else recStart(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("fchat").classList.contains("show")) closeFb(); });
+  $("fs").addEventListener("click", function () {
+    if (fbSending) return;
+    if ($("fh").value) { closeFb(); return; }
+    fbSending = true;
+    Promise.resolve().then(function () { if (fbRec) { recStop(false); return new Promise(function (r) { setTimeout(r, 450); }); } }).then(function () {
+      var text = ft.value.trim().slice(0, 900);
+      if (!text && !fbBlob) { addBub("bot", "Write a message or record a voice note first."); fbSending = false; return; }
+      var audio = null, tooBig = false;
+      return (fbBlob ? blobUrl(fbBlob).then(function (u) { if (u.length <= 700000) audio = u; else tooBig = true; }, function () {}) : Promise.resolve()).then(function () {
+        if (tooBig && !text) text = "[A voice note was too long to send]";
+        ft.value = ""; ft.style.height = "auto"; fbBlob = null; recUI();
+        addBub("me", (text ? esc(text) : "\uD83C\uDFA4 Voice note") + (audio ? '<audio controls src="' + audio + '"></audio>' : ""));
+        return fbInit().then(function (x) {
+          return (x.auth.currentUser ? Promise.resolve() : x.U.signInAnonymously(x.auth)).then(function () {
+            return x.F.addDoc(x.F.collection(x.db, "feedback"), fbPayload(x, text, audio));
+          }).then(function () {
+            try { x.F.setDoc(x.F.doc(x.db, "stats", "site"), { feedback: x.F.increment(1) }, { merge: true }).catch(function () {}); } catch (e) {}
+          });
+        }).then(function () {
+          setTimeout(function () { addBub("bot", "Got it, thank you."); }, 500);
+          if (tooBig) setTimeout(function () { addBub("bot", "The voice note was too long to attach, but your message still reached us."); }, 1100);
+        }, function () { addBub("bot", "Could not send. Please try again."); });
+      });
+    }).then(function () { fbSending = false; }, function () { fbSending = false; });
+  });
+})();
 </script>
 </body>
 </html>
