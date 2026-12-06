@@ -4,7 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kosher Audio: Frum Podcasts and Shiurim</title>
-<meta name="description" content="A clean, free home for frum podcasts and shiurim. Spoken word only, no music.">
+<meta name="description" content="The only free Frum podcasts app. 110+ frum podcasts: shiurim, Chassidus, halacha, history and interviews, with men's and women's sections.">
+<meta property="og:title" content="Kosher Audio">
+<meta property="og:description" content="The only free Frum podcasts app. 110+ frum podcasts: shiurim, Chassidus, halacha, history and interviews, with men's and women's sections.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mg85-code.github.io/kosher-audio/">
+<meta property="og:image" content="https://mg85-code.github.io/kosher-audio/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kosher Audio">
+<meta name="twitter:description" content="The only free Frum podcasts app. 110+ frum podcasts: shiurim, Chassidus, halacha, history and interviews, with men's and women's sections.">
+<meta name="twitter:image" content="https://mg85-code.github.io/kosher-audio/og-card.jpg">
 <meta name="theme-color" content="#1e4634">
 <style>
 :root{
@@ -108,6 +119,18 @@ h2.sec{font-size:18px; color:var(--green); margin:20px 0 10px; border-bottom:2px
 #player .seekrow{display:flex; align-items:center; gap:8px; max-width:860px; margin:7px auto 0; font-size:11px; color:var(--gold2)}
 #player input[type=range]{flex:1; accent-color:var(--gold); height:22px}
 #speedBtn{border:1px solid var(--gold); border-radius:6px; font-size:12px !important; min-width:42px !important}
+#speedBtn{min-width:48px !important}
+#speedSheet{border-bottom:1px solid rgba(232,207,122,.35); padding:8px 4px 12px; margin-bottom:9px}
+#speedSheet .sv{text-align:center; font-size:26px; font-weight:bold; color:#fdf9ee; line-height:1.1}
+#speedSheet .sv small{display:block; font-size:10.5px; letter-spacing:1.6px; text-transform:uppercase; color:var(--gold2); font-weight:normal; margin-top:2px}
+#speedSlider{-webkit-appearance:none; appearance:none; width:100%; height:34px; background:transparent; margin:2px 0 0; padding:0}
+#speedSlider::-webkit-slider-runnable-track{height:5px; border-radius:3px; background:rgba(253,249,238,.35)}
+#speedSlider::-webkit-slider-thumb{-webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:var(--gold); border:2px solid #fdf9ee; margin-top:-10.5px; box-shadow:0 1px 5px rgba(0,0,0,.35)}
+#speedSlider::-moz-range-track{height:5px; border-radius:3px; background:rgba(253,249,238,.35)}
+#speedSlider::-moz-range-thumb{width:24px; height:24px; border-radius:50%; background:var(--gold); border:2px solid #fdf9ee}
+#speedSheet .ticks{display:flex; justify-content:space-between; padding:0 1px}
+#speedSheet .ticks button{background:none; border:none; color:var(--gold2); font-size:11px; padding:3px 2px; font-family:inherit}
+#speedSheet .ticks button.on{color:#fdf9ee; font-weight:bold}
 .hidden{display:none !important}
 
 /* feedback chat (same pattern as Chitas / AI Finds) */
@@ -166,6 +189,11 @@ footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4
   <button data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6"/></svg>Library</button>
 </nav>
 <div id="player" class="hidden">
+  <div id="speedSheet" class="hidden">
+    <div class="sv"><span id="speedVal">1.0x</span><small>Playback speed</small></div>
+    <input type="range" id="speedSlider" min="0.5" max="3" step="0.05" value="1" aria-label="Playback speed">
+    <div class="ticks" id="speedTicks"><button type="button" data-speed="0.5">0.5</button><button type="button" data-speed="0.8">0.8</button><button type="button" data-speed="1">1.0</button><button type="button" data-speed="1.2">1.2</button><button type="button" data-speed="1.5">1.5</button><button type="button" data-speed="2">2.0</button><button type="button" data-speed="3">3.0</button></div>
+  </div>
   <div class="row">
     <img id="pImg" alt="">
     <div class="info"><div class="pt" id="pTitle"></div><div class="ps" id="pShow"></div></div>
@@ -331,12 +359,23 @@ function renderShow(id){
 /* ---------- player ---------- */
 const audio = $("#audio");
 let cur = null; // {show, ep}
-const speeds = [0.75, 1, 1.25, 1.5, 1.75, 2]; let speedIdx = 1;
+let curSpeed = (typeof lib.speed === "number" && lib.speed >= 0.5 && lib.speed <= 3) ? lib.speed : 1;
+function fmtSpeed(v){ return (Math.round(v * 100) / 100).toFixed(2).replace(/0$/, "") + "x"; }
+function applySpeed(v, save){
+  curSpeed = Math.min(3, Math.max(0.5, Math.round(v * 20) / 20));
+  audio.playbackRate = curSpeed;
+  $("#speedBtn").textContent = fmtSpeed(curSpeed);
+  $("#speedVal").textContent = fmtSpeed(curSpeed);
+  const sl = $("#speedSlider");
+  if(document.activeElement !== sl) sl.value = curSpeed;
+  document.querySelectorAll("#speedTicks button").forEach(b => b.classList.toggle("on", Math.abs(parseFloat(b.dataset.speed) - curSpeed) < 0.001));
+  if(save){ lib.speed = curSpeed; store.set(lib); }
+}
 function playEp(id){
   const x = epById(id); if(!x) return;
   if(cur && cur.ep.id === id){ togglePlay(); return; }
   cur = x;
-  audio.src = x.ep.audio; audio.playbackRate = speeds[speedIdx];
+  audio.src = x.ep.audio; audio.playbackRate = curSpeed;
   const pos = lib.progress[id];
   audio.play().then(()=>{ if(pos && pos.t > 10 && (!pos.d || pos.d - pos.t > 30)){ try{ audio.currentTime = pos.t; }catch(e){} } }).catch(()=>{});
   $("#player").classList.remove("hidden");
@@ -371,8 +410,19 @@ $("#pPlay").addEventListener("click", togglePlay);
 $("#pBack").addEventListener("click", ()=>{ audio.currentTime = Math.max(0, audio.currentTime - 15); });
 $("#pFwd").addEventListener("click", ()=>{ audio.currentTime = Math.min(audio.duration||0, audio.currentTime + 30); });
 $("#pSeek").addEventListener("input", e=>{ if(audio.duration) audio.currentTime = audio.duration * e.target.value / 1000; });
-$("#speedBtn").addEventListener("click", ()=>{ speedIdx = (speedIdx+1) % speeds.length; audio.playbackRate = speeds[speedIdx];
-  $("#speedBtn").textContent = speeds[speedIdx] + "×"; });
+$("#speedBtn").addEventListener("click", ()=>{ $("#speedSheet").classList.toggle("hidden"); });
+const speedSlider = $("#speedSlider");
+speedSlider.addEventListener("input", ()=>{
+  let v = parseFloat(speedSlider.value);
+  if(Math.abs(v - 1) < 0.06){ v = 1; speedSlider.value = 1; }
+  applySpeed(v, false);
+});
+speedSlider.addEventListener("change", ()=> applySpeed(curSpeed, true));
+$("#speedTicks").addEventListener("click", e=>{
+  const b = e.target.closest("[data-speed]"); if(!b) return;
+  applySpeed(parseFloat(b.dataset.speed), true);
+});
+applySpeed(curSpeed, false);
 
 /* ---------- events ---------- */
 document.addEventListener("click", e=>{
