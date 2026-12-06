@@ -1,5 +1,5 @@
 {
-  "background_color": "#faf6ec",
+  "background_color": "#ffffff",
   "description": "The only free Frum podcasts app.",
   "display": "standalone",
   "icons": [
@@ -36,5 +36,5 @@
   "scope": "./",
   "short_name": "Kosher Audio",
   "start_url": "./",
-  "theme_color": "#0e2a40"
+  "theme_color": "#ffffff"
 }
