@@ -1,0 +1,884 @@
+{
+ "shows": [
+  {
+   "id": "https-anchor-fm-s-10c50ff98-podcast-rss",
+   "title": "",
+   "author": "",
+   "feed": "https://anchor.fm/s/10c50ff98/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "https-rss-buzzsprout-com-1218638-rss",
+   "title": "",
+   "author": "",
+   "feed": "https://rss.buzzsprout.com/1218638.rss",
+   "category": "History",
+   "audience": "both"
+  },
+  {
+   "id": "chabad-chassidus",
+   "title": "Chabad Chassidus",
+   "author": "Rabbi Mendeli Allouche",
+   "feed": "https://anchor.fm/s/11700b438/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "study-chassidus-with-rabbi-yoel-kahn",
+   "title": "Study Chassidus with Rabbi Yoel Kahn",
+   "author": "Reb Yoel",
+   "feed": "https://anchor.fm/s/45ba83a4/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "rabbi-oster-daily-morning-chassidus-shiur",
+   "title": "Rabbi Oster Daily Morning Chassidus Shiur",
+   "author": "Rabbi Oster Chassidus Shiur Chabad",
+   "feed": "https://anchor.fm/s/13040ea8/podcast/rss",
+   "category": "Chassidus",
+   "audience": "men"
+  },
+  {
+   "id": "the-living-chassidus-podcast",
+   "title": "The Living Chassidus Podcast",
+   "author": "Living Chassidus",
+   "feed": "https://anchor.fm/s/4544e25c/podcast/rss",
+   "category": "Chassidus",
+   "audience": "women"
+  },
+  {
+   "id": "chassidus-shiurim-by-rabbi-simon-jacobson",
+   "title": "Chassidus Shiurim - by Rabbi Simon Jacobson",
+   "author": "Rabbi Simon Jacobson",
+   "feed": "https://feeds.captivate.fm/simon/",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "chassidus-made-real",
+   "title": "Chassidus Made Real",
+   "author": "Rabbi Sholom Kesselman",
+   "feed": "https://feed.podbean.com/ChassidusChabad/feed.xml",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "wellsprings-of-chassidus",
+   "title": "Wellsprings of Chassidus",
+   "author": "Wellsprings of Chassidus",
+   "feed": "https://anchor.fm/s/f8570fa0/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "the-basics-of-chassidus",
+   "title": "The Basics of Chassidus",
+   "author": "Sichos in English",
+   "feed": "https://anchor.fm/s/e46545fc/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "chassidus-with-rabbi-mendel-kaplan",
+   "title": "Chassidus With Rabbi Mendel Kaplan",
+   "author": "Rabbi Mendel Kaplan",
+   "feed": "https://feeds.castos.com/3d2vp",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "chassidus-explained",
+   "title": "Chassidus Explained",
+   "author": "Rabbi Shmuel Wagner",
+   "feed": "https://anchor.fm/s/c4efdc8c/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "lessons-in-tanya",
+   "title": "Lessons in Tanya",
+   "author": "Chassidus AI",
+   "feed": "https://feeds.castos.com/mjvo4",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "daily-tanya-with-rabbi-paltiel",
+   "title": "Daily Tanya with Rabbi Paltiel",
+   "author": "Chabad",
+   "feed": "https://anchor.fm/s/5525f94/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "mylife-chassidus-applied",
+   "title": "MyLife: Chassidus Applied",
+   "author": "Rabbi Simon Jacobson",
+   "feed": "https://anchor.fm/s/3a577f8/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "inside-chassidus",
+   "title": "Inside Chassidus",
+   "author": "Inside Chassidus . org IT Group",
+   "feed": "https://anchor.fm/s/879d814/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "sicha-women-s-shiur",
+   "title": "Sicha Women’s Shiur",
+   "author": "Project Likkutei Sichos",
+   "feed": "https://feeds.captivate.fm/sichawomens/",
+   "category": "Chassidus",
+   "audience": "women"
+  },
+  {
+   "id": "weekly-sichos",
+   "title": "Weekly Sichos",
+   "author": "Weekly Sichos",
+   "feed": "https://anchor.fm/s/e614bf04/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "full-sicha-rabbi-mendel-lipskier",
+   "title": "Full Sicha, Rabbi Mendel Lipskier",
+   "author": "Project Likkutei Sichos",
+   "feed": "https://feeds.captivate.fm/rmmlipskiersichadiscourse/",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "tanya-shiur-with-rabbi-kasriel-kastel",
+   "title": "Tanya Shiur with Rabbi Kasriel Kastel",
+   "author": "Rabbi Kasriel kastel",
+   "feed": "https://anchor.fm/s/12d30010/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "the-rebbe-s-letters",
+   "title": "The Rebbe's Letters",
+   "author": "Yechiel Krisch",
+   "feed": "https://anchor.fm/s/e1d676bc/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "chassidus4life",
+   "title": "Chassidus4Life",
+   "author": "ThePath4Life - R Nochum Malinowitz",
+   "feed": "https://anchor.fm/s/db4c0b90/podcast/rss",
+   "category": "Chassidus",
+   "audience": "both"
+  },
+  {
+   "id": "kabbalah-4-women",
+   "title": "Kabbalah 4 Women",
+   "author": "Kabbalah To Go™",
+   "feed": "https://feed.podbean.com/kabbalah4women/feed.xml",
+   "category": "Chassidus",
+   "audience": "women"
+  },
+  {
+   "id": "daf-yomi-with-r-eli-stefansky-mdy",
+   "title": "Daf Yomi with R’ Eli Stefansky (MDY)",
+   "author": "Mercaz Daf Yomi",
+   "feed": "https://anchor.fm/s/12958564/podcast/rss",
+   "category": "Shiurim",
+   "audience": "men"
+  },
+  {
+   "id": "daf-yomi-shiur-by-rabbi-shalom-rosner",
+   "title": "Daf Yomi Shiur by Rabbi Shalom Rosner",
+   "author": "podcast@ou.org",
+   "feed": "http://feeds.feedburner.com/DafYomiShiurByRabbiShalomRosner",
+   "category": "Shiurim",
+   "audience": "men"
+  },
+  {
+   "id": "lakewood-daf-yomi",
+   "title": "Lakewood Daf Yomi",
+   "author": "Sruly Bornstein",
+   "feed": "http://app.daf-yomi.net/podcasts/DafYomi.xml",
+   "category": "Shiurim",
+   "audience": "men"
+  },
+  {
+   "id": "daf-yomi-by-chazaras-hadaf",
+   "title": "Daf Yomi By Chazaras HaDaf",
+   "author": "Chazaras HaDaf",
+   "feed": "https://anchor.fm/s/e03a7eac/podcast/rss",
+   "category": "Shiurim",
+   "audience": "men"
+  },
+  {
+   "id": "daf-yomi-with-rabbi-lebowitz",
+   "title": "Daf Yomi with Rabbi Lebowitz",
+   "author": "podcast@ou.org",
+   "feed": "https://feeds.feedburner.com/outorah/dafyomilebowitz",
+   "category": "Shiurim",
+   "audience": "men"
+  },
+  {
+   "id": "the-twelve-minute-shiur",
+   "title": "The Twelve Minute Shiur",
+   "author": "Freehof Institute",
+   "feed": "https://anchor.fm/s/88b5c09c/podcast/rss",
+   "category": "Shiurim",
+   "audience": "both"
+  },
+  {
+   "id": "rabbi-oster-s-gemara-shiur",
+   "title": "Rabbi Oster's Gemara Shiur",
+   "author": "Rabbi Oster's Shiur",
+   "feed": "https://anchor.fm/s/12542ce0/podcast/rss",
+   "category": "Shiurim",
+   "audience": "men"
+  },
+  {
+   "id": "chumash-shiur",
+   "title": "Chumash Shiur",
+   "author": "Sruly Bornstein",
+   "feed": "https://anchor.fm/s/1036d2474/podcast/rss",
+   "category": "Shiurim",
+   "audience": "both"
+  },
+  {
+   "id": "real-clear-mishnah",
+   "title": "Real Clear Mishnah",
+   "author": "Rabbi Shmuel Wise, maggid shiur of Real Clear Daf",
+   "feed": "https://anchor.fm/s/a9a9019c/podcast/rss",
+   "category": "Shiurim",
+   "audience": "both"
+  },
+  {
+   "id": "recent-shiurim-from-yeshivas-ohr-reuven",
+   "title": "Recent Shiurim from Yeshivas Ohr Reuven",
+   "author": "Yeshivas Ohr Reuven",
+   "feed": "http://www.ohrreuvenapp.com/rss/recents",
+   "category": "Shiurim",
+   "audience": "men"
+  },
+  {
+   "id": "taketen4torah-daily-torah-podcast",
+   "title": "TakeTen4Torah Daily Torah Podcast",
+   "author": "Rabbi Shmuel Ismach",
+   "feed": "https://feed.podbean.com/taketen4torah/feed.xml",
+   "category": "Shiurim",
+   "audience": "both"
+  },
+  {
+   "id": "halacha-headlines",
+   "title": "Halacha Headlines",
+   "author": "Halacha Headlines",
+   "feed": "https://feed.podbean.com/podcast.headlinesbook.com/feed.xml",
+   "category": "Halacha",
+   "audience": "both"
+  },
+  {
+   "id": "daily-mishna-berura-halacha-shiur",
+   "title": "Daily Mishna Berura Halacha Shiur",
+   "author": "15 Minute Halacha",
+   "feed": "https://anchor.fm/s/cf0ffaf8/podcast/rss",
+   "category": "Halacha",
+   "audience": "men"
+  },
+  {
+   "id": "daf-in-halacha",
+   "title": "Daf in Halacha",
+   "author": "podcast@ou.org",
+   "feed": "http://feeds.ou.org/TheDafInHalacha",
+   "category": "Halacha",
+   "audience": "men"
+  },
+  {
+   "id": "kollel-iyun-halacha",
+   "title": "Kollel Iyun Halacha",
+   "author": "Kollel Iyun Halacha",
+   "feed": "https://anchor.fm/s/b6ca22d4/podcast/rss",
+   "category": "Halacha",
+   "audience": "men"
+  },
+  {
+   "id": "panorama-of-halacha",
+   "title": "Panorama of Halacha",
+   "author": "Panorama of Halocho",
+   "feed": "https://anchor.fm/s/46229da4/podcast/rss",
+   "category": "Halacha",
+   "audience": "both"
+  },
+  {
+   "id": "halacha4life",
+   "title": "Halacha4life",
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "feed": "https://anchor.fm/s/353dbce4/podcast/rss",
+   "category": "Halacha",
+   "audience": "both"
+  },
+  {
+   "id": "rabbi-goldstein-daily-halacha-shulchanaruchharav",
+   "title": "Rabbi Goldstein Daily Halacha shulchanaruchharav.com",
+   "author": "shulchanaruchharav.com",
+   "feed": "https://feed.podbean.com/shulchanaruchharav/feed.xml",
+   "category": "Halacha",
+   "audience": "both"
+  },
+  {
+   "id": "peninei-halacha-for-everyone",
+   "title": "Peninei Halacha For Everyone",
+   "author": "Rabbi Klibanoff",
+   "feed": "https://feed.podbean.com/Rabbiklibanoff/feed.xml",
+   "category": "Halacha",
+   "audience": "both"
+  },
+  {
+   "id": "halacha-moment",
+   "title": "Halacha Moment",
+   "author": "Halacha Moment With R' Netanel Aminov",
+   "feed": "https://anchor.fm/s/d0def53c/podcast/rss",
+   "category": "Halacha",
+   "audience": "both"
+  },
+  {
+   "id": "anash-org-halacha",
+   "title": "Anash.org Halacha",
+   "author": "Anash.org",
+   "feed": "https://anchor.fm/s/26930b54/podcast/rss",
+   "category": "Halacha",
+   "audience": "both"
+  },
+  {
+   "id": "the-mishna-berura-podcast-by-rabbi-dov-tepler",
+   "title": "The Mishna Berura Podcast By Rabbi Dov Tepler",
+   "author": "R Dov Tepler",
+   "feed": "https://feed.podbean.com/dnu6y5j7h2ync/feed.xml",
+   "category": "Halacha",
+   "audience": "both"
+  },
+  {
+   "id": "kashrus-halacha",
+   "title": "Kashrus Halacha",
+   "author": "Dovid Cohen",
+   "feed": "https://anchor.fm/s/137a19cc/podcast/rss",
+   "category": "Halacha",
+   "audience": "both"
+  },
+  {
+   "id": "hashkafa4life",
+   "title": "Hashkafa4Life",
+   "author": "The Path4life - R Nochum Malinowitz",
+   "feed": "https://anchor.fm/s/104d10a9c/podcast/rss",
+   "category": "Hashkafa",
+   "audience": "both"
+  },
+  {
+   "id": "the-hashkafa-shiur-podcast",
+   "title": "The Hashkafa Shiur Podcast",
+   "author": "Rabbi Menachem Weinberg",
+   "feed": "https://feeds.fireside.fm/hashkafashiur/rss",
+   "category": "Hashkafa",
+   "audience": "both"
+  },
+  {
+   "id": "all-else-is-commentary-a-podcast-of-jewish-ideas",
+   "title": "All Else is Commentary: A Podcast of Jewish Ideas",
+   "author": "Elliott Karstadt",
+   "feed": "https://feeds.acast.com/public/shows/all-else-is-commentary",
+   "category": "Hashkafa",
+   "audience": "both"
+  },
+  {
+   "id": "the-ethics-podcast-with-rabbi-yaakov-wolbe",
+   "title": "The Ethics Podcast - With Rabbi Yaakov Wolbe",
+   "author": "TORCH",
+   "feed": "http://rabbiwolbe.com/feed/pirkeiavos/",
+   "category": "Hashkafa",
+   "audience": "both"
+  },
+  {
+   "id": "the-jewish-thought-project",
+   "title": "The Jewish Thought Project",
+   "author": "Efroni Schlesinger",
+   "feed": "https://anchor.fm/s/8b6e434/podcast/rss",
+   "category": "Hashkafa",
+   "audience": "both"
+  },
+  {
+   "id": "classic-jewish-thought",
+   "title": "Classic Jewish Thought",
+   "author": "aryehleibowitz",
+   "feed": "https://feed.podbean.com/aryehleibowitz/feed.xml",
+   "category": "Hashkafa",
+   "audience": "both"
+  },
+  {
+   "id": "https-www-spreaker-com-show-4344730-episodes-fee",
+   "title": "",
+   "author": "",
+   "feed": "https://www.spreaker.com/show/4344730/episodes/feed",
+   "category": "Hashkafa",
+   "audience": "both"
+  },
+  {
+   "id": "jewish-history-soundbites",
+   "title": "Jewish History Soundbites",
+   "author": "Yehuda Geberer",
+   "feed": "https://feed.podbean.com/jsoundbites/feed.xml",
+   "category": "History",
+   "audience": "both"
+  },
+  {
+   "id": "history-for-the-curious-the-jewish-history-podca",
+   "title": "History for the Curious - The Jewish History Podcast",
+   "author": "JLE",
+   "feed": "https://feed.podbean.com/rabbiaubreyhersh/feed.xml",
+   "category": "History",
+   "audience": "both"
+  },
+  {
+   "id": "jewish-history-with-rabbi-dr-dovid-katz",
+   "title": "Jewish History with Rabbi Dr. Dovid Katz",
+   "author": "Rabbi Dr. Dovid Katz",
+   "feed": "https://anchor.fm/s/38c2aa0/podcast/rss",
+   "category": "History",
+   "audience": "both"
+  },
+  {
+   "id": "the-jewish-history-podcast-with-rabbi-yaakov-wol",
+   "title": "The Jewish History Podcast - With Rabbi Yaakov Wolbe",
+   "author": "TORCH",
+   "feed": "http://rabbiwolbe.com/feed/history/",
+   "category": "History",
+   "audience": "both"
+  },
+  {
+   "id": "untold-stories-of-the-torah-jewish-history",
+   "title": "Untold Stories Of The Torah (Jewish History)",
+   "author": "Rabbi Shmuel Aber",
+   "feed": "https://anchor.fm/s/d50f9634/podcast/rss",
+   "category": "History",
+   "audience": "both"
+  },
+  {
+   "id": "chinuch-today",
+   "title": "Chinuch Today",
+   "author": "Rabbi Yerachmiel Garfield",
+   "feed": "https://anchor.fm/s/bcd8478c/podcast/rss",
+   "category": "Chinuch",
+   "audience": "both"
+  },
+  {
+   "id": "everything-chinuch",
+   "title": "Everything Chinuch",
+   "author": "Menachem Education Foundation",
+   "feed": "https://anchor.fm/s/eebe2eb0/podcast/rss",
+   "category": "Chinuch",
+   "audience": "both"
+  },
+  {
+   "id": "chinuch-2-0",
+   "title": "Chinuch 2.0",
+   "author": "Aaron Parnes",
+   "feed": "https://anchor.fm/s/1308dbf4/podcast/rss",
+   "category": "Chinuch",
+   "audience": "both"
+  },
+  {
+   "id": "jeducation-conversations-in-parenting-and-jewish",
+   "title": "JEDucation - Conversations in Parenting and Jewish Education",
+   "author": "Yair Menchel",
+   "feed": "https://anchor.fm/s/676c0234/podcast/rss",
+   "category": "Chinuch",
+   "audience": "both"
+  },
+  {
+   "id": "quit-licking-the-window-rabbi-shoff-on-chinuch",
+   "title": "Quit Licking The Window! Rabbi Shoff on Chinuch",
+   "author": "Rabbi Elchanan Shoff, New Yeshiva High School of Los Angeles",
+   "feed": "https://anchor.fm/s/1186384a4/podcast/rss",
+   "category": "Chinuch",
+   "audience": "both"
+  },
+  {
+   "id": "toras-imecha-parsha-parenting",
+   "title": "Toras Imecha Parsha Parenting",
+   "author": "Rebecca Masinter",
+   "feed": "https://anchor.fm/s/87ace90/podcast/rss",
+   "category": "Chinuch",
+   "audience": "women"
+  },
+  {
+   "id": "https-rss-libsyn-com-shows-251822-destinations-1",
+   "title": "",
+   "author": "",
+   "feed": "https://rss.libsyn.com/shows/251822/destinations/1900811.xml",
+   "category": "Interviews",
+   "audience": "both"
+  },
+  {
+   "id": "https-feeds-simplecast-com-deq6nxqt",
+   "title": "",
+   "author": "",
+   "feed": "https://feeds.simplecast.com/dEQ6NxQT",
+   "category": "Interviews",
+   "audience": "both"
+  },
+  {
+   "id": "https-anchor-fm-s-ff33dd08-podcast-rss",
+   "title": "",
+   "author": "",
+   "feed": "https://anchor.fm/s/ff33dd08/podcast/rss",
+   "category": "Interviews",
+   "audience": "both"
+  },
+  {
+   "id": "inside-artscroll-podcast",
+   "title": "Inside ArtScroll Podcast",
+   "author": "Artscroll Studios",
+   "feed": "https://feed.podbean.com/artscrollstudios/feed.xml",
+   "category": "Interviews",
+   "audience": "both"
+  },
+  {
+   "id": "veiled-reference-mishpacha",
+   "title": "Veiled Reference - Mishpacha",
+   "author": "mishpachaveiledreference",
+   "feed": "https://feed.podbean.com/mishpachaveiledreference/feed.xml",
+   "category": "Interviews",
+   "audience": "both"
+  },
+  {
+   "id": "this-jewish-life-with-rabbi-yaakov-wolbe",
+   "title": "This Jewish Life - With Rabbi Yaakov Wolbe",
+   "author": "TORCH",
+   "feed": "http://rabbiwolbe.com/feed/podcast/",
+   "category": "Jewish Life",
+   "audience": "both"
+  },
+  {
+   "id": "613-seconds",
+   "title": "613 Seconds",
+   "author": "Jewish Life Network",
+   "feed": "https://anchor.fm/s/1024dff78/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "both"
+  },
+  {
+   "id": "good-for-shidduchim-jewish-dating-podcast",
+   "title": "Good for Shidduchim (Jewish Dating Podcast)",
+   "author": "Sarah Levine and Max Landesman",
+   "feed": "https://anchor.fm/s/efa434a0/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "both"
+  },
+  {
+   "id": "nobody-talks-shidduchim-the-jewish-dating-podcas",
+   "title": "Nobody Talks Shidduchim - The Jewish Dating Podcast",
+   "author": "Nobody Talks Shidduchim",
+   "feed": "https://anchor.fm/s/d96a214/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "both"
+  },
+  {
+   "id": "jewish-teen-talk",
+   "title": "Jewish Teen Talk",
+   "author": "Shua and Bashie Naparstek",
+   "feed": "https://anchor.fm/s/dae82df0/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "both"
+  },
+  {
+   "id": "kiruv-an-open-discussion",
+   "title": "Kiruv: An Open Discussion",
+   "author": "Avi Benarroch",
+   "feed": "https://anchor.fm/s/10b76d46c/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "both"
+  },
+  {
+   "id": "kosher-money",
+   "title": "Kosher Money",
+   "author": "Living Lchaim",
+   "feed": "https://anchor.fm/s/1002d5af4/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "both"
+  },
+  {
+   "id": "bein-hasdarim",
+   "title": "Bein Hasdarim",
+   "author": "Yeshiva University",
+   "feed": "https://feeds.captivate.fm/bein-hasdarim/",
+   "category": "Jewish Life",
+   "audience": "men"
+  },
+  {
+   "id": "deep-meaningful-conversations",
+   "title": "Deep Meaningful Conversations",
+   "author": "Alex Fleksher and Rivki Silver",
+   "feed": "https://anchor.fm/s/44b367c8/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "women"
+  },
+  {
+   "id": "frum-but-relatable",
+   "title": "Frum But Relatable",
+   "author": "Broad Life Productions",
+   "feed": "https://anchor.fm/s/10f3bbe64/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "women"
+  },
+  {
+   "id": "https-rss-libsyn-com-shows-109762-destinations-6",
+   "title": "",
+   "author": "",
+   "feed": "https://rss.libsyn.com/shows/109762/destinations/601245.xml",
+   "category": "Jewish Life",
+   "audience": "women"
+  },
+  {
+   "id": "living-emunah",
+   "title": "Living Emunah",
+   "author": "Ashear, Rabbi David",
+   "feed": "https://api.itorah.com/api/v2/Podcast/emunah",
+   "category": "Inspiration",
+   "audience": "both"
+  },
+  {
+   "id": "daily-emunah-with-rabbi-yonatan-sebban",
+   "title": "Daily Emunah with Rabbi Yonatan Sebban",
+   "author": "Mordy Aryeh",
+   "feed": "https://anchor.fm/s/10b8932c4/podcast/rss",
+   "category": "Inspiration",
+   "audience": "both"
+  },
+  {
+   "id": "bitachon-for-real",
+   "title": "Bitachon For Real",
+   "author": "Reb Yirmi",
+   "feed": "https://feeds.captivate.fm/bitachon-for-real/",
+   "category": "Inspiration",
+   "audience": "both"
+  },
+  {
+   "id": "bet-halevi-on-bitachon-with-charlie-harary",
+   "title": "Bet HaLevi on Bitachon with Charlie Harary",
+   "author": "Mordy Aryeh",
+   "feed": "https://anchor.fm/s/118d7bbd0/podcast/rss",
+   "category": "Inspiration",
+   "audience": "both"
+  },
+  {
+   "id": "daily-bitachon-boost",
+   "title": "Daily Bitachon Boost",
+   "author": "Yehuda Chazon",
+   "feed": "https://anchor.fm/s/10ce3e4ac/podcast/rss",
+   "category": "Inspiration",
+   "audience": "both"
+  },
+  {
+   "id": "mussar4life",
+   "title": "Mussar4Life",
+   "author": "Mussar4life",
+   "feed": "https://anchor.fm/s/ef805ae4/podcast/rss",
+   "category": "Inspiration",
+   "audience": "both"
+  },
+  {
+   "id": "emunah-at-work",
+   "title": "Emunah at Work",
+   "author": "TYH Nation",
+   "feed": "https://feeds.captivate.fm/emunah-at-work/",
+   "category": "Inspiration",
+   "audience": "both"
+  },
+  {
+   "id": "the-rabbi-manis-friedman-podcast",
+   "title": "The Rabbi Manis Friedman Podcast",
+   "author": "Rabbi Manis Friedman",
+   "feed": "https://feeds.acast.com/public/shows/5b3e57602373c3620fc5353f",
+   "category": "Inspiration",
+   "audience": "both"
+  },
+  {
+   "id": "emunah-woman-podcast",
+   "title": "Emunah Woman Podcast",
+   "author": "Vilmary González | Voz Profética Y Autora",
+   "feed": "https://anchor.fm/s/da43c800/podcast/rss",
+   "category": "Inspiration",
+   "audience": "women"
+  },
+  {
+   "id": "emunah-for-non-rebbitzens",
+   "title": "Emunah for Non-Rebbitzens",
+   "author": "Esther Kurtz",
+   "feed": "https://anchor.fm/s/a6d42e88/podcast/rss",
+   "category": "Inspiration",
+   "audience": "women"
+  },
+  {
+   "id": "the-parsha-podcast-with-rabbi-yaakov-wolbe",
+   "title": "The Parsha Podcast - With Rabbi Yaakov Wolbe",
+   "author": "TORCH",
+   "feed": "http://rabbiwolbe.com/feed/parsha/",
+   "category": "Parsha",
+   "audience": "both"
+  },
+  {
+   "id": "naaseh-a-parsha-podcast",
+   "title": "Naaseh: A Parsha Podcast",
+   "author": "Ari Levisohn",
+   "feed": "https://anchor.fm/s/117ed3e84/podcast/rss",
+   "category": "Parsha",
+   "audience": "both"
+  },
+  {
+   "id": "the-practical-parsha-podcast",
+   "title": "The Practical Parsha Podcast",
+   "author": "Shlomo Kohn",
+   "feed": "https://feeds.castos.com/27g66",
+   "category": "Parsha",
+   "audience": "both"
+  },
+  {
+   "id": "parsha-in-plain-english",
+   "title": "Parsha in Plain English",
+   "author": "Hofesh Idea Lab",
+   "feed": "https://anchor.fm/s/116418090/podcast/rss",
+   "category": "Parsha",
+   "audience": "both"
+  },
+  {
+   "id": "esther-wein-on-parsha",
+   "title": "Esther Wein on Parsha",
+   "author": "podcast@ou.org",
+   "feed": "http://feeds.feedburner.com/EstherWeinParshaPodcastClass",
+   "category": "Parsha",
+   "audience": "women"
+  },
+  {
+   "id": "torat-imecha-parsha",
+   "title": "Torat Imecha Parsha",
+   "author": "OU Women's Initatives",
+   "feed": "http://feeds.feedburner.com/ToratImechaParsha",
+   "category": "Parsha",
+   "audience": "women"
+  },
+  {
+   "id": "cswe-chassidic-stories-with-edan",
+   "title": "CSWE Chassidic Stories With Edan",
+   "author": "Rabbi Edan Hanouka",
+   "feed": "https://anchor.fm/s/1088b6e70/podcast/rss",
+   "category": "Stories",
+   "audience": "both"
+  },
+  {
+   "id": "jewish-stories-for-children-of-all-ages",
+   "title": "Jewish stories for children of all ages",
+   "author": "shmuelbollen",
+   "feed": "https://feed.podbean.com/shmuelbollen/feed.xml",
+   "category": "Stories",
+   "audience": "both"
+  },
+  {
+   "id": "dor-ledor-the-jewish-story",
+   "title": "Dor LeDor: The Jewish Story",
+   "author": "Studio Dor Amsterdam",
+   "feed": "https://anchor.fm/s/115503190/podcast/rss",
+   "category": "Stories",
+   "audience": "both"
+  },
+  {
+   "id": "my-jewish-story-epic-conversations",
+   "title": "My Jewish Story: Epic Conversations",
+   "author": "Jeffrey Weill",
+   "feed": "https://feed.podbean.com/myjewishstory/feed.xml",
+   "category": "Stories",
+   "audience": "both"
+  },
+  {
+   "id": "the-jewish-women-podcast",
+   "title": "The Jewish Women Podcast",
+   "author": "Shanie Cooper",
+   "feed": "https://anchor.fm/s/7f7f3bc/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "women"
+  },
+  {
+   "id": "shine-inspired-jewish-women-podcast",
+   "title": "Shine: Inspired Jewish Women Podcast",
+   "author": "Eve Levy",
+   "feed": "https://anchor.fm/s/42d2abd0/podcast/rss",
+   "category": "Inspiration",
+   "audience": "women"
+  },
+  {
+   "id": "america-s-top-rebbetzins",
+   "title": "America's Top Rebbetzins",
+   "author": "Vera Kessler",
+   "feed": "https://anchor.fm/s/7062f924/podcast/rss",
+   "category": "Interviews",
+   "audience": "women"
+  },
+  {
+   "id": "real-women-real-torah",
+   "title": "Real Women, Real Torah",
+   "author": "Batsheva Learning Center",
+   "feed": "https://anchor.fm/s/4a711b88/podcast/rss",
+   "category": "Shiurim",
+   "audience": "women"
+  },
+  {
+   "id": "the-confident-chabad-mom",
+   "title": "The Confident Chabad Mom",
+   "author": "Adina Landa",
+   "feed": "https://anchor.fm/s/5c76c5f8/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "women"
+  },
+  {
+   "id": "project-chana-power-hour",
+   "title": "Project Chana Power Hour",
+   "author": "Mikvah.org and N'shei Chabad",
+   "feed": "https://anchor.fm/s/ee8d8f6c/podcast/rss",
+   "category": "Chassidus",
+   "audience": "women"
+  },
+  {
+   "id": "mikvah-org-podcast-for-single-girls",
+   "title": "Mikvah.org Podcast for Single Girls",
+   "author": "Mikvah.org Podcast for Single Girls",
+   "feed": "https://anchor.fm/s/79a65db4/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "women"
+  },
+  {
+   "id": "mussar-with-batyah",
+   "title": "Mussar with Batyah",
+   "author": "Batyah Gage",
+   "feed": "https://anchor.fm/s/3861278/podcast/rss",
+   "category": "Inspiration",
+   "audience": "women"
+  },
+  {
+   "id": "how-to-glow-the-jewish-woman-s-marriage-boost",
+   "title": "How to Glow: The Jewish Woman's Marriage Boost",
+   "author": "Kayla Levin",
+   "feed": "https://anchor.fm/s/831d294/podcast/rss",
+   "category": "Jewish Life",
+   "audience": "women"
+  },
+  {
+   "id": "in-imma-s-eyes-podcast",
+   "title": "In Imma's Eyes Podcast",
+   "author": "Gleaning Parenting Tips from the Weekly Parsha",
+   "feed": "https://api.substack.com/feed/podcast/1149560.rss",
+   "category": "Jewish Life",
+   "audience": "women"
+  }
+ ]
+}

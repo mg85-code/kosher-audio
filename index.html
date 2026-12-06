@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kosher Audio: Frum Podcasts and Shiurim</title>
+<meta name="description" content="A clean, free home for frum podcasts and shiurim. Spoken word only, no music.">
+<meta name="theme-color" content="#1e4634">
+<style>
+:root{
+  --green:#1e4634; --green2:#2a5c46; --gold:#c9a227; --gold2:#e8cf7a;
+  --paper:#faf6ec; --card:#ffffff; --ink:#22301f; --muted:#6d7263;
+  --line:#e6ddc8; --radius:14px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink);
+  padding-bottom:190px; max-width:860px; margin:0 auto}
+button{font-family:inherit; cursor:pointer}
+img{display:block}
+header.top{position:sticky; top:0; z-index:30; background:var(--green); color:#fdf9ee;
+  padding:12px 16px 10px; box-shadow:0 2px 10px rgba(20,40,25,.25)}
+.brand{display:flex; align-items:center; gap:10px}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--green);
+  display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:bold}
+.brand h1{font-size:21px; margin:0; letter-spacing:.4px}
+.brand small{display:block; font-size:11.5px; color:var(--gold2); letter-spacing:1.2px; text-transform:uppercase}
+.searchrow{margin-top:10px}
+.searchrow input{width:100%; padding:10px 14px; border-radius:999px; border:none; font-size:15px;
+  font-family:inherit; background:#fdf9ee; color:var(--ink); outline:none}
+.sections{display:flex; gap:8px; margin-top:11px}
+.sections button{flex:1; padding:8px 4px; border-radius:999px; border:1.5px solid var(--gold);
+  background:transparent; color:#fdf9ee; font-size:14.5px}
+.sections button.on{background:var(--gold); color:var(--green); font-weight:bold}
+nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:45; display:flex; gap:0;
+  background:#fff; border-top:1px solid var(--line); box-shadow:0 -2px 10px rgba(20,40,25,.10);
+  padding-bottom:env(safe-area-inset-bottom); max-width:860px; margin:0 auto}
+nav.tabs button{flex:1; background:none; border:none; font-size:11.5px; padding:7px 2px 8px;
+  color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:2px}
+nav.tabs button svg{width:22px; height:22px}
+nav.tabs button.on{color:var(--green); font-weight:bold}
+nav.tabs button.on svg{color:var(--gold)}
+.feat{position:relative; border-radius:16px; overflow:hidden; margin-top:14px; color:#fdf9ee;
+  background:linear-gradient(120deg, var(--green) 55%, var(--green2)); display:flex; min-height:132px}
+.feat img{width:118px; height:auto; object-fit:cover; flex:none}
+.feat .fb{padding:14px 16px; flex:1; min-width:0}
+.feat .fl{font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--gold2)}
+.feat .ft{font-size:19px; font-weight:bold; line-height:1.25; margin-top:4px}
+.feat .fa{font-size:13px; color:#e9e2cd; margin-top:3px}
+.feat .fp{margin-top:11px; background:var(--gold); color:var(--green); border:none; border-radius:999px;
+  padding:8px 18px; font-size:14px; font-weight:bold}
+.logo svg{width:24px; height:24px}
+main{padding:6px 14px 20px}
+h2.sec{font-size:18px; color:var(--green); margin:20px 0 10px; border-bottom:2px solid var(--gold);
+  padding-bottom:5px}
+.chips{display:flex; gap:8px; overflow-x:auto; padding:4px 0 8px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{white-space:nowrap; padding:7px 14px; border-radius:999px; border:1.5px solid var(--green2);
+  background:var(--card); color:var(--green); font-size:14px}
+.chips button.on{background:var(--green); color:#fdf9ee}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:12px}
+.showcard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:10px; text-align:left; width:100%}
+.showcard img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:9px; background:#eee5cf}
+.showcard .t{font-weight:bold; font-size:14.5px; margin-top:8px; line-height:1.25;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.showcard .a{font-size:12.5px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tag{display:inline-block; font-size:10.5px; letter-spacing:.6px; text-transform:uppercase;
+  color:var(--green); background:#efe6c8; border-radius:5px; padding:2px 6px; margin-top:6px}
+.eplist{display:flex; flex-direction:column; gap:9px}
+.ep{display:flex; gap:11px; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); padding:10px; align-items:flex-start; text-align:left; width:100%}
+.ep img{width:56px; height:56px; border-radius:8px; object-fit:cover; background:#eee5cf; flex:none}
+.ep .b{flex:1; min-width:0}
+.ep .t{font-weight:bold; font-size:14.5px; line-height:1.3}
+.ep .m{font-size:12px; color:var(--muted); margin-top:3px}
+.ep .d{font-size:12.5px; color:#4c5342; margin-top:4px; line-height:1.35;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.ep .acts{display:flex; gap:6px; flex:none}
+.iconbtn{width:38px; height:38px; border-radius:50%; border:1.5px solid var(--green);
+  background:#fff; color:var(--green); font-size:16px; display:flex; align-items:center; justify-content:center}
+.iconbtn.play{background:var(--green); color:#fff}
+.iconbtn.saved{background:var(--gold); border-color:var(--gold); color:var(--green)}
+.newdot{display:inline-block; background:#b03a2e; color:#fff; font-size:10px; font-weight:bold;
+  border-radius:5px; padding:1px 5px; margin-left:6px; vertical-align:2px}
+.showhead{display:flex; gap:14px; margin-top:14px}
+.showhead img{width:118px; height:118px; border-radius:12px; object-fit:cover; background:#eee5cf}
+.showhead .t{font-size:20px; font-weight:bold; color:var(--green); line-height:1.2}
+.showhead .a{color:var(--muted); font-size:14px; margin-top:3px}
+.showdesc{font-size:14.5px; line-height:1.5; margin:12px 0; color:#39412f}
+.bigbtn{background:var(--green); color:#fdf9ee; border:none; border-radius:999px;
+  padding:10px 22px; font-size:15px}
+.bigbtn.following{background:#fff; color:var(--green); border:1.5px solid var(--green)}
+.backbtn{background:none; border:none; color:var(--green); font-size:15px; padding:8px 0; font-weight:bold}
+.empty{color:var(--muted); font-size:14.5px; padding:14px 2px; line-height:1.5}
+#player{position:fixed; left:0; right:0; bottom:57px; z-index:40; background:var(--green); color:#fdf9ee;
+  box-shadow:0 -3px 14px rgba(20,40,25,.35); padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+#player .row{display:flex; align-items:center; gap:10px; max-width:860px; margin:0 auto}
+#player img{width:46px; height:46px; border-radius:7px; object-fit:cover; background:#33523f}
+#player .info{flex:1; min-width:0}
+#player .pt{font-size:13.5px; font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#player .ps{font-size:11.5px; color:var(--gold2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#player .ctl{display:flex; align-items:center; gap:5px}
+#player .ctl button{background:none; border:none; color:#fdf9ee; font-size:15px; padding:6px 4px; min-width:34px}
+#player .ctl .main{width:44px; height:44px; border-radius:50%; background:var(--gold); color:var(--green);
+  font-size:18px; display:flex; align-items:center; justify-content:center}
+#player .seekrow{display:flex; align-items:center; gap:8px; max-width:860px; margin:7px auto 0; font-size:11px; color:var(--gold2)}
+#player input[type=range]{flex:1; accent-color:var(--gold); height:22px}
+#speedBtn{border:1px solid var(--gold); border-radius:6px; font-size:12px !important; min-width:42px !important}
+.hidden{display:none !important}
+footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4px; line-height:1.6}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1e4634" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="2.6" y="14" width="3.6" height="6" rx="1.6" fill="#1e4634"/><rect x="17.8" y="14" width="3.6" height="6" rx="1.6" fill="#1e4634"/><path d="M12 11.2c-1.5-1.1-3.4-1.5-5.2-1.1v6.2c1.8-.4 3.7 0 5.2 1.1 1.5-1.1 3.4-1.5 5.2-1.1V10.1c-1.8-.4-3.7 0-5.2 1.1z" fill="#1e4634" stroke="none"/><path d="M12 11.2v6.1" stroke="#c9a227" stroke-width="1"/></svg></div>
+    <div><h1>Kosher Audio</h1><small>Frum podcasts · Spoken word only</small></div>
+  </div>
+  <div class="searchrow"><input id="search" type="search" placeholder="Search shows, speakers, episodes..." aria-label="Search"></div>
+  <div class="sections" id="sections">
+    <button data-sec="both" class="on">For Everyone</button>
+    <button data-sec="men">Men</button>
+    <button data-sec="women">Women</button>
+  </div>
+</header>
+<main id="main"><p class="empty">Loading podcasts...</p></main>
+<footer>Kosher Audio is free. All audio streams directly from each podcast's own publisher.<br>New episodes are added automatically every day.</footer>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Home</button>
+  <button data-tab="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="1.4" fill="currentColor"/><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="5" cy="18" r="1.4" fill="currentColor"/><path d="M9.5 6H20M9.5 12H20M9.5 18H20"/></svg>Browse</button>
+  <button data-tab="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="2.6"/></svg>New</button>
+  <button data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6"/></svg>Library</button>
+</nav>
+<div id="player" class="hidden">
+  <div class="row">
+    <img id="pImg" alt="">
+    <div class="info"><div class="pt" id="pTitle"></div><div class="ps" id="pShow"></div></div>
+    <div class="ctl">
+      <button id="pBack" title="Back 15 seconds">↺ 15</button>
+      <button id="pPlay" class="main" title="Play or pause">▶</button>
+      <button id="pFwd" title="Forward 30 seconds">30 ↻</button>
+      <button id="speedBtn" title="Playback speed">1×</button>
+    </div>
+  </div>
+  <div class="seekrow"><span id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="1000" value="0"><span id="pDur">0:00</span></div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const main = $("#main");
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem("kosherAudioLib")||"{}"); }catch(e){ return {}; } },
+  set(v){ try{ localStorage.setItem("kosherAudioLib", JSON.stringify(v)); }catch(e){} }
+};
+let lib = Object.assign({follows:[], saved:[], recent:[], progress:{}, lastVisit:0, prevVisit:0}, store.get());
+if(lib.lastVisit){ lib.prevVisit = lib.lastVisit; }
+lib.lastVisit = Date.now(); store.set(lib);
+
+let DATA = {shows:[]};
+let section = "both", tab = "home", category = "All", query = "", openShowId = null;
+
+const esc = s => String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmtT(s){ s=Math.max(0,Math.floor(s||0)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60;
+  return h? h+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0") : m+":"+String(x).padStart(2,"0"); }
+function fmtDate(d){ if(!d) return ""; const dt=new Date(d+"T12:00:00"); return dt.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}); }
+function inSection(show){ return section==="both" ? true : (show.audience===section || show.audience==="both"); }
+function showById(id){ return DATA.shows.find(s=>s.id===id); }
+function epById(id){ for(const s of DATA.shows){ const e=s.episodes.find(e=>e.id===id); if(e) return {show:s, ep:e}; } return null; }
+function isNew(ep){ return lib.prevVisit && ep.date && (new Date(ep.date+"T23:59:59").getTime() > lib.prevVisit); }
+
+function showCard(s){
+  return `<button class="showcard" data-open="${s.id}">
+    <img loading="lazy" src="${esc(s.image)}" alt="" onerror="this.style.visibility='hidden'">
+    <div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
+    <span class="tag">${esc(s.category)}</span></button>`;
+}
+function epRow(show, ep, opts={}){
+  const saved = lib.saved.includes(ep.id);
+  const pos = lib.progress[ep.id];
+  const resume = pos && pos.t > 20 && pos.d && (pos.d - pos.t) > 30;
+  return `<div class="ep">
+    <img loading="lazy" src="${esc(ep.image||show.image)}" alt="" onerror="this.style.visibility='hidden'">
+    <div class="b"><div class="t">${esc(ep.title)}${opts.markNew && isNew(ep) ? '<span class="newdot">NEW</span>' : ''}</div>
+    <div class="m">${esc(show.title)} · ${fmtDate(ep.date)}${ep.duration? " · "+fmtT(ep.duration):""}${resume? " · Continue from "+fmtT(pos.t):""}</div>
+    ${ep.description? `<div class="d">${esc(ep.description)}</div>`:""}</div>
+    <div class="acts">
+      <button class="iconbtn ${saved?"saved":""}" data-save="${ep.id}" title="Save episode">${saved?"★":"☆"}</button>
+      <button class="iconbtn play" data-play="${ep.id}" title="Play">▶</button>
+    </div></div>`;
+}
+function allEpisodes(){ const out=[]; for(const s of DATA.shows) if(inSection(s)) for(const e of s.episodes) out.push({show:s, ep:e});
+  out.sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")); return out; }
+
+function render(){
+  if(openShowId){ renderShow(openShowId); return; }
+  if(query){ renderSearch(); return; }
+  if(tab==="home") renderHome();
+  else if(tab==="browse") renderBrowse();
+  else if(tab==="new") renderNew();
+  else if(tab==="library") renderLibrary();
+}
+function featuredShow(){
+  const pool = DATA.shows.filter(s=>inSection(s) && s.episodes.length);
+  if(!pool.length) return null;
+  const day = Math.floor(Date.now()/86400000);
+  return pool[day % pool.length];
+}
+function renderHome(){
+  const cats = ["All", ...new Set(DATA.shows.map(s=>s.category))];
+  const feat = featuredShow();
+  let banner = "";
+  if(feat){
+    const fe = feat.episodes[0];
+    banner = `<div class="feat"><img src="${esc(feat.image)}" alt="" onerror="this.style.display='none'">
+      <div class="fb"><div class="fl">Featured</div><div class="ft">${esc(feat.title)}</div>
+      <div class="fa">${esc(feat.author)} · ${esc(feat.category)}</div>
+      <button class="fp" data-play="${fe.id}">▶ Latest episode</button>
+      <button class="fp" style="background:transparent;color:#fdf9ee;border:1.5px solid var(--gold2);margin-left:6px" data-open="${feat.id}">View show</button></div></div>`;
+  }
+  const pills = `<div class="chips" style="margin-top:12px">` + cats.map(c=>
+    `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)}</button>`).join("") + `</div>`;
+  const shows = DATA.shows.filter(s=> inSection(s) && (category==="All" || s.category===category));
+  const recent = allEpisodes().filter(x=> category==="All" || x.show.category===category).slice(0,10);
+  const cont = lib.recent.map(id=>epById(id)).filter(x=>x && inSection(x.show)).slice(0,5);
+  let h = banner + pills;
+  if(cont.length){ h += `<h2 class="sec">Continue Listening</h2><div class="eplist">` +
+    cont.map(x=>epRow(x.show,x.ep)).join("") + `</div>`; }
+  h += `<h2 class="sec">${category==="All" ? "Featured Shows" : esc(category)}</h2><div class="grid">` + shows.slice(0,8).map(showCard).join("") + `</div>`;
+  h += `<h2 class="sec">Latest Episodes</h2><div class="eplist">` +
+    recent.map(x=>epRow(x.show,x.ep,{markNew:true})).join("") + `</div>`;
+  main.innerHTML = h || `<p class="empty">No shows in this section yet.</p>`;
+}
+function renderBrowse(){
+  const cats = ["All", ...new Set(DATA.shows.map(s=>s.category))];
+  const shows = DATA.shows.filter(s=> inSection(s) && (category==="All" || s.category===category));
+  main.innerHTML = `<div class="chips">` + cats.map(c=>
+    `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)}</button>`).join("") + `</div>` +
+    `<div class="grid">` + shows.map(showCard).join("") + `</div>` +
+    (shows.length? "" : `<p class="empty">No shows in this category yet.</p>`);
+}
+function renderNew(){
+  const news = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && isNew(x.ep));
+  const latest = allEpisodes().slice(0,15);
+  let h = `<h2 class="sec">New From Shows You Follow</h2>`;
+  h += news.length ? `<div class="eplist">` + news.map(x=>epRow(x.show,x.ep,{markNew:true})).join("") + `</div>`
+    : `<p class="empty">${lib.follows.length? "Nothing new since your last visit." : "Follow some shows and their newest episodes will appear here."}</p>`;
+  h += `<h2 class="sec">Just Added</h2><div class="eplist">` + latest.map(x=>epRow(x.show,x.ep)).join("") + `</div>`;
+  main.innerHTML = h;
+}
+function renderLibrary(){
+  const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
+  const sav = lib.saved.map(id=>epById(id)).filter(x=>x && inSection(x.show));
+  const rec = lib.recent.map(id=>epById(id)).filter(x=>x && inSection(x.show)).slice(0,12);
+  let h = `<h2 class="sec">Followed Shows</h2>`;
+  h += fol.length ? `<div class="grid">` + fol.map(showCard).join("") + `</div>` : `<p class="empty">Shows you follow will live here.</p>`;
+  h += `<h2 class="sec">Saved Episodes</h2>`;
+  h += sav.length ? `<div class="eplist">` + sav.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Tap the star on any episode to save it here.</p>`;
+  h += `<h2 class="sec">Recently Played</h2>`;
+  h += rec.length ? `<div class="eplist">` + rec.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Episodes you play will appear here.</p>`;
+  main.innerHTML = h;
+}
+function renderSearch(){
+  const q = query.toLowerCase();
+  const shows = DATA.shows.filter(s=> inSection(s) && (s.title.toLowerCase().includes(q) || s.author.toLowerCase().includes(q) || s.category.toLowerCase().includes(q)));
+  const eps = allEpisodes().filter(x=> x.ep.title.toLowerCase().includes(q) || x.ep.description.toLowerCase().includes(q) || x.show.title.toLowerCase().includes(q)).slice(0,25);
+  let h = "";
+  if(shows.length) h += `<h2 class="sec">Shows</h2><div class="grid">` + shows.map(showCard).join("") + `</div>`;
+  if(eps.length) h += `<h2 class="sec">Episodes</h2><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep)).join("") + `</div>`;
+  main.innerHTML = h || `<p class="empty">Nothing found for "${esc(query)}".</p>`;
+}
+function renderShow(id){
+  const s = showById(id); if(!s){ openShowId=null; render(); return; }
+  const following = lib.follows.includes(s.id);
+  main.innerHTML = `<button class="backbtn" data-back="1">← Back</button>
+    <div class="showhead"><img src="${esc(s.image)}" alt="" onerror="this.style.visibility='hidden'">
+    <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
+    <span class="tag">${esc(s.category)}</span> <span class="tag">${s.audience==="both"?"For Everyone":s.audience==="men"?"Men":"Women"}</span>
+    <div style="margin-top:12px"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div></div>
+    <p class="showdesc">${esc(s.description)}</p>
+    <h2 class="sec">Episodes</h2><div class="eplist">` +
+    s.episodes.map(e=>epRow(s,e,{markNew:true})).join("") + `</div>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- player ---------- */
+const audio = $("#audio");
+let cur = null; // {show, ep}
+const speeds = [0.75, 1, 1.25, 1.5, 1.75, 2]; let speedIdx = 1;
+function playEp(id){
+  const x = epById(id); if(!x) return;
+  if(cur && cur.ep.id === id){ togglePlay(); return; }
+  cur = x;
+  audio.src = x.ep.audio; audio.playbackRate = speeds[speedIdx];
+  const pos = lib.progress[id];
+  audio.play().then(()=>{ if(pos && pos.t > 10 && (!pos.d || pos.d - pos.t > 30)){ try{ audio.currentTime = pos.t; }catch(e){} } }).catch(()=>{});
+  $("#player").classList.remove("hidden");
+  $("#pImg").src = x.ep.image || x.show.image;
+  $("#pTitle").textContent = x.ep.title;
+  $("#pShow").textContent = x.show.title;
+  $("#pPlay").textContent = "❚❚";
+  lib.recent = [id, ...lib.recent.filter(r=>r!==id)].slice(0,40); store.set(lib);
+  if("mediaSession" in navigator){ try{
+    navigator.mediaSession.metadata = new MediaMetadata({title:x.ep.title, artist:x.show.title, album:"Kosher Audio",
+      artwork:[{src:x.ep.image||x.show.image, sizes:"512x512"}]});
+  }catch(e){} }
+}
+function togglePlay(){ if(!cur) return; if(audio.paused){ audio.play(); } else { audio.pause(); } }
+audio.addEventListener("play", ()=> $("#pPlay").textContent = "❚❚");
+audio.addEventListener("pause", ()=>{ $("#pPlay").textContent = "▶"; saveProgress(); });
+audio.addEventListener("timeupdate", ()=>{
+  if(!cur || !audio.duration) return;
+  $("#pSeek").value = Math.floor(audio.currentTime / audio.duration * 1000);
+  $("#pCur").textContent = fmtT(audio.currentTime); $("#pDur").textContent = fmtT(audio.duration);
+});
+audio.addEventListener("loadedmetadata", ()=>{ $("#pDur").textContent = fmtT(audio.duration); });
+audio.addEventListener("ended", ()=>{ saveProgress(true); });
+setInterval(saveProgress, 5000);
+function saveProgress(finished){
+  if(!cur || !audio.duration) return;
+  if(finished){ delete lib.progress[cur.ep.id]; }
+  else lib.progress[cur.ep.id] = {t: Math.floor(audio.currentTime), d: Math.floor(audio.duration)};
+  store.set(lib);
+}
+$("#pPlay").addEventListener("click", togglePlay);
+$("#pBack").addEventListener("click", ()=>{ audio.currentTime = Math.max(0, audio.currentTime - 15); });
+$("#pFwd").addEventListener("click", ()=>{ audio.currentTime = Math.min(audio.duration||0, audio.currentTime + 30); });
+$("#pSeek").addEventListener("input", e=>{ if(audio.duration) audio.currentTime = audio.duration * e.target.value / 1000; });
+$("#speedBtn").addEventListener("click", ()=>{ speedIdx = (speedIdx+1) % speeds.length; audio.playbackRate = speeds[speedIdx];
+  $("#speedBtn").textContent = speeds[speedIdx] + "×"; });
+
+/* ---------- events ---------- */
+document.addEventListener("click", e=>{
+  const play = e.target.closest("[data-play]"); if(play){ playEp(play.dataset.play); return; }
+  const save = e.target.closest("[data-save]"); if(save){
+    const id = save.dataset.save;
+    lib.saved = lib.saved.includes(id) ? lib.saved.filter(x=>x!==id) : [id, ...lib.saved];
+    store.set(lib); render(); return; }
+  const open = e.target.closest("[data-open]"); if(open){ openShowId = open.dataset.open; render(); return; }
+  const fol = e.target.closest("[data-follow]"); if(fol){
+    const id = fol.dataset.follow;
+    lib.follows = lib.follows.includes(id) ? lib.follows.filter(x=>x!==id) : [id, ...lib.follows];
+    store.set(lib); render(); return; }
+  if(e.target.closest("[data-back]")){ openShowId = null; render(); return; }
+  const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; render(); return; }
+});
+$("#sections").addEventListener("click", e=>{
+  const b = e.target.closest("[data-sec]"); if(!b) return;
+  section = b.dataset.sec;
+  document.querySelectorAll("#sections button").forEach(x=>x.classList.toggle("on", x===b));
+  render();
+});
+$("#tabs").addEventListener("click", e=>{
+  const b = e.target.closest("[data-tab]"); if(!b) return;
+  tab = b.dataset.tab; openShowId = null;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x===b));
+  render();
+});
+let searchTimer = null;
+$("#search").addEventListener("input", e=>{
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(()=>{ query = e.target.value.trim(); openShowId = null; render(); }, 180);
+});
+
+fetch("episodes.json").then(r=>r.json()).then(d=>{ DATA = d; render(); })
+  .catch(()=>{ main.innerHTML = `<p class="empty">Could not load the podcast list. Please check your connection and reload.</p>`; });
+</script>
+</body>
+</html>
