@@ -445,7 +445,7 @@ try{ dlMeta = JSON.parse(localStorage.getItem("kosherAudioDownloads")||"{}"); }c
 if(!dlMeta || typeof dlMeta !== "object" || Array.isArray(dlMeta)) dlMeta = {};
 function dlSave(){ try{ localStorage.setItem("kosherAudioDownloads", JSON.stringify(dlMeta)); }catch(e){} }
 function fmtSize(b){
-  if(!b) return "0 MB";
+  if(!b) return "";
   if(b >= 1048576) return (Math.round(b / 104857.6) / 10) + " MB";
   return Math.max(1, Math.round(b / 1024)) + " KB";
 }
@@ -456,16 +456,20 @@ function downloadEp(id){
   if(!("caches" in window) || !window.fetch){ kaToast("Downloads are not available in this browser."); return Promise.resolve(false); }
   const t = x.ep.title.length > 42 ? x.ep.title.slice(0, 42) + "\u2026" : x.ep.title;
   kaToast("Downloading: " + t);
+  const done = size=>{
+    dlMeta[id] = {size: size, title: x.ep.title, showTitle: x.show.title, audio: x.ep.audio, at: Date.now()};
+    dlSave(); syncDlUI(); render();
+    kaToast("Downloaded. It will play offline.");
+    return true;
+  };
   return fetch(x.ep.audio).then(r=>{ if(!r.ok) throw new Error("http " + r.status); return r.blob(); })
     .then(blob=> caches.open(DL_CACHE)
       .then(c=> c.put(x.ep.audio, new Response(blob, {headers: {"Content-Type": blob.type || "audio/mpeg"}})))
-      .then(()=> blob))
-    .then(blob=>{
-      dlMeta[id] = {size: blob.size, title: x.ep.title, showTitle: x.show.title, audio: x.ep.audio, at: Date.now()};
-      dlSave(); syncDlUI(); render();
-      kaToast("Downloaded. It will play offline.");
-      return true;
-    })
+      .then(()=> blob.size))
+    .catch(()=> fetch(x.ep.audio, {mode: "no-cors"})
+      .then(r=> caches.open(DL_CACHE).then(c=> c.put(x.ep.audio, r)))
+      .then(()=> 0))
+    .then(done)
     .catch(()=>{ kaToast("This show does not allow downloads."); return false; });
 }
 function deleteDownload(id){
@@ -478,14 +482,7 @@ function deleteDownload(id){
 }
 function dlResolveSrc(ep){
   if(!dlMeta[ep.id] || !("caches" in window)) return Promise.resolve(ep.audio);
-  return caches.open(DL_CACHE).then(c=> c.match(ep.audio)).then(r=>{
-    if(!r) return ep.audio;
-    return r.blob().then(b=>{
-      if(window.__kaObjUrl) URL.revokeObjectURL(window.__kaObjUrl);
-      window.__kaObjUrl = URL.createObjectURL(b);
-      return window.__kaObjUrl;
-    });
-  }).catch(()=> ep.audio);
+  return caches.open(DL_CACHE).then(c=> c.match(ep.audio)).then(r=> ep.audio).catch(()=> ep.audio);
 }
 function syncDlUI(){
   const l = document.getElementById("fpDlLbl");
@@ -501,7 +498,7 @@ function dlRow(d){
   return `<div class="ep">
     <img loading="lazy" src="${esc(img)}" alt=""${fb} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(d.x ? d.x.ep.title : (d.meta.title || "Episode"))}</div>
-    <div class="m">${esc(d.x ? d.x.show.title : (d.meta.showTitle || ""))} \u00B7 ${fmtSize(d.meta.size || 0)} \u00B7 Downloaded</div></div>
+    <div class="m">${esc(d.x ? d.x.show.title : (d.meta.showTitle || ""))}${d.meta.size ? " \u00B7 " + fmtSize(d.meta.size) : ""} \u00B7 Downloaded</div></div>
     <div class="acts">
       <button class="iconbtn" data-dldel="${d.id}" title="Delete download" aria-label="Delete download">\u2715</button>
       ${d.x ? `<button class="iconbtn play" data-play="${d.id}" title="Play">\u25B6</button>` : ""}
@@ -666,7 +663,7 @@ function renderLibrary(){
   const dls = Object.keys(dlMeta).map(id=>({id, meta: dlMeta[id], x: epById(id)})).sort((a,b)=> (b.meta.at || 0) - (a.meta.at || 0));
   if(dls.length){
     const tot = dls.reduce((a,d)=> a + (d.meta.size || 0), 0);
-    h += `<p class="cntline">${dls.length} episode${dls.length > 1 ? "s" : ""} \u00B7 ${fmtSize(tot)} on this device</p><div class="eplist">` +
+    h += `<p class="cntline">${dls.length} episode${dls.length > 1 ? "s" : ""}${tot ? " \u00B7 " + fmtSize(tot) : ""} on this device</p><div class="eplist">` +
       dls.map(dlRow).join("") + `</div>`;
   } else {
     h += `<p class="empty">Downloaded episodes play offline. Tap the \u22EF button on any episode to download it.</p>`;
