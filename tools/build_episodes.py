@@ -40,6 +40,17 @@ def clean(text, limit):
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)
     text = re.sub(r"\s+", " ", text).strip()
+    # Drop timestamp tracklists ("00:00 - Intro 04:12 - Topic ...") that some
+    # feeds paste into descriptions; they render as noise in the app.
+    if len(re.findall(r"\b\d{1,2}:\d{2}(?::\d{2})?\b", text)) >= 3:
+        text = re.sub(r"\b\d{1,2}:\d{2}(?::\d{2})?\b", " ", text)
+        text = re.sub(r"(?i)\b\d{1,2}[AB]\b", " ", text)  # "18B" style segment labels
+        text = re.sub(r"\s*[-–—|/]+\s*", " ", text)
+        text = re.sub(r"\s+", " ", text).strip()
+        # If what is left is a word soup of short fragments, drop it entirely.
+        words = text.split()
+        if words and sum(len(w) for w in words) / len(words) < 3.5:
+            return ""
     return text[:limit]
 
 def txt(el, tag):
