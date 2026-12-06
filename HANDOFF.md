@@ -27,3 +27,8 @@ Songs from music services (Spotify tracks, Apple Music) are DRM locked and refus
 
 ## Rules
 Free tier only. No paid services. Never put message contents or sender details in public endpoints.
+
+## v3 polish (Dec 6)
+- Step hint on empty home, close buttons and Esc on sheets, Back on owner view, "All episodes" back link from a show, auto-run on paste, Android-only "Get the Android app" pill (hidden in the app), centered sheets on desktop.
+- Spotify show links (open.spotify.com/show/...) now list the show's episodes (Worker finds the feed; browser does the Apple lookup if the Worker is rate limited).
+- NOTE: this repo root also holds a separate podcast-platform project (index.html, catalog.json, tools/). The downloader site is only `public/` and `worker/`.

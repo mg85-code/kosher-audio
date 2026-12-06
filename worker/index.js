@@ -99,6 +99,20 @@ async function resolveSpotify(u) {
   return { error: 'spotify-only', message: "This one isn't on a public podcast feed, so it can't be downloaded. It may be Spotify-only.", title, show };
 }
 
+async function resolveSpotifyShow(u) {
+  const showMsg = { error: 'showlink', message: "Couldn't open this show. Open one episode in Spotify, tap Share, Copy link, and paste it here." };
+  try {
+    const page = await get(u.href, { headers: { 'accept-language': 'en' } });
+    const html = await page.text();
+    const t = decode(((html.match(/<meta (?:property|name)="og:title" content="([^"]*)"/) || [])[1]) || '');
+    if (!t) return showMsg;
+    itunesFeeds.limited = false;
+    for (const feed of await itunesFeeds(t)) { try { const r = await resolveFeed(feed); if (r.kind) return r; } catch (e) {} }
+    if (itunesFeeds.limited) return { kind: 'needshow', title: t };
+  } catch (e) {}
+  return showMsg;
+}
+
 async function resolveApple(u) {
   const id = (u.pathname.match(/id(\d+)/) || [])[1];
   const ep = u.searchParams.get('i');
@@ -133,7 +147,7 @@ async function resolve(raw) {
     const p = u.pathname.replace(/^\/intl-[a-z-]+/, '');
     if (/^\/(track|album|playlist|artist)\//.test(p)) return lockedResp();
     if (/^\/episode\//.test(p)) return resolveSpotify(new URL('https://open.spotify.com' + p));
-    if (/^\/show\//.test(p)) return { error: 'showlink', message: 'That is a whole show. Open one episode in Spotify, tap Share, Copy link, and paste it here.' };
+    if (/^\/show\//.test(p)) return resolveSpotifyShow(new URL('https://open.spotify.com' + p));
     return { error: 'unreadable', message: 'Could not read that Spotify link.' };
   }
   if (h === 'podcasts.apple.com' || h === 'music.apple.com') return resolveApple(u);

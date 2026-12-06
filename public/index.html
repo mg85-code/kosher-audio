@@ -99,9 +99,9 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
 .note{margin-top:30px;text-align:center;color:var(--mute);font-size:13.5px;line-height:1.5}
 .sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .18s;z-index:20}
 .sheetbg.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .2s cubic-bezier(.2,.8,.2,1);z-index:21;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
-.sheet.on{transform:none}
-.sheet h2{margin:0 0 12px;font-size:19px}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),visibility 0s .2s;z-index:21}
+.sheet.on{transform:none;visibility:visible;transition:transform .2s cubic-bezier(.2,.8,.2,1),visibility 0s;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheet h2{margin:0 0 12px;font-size:19px;display:flex;justify-content:space-between;align-items:center}.sx{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mute);background:var(--soft)}.sx svg{width:18px;height:18px}
 .sheet textarea{width:100%;min-height:110px;resize:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;font:inherit;font-size:16px;outline:0}
 .sheet textarea:focus{border-color:var(--acc)}
 .row{display:flex;gap:10px;margin-top:12px;align-items:center}
@@ -127,7 +127,16 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
 .fb .m{display:flex;justify-content:space-between;color:var(--mute);font-size:12.5px;align-items:center}
 .fb audio{width:100%;margin:6px 0 8px;height:38px}
 .del{color:#dc2626;font-size:13px;padding:6px 8px}
-@media(min-width:700px){.hero{padding-top:56px}}
+.how{display:flex;justify-content:center;gap:10px;margin-top:26px}
+.how div{flex:1;max-width:150px;text-align:center;color:var(--mute);font-size:13.5px}
+.how i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--acc);margin:0 auto 8px;font-style:normal}
+#out:not(:empty)~.how{display:none}
+.apk{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.apk svg{width:18px;height:18px;color:var(--acc)}
+.back{display:inline-flex;align-items:center;gap:2px;color:var(--acc);font-weight:600;font-size:14px;margin:-4px 0 10px -4px;padding:4px 6px;border-radius:8px}
+.back svg{width:18px;height:18px}
+.topback{margin:6px 0 0}
+@media(min-width:700px){.hero{padding-top:56px}.sheet{bottom:auto;top:50%;border-radius:22px;transform:translateY(-44%);opacity:0;transition:transform .2s,opacity .2s,visibility 0s .2s}.sheet.on{transform:translateY(-50%);opacity:1;transition:transform .2s,opacity .2s,visibility 0s}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -146,16 +155,18 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
 <symbol id="i-app" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 </defs></svg>
 
 <header class="top">
   <div class="brand" id="brand"><div class="logo"><svg><use href="#i-wave"/></svg></div>Kosher Audio</div>
   <div class="icons">
-    <button class="ib hide" id="bInstall" aria-label="Install app"><svg><use href="#i-app"/></svg></button>
-    <button class="ib" id="bShare" aria-label="Share"><svg><use href="#i-share"/></svg></button>
-    <button class="ib" id="bFb" aria-label="Feedback"><svg><use href="#i-chat"/></svg></button>
-    <button class="ib" id="bMode" aria-label="Day or night"><svg><use href="#i-moon"/></svg></button>
+    <button class="ib hide" id="bInstall" aria-label="Install app" title="Install app"><svg><use href="#i-app"/></svg></button>
+    <button class="ib" id="bShare" aria-label="Share" title="Share"><svg><use href="#i-share"/></svg></button>
+    <button class="ib" id="bFb" aria-label="Feedback" title="Feedback"><svg><use href="#i-chat"/></svg></button>
+    <button class="ib" id="bMode" aria-label="Day or night" title="Day or night"><svg><use href="#i-moon"/></svg></button>
   </div>
 </header>
 <div class="stylepick" id="stylepick"><button data-s="a" style="background:#b8892b"></button><button data-s="b" style="background:#1f3a5f"></button><button data-s="c" style="background:#53702c"></button></div>
@@ -167,27 +178,29 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
   </section>
   <form class="field" id="form" autocomplete="off">
     <input id="link" type="text" inputmode="url" name="audio-link" placeholder="Paste a link" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Link">
-    <button type="button" class="paste" id="bPaste" aria-label="Paste"><svg><use href="#i-paste"/></svg></button>
+    <button type="button" class="paste" id="bPaste" aria-label="Paste" title="Paste"><svg><use href="#i-paste"/></svg></button>
     <button class="go" id="bGo" type="submit"><span id="goTxt">Get</span></button>
   </form>
   <div id="out"></div>
+  <section class="how"><div><i><svg><use href="#i-link"/></svg></i>Copy a link</div><div><i><svg><use href="#i-paste"/></svg></i>Paste it here</div><div><i><svg><use href="#i-dl"/></svg></i>Save the audio</div></section>
   <section class="rec hide" id="rec"><h3>Recent <button id="bClear" type="button">Clear</button></h3><div id="recList"></div></section>
   <p class="note">Podcasts, Spotify podcast episodes and direct audio links.<br>Songs from music services are locked and can't be saved.</p>
+  <p style="text-align:center;margin:0"><a class="apk hide" id="apkLink" href="/kosher-audio-apk.bin" download="Kosher Audio.apk"><svg><use href="#i-app"/></svg>Get the Android app</a></p>
 </main>
 
 <main id="owner" class="hide">
-  <section class="hero" style="padding-bottom:10px"><h1 style="font-size:28px">Owner</h1><p id="ownerSub">Sign in to see feedback</p></section>
+  <button class="back topback" id="bBack"><svg><use href="#i-back"/></svg>Back</button><section class="hero" style="padding-top:10px;padding-bottom:10px"><h1 style="font-size:28px">Owner</h1><p id="ownerSub">Sign in to see feedback</p></section>
   <div id="ownerBody"></div>
 </main>
 
 <div class="sheetbg" id="sbg"></div>
 <div class="sheet" id="fbSheet" role="dialog" aria-label="Feedback">
-  <h2>Feedback</h2>
+  <h2>Feedback<button class="sx" id="bFbX" aria-label="Close" title="Close"><svg><use href="#i-x"/></svg></button></h2>
   <textarea id="fbText" name="fb-msg" placeholder="What would make this better?" autocomplete="off"></textarea>
   <div class="vn hide" id="fbVn"></div>
   <div class="row"><button class="mic" id="bMic" aria-label="Record voice note"><svg><use href="#i-mic"/></svg></button><div class="grow"></div><button class="go" id="bSend">Send</button></div>
 </div>
-<div class="sheet" id="infoSheet" role="dialog" aria-label="Formats"><h2>Which format?</h2><ul class="info">
+<div class="sheet" id="infoSheet" role="dialog" aria-label="Formats"><h2>Which format?<button class="sx" id="bInfoX" aria-label="Close" title="Close"><svg><use href="#i-x"/></svg></button></h2><ul class="info">
 <li><b>MP3 Small</b><span>Made for talking. Smallest file, fastest to make. Plays everywhere. Not for music.</span></li>
 <li><b>MP3 Standard</b><span>Good for shiurim and podcasts. Plays on every phone, car and computer.</span></li>
 <li><b>MP3 High</b><span>Clearer sound and about 50% bigger. Worth it for music or noisy recordings.</span></li>
@@ -253,7 +266,7 @@ async function clientLookup(d) {
   } catch (e) {}
   return null;
 }
-let cur = null, busy = false;
+let cur = null, busy = false, lastShow = null;
 const out = $('out');
 function setBusy(b) { busy = b; $('bGo').disabled = b; $('goTxt').innerHTML = b ? '<span class="spin"></span>' : 'Get'; }
 function showErr(msg, title) { out.innerHTML = '<div class="err">' + (title ? '<b>' + esc(title) + '</b>' : '') + esc(msg) + '</div>'; }
@@ -265,6 +278,7 @@ async function run() {
   try {
     const r = await fetch(API + '/api/resolve?url=' + encodeURIComponent(link));
     let d = await r.json();
+    if (d.kind === 'needshow') { try { const j = await (await fetch('https://itunes.apple.com/search?media=podcast&limit=5&term=' + encodeURIComponent(d.title))).json(); const f = (j.results.find(x => nrm(x.collectionName) === nrm(d.title)) || j.results[0] || {}).feedUrl; if (f) d = await (await fetch(API + '/api/resolve?url=' + encodeURIComponent(f))).json(); } catch (e) {} if (d.kind === 'needshow') d = { error: 'showlink', message: "Couldn't open this show. Open one episode in Spotify, tap Share, Copy link, and paste it here." }; }
     if (d.kind === 'needlookup' || d.kind === 'needapple') { const d2 = await clientLookup(d); if (d2) d = d2; }
     if (d.kind === 'episode') { cur = { ...d, link }; showEpisode(); addRec(link, d.title); }
     else if (d.kind === 'show') showShow(d, link);
@@ -275,26 +289,29 @@ async function run() {
   setBusy(false);
 }
 $('form').onsubmit = e => { e.preventDefault(); run(); };
+$('link').addEventListener('paste', () => setTimeout(() => { if (/^https?:\/\//i.test($('link').value.trim())) run(); }, 60));
 $('bPaste').onclick = async () => { try { const t = await navigator.clipboard.readText(); if (t) { $('link').value = t.trim(); run(); } else toast('Clipboard is empty'); } catch (e) { $('link').focus(); toast('Press and hold to paste'); } };
 
 function showEpisode() {
   const d = cur;
+  const bk = d.fromShow && lastShow ? '<button class="back" id="bBk"><svg><use href="#i-back"/></svg>All episodes</button>' : '';
   const art = d.image ? '<img class="art" src="' + esc(d.image) + '" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<div class=art><svg><use href=#i-note /></svg></div>\'">' : '<div class="art"><svg><use href="#i-note"/></svg></div>';
   const sub = [d.show, fmtDur(d.duration), d.size ? fmtMB(d.size) : ''].filter(Boolean).join(' · ');
-  out.innerHTML = '<div class="card"><div class="meta">' + art + '<div><div class="t">' + esc(d.title) + '</div><div class="s">' + esc(sub) + '</div></div></div>' +
+  out.innerHTML = '<div class="card">' + bk + '<div class="meta">' + art + '<div><div class="t">' + esc(d.title) + '</div><div class="s">' + esc(sub) + '</div></div></div>' +
     '<div class="fh"><span>Format</span><button type="button" id="bInfo"><svg><use href="#i-info"/></svg>Which one?</button></div><div class="fmts" id="fmts"><button class="fmt" data-f="mp3-64"><svg><use href="#i-dl"/></svg><b>MP3 Small</b><span>Voice, fastest</span></button><button class="fmt" data-f="mp3-128"><svg><use href="#i-dl"/></svg><b>MP3</b><span>Standard</span></button><button class="fmt" data-f="mp3-192"><svg><use href="#i-dl"/></svg><b>MP3 High</b><span>Best quality</span></button><button class="fmt" data-f="m4a"><svg><use href="#i-dl"/></svg><b>M4A</b><span>Small, all phones</span></button></div>' +
     '<span class="orig">Or <a href="' + proxied(d.audio, '&dl=1&name=' + encodeURIComponent(safeName(d.title))) + '" id="aOrig" download>get the original file</a> (instant)</span><div id="pz"></div></div>';
+  if (bk) $('bBk').onclick = () => showShow(lastShow.d, lastShow.link);
   $('bInfo').onclick = () => openInfo();
   $('fmts').onclick = e => { const b = e.target.closest('.fmt'); if (b) convert(b.dataset.f); };
   $('aOrig').onclick = () => stat('downloads');
 }
 
 function showShow(d, link) {
-  const eps = d.episodes;
+  const eps = d.episodes; lastShow = { d, link };
   out.innerHTML = '<div class="card"><div class="meta"><img class="art" src="' + esc(d.image) + '" alt="" onerror="this.style.visibility=\'hidden\'"><div><div class="t">' + esc(d.show) + '</div><div class="s">Pick an episode</div></div></div><div class="sm"><input id="q" placeholder="Search episodes" autocomplete="off"></div><div class="list" id="eps"></div></div>';
   const draw = f => { $('eps').innerHTML = eps.map((e, i) => [e, i]).filter(([e]) => !f || e.title.toLowerCase().includes(f)).map(([e, i]) => '<button class="ep" data-i="' + i + '"><div><div class="t">' + esc(e.title) + '</div><small>' + esc([fmtDur(e.duration), e.date ? e.date.slice(5, 16) : ''].filter(Boolean).join(' · ')) + '</small></div></button>').join(''); };
   draw(''); $('q').oninput = e => draw(e.target.value.toLowerCase().trim());
-  $('eps').onclick = e => { const b = e.target.closest('.ep'); if (!b) return; const x = eps[+b.dataset.i]; cur = { kind: 'episode', title: x.title, show: d.show, image: x.image || d.image, duration: x.duration, audio: x.audio, link }; showEpisode(); };
+  $('eps').onclick = e => { const b = e.target.closest('.ep'); if (!b) return; const x = eps[+b.dataset.i]; cur = { kind: 'episode', title: x.title, show: d.show, image: x.image || d.image, duration: x.duration, audio: x.audio, link, fromShow: true }; showEpisode(); };
 }
 
 /* ---------- convert ---------- */
@@ -364,6 +381,7 @@ let dip = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dip = e; $('bInstall').classList.remove('hide'); });
 $('bInstall').onclick = async () => { if (dip) { dip.prompt(); await dip.userChoice; dip = null; $('bInstall').classList.add('hide'); } };
 if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) { $('bInstall').classList.remove('hide'); $('bInstall').onclick = () => toast('Tap Share, then Add to Home Screen'); }
+if (/android/i.test(navigator.userAgent) && !matchMedia('(display-mode:standalone)').matches && !document.referrer.startsWith('android-app://')) $('apkLink').classList.remove('hide');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ---------- feedback ---------- */
@@ -371,7 +389,8 @@ const sheet = $('fbSheet'), sbg = $('sbg');
 const infoSheet = $('infoSheet');
 const openSheet = on => { sheet.classList.toggle('on', on); sbg.classList.toggle('on', on); if (on) setTimeout(() => $('fbText').focus(), 220); };
 function openInfo(on = true) { infoSheet.classList.toggle('on', on); sbg.classList.toggle('on', on); }
-$('bInfoOk').onclick = () => openInfo(false);
+$('bInfoOk').onclick = () => openInfo(false); $('bInfoX').onclick = () => openInfo(false); $('bFbX').onclick = () => openSheet(false);
+addEventListener('keydown', e => { if (e.key === 'Escape') { openSheet(false); openInfo(false); } });
 $('bFb').onclick = () => openSheet(true); sbg.onclick = () => { openSheet(false); openInfo(false); };
 let rec = null, audioData = '';
 $('bMic').onclick = async () => {
@@ -424,10 +443,10 @@ async function ownerView() {
     body.onclick = async e => { const b = e.target.closest('.del'); const c = e.target.closest('.fb'); if (!b || !c) return; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to delete'; return; } await fetch(API + '/api/admin/feedback?id=' + encodeURIComponent(c.dataset.id), { method: 'DELETE', headers: { authorization: 'Bearer ' + tok } }); c.remove(); };
   });
 }
+$('bBack').onclick = () => { location.hash = ''; location.reload(); };
 $('brand').onclick = () => { if (location.hash === '#/owner') { location.hash = ''; location.reload(); } };
 if (location.hash === '#/owner') ownerView(); else if (!sessionStorage.getItem('ka_v')) { sessionStorage.setItem('ka_v', 1); stat('visits'); }
 if (qs.get('demo')) { $('link').value = qs.get('demo'); run(); }
 </script>
-<p style="text-align:center;margin:18px 0 28px;font-size:13px"><a id="apkLink" href="/kosher-audio-apk.bin" download="Kosher Audio.apk" style="color:var(--gold,#b8892b);text-decoration:none">Download Android app</a></p>
 </body>
 </html>
