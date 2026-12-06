@@ -16,11 +16,11 @@
 <meta name="twitter:title" content="Kosher Audio">
 <meta name="twitter:description" content="The only free Frum podcasts app. 110+ frum podcasts: shiurim, Chassidus, halacha, history and interviews, with men's and women's sections.">
 <meta name="twitter:image" content="https://mg85-code.github.io/kosher-audio/og-card.jpg">
-<meta name="theme-color" content="#1e4634">
+<meta name="theme-color" content="#0e2a40">
 <style>
 :root{
-  --green:#1e4634; --green2:#2a5c46; --gold:#c9a227; --gold2:#e8cf7a;
-  --paper:#faf6ec; --card:#ffffff; --ink:#22301f; --muted:#6d7263;
+  --green:#0e2a40; --green2:#1d435f; --gold:#c9a227; --gold2:#e8cf7a;
+  --paper:#faf6ec; --card:#ffffff; --ink:#1d2733; --muted:#6d7278;
   --line:#e6ddc8; --radius:14px;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
@@ -30,7 +30,7 @@ body{font-family:Georgia,'Times New Roman',serif; background:var(--paper); color
 button{font-family:inherit; cursor:pointer}
 img{display:block}
 header.top{position:sticky; top:0; z-index:30; background:var(--green); color:#fdf9ee;
-  padding:12px 16px 10px; box-shadow:0 2px 10px rgba(20,40,25,.25)}
+  padding:14px 16px 12px; box-shadow:0 1px 6px rgba(10,28,44,.18)}
 .brand{display:flex; align-items:center; gap:10px}
 .brand .logo{width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--green);
   display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:bold}
@@ -38,58 +38,51 @@ header.top{position:sticky; top:0; z-index:30; background:var(--green); color:#f
 .brand small{display:block; font-size:11.5px; color:var(--gold2); letter-spacing:1.2px; text-transform:uppercase}
 .brand .tagline{font-size:12.5px; color:var(--gold2); font-style:italic; margin-top:2px; letter-spacing:.2px}
 .searchrow{margin-top:10px}
-.searchrow input{width:100%; padding:10px 14px; border-radius:999px; border:none; font-size:15px;
+.searchrow input{width:100%; padding:12px 16px; min-height:46px; border-radius:999px; border:none; font-size:15px;
   font-family:inherit; background:#fdf9ee; color:var(--ink); outline:none}
-.sections{display:flex; gap:8px; margin-top:11px}
-.sections button{flex:1; padding:8px 4px; border-radius:999px; border:1.5px solid var(--gold);
-  background:transparent; color:#fdf9ee; font-size:14.5px}
-.sections button.on{background:var(--gold); color:var(--green); font-weight:bold}
+.sections{display:flex; gap:2px; margin-top:12px; background:rgba(253,249,238,.15);
+  border-radius:999px; padding:3px}
+.sections button{flex:1; padding:9px 4px; min-height:40px; border-radius:999px; border:none;
+  background:transparent; color:#e9e2cd; font-size:14.5px}
+.sections button.on{background:#fdf9ee; color:var(--green); font-weight:bold}
 nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:45; display:flex; gap:0;
-  background:#fff; border-top:1px solid var(--line); box-shadow:0 -2px 10px rgba(20,40,25,.10);
+  background:#fff; border-top:1px solid var(--line); box-shadow:0 -2px 10px rgba(10,28,44,.10);
   padding-bottom:env(safe-area-inset-bottom); max-width:860px; margin:0 auto}
-nav.tabs button{flex:1; background:none; border:none; font-size:11.5px; padding:7px 2px 8px;
+nav.tabs button{flex:1; background:none; border:none; font-size:11.5px; padding:9px 2px 10px; min-height:56px; justify-content:center;
   color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:2px}
 nav.tabs button svg{width:22px; height:22px}
 nav.tabs button.on{color:var(--green); font-weight:bold}
 nav.tabs button.on svg{color:var(--gold)}
-.feat{position:relative; border-radius:16px; overflow:hidden; margin-top:14px; color:#fdf9ee;
-  background:linear-gradient(120deg, var(--green) 55%, var(--green2)); display:flex; min-height:132px}
-.feat img{width:118px; height:auto; object-fit:cover; flex:none}
-.feat .fb{padding:14px 16px; flex:1; min-width:0}
-.feat .fl{font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--gold2)}
-.feat .ft{font-size:19px; font-weight:bold; line-height:1.25; margin-top:4px}
-.feat .fa{font-size:13px; color:#e9e2cd; margin-top:3px}
-.feat .fp{margin-top:11px; background:var(--gold); color:var(--green); border:none; border-radius:999px;
-  padding:8px 18px; font-size:14px; font-weight:bold}
 .logo svg{width:24px; height:24px}
-main{padding:6px 14px 20px}
-h2.sec{font-size:18px; color:var(--green); margin:20px 0 10px; border-bottom:2px solid var(--gold);
-  padding-bottom:5px}
-.chips{display:flex; gap:8px; overflow-x:auto; padding:4px 0 8px; scrollbar-width:none}
+main{padding:8px 16px 24px}
+h2.sec{font-size:17px; color:var(--green); margin:28px 0 12px; letter-spacing:.2px}
+main>h2.sec:first-child{margin-top:14px}
+.chips{display:flex; gap:8px; overflow-x:auto; padding:6px 0 10px; scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{white-space:nowrap; padding:7px 14px; border-radius:999px; border:1.5px solid var(--green2);
+.chips button{white-space:nowrap; padding:10px 16px; min-height:44px; border-radius:999px; border:1px solid var(--line);
   background:var(--card); color:var(--green); font-size:14px}
 .chips button.on{background:var(--green); color:#fdf9ee}
-.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:12px}
-.showcard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-  padding:10px; text-align:left; width:100%}
-.showcard img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:9px; background:#eee5cf}
-.showcard .t{font-weight:bold; font-size:14.5px; margin-top:8px; line-height:1.25;
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:20px 16px}
+.showcard{background:none; border:none; border-radius:0; padding:0; text-align:left; width:100%}
+.showcard img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; background:#eee5cf;
+  box-shadow:0 1px 4px rgba(10,28,44,.12)}
+.showcard .t{font-weight:bold; font-size:14.5px; margin-top:9px; line-height:1.3;
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
 .showcard .a{font-size:12.5px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.tag{display:inline-block; font-size:10.5px; letter-spacing:.6px; text-transform:uppercase;
-  color:var(--green); background:#efe6c8; border-radius:5px; padding:2px 6px; margin-top:6px}
-.eplist{display:flex; flex-direction:column; gap:9px}
-.ep{display:flex; gap:11px; background:var(--card); border:1px solid var(--line);
-  border-radius:var(--radius); padding:10px; align-items:flex-start; text-align:left; width:100%}
-.ep img{width:56px; height:56px; border-radius:8px; object-fit:cover; background:#eee5cf; flex:none}
+.tag{display:inline-block; font-size:11px; letter-spacing:.4px; text-transform:uppercase;
+  color:var(--muted); background:none; padding:0; margin-top:5px}
+.eplist{display:flex; flex-direction:column}
+.ep{display:flex; gap:12px; background:none; border:none; border-bottom:1px solid var(--line);
+  border-radius:0; padding:14px 0; align-items:flex-start; text-align:left; width:100%}
+.ep:last-child{border-bottom:none}
+.ep img{width:56px; height:56px; border-radius:10px; object-fit:cover; background:#eee5cf; flex:none}
 .ep .b{flex:1; min-width:0}
 .ep .t{font-weight:bold; font-size:14.5px; line-height:1.3}
 .ep .m{font-size:12px; color:var(--muted); margin-top:3px}
-.ep .d{font-size:12.5px; color:#4c5342; margin-top:4px; line-height:1.35;
+.ep .d{font-size:12.5px; color:#454c58; margin-top:4px; line-height:1.35;
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-.ep .acts{display:flex; gap:6px; flex:none}
-.iconbtn{width:38px; height:38px; border-radius:50%; border:1.5px solid var(--green);
+.ep .acts{display:flex; gap:6px; flex:none; align-self:center}
+.iconbtn{width:44px; height:44px; border-radius:50%; border:1.5px solid var(--green);
   background:#fff; color:var(--green); font-size:16px; display:flex; align-items:center; justify-content:center}
 .iconbtn.play{background:var(--green); color:#fff}
 .iconbtn.saved{background:var(--gold); border-color:var(--gold); color:var(--green)}
@@ -99,21 +92,21 @@ h2.sec{font-size:18px; color:var(--green); margin:20px 0 10px; border-bottom:2px
 .showhead img{width:118px; height:118px; border-radius:12px; object-fit:cover; background:#eee5cf}
 .showhead .t{font-size:20px; font-weight:bold; color:var(--green); line-height:1.2}
 .showhead .a{color:var(--muted); font-size:14px; margin-top:3px}
-.showdesc{font-size:14.5px; line-height:1.5; margin:12px 0; color:#39412f}
+.showdesc{font-size:14.5px; line-height:1.5; margin:12px 0; color:#333c48}
 .bigbtn{background:var(--green); color:#fdf9ee; border:none; border-radius:999px;
-  padding:10px 22px; font-size:15px}
+  padding:12px 24px; min-height:48px; font-size:15px}
 .bigbtn.following{background:#fff; color:var(--green); border:1.5px solid var(--green)}
-.backbtn{background:none; border:none; color:var(--green); font-size:15px; padding:8px 0; font-weight:bold}
-.empty{color:var(--muted); font-size:14.5px; padding:14px 2px; line-height:1.5}
+.backbtn{background:none; border:none; color:var(--green); font-size:15px; padding:12px 0; min-height:44px; font-weight:bold}
+.empty{color:var(--muted); font-size:14.5px; padding:16px 0; line-height:1.55}
 #player{position:fixed; left:0; right:0; bottom:57px; z-index:40; background:var(--green); color:#fdf9ee;
-  box-shadow:0 -3px 14px rgba(20,40,25,.35); padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+  box-shadow:0 -2px 10px rgba(10,28,44,.28); padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 #player .row{display:flex; align-items:center; gap:10px; max-width:860px; margin:0 auto}
-#player img{width:46px; height:46px; border-radius:7px; object-fit:cover; background:#33523f}
+#player img{width:46px; height:46px; border-radius:7px; object-fit:cover; background:#24455c}
 #player .info{flex:1; min-width:0}
 #player .pt{font-size:13.5px; font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 #player .ps{font-size:11.5px; color:var(--gold2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 #player .ctl{display:flex; align-items:center; gap:5px}
-#player .ctl button{background:none; border:none; color:#fdf9ee; font-size:15px; padding:6px 4px; min-width:34px}
+#player .ctl button{background:none; border:none; color:#fdf9ee; font-size:15px; padding:10px 6px; min-width:40px; min-height:44px}
 #player .ctl .main{width:44px; height:44px; border-radius:50%; background:var(--gold); color:var(--green);
   font-size:18px; display:flex; align-items:center; justify-content:center}
 #player .seekrow{display:flex; align-items:center; gap:8px; max-width:860px; margin:7px auto 0; font-size:11px; color:var(--gold2)}
@@ -136,7 +129,7 @@ h2.sec{font-size:18px; color:var(--green); margin:20px 0 10px; border-bottom:2px
 /* feedback chat (same pattern as Chitas / AI Finds) */
 .fchat{position:fixed; z-index:120; display:none; flex-direction:column; background:var(--paper); inset:0; animation:kapop .22s ease-out}
 .fchat.show{display:flex}
-@media (min-width:700px){ .fchat{ inset:auto 24px 24px auto; width:400px; height:min(600px, calc(100vh - 48px)); border:2px solid var(--gold); border-radius:18px; overflow:hidden; box-shadow:0 24px 70px rgba(20,40,25,.45) } }
+@media (min-width:700px){ .fchat{ inset:auto 24px 24px auto; width:400px; height:min(600px, calc(100vh - 48px)); border:2px solid var(--gold); border-radius:18px; overflow:hidden; box-shadow:0 24px 70px rgba(10,28,44,.45) } }
 .fch{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; border-bottom:1px solid var(--line); background:var(--card); padding-top:calc(14px + env(safe-area-inset-top))}
 .fch b{font-size:20px; display:block; color:var(--green)}
 .fch small{color:var(--muted); font-size:12.5px}
@@ -169,7 +162,7 @@ footer{color:var(--muted); font-size:12px; text-align:center; padding:8px 20px 4
 <body>
 <header class="top">
   <div class="brand">
-    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1e4634" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="2.6" y="14" width="3.6" height="6" rx="1.6" fill="#1e4634"/><rect x="17.8" y="14" width="3.6" height="6" rx="1.6" fill="#1e4634"/><path d="M12 11.2c-1.5-1.1-3.4-1.5-5.2-1.1v6.2c1.8-.4 3.7 0 5.2 1.1 1.5-1.1 3.4-1.5 5.2-1.1V10.1c-1.8-.4-3.7 0-5.2 1.1z" fill="#1e4634" stroke="none"/><path d="M12 11.2v6.1" stroke="#c9a227" stroke-width="1"/></svg></div>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0e2a40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="2.6" y="14" width="3.6" height="6" rx="1.6" fill="#0e2a40"/><rect x="17.8" y="14" width="3.6" height="6" rx="1.6" fill="#0e2a40"/><path d="M12 11.2c-1.5-1.1-3.4-1.5-5.2-1.1v6.2c1.8-.4 3.7 0 5.2 1.1 1.5-1.1 3.4-1.5 5.2-1.1V10.1c-1.8-.4-3.7 0-5.2 1.1z" fill="#0e2a40" stroke="none"/><path d="M12 11.2v6.1" stroke="#c9a227" stroke-width="1"/></svg></div>
     <div><h1>Kosher Audio</h1><small>Frum podcasts · Spoken word only</small><div class="tagline">The only free Frum podcasts app.</div></div>
   </div>
   <div class="searchrow"><input id="search" type="search" placeholder="Search shows, speakers, episodes..." aria-label="Search"></div>
@@ -272,33 +265,12 @@ function render(){
   else if(tab==="new") renderNew();
   else if(tab==="library") renderLibrary();
 }
-function featuredShow(){
-  const pool = DATA.shows.filter(s=>inSection(s) && s.episodes.length);
-  if(!pool.length) return null;
-  const day = Math.floor(Date.now()/86400000);
-  return pool[day % pool.length];
-}
 function renderHome(){
-  const cats = ["All", ...new Set(DATA.shows.map(s=>s.category))];
-  const feat = featuredShow();
-  let banner = "";
-  if(feat){
-    const fe = feat.episodes[0];
-    banner = `<div class="feat"><img src="${esc(feat.image)}" alt="" onerror="this.style.display='none'">
-      <div class="fb"><div class="fl">Featured</div><div class="ft">${esc(feat.title)}</div>
-      <div class="fa">${esc(feat.author)} · ${esc(feat.category)}</div>
-      <button class="fp" data-play="${fe.id}">▶ Latest episode</button>
-      <button class="fp" style="background:transparent;color:#fdf9ee;border:1.5px solid var(--gold2);margin-left:6px" data-open="${feat.id}">View show</button></div></div>`;
-  }
-  const pills = `<div class="chips" style="margin-top:12px">` + cats.map(c=>
-    `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)}</button>`).join("") + `</div>`;
-  const shows = DATA.shows.filter(s=> inSection(s) && (category==="All" || s.category===category));
-  const recent = allEpisodes().filter(x=> category==="All" || x.show.category===category).slice(0,10);
+  const recent = allEpisodes().slice(0,12);
   const cont = lib.recent.map(id=>epById(id)).filter(x=>x && inSection(x.show)).slice(0,5);
-  let h = banner + pills;
+  let h = "";
   if(cont.length){ h += `<h2 class="sec">Continue Listening</h2><div class="eplist">` +
     cont.map(x=>epRow(x.show,x.ep)).join("") + `</div>`; }
-  h += `<h2 class="sec">${category==="All" ? "Featured Shows" : esc(category)}</h2><div class="grid">` + shows.slice(0,8).map(showCard).join("") + `</div>`;
   h += `<h2 class="sec">Latest Episodes</h2><div class="eplist">` +
     recent.map(x=>epRow(x.show,x.ep,{markNew:true})).join("") + `</div>`;
   main.innerHTML = h || `<p class="empty">No shows in this section yet.</p>`;
