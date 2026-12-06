@@ -552,14 +552,55 @@ function applySpeed(v, save){
   document.querySelectorAll("#speedTicks button").forEach(b => b.classList.toggle("on", Math.abs(parseFloat(b.dataset.speed) - curSpeed) < 0.001));
   if(save){ lib.speed = curSpeed; store.set(lib); }
 }
-function playEp(id){
+/* ---------- playback failure handling ---------- */
+let loadSeq = 0, failedLoad = -1, confirmedLoad = -1, skipArmed = true, watchdogTO = null, lastPlayAt = 0;
+function armWatchdog(myLoad){
+  if(watchdogTO) clearTimeout(watchdogTO);
+  watchdogTO = setTimeout(()=>{
+    watchdogTO = null;
+    if(myLoad !== loadSeq || confirmedLoad === myLoad || failedLoad === myLoad) return;
+    let bufferedEnd = 0;
+    try{ if(audio.buffered && audio.buffered.length) bufferedEnd = audio.buffered.end(audio.buffered.length - 1); }catch(e){}
+    if(audio.error || (audio.readyState < 2 && bufferedEnd <= 0)) playFailed(myLoad);
+  }, 15000);
+}
+function playFailed(myLoad, fromToggle){
+  if(!cur) return;
+  if(myLoad !== undefined && myLoad !== loadSeq) return;
+  if(failedLoad === loadSeq && !fromToggle) return;
+  failedLoad = loadSeq;
+  if(watchdogTO){ clearTimeout(watchdogTO); watchdogTO = null; }
+  try{ audio.pause(); }catch(e){}
+  $("#pPlay").textContent = "\u25B6"; $("#fpPlay").textContent = "\u25B6";
+  const nxt = (!fromToggle && skipArmed) ? queueNextEp() : null;
+  if(nxt){
+    skipArmed = false;
+    kaToast("This episode could not play. Trying the next episode.");
+    playEp(nxt.id, true);
+  } else {
+    kaToast("This episode could not play. Please check your connection and try again.");
+  }
+}
+audio.addEventListener("error", ()=>{
+  if(!cur || !audio.error) return;
+  if(Date.now() - lastPlayAt < 400) return;
+  playFailed(loadSeq);
+});
+audio.addEventListener("playing", ()=>{
+  confirmedLoad = loadSeq;
+  if(watchdogTO){ clearTimeout(watchdogTO); watchdogTO = null; }
+});
+function playEp(id, auto){
   const x = epById(id); if(!x) return;
   if(cur && cur.ep.id === id){ togglePlay(); return; }
   cur = x;
   if(lib.played[id]){ delete lib.played[id]; store.set(lib); }
+  loadSeq++; failedLoad = -1; confirmedLoad = -1; skipArmed = !auto; lastPlayAt = Date.now();
+  const myLoad = loadSeq;
   audio.src = x.ep.audio; audio.playbackRate = curSpeed;
   const pos = lib.progress[id];
-  audio.play().then(()=>{ if(pos && pos.t > 10 && (!pos.d || pos.d - pos.t > 30)){ try{ audio.currentTime = pos.t; }catch(e){} } }).catch(()=>{});
+  audio.play().then(()=>{ if(pos && pos.t > 10 && (!pos.d || pos.d - pos.t > 30)){ try{ audio.currentTime = pos.t; }catch(e){} } }).catch(()=>{ playFailed(myLoad); });
+  armWatchdog(myLoad);
   $("#player").classList.remove("hidden");
   const pImgEl = $("#pImg");
   if(x.ep.image && x.show.image && x.ep.image !== x.show.image) pImgEl.setAttribute("data-fb", x.show.image);
@@ -576,7 +617,7 @@ function playEp(id){
       artwork:[{src:x.ep.image||x.show.image, sizes:"512x512"}]});
   }catch(e){} }
 }
-function togglePlay(){ if(!cur) return; if(audio.paused){ audio.play(); } else { audio.pause(); } }
+function togglePlay(){ if(!cur) return; if(audio.paused){ if(audio.error){ try{ audio.load(); }catch(e){} } audio.play().catch(()=>{ playFailed(loadSeq, true); }); } else { audio.pause(); } }
 audio.addEventListener("play", ()=>{ $("#pPlay").textContent = "❚❚"; $("#fpPlay").textContent = "❚❚"; });
 audio.addEventListener("pause", ()=>{ $("#pPlay").textContent = "▶"; $("#fpPlay").textContent = "▶"; saveProgress(); });
 audio.addEventListener("timeupdate", ()=>{
@@ -592,6 +633,12 @@ audio.addEventListener("ended", ()=>{
   const nxt = queueNextEp();
   if(nxt) playEp(nxt.id);
 });
+if("mediaSession" in navigator){ try{
+  navigator.mediaSession.setActionHandler("play", ()=>{ if(cur) audio.play().catch(()=>{ playFailed(loadSeq, true); }); });
+  navigator.mediaSession.setActionHandler("pause", ()=>{ audio.pause(); });
+  navigator.mediaSession.setActionHandler("seekbackward", ()=>{ audio.currentTime = Math.max(0, audio.currentTime - 15); });
+  navigator.mediaSession.setActionHandler("seekforward", ()=>{ audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 30); });
+}catch(e){} }
 setInterval(saveProgress, 5000);
 function markPlayed(id){
   if(!id) return;
@@ -830,6 +877,8 @@ window.__kaPlayerTest = {
   nextUp: function(){ const n = queueNextEp(); return n ? n.id : null; },
   upcoming: function(){ return queueUpcoming().map(e=>e.id); },
   removeFromRecent: removeFromRecent,
+  playState: function(){ return { loadSeq: loadSeq, failedLoad: failedLoad, confirmedLoad: confirmedLoad, skipArmed: skipArmed }; },
+  playFailedNow: function(){ playFailed(loadSeq); },
   isPlayed: function(id){ return !!lib.played[id]; },
   greeting: greeting,
   curId: function(){ return cur ? cur.ep.id : null; },
