@@ -17119,6 +17119,110 @@
    "feed": "https://rss.jewishpodcasts.fm:443/rss/396",
    "category": "Shiurim",
    "audience": "both"
+  },
+  {
+   "id": "sparks-of-torah",
+   "title": "Sparks of Torah",
+   "author": "Rabbi Dovid Nussbaum",
+   "feed": "https://feeds.transistor.fm/sparks-of-torah",
+   "category": "Shiurim",
+   "audience": "both"
+  },
+  {
+   "id": "shiurei-yeshurun",
+   "title": "Shiurei Yeshurun",
+   "author": "Rabbi Zev Cohen",
+   "feed": "https://feeds.simplecast.com/Ij3Txm3J",
+   "category": "Shiurim",
+   "audience": "both"
+  },
+  {
+   "id": "machshava4life",
+   "title": "Machshava4Life",
+   "author": "Machshava4Life",
+   "feed": "https://anchor.fm/s/ffb04258/podcast/rss",
+   "category": "Hashkafa",
+   "audience": "both"
+  },
+  {
+   "id": "sholom-bayis-and-important-life-topics",
+   "title": "Sholom Bayis and important life topics",
+   "author": "Mayer Kiss",
+   "feed": "https://feeds.castos.com/kdgj9",
+   "category": "Jewish Life",
+   "audience": "both"
+  },
+  {
+   "id": "the-ladies-talkshow",
+   "title": "The Ladies Talkshow",
+   "author": "Leah Richeimer",
+   "feed": "https://ladiestalkshow.libsyn.com/rss",
+   "category": "Jewish Life",
+   "audience": "women"
+  },
+  {
+   "id": "mishna-brura-yomi-dirshu",
+   "title": "Mishna Brura Yomi (Dirshu)",
+   "author": "JewishPodcasts.fm",
+   "feed": "https://rss.jewishpodcasts.fm/rss/604",
+   "category": "Halacha",
+   "audience": "both"
+  },
+  {
+   "id": "mishna-brura-amud-yomi",
+   "title": "Mishna Brura Amud Yomi",
+   "author": "JewishPodcasts.fm",
+   "feed": "https://rss.jewishpodcasts.fm/rss/545",
+   "category": "Halacha",
+   "audience": "both"
+  },
+  {
+   "id": "icjs-torah",
+   "title": "ICJS Torah",
+   "author": "Rabbi Kalman Worch",
+   "feed": "https://rss.libsyn.com/shows/71813/destinations/306386.xml",
+   "category": "Shiurim",
+   "audience": "both"
+  },
+  {
+   "id": "finding-holiness",
+   "title": "Finding Holiness",
+   "author": "Rabbi David Kadoch",
+   "feed": "https://feed.podbean.com/findingholiness/feed.xml",
+   "category": "Hashkafa",
+   "audience": "both"
+  },
+  {
+   "id": "valley-beit-midrash",
+   "title": "Jewish Ideas to Change the World (Valley Beit Midrash)",
+   "author": "Valley Beit Midrash",
+   "feed": "https://feeds.transistor.fm/valley-beit-midrash-16b0f04a-0ecf-47d8-b586-820d5e9a5344",
+   "category": "Hashkafa",
+   "audience": "both"
+  },
+  {
+   "id": "musings-of-a-book-collector",
+   "title": "Musings of a Book Collector",
+   "author": "Eliezer Brodt",
+   "feed": "https://feed.podbean.com/eliezerbrodt/feed.xml",
+   "category": "History",
+   "audience": "both"
+  },
+  {
+   "id": "the-rav-kook-anthology",
+   "title": "The Rav Kook Anthology",
+   "author": "Rav Shlomo Katz",
+   "feed": "https://feeds.transistor.fm/the-rav-kook-anthology-rav-shlomo-katz",
+   "category": "Hashkafa",
+   "audience": "both"
+  },
+  {
+   "id": "yutorah-r-michael-rosensweig-recent-shiurim",
+   "title": "YUTORAH: R' Michael Rosensweig -- Recent Shiurim",
+   "author": "Rosensweig, Rabbi Michael",
+   "feed": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80146&organizationId=301",
+   "category": "Shiurim",
+   "audience": "both"
   }
  ]
 }
