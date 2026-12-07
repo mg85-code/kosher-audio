@@ -1569,7 +1569,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   function fbPayload(x, text, audio) {
     var dc = { text: String(text).slice(0, 1000), createdAt: x.F.serverTimestamp(), ts: x.F.serverTimestamp(), app: "kosher-audio",
       page: (location.pathname + location.hash).slice(0, 120) };
-    var u = window.KASYNC && window.KASYNC.user, nm = u && (u.displayName || "");
+    var u = window.KASYNC && window.KASYNC.user, nm = u && (u.displayName || u.email || "");
     nm = String(nm || "").trim().slice(0, 40);
     if (nm) dc.name = nm;
     if (audio) dc.audio = audio;
