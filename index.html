@@ -294,6 +294,26 @@ main>.greet:first-child{margin-top:10px}
 .fp-acts button small{font-size:11px; font-weight:600; color:var(--ondeep); opacity:.7; line-height:1.2}
 .fp-acts button.act svg{color:var(--accent)}
 .fp-acts button.act small{color:var(--accent); opacity:1}
+/* declutter */
+.showcard .a{font-size:14px; font-weight:600}
+.ep .t{font-size:16px; line-height:1.3}
+.ep .m{font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px}
+.ep .sn{font-size:13.5px; font-weight:600; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:3px}
+.ep .d{display:none}
+.showhead .a{font-size:15px; font-weight:600}
+.showhead .cat{display:inline-block; margin-top:8px; font-size:13.5px; font-weight:bold; color:var(--accent)}
+.showdesc{font-size:15px}
+.showdesc.clamp{display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer}
+.showdesc.clamp.open{display:block}
+.hometag{font-size:15px; font-weight:700; color:var(--head)}
+nav.tabs button{font-size:12.5px; font-weight:600}
+#player .ps{font-size:13px}
+.fp-acts button small{font-size:12px}
+.fp-times{font-size:13px; font-weight:600}
+.jbtile .s{font-size:12.5px}
+.cntline{font-size:14px}
+footer{font-size:13px}
+.fblink{font-size:14px; font-weight:600}
 #fpSpeedSlot #speedSheet{border-bottom:none; border-top:1px solid rgba(255,255,255,.22); margin:12px 0 0; padding:10px 0 2px}
 #sleepSheet{border-top:1px solid rgba(255,255,255,.22); margin-top:12px; padding:12px 0 2px}
 #sleepSheet .ss-t{text-align:center; font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--accent2)}
@@ -397,7 +417,7 @@ nav.tabs button{position:relative}
   <div class="searchrow"><input id="search" type="search" placeholder="Search shows, speakers, episodes..." aria-label="Search"></div>
 </header>
 <main id="main"><p class="empty">Loading podcasts...</p></main>
-<footer>Jewdio is free. All audio streams directly from each podcast's own publisher.<br>New episodes are added automatically every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button></footer>
+<footer>Jewdio is free. New episodes are added every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button></footer>
 
 <nav class="tabs" id="tabs">
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Home</button>
@@ -664,8 +684,7 @@ function showCard(s, badge){
   return `<button class="showcard" data-open="${s.id}">
     ${badge ? `<span class="cbadge">${badge} new</span>` : ""}
     <img loading="lazy" src="${esc(s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
-    <div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
-    <span class="tag">${esc(s.category)}</span></button>`;
+    <div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div></button>`;
 }
 function fmtLeft(s){
   s = Math.max(0, Math.round(s || 0));
@@ -694,7 +713,7 @@ function epRow(show, ep, opts={}){
   return `<div class="ep"${opts.removable ? ` data-lp="${ep.id}"` : ""}>
     <img loading="lazy" src="${esc(ep.image||show.image)}" alt="${esc(show.title)}" ${ep.image && show.image && ep.image!==show.image ? `data-fb="${esc(show.image)}"` : ""} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(ep.title)}${opts.markNew && isNew(ep) ? '<span class="newdot">NEW</span>' : ''}</div>
-    <div class="m">${esc(show.title)} · ${fmtDate(ep.date)}${ep.duration? " · "+fmtT(ep.duration):""}${played? ' · <span class="pld">Played</span>' : inProg? " · "+fmtLeft(dur - pos.t) : ""}${dlMeta[ep.id] ? ' · <span class="pld">Downloaded</span>' : ""}</div>
+    ${openShowId ? "" : `<div class="sn">${esc(show.title)}</div>`}<div class="m">${fmtDate(ep.date).replace(/, \d{4}$/,"")}${ep.duration? " · "+fmtT(ep.duration):""}${played? ' · <span class="pld">Played</span>' : inProg? " · "+fmtLeft(dur - pos.t) : ""}${dlMeta[ep.id] ? ' · <span class="pld">Downloaded</span>' : ""}</div>
     ${dClean? `<div class="d">${esc(dClean)}</div>`:""}${inProg? `<div class="pbar"><i style="width:${pct}%"></i></div>`:""}</div>
     <div class="acts">
       ${opts.removable? `<button class="rmbtn" data-remove="${ep.id}" title="Remove from this list" aria-label="Remove from this list">✕</button>`:""}
@@ -907,9 +926,9 @@ function renderShow(id, keepScroll){
   main.innerHTML = `<button class="backbtn" data-back="1">\u2190 Back</button>
     <div class="showhead"><img src="${esc(s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
     <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
-    <span class="tag">${esc(s.category)}</span> <span class="tag">${s.audience==="both"?"For Everyone":s.audience==="men"?"Men":"Women"}</span></div>
+    <div class="cat">${esc(s.category)}</div></div>
     <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div>
-    <p class="showdesc">${esc(cleanText(s.description))}</p>
+    <p class="showdesc clamp" data-descmore="1">${esc(cleanText(s.description))}</p>
     <div class="ctlrow">
       <button type="button" data-sort="1" class="${lib.prefs.sort === "old" ? "" : "on"}">${lib.prefs.sort === "old" ? "Oldest first" : "Newest first"}</button>
       <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}">Hide played</button>
@@ -1534,6 +1553,7 @@ document.addEventListener("click", e=>{
     render();
     return;
   }
+  const dm = e.target.closest("[data-descmore]"); if(dm){ dm.classList.toggle("open"); return; }
   const b = e.target.closest("[data-secpick]"); if(!b) return;
   document.querySelectorAll(".seg button[data-secpick]").forEach(x=>x.classList.toggle("on", x===b));
   const sb = document.getElementById("secSave");
