@@ -112,7 +112,9 @@ main>h2.sec:first-child{margin-top:14px}
 .iconbtn.saved{background:none; color:var(--accent)}
 .newdot{display:inline-block; background:var(--accent); color:#fff; font-size:10px; font-weight:bold;
   border-radius:5px; padding:1px 5px; margin-left:6px; vertical-align:2px}
-.showhead{display:flex; gap:14px; margin-top:14px}
+.showhead{display:flex; gap:14px; margin-top:14px; flex-wrap:wrap}
+.showhead>div:not(.followrow){flex:1; min-width:0}
+.showhead>.followrow{flex-basis:100%; text-align:center; margin-top:12px}
 .showhead img{width:118px; height:118px; border-radius:12px; object-fit:cover; background:var(--tile)}
 .showhead .t{font-size:20px; font-weight:bold; color:var(--head); line-height:1.2}
 .showhead .a{color:var(--muted); font-size:14px; margin-top:3px}
@@ -123,7 +125,7 @@ main>h2.sec:first-child{margin-top:14px}
 a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-decoration:none}
 .apkcard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 16px; text-align:center}
 .backbtn{background:none; border:none; color:var(--head); font-size:15px; padding:12px 0; min-height:44px; font-weight:bold}
-.empty{color:var(--muted); font-size:14.5px; padding:14px 0; margin:0; line-height:1.55}
+.empty{color:var(--muted); font-size:14.5px; padding:14px 0; margin:0; line-height:1.55; text-align:center}
 #player{position:fixed; left:10px; right:10px; bottom:calc(64px + env(safe-area-inset-bottom)); z-index:40; background:var(--deep); color:var(--ondeep);
   border-radius:16px; box-shadow:none; padding:9px 12px 12px; max-width:840px; margin:0 auto}
 #player .row{display:flex; align-items:center; gap:10px; max-width:860px; margin:0 auto}
@@ -309,9 +311,9 @@ nav.tabs button{position:relative}
 .tabbadge{position:absolute; top:5px; right:calc(50% - 22px); background:var(--accent); color:#fff;
   font-size:10px; font-weight:bold; min-width:18px; height:18px; border-radius:9px;
   display:flex; align-items:center; justify-content:center; padding:0 5px; line-height:1}
-.cntline{color:var(--muted); font-size:13px; margin:10px 0 0; line-height:1.5}
+.cntline{color:var(--muted); font-size:13px; margin:10px 0 0; line-height:1.5; text-align:center}
 .morewrap{display:flex; justify-content:center; padding:18px 0 6px}
-.ctlrow{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 2px}
+.ctlrow{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 2px; justify-content:center}
 .ctlrow button{padding:10px 16px; min-height:44px; border-radius:999px; border:1px solid var(--line);
   background:var(--card); color:var(--head); font-size:14px; font-family:inherit}
 .ctlrow button.on{background:var(--deep); color:var(--ondeep)}
@@ -326,7 +328,7 @@ nav.tabs button{position:relative}
 #epSheet .sh-s, #plSheet .sh-s{font-size:12.5px; color:var(--muted); margin:3px 0 6px}
 #epSheet .sh-act, #plSheet .sh-act{display:flex; align-items:center; width:100%; background:var(--card);
   border:1px solid var(--line); border-radius:12px; padding:14px 16px; min-height:52px;
-  font-size:15px; color:var(--head); margin-top:8px; text-align:left; font-family:inherit}
+  font-size:15px; color:var(--head); margin-top:8px; text-align:center; justify-content:center; font-family:inherit}
 </style>
 </head>
 <body>
@@ -834,8 +836,8 @@ function renderShow(id, keepScroll){
   main.innerHTML = `<button class="backbtn" data-back="1">\u2190 Back</button>
     <div class="showhead"><img src="${esc(s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
     <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
-    <span class="tag">${esc(s.category)}</span> <span class="tag">${s.audience==="both"?"For Everyone":s.audience==="men"?"Men":"Women"}</span>
-    <div style="margin-top:12px"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div></div>
+    <span class="tag">${esc(s.category)}</span> <span class="tag">${s.audience==="both"?"For Everyone":s.audience==="men"?"Men":"Women"}</span></div>
+    <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div>
     <p class="showdesc">${esc(cleanText(s.description))}</p>
     <div class="ctlrow">
       <button type="button" data-sort="1" class="${lib.prefs.sort === "old" ? "" : "on"}">${lib.prefs.sort === "old" ? "Oldest first" : "Newest first"}</button>
