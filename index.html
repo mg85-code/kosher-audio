@@ -1836,7 +1836,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var ref = FB.F.doc(FB.db, "kosherShowStats", id);
         var upd = { updated: FB.F.serverTimestamp() }; upd[field] = FB.F.increment(1);
         FB.F.updateDoc(ref, upd).then(function () { window[okKey] = (window[okKey] || 0) + 1; }, function (e) {
-          if (e && e.code === "not-found") {
+          if (e && (e.code === "not-found" || e.code === "permission-denied")) {
             var d = { plays: 0, views: 0, updated: FB.F.serverTimestamp() }; d[field] = 1;
             FB.F.setDoc(ref, d).then(function () { window[okKey] = (window[okKey] || 0) + 1; },
               function (e2) { window[errKey] = String((e2 && e2.code) || e2); });
