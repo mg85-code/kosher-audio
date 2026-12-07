@@ -840,18 +840,20 @@ function renderNew(){
   h += `<h2 class="sec">Just Added</h2><div class="eplist">` + latest.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`;
   main.innerHTML = h;
 }
+let openSet = "";
 function renderMenu(){
   const t = kaStoredTheme();
   const opt = (v,l)=> `<button type="button" class="${t===v?"on":""}" data-theme-pick="${v}">${l}</button>`;
   const sopt = (v,l)=> `<button type="button" class="${section===v?"on":""}" data-secpick="${v}">${l}</button>`;
+  const acc = (id, title, body)=> `<details class="libsec setacc" data-set="${id}"${openSet===id?" open":""}><summary>${title}</summary><div class="libbody">${body}</div></details>`;
   let h = `<div class="greet">Settings</div>`;
-  h += `<h2 class="sec">Who do you want?</h2><p class="sethint">Men, women, or everyone. Set it once and it applies everywhere.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div><button type="button" class="savebtn" id="secSave" data-secsave="1" disabled>Saved</button>`;
-  h += `<h2 class="sec">Appearance</h2><div class="seg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`;
-  h += `<h2 class="sec">Account</h2><div class="setplain"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`;
+  h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div><button type="button" class="savebtn" id="secSave" data-secsave="1" disabled>Saved</button>`);
+  h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div><button type="button" class="savebtn" id="themeSave" data-themesave="1" disabled>Saved</button>`);
+  h += acc("acct","Account", `<div class="setplain"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`);
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
-  if(!isIOS && !inApp) h += `<h2 class="sec">Android App</h2><div class="setplain"><div class="apkcard"><p class="acctnote">The full Jewdio app for Android phones. Free, direct from us, no Play Store needed. Your phone may ask to allow the install, that is normal.</p><a class="bigbtn" href="https://mg85-code.github.io/kosher-audio/dl/kosher-audio.apk">Get the Android app</a></div></div>`;
-  h += `<h2 class="sec">Feedback</h2><div class="libsec menucard"><p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. You can type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button></div>`;
+  if(!isIOS && !inApp) h += acc("apk","Android App", `<div class="setplain"><div class="apkcard"><p class="acctnote">The full Jewdio app for Android phones. Free, direct from us, no Play Store needed. Your phone may ask to allow the install, that is normal.</p><a class="bigbtn" href="https://mg85-code.github.io/kosher-audio/dl/kosher-audio.apk">Get the Android app</a></div></div>`);
+  h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`);
   main.innerHTML = h;
 }
 function renderLibrary(){
@@ -1534,7 +1536,17 @@ document.addEventListener("click", e=>{
     lib.prefs.hidePlayed = !lib.prefs.hidePlayed;
     showShown = 20; store.set(lib); render(); return; }
   const rm = e.target.closest("[data-remove]"); if(rm){ removeFromRecent(rm.dataset.remove); return; }
-  const tpick = e.target.closest("[data-theme-pick]"); if(tpick){ kaApplyTheme(tpick.dataset.themePick); render(); return; }
+  const tpick = e.target.closest("[data-theme-pick]"); if(tpick){
+    document.querySelectorAll("#themeSeg button").forEach(x=>x.classList.toggle("on", x===tpick));
+    const tb = document.getElementById("themeSave"); if(tb){ const dirty = tpick.dataset.themePick !== kaStoredTheme(); tb.disabled = !dirty; tb.textContent = dirty ? "Save" : "Saved"; }
+    return; }
+  const tsv = e.target.closest("[data-themesave]"); if(tsv){
+    const on = document.querySelector("#themeSeg button.on"); if(!on) return;
+    kaApplyTheme(on.dataset.themePick); kaToast("Saved. Appearance updated."); render(); return; }
+  const sumEl = e.target.closest(".setacc>summary"); if(sumEl){
+    e.preventDefault(); const d = sumEl.parentElement, was = d.open;
+    document.querySelectorAll(".setacc").forEach(x=>{ x.open = false; });
+    d.open = !was; openSet = d.open ? d.dataset.set : ""; return; }
   const play = e.target.closest("[data-play]"); if(play){ playEp(play.dataset.play); return; }
   const save = e.target.closest("[data-save]"); if(save){
     const id = save.dataset.save;
