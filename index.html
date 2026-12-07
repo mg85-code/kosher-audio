@@ -455,6 +455,8 @@ nav.tabs button{position:relative}
   <div class="sheet">
     <div class="sh-t" id="shTitle"></div>
     <div class="sh-s" id="shShow"></div>
+    <button type="button" class="sh-act" id="shPlayNext">Play next</button>
+    <button type="button" class="sh-act" id="shQueue">Add to queue</button>
     <button type="button" class="sh-act" id="shDownload">Download episode</button>
     <button type="button" class="sh-act" id="shShare">Share episode</button>
     <button type="button" class="sh-act" id="shSave">Save episode</button>
@@ -482,7 +484,8 @@ const store = {
   set(v){ try{ localStorage.setItem("kosherAudioLib", JSON.stringify(v)); }catch(e){}
     try{ if(!window.__kaApplying){ localStorage.setItem("kosherAudioLibUpdated", String(Date.now())); if(window.KA_onLocalChange) window.KA_onLocalChange(); } }catch(e){} }
 };
-let lib = Object.assign({follows:[], saved:[], recent:[], progress:{}, played:{}, bookmarks:[], playlists:[], prefs:{sort:"new", hidePlayed:false}, lastVisit:0, prevVisit:0}, store.get());
+let lib = Object.assign({follows:[], saved:[], recent:[], progress:{}, played:{}, bookmarks:[], playlists:[], queue:[], prefs:{sort:"new", hidePlayed:false}, lastVisit:0, prevVisit:0}, store.get());
+if(!Array.isArray(lib.queue)) lib.queue = [];
 if(!lib.played || typeof lib.played !== "object") lib.played = {};
 if(!Array.isArray(lib.bookmarks)) lib.bookmarks = [];
 if(!Array.isArray(lib.playlists)) lib.playlists = [];
@@ -861,8 +864,10 @@ function renderSearch(){
   main.innerHTML = h || `<p class="empty">Nothing found for "${esc(query)}".</p>`;
 }
 let showShown = 20;
+const countedViews = new Set();
 function renderShow(id, keepScroll){
   const s = showById(id); if(!s){ openShowId=null; render(); return; }
+  if(!countedViews.has(id)){ countedViews.add(id); if(window.__kaCountView){ try{ window.__kaCountView(id); }catch(e){} } }
   const following = lib.follows.includes(s.id);
   let eps = s.episodes.slice();
   eps.sort((a,b)=> lib.prefs.sort === "old" ? (a.date||"").localeCompare(b.date||"") : (b.date||"").localeCompare(a.date||""));
@@ -888,7 +893,7 @@ function renderShow(id, keepScroll){
 /* ---------- hooks for the account/sync script ---------- */
 window.KA_getState = function(){
   return { follows: lib.follows, saved: lib.saved, recent: lib.recent, progress: lib.progress, played: lib.played,
-    bookmarks: lib.bookmarks, prefs: lib.prefs,
+    bookmarks: lib.bookmarks, queue: lib.queue, prefs: lib.prefs,
     speed: (typeof curSpeed === "number") ? curSpeed : 1 };
 };
 window.KA_setState = function(st){
@@ -900,6 +905,7 @@ window.KA_setState = function(st){
   if(st.progress && typeof st.progress === "object") lib.progress = st.progress;
   if(st.played && typeof st.played === "object") lib.played = st.played;
   if(Array.isArray(st.bookmarks)) lib.bookmarks = st.bookmarks;
+  if(Array.isArray(st.queue)) lib.queue = st.queue;
   if(st.prefs && typeof st.prefs === "object"){
     if(st.prefs.sort === "old" || st.prefs.sort === "new") lib.prefs.sort = st.prefs.sort;
     lib.prefs.hidePlayed = !!st.prefs.hidePlayed;
@@ -981,6 +987,7 @@ audio.addEventListener("playing", ()=>{
 function playEp(id, auto){
   const x = epById(id); if(!x) return;
   if(cur && cur.ep.id === id){ togglePlay(); return; }
+  if(window.__kaCountPlay){ try{ window.__kaCountPlay(x.show.id); }catch(e){} }
   cur = x;
   setHash("#/ep/" + id);
   if(lib.played[id]){ delete lib.played[id]; store.set(lib); }
@@ -1116,10 +1123,24 @@ document.addEventListener("contextmenu", e=>{
 
 /* ---------- Up Next queue ---------- */
 function queueNextEp(){
+  while(lib.queue.length){
+    const id = lib.queue[0];
+    if(cur && cur.ep.id === id){ lib.queue.shift(); store.set(lib); continue; }
+    const x = epById(id);
+    lib.queue.shift(); store.set(lib);
+    if(x) return x.ep;
+  }
   if(!cur) return null;
   const eps = cur.show.episodes;
   const i = eps.findIndex(e=>e.id===cur.ep.id);
   return (i >= 0 && i < eps.length - 1) ? eps[i + 1] : null;
+}
+function addToQueue(id, front){
+  if(cur && cur.ep.id === id){ kaToast("That episode is playing now."); return; }
+  lib.queue = lib.queue.filter(q=>q!==id);
+  if(front) lib.queue.unshift(id); else lib.queue.push(id);
+  store.set(lib);
+  kaToast(front ? "Will play next." : "Added to your queue.");
 }
 function queueUpcoming(){
   if(!cur) return [];
@@ -1134,7 +1155,15 @@ function renderQueue(){
   let h = `<h2 class="sec">Now Playing</h2><div class="eplist"><div class="ep qvnow">
     <img src="${esc(cur.ep.image||cur.show.image)}" alt="${esc(cur.show.title)}" ${cur.ep.image && cur.show.image && cur.ep.image!==cur.show.image ? `data-fb="${esc(cur.show.image)}"` : ""} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(cur.ep.title)}</div><div class="m">${esc(cur.show.title)}</div></div></div></div>`;
-  h += `<h2 class="sec">Up Next</h2>`;
+  const uq = lib.queue.map(id=>epById(id)).filter(x=>x && (!cur || x.ep.id !== cur.ep.id));
+  h += `<h2 class="sec">Your Queue</h2>`;
+  h += uq.length ? `<div class="eplist">` + uq.map(x=>`<div class="ep qvrow" data-play="${x.ep.id}">
+      <img loading="lazy" src="${esc(x.ep.image||x.show.image)}" alt="${esc(x.show.title)}" ${x.ep.image && x.show.image && x.ep.image!==x.show.image ? `data-fb="${esc(x.show.image)}"` : ""} onerror="imgErr(this)">
+      <div class="b"><div class="t">${esc(x.ep.title)}</div><div class="m">${esc(x.show.title)} · ${fmtDate(x.ep.date)}${x.ep.duration? " · "+fmtT(x.ep.duration):""}</div></div>
+      <div class="acts"><button class="rmbtn" data-qremove="${x.ep.id}" title="Remove from queue" aria-label="Remove from queue">✕</button>
+      <span class="iconbtn play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></div></div>`).join("") + `</div>`
+    : `<p class="empty">Nothing queued yet. Tap the three dots on any episode and choose Play next or Add to queue.</p>`;
+  h += `<h2 class="sec">Next From This Show</h2>`;
   h += up.length ? `<div class="eplist">` + up.map(e=>`<div class="ep qvrow" data-play="${e.id}">
       <img loading="lazy" src="${esc(e.image||cur.show.image)}" alt="${esc(cur.show.title)}" ${e.image && cur.show.image && e.image!==cur.show.image ? `data-fb="${esc(cur.show.image)}"` : ""} onerror="imgErr(this)">
       <div class="b"><div class="t">${esc(e.title)}</div><div class="m">${esc(cur.show.title)} · ${fmtDate(e.date)}${e.duration? " · "+fmtT(e.duration):""}</div></div>
@@ -1146,8 +1175,13 @@ function openQueue(){ if(!cur) return; renderQueue(); $("#qv").classList.remove(
 function closeQueue(){ $("#qv").classList.add("hidden"); }
 $("#qvClose").addEventListener("click", closeQueue);
 $("#qvBody").addEventListener("click", e=>{
-  if(e.target.closest && e.target.closest("[data-play]")) setTimeout(()=>{ closeQueue(); syncFP(); }, 60);
+  const rm = e.target.closest && e.target.closest("[data-qremove]");
+  if(rm){ lib.queue = lib.queue.filter(q=>q!==rm.dataset.qremove); store.set(lib); renderQueue(); return; }
+  const pl = e.target.closest && e.target.closest("[data-play]");
+  if(pl){ lib.queue = lib.queue.filter(q=>q!==pl.dataset.play); store.set(lib); setTimeout(()=>{ closeQueue(); syncFP(); }, 60); }
 });
+$("#shPlayNext").addEventListener("click", ()=>{ const id = sheetEpId; closeSheet(); if(id) addToQueue(id, true); });
+$("#shQueue").addEventListener("click", ()=>{ const id = sheetEpId; closeSheet(); if(id) addToQueue(id, false); });
 
 /* ---------- sleep timer ---------- */
 let sleepMode = null, sleepMins = 0, sleepTO = null;
@@ -1794,6 +1828,22 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       countsRef = F.doc(db, "kosherStats", "counts");
       // Count this visit in the public dashboard counters. Silent on failure.
       F.updateDoc(countsRef, { visits: F.increment(1), updated: F.serverTimestamp() }).catch(function () {});
+      // Play and show-view counters for the owner dashboard. One doc, map fields
+      // keyed by show id, so no new collection or rules change is needed.
+      window.__kaCountPlay = function (showId) {
+        if (!FB || !countsRef || !showId) return;
+        var f = { plays: FB.F.increment(1) };
+        f["playsByShow." + showId] = FB.F.increment(1);
+        FB.F.updateDoc(countsRef, f).then(function () { window.__kaPlayStatOk = (window.__kaPlayStatOk || 0) + 1; },
+          function (e) { window.__kaPlayStatErr = String((e && e.code) || e); });
+      };
+      window.__kaCountView = function (showId) {
+        if (!FB || !countsRef || !showId) return;
+        var f = {};
+        f["viewsByShow." + showId] = FB.F.increment(1);
+        FB.F.updateDoc(countsRef, f).then(function () { window.__kaViewStatOk = (window.__kaViewStatOk || 0) + 1; },
+          function (e) { window.__kaViewStatErr = String((e && e.code) || e); });
+      };
       A.getRedirectResult(auth).catch(function (e) { msg(cleanErr(e)); });
       A.onAuthStateChanged(auth, async function (u) {
         window.KASYNC.user = u;
