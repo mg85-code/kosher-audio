@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>/*pv*/(function(){function f(){try{var s='kosher-audio',h=location.hash.indexOf('#/')===0?location.hash.split('?')[0]:'',p=(location.pathname.replace(/\/index\.html$/,'/')||'/')+h,k='pv:'+p;if(sessionStorage.getItem(k)||/localhost|127\.0\.0\.1/.test(location.hostname))return;sessionStorage.setItem(k,'1');var n='projects/my-apps-33331/databases/(default)/documents/pageViews/'+Math.random().toString(36).slice(2)+Date.now().toString(36);fetch('https://firestore.googleapis.com/v1/projects/my-apps-33331/databases/(default)/documents:commit?key=AIzaSyBOGMesB7arLJa3SxAsqnMeVs1LjyZmBsI',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name:n,fields:{site:{stringValue:s},path:{stringValue:p.slice(0,120)}}},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})}).catch(function(){})}catch(e){}}f();addEventListener('hashchange',f)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kosher Audio</title>
+<meta name="description" content="Paste a podcast or audio link. Get the audio file. No Spotify needed.">
+<meta name="theme-color" content="#f7f3ea">
+<meta property="og:title" content="Kosher Audio">
+<meta property="og:description" content="Don't have Spotify? We've got you. Paste the link, get the audio.">
+<meta property="og:image" content="https://kosher-audio.web.app/downloader/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--r:18px;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+[data-style=a]{--bg:#f7f3ea;--card:#fffdf8;--ink:#1d2433;--mute:#6b7280;--line:#e7dfcf;--acc:#b8892b;--accink:#fff;--soft:#f1e8d3;--bar:#e9dfc6}
+[data-style=a][data-mode=dark]{--bg:#12151c;--card:#1a1f2b;--ink:#f1ede3;--mute:#9aa3b2;--line:#2a3141;--acc:#d7aa4b;--accink:#1a1405;--soft:#232a3a;--bar:#2e3648}
+[data-style=b]{--bg:#eef2f7;--card:#fff;--ink:#14213a;--mute:#64748b;--line:#dbe3ee;--acc:#1f3a5f;--accink:#fff;--soft:#e3eaf4;--bar:#d3deed}
+[data-style=b][data-mode=dark]{--bg:#0c1424;--card:#142036;--ink:#e8eef9;--mute:#94a3bd;--line:#23324d;--acc:#7fb0ee;--accink:#06121f;--soft:#1b2a45;--bar:#27395a}
+[data-style=c]{--bg:#f3f1e7;--card:#fcfbf5;--ink:#1f2a1c;--mute:#667061;--line:#e0dccb;--acc:#53702c;--accink:#fff;--soft:#e8ecd7;--bar:#d9e0c2}
+[data-style=c][data-mode=dark]{--bg:#12170f;--card:#1a2116;--ink:#eef2e4;--mute:#9aa690;--line:#2b3626;--acc:#a8c76f;--accink:#10170a;--soft:#222c1d;--bar:#313e29}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);min-height:100vh;min-height:100dvh;transition:background .25s,color .25s;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;font-size:19px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--acc);color:var(--accink);display:grid;place-items:center}
+.logo svg{width:20px;height:20px;stroke-width:2.2}
+.icons{display:flex;gap:2px}
+.ib{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--mute);transition:background .15s,color .15s}
+.ib:hover,.ib:active{background:var(--soft);color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-inset-bottom))}
+.hero{text-align:center;padding:30px 4px 22px}
+.hero h1{font-size:clamp(28px,7vw,40px);line-height:1.12;margin:0 0 10px;font-weight:750;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{margin:0;color:var(--mute);font-size:17px}
+.field{display:flex;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:7px;box-shadow:0 6px 24px -14px rgba(0,0,0,.25);transition:border-color .15s,box-shadow .15s}
+.field:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.field input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;padding:10px 8px}
+.field input::placeholder{color:var(--mute)}
+.go{background:var(--acc);color:var(--accink);border-radius:12px;padding:0 18px;font-weight:650;display:flex;align-items:center;gap:6px;min-height:44px;transition:transform .12s,opacity .15s}
+.go:active{transform:scale(.97)}.go[disabled]{opacity:.5}
+.paste{color:var(--mute);width:44px;border-radius:12px;display:grid;place-items:center}
+.paste:hover{background:var(--soft);color:var(--ink)}
+.card{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;animation:rise .22s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.meta{display:flex;gap:14px;align-items:center}
+.art{width:76px;height:76px;border-radius:14px;background:var(--soft);object-fit:cover;flex:none;display:grid;place-items:center;color:var(--acc);overflow:hidden}
+.art svg{width:30px;height:30px}
+.t{font-weight:700;font-size:16.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.s{color:var(--mute);font-size:14px;margin-top:4px}
+.fmts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+.fh{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--mute)}
+.fh button{display:flex;align-items:center;gap:4px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--acc);font-weight:600}
+.fh svg{width:18px;height:18px}
+.info{margin:0 0 4px;padding:0;list-style:none}
+.info li{padding:11px 0;border-bottom:1px solid var(--line);line-height:1.4;font-size:15px}.info li:last-child{border:0}
+.info b{display:block;font-size:16px}.info span{color:var(--mute)}
+.fmt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px;position:relative;border-radius:14px;background:var(--soft);border:1.5px solid transparent;transition:transform .12s,border-color .15s,background .15s}
+.fmt:hover{border-color:var(--acc)}.fmt:active{transform:scale(.97)}
+.fmt svg{color:var(--acc);margin-bottom:4px}
+.fmt b{font-size:17px}.fmt span{font-size:12.5px;color:var(--mute)}
+.fmt[disabled]{opacity:.45;pointer-events:none}
+.orig{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--mute)}
+.orig a{color:var(--acc);font-weight:600;text-decoration:none}
+.prog{margin-top:16px}
+.bar{height:14px;border-radius:99px;background:var(--bar);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#fff));border-radius:99px;transition:width .35s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;min-width:14px}
+.bar i:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:shine 1.3s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.steps{display:flex;gap:6px;margin-bottom:10px}
+.steps span{flex:1;text-align:center;font-size:12.5px;padding:6px 0;border-radius:99px;background:var(--soft);color:var(--mute);transition:.25s}
+.steps span.on{background:var(--acc);color:var(--accink);font-weight:650}.steps span.dn{color:var(--acc)}
+.big{font-size:26px;font-weight:750;text-align:center;margin:12px 0 2px;font-variant-numeric:tabular-nums}
+.eta{text-align:center;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.pl{display:flex;justify-content:space-between;margin-top:8px;font-size:14px;color:var(--mute)}
+.done{margin-top:16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.done .ok{display:flex;align-items:center;gap:8px;font-weight:650}.done .ok svg{color:var(--acc)}
+.btn2{background:var(--acc);color:var(--accink);border-radius:12px;padding:12px 20px;font-weight:650;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.err{margin-top:16px;border-radius:var(--r);padding:14px 16px;background:color-mix(in srgb,#c2410c 10%,var(--card));border:1px solid color-mix(in srgb,#c2410c 35%,var(--line));animation:rise .2s ease both;line-height:1.45}
+.err b{display:block;margin-bottom:2px}
+.list{margin-top:16px;display:flex;flex-direction:column;gap:2px;max-height:56vh;overflow:auto}
+.ep{display:flex;gap:10px;align-items:center;text-align:left;padding:11px 10px;border-radius:12px;width:100%}
+.ep:hover,.ep:active{background:var(--soft)}
+.ep .t{font-size:15px;-webkit-line-clamp:2;font-weight:600}
+.ep small{color:var(--mute);font-size:12.5px}
+.sm{margin-top:12px}
+.sm input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;outline:0}
+.rec{margin-top:28px}
+.rec h3{margin:0 0 8px;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.rec h3 button{font-size:13px;color:var(--mute);text-transform:none;letter-spacing:0}
+.ri{display:flex;width:100%;text-align:left;padding:10px 12px;border-radius:12px;gap:10px;align-items:center;color:var(--ink)}
+.ri:hover{background:var(--soft)}.ri svg{color:var(--mute);width:18px;height:18px}
+.ri span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px}
+.note{margin-top:30px;text-align:center;color:var(--mute);font-size:13.5px;line-height:1.5}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .18s;z-index:20}
+.sheetbg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),visibility 0s .2s;z-index:21}
+.sheet.on{transform:none;visibility:visible;transition:transform .2s cubic-bezier(.2,.8,.2,1),visibility 0s;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheet h2{margin:0 0 12px;font-size:19px;display:flex;justify-content:space-between;align-items:center}.sx{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mute);background:var(--soft)}.sx svg{width:18px;height:18px}
+.sheet textarea{width:100%;min-height:110px;resize:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;font:inherit;font-size:16px;outline:0}
+.sheet textarea:focus{border-color:var(--acc)}
+.row{display:flex;gap:10px;margin-top:12px;align-items:center}
+.mic{width:48px;height:48px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--acc);flex:none}
+.mic.rec{background:#dc2626;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(220,38,38,.2)}}
+.grow{flex:1}
+.vn{font-size:13.5px;color:var(--mute);margin-top:8px;display:flex;gap:8px;align-items:center}
+.vn audio{height:34px;flex:1;min-width:0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:14.5px;opacity:0;transition:.2s;z-index:40;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hide{display:none!important}
+.spin{width:18px;height:18px;border:2.5px solid color-mix(in srgb,var(--accink) 35%,transparent);border-top-color:var(--accink);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.stylepick{position:fixed;top:64px;right:12px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;display:none;gap:6px}
+.stylepick.on{display:flex}.stylepick button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line)}
+/* owner */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center}
+.tile b{display:block;font-size:24px}.tile span{font-size:12.5px;color:var(--mute)}
+.fb{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fb p{margin:0 0 8px;white-space:pre-wrap;word-break:break-word;line-height:1.45}
+.fb .m{display:flex;justify-content:space-between;color:var(--mute);font-size:12.5px;align-items:center}
+.fb audio{width:100%;margin:6px 0 8px;height:38px}
+.del{color:#dc2626;font-size:13px;padding:6px 8px}
+.how{display:flex;justify-content:center;gap:10px;margin-top:26px}
+.how div{flex:1;max-width:150px;text-align:center;color:var(--mute);font-size:13.5px}
+.how i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--acc);margin:0 auto 8px;font-style:normal}
+#out:not(:empty)~.how{display:none}
+.apk{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.apk svg{width:18px;height:18px;color:var(--acc)}
+.back{display:inline-flex;align-items:center;gap:2px;color:var(--acc);font-weight:600;font-size:14px;margin:-4px 0 10px -4px;padding:4px 6px;border-radius:8px}
+.back svg{width:18px;height:18px}
+.topback{margin:6px 0 0}
+@media(min-width:700px){.hero{padding-top:56px}.sheet{bottom:auto;top:50%;border-radius:22px;transform:translateY(-44%);opacity:0;transition:transform .2s,opacity .2s,visibility 0s .2s}.sheet.on{transform:translateY(-50%);opacity:1;transition:transform .2s,opacity .2s,visibility 0s}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-style="a" data-mode="light">
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4M7 6v12M11 9v6M15 4v16M19 8v8"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="brand" id="brand"><div class="logo"><svg><use href="#i-wave"/></svg></div>Kosher Audio</div>
+  <div class="icons">
+    <button class="ib hide" id="bInstall" aria-label="Install app" title="Install app"><svg><use href="#i-app"/></svg></button>
+    <button class="ib" id="bShare" aria-label="Share" title="Share"><svg><use href="#i-share"/></svg></button>
+    <button class="ib" id="bFb" aria-label="Feedback" title="Feedback"><svg><use href="#i-chat"/></svg></button>
+    <button class="ib" id="bMode" aria-label="Day or night" title="Day or night"><svg><use href="#i-moon"/></svg></button>
+  </div>
+</header>
+<div class="stylepick" id="stylepick"><button data-s="a" style="background:#b8892b"></button><button data-s="b" style="background:#1f3a5f"></button><button data-s="c" style="background:#53702c"></button></div>
+
+<main id="home">
+  <section class="hero">
+    <h1>Don't have Spotify?<br><em>We've got you.</em></h1>
+    <p>Paste the link. Get the audio.</p>
+  </section>
+  <form class="field" id="form" autocomplete="off">
+    <input id="link" type="text" inputmode="url" name="audio-link" placeholder="Paste a link" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Link">
+    <button type="button" class="paste" id="bPaste" aria-label="Paste" title="Paste"><svg><use href="#i-paste"/></svg></button>
+    <button class="go" id="bGo" type="submit"><span id="goTxt">Get</span></button>
+  </form>
+  <div id="out"></div>
+  <section class="how"><div><i><svg><use href="#i-link"/></svg></i>Copy a link</div><div><i><svg><use href="#i-paste"/></svg></i>Paste it here</div><div><i><svg><use href="#i-dl"/></svg></i>Save the audio</div></section>
+  <section class="rec hide" id="rec"><h3>Recent <button id="bClear" type="button">Clear</button></h3><div id="recList"></div></section>
+  <p class="note">Podcasts, Spotify podcast episodes and direct audio links.<br>Songs from music services are locked and can't be saved.</p>
+  <p style="text-align:center;margin:0"><a class="apk hide" id="apkLink" href="kosher-audio-apk.bin" download="Kosher Audio.apk"><svg><use href="#i-app"/></svg>Get the Android app</a></p>
+</main>
+
+<main id="owner" class="hide">
+  <button class="back topback" id="bBack"><svg><use href="#i-back"/></svg>Back</button><section class="hero" style="padding-top:10px;padding-bottom:10px"><h1 style="font-size:28px">Owner</h1><p id="ownerSub">Sign in to see feedback</p></section>
+  <div id="ownerBody"></div>
+</main>
+
+<div class="sheetbg" id="sbg"></div>
+<div class="sheet" id="fbSheet" role="dialog" aria-label="Feedback">
+  <h2>Feedback<button class="sx" id="bFbX" aria-label="Close" title="Close"><svg><use href="#i-x"/></svg></button></h2>
+  <textarea id="fbText" name="fb-msg" placeholder="What would make this better?" autocomplete="off"></textarea>
+  <div class="vn hide" id="fbVn"></div>
+  <div class="row"><button class="mic" id="bMic" aria-label="Record voice note"><svg><use href="#i-mic"/></svg></button><div class="grow"></div><button class="go" id="bSend">Send</button></div>
+</div>
+<div class="sheet" id="infoSheet" role="dialog" aria-label="Formats"><h2>Which format?<button class="sx" id="bInfoX" aria-label="Close" title="Close"><svg><use href="#i-x"/></svg></button></h2><ul class="info">
+<li><b>MP3 Small</b><span>Made for talking. Smallest file, fastest to make. Plays everywhere. Not for music.</span></li>
+<li><b>MP3 Standard</b><span>Good for shiurim and podcasts. Plays on every phone, car and computer.</span></li>
+<li><b>MP3 High</b><span>Clearer sound and about 50% bigger. Worth it for music or noisy recordings.</span></li>
+<li><b>M4A</b><span>Not just for iPhone: it plays on iPhone, Android and computers. Same quality as MP3 Standard in a slightly smaller file. A few old car radios and players can't play it.</span></li>
+</ul><div class="row"><div class="grow"></div><button class="go" id="bInfoOk">Got it</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+const API = 'https://kosher-audio-api.mg85.workers.dev';
+const SITE = 'https://kosher-audio.web.app/';
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+
+/* ---------- theme ---------- */
+const store = { get: (k, d) => { try { return localStorage.getItem(k) ?? d } catch (e) { return d } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} } };
+function applyTheme() {
+  const st = qs.get('style') || store.get('ka_style', 'a');
+  let mode = qs.get('mode') || store.get('ka_mode', '');
+  if (!mode) mode = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  document.body.dataset.style = st; document.body.dataset.mode = mode;
+  $('bMode').innerHTML = '<svg><use href="#i-' + (mode === 'dark' ? 'sun' : 'moon') + '"/></svg>';
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#f7f3ea';
+}
+applyTheme();
+$('bMode').onclick = () => { store.set('ka_mode', document.body.dataset.mode === 'dark' ? 'light' : 'dark'); qs.delete('mode'); applyTheme(); };
+if (qs.has('pick')) { $('stylepick').classList.add('on'); $('stylepick').onclick = e => { const s = e.target.dataset.s; if (s) { qs.delete('style'); store.set('ka_style', s); applyTheme(); } }; }
+
+/* ---------- helpers ---------- */
+const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtDur = s => { s = Math.round(s || 0); if (!s) return ''; const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + 'h ' + m + 'm' : Math.max(1, m) + ' min'; };
+const fmtMB = b => (b / 1048576).toFixed(b > 10485760 ? 0 : 1) + ' MB';
+const safeName = s => (s || 'audio').replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100) || 'audio';
+const stat = k => fetch(API + '/api/stat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k }) }).catch(() => {});
+const proxied = (u, extra = '') => API + '/api/file?u=' + encodeURIComponent(u) + extra;
+
+/* ---------- recent ---------- */
+const getRec = () => { try { return JSON.parse(store.get('ka_recent', '[]')) } catch (e) { return [] } };
+function addRec(link, title) { const r = getRec().filter(x => x.link !== link); r.unshift({ link, title: title || link }); store.set('ka_recent', JSON.stringify(r.slice(0, 6))); drawRec(); }
+function drawRec() {
+  const r = getRec(); $('rec').classList.toggle('hide', !r.length);
+  $('recList').innerHTML = r.map((x, i) => '<button class="ri" data-i="' + i + '"><svg><use href="#i-clock"/></svg><span>' + esc(x.title) + '</span></button>').join('');
+}
+$('recList').onclick = e => { const b = e.target.closest('.ri'); if (!b) return; $('link').value = getRec()[+b.dataset.i].link; run(); };
+$('bClear').onclick = () => { store.set('ka_recent', '[]'); drawRec(); };
+drawRec();
+
+/* ---------- resolve ---------- */
+const nrm = s => (s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+async function clientLookup(d) {
+  try {
+    if (d.kind === 'needlookup') {
+      const j = await (await fetch('https://itunes.apple.com/search?media=podcast&entity=podcastEpisode&limit=10&term=' + encodeURIComponent(d.title))).json();
+      const h = j.results.find(x => x.episodeUrl && nrm(x.trackName) === nrm(d.title)) || j.results.find(x => x.episodeUrl && nrm(x.trackName).includes(nrm(d.title)));
+      if (h) return { kind: 'episode', source: 'Spotify', title: h.trackName, show: h.collectionName, image: d.image || h.artworkUrl600, duration: Math.round((h.trackTimeMillis || 0) / 1000), audio: h.episodeUrl };
+      return { error: 'spotify-only', message: "This one isn't on a public podcast feed, so it can't be downloaded. It may be Spotify-only.", title: d.title };
+    }
+    const j = await (await fetch('https://itunes.apple.com/lookup?entity=podcastEpisode&limit=200&id=' + d.id)).json();
+    const h = d.ep && j.results.find(x => String(x.trackId) === d.ep && x.episodeUrl);
+    if (h) return { kind: 'episode', source: 'Apple Podcasts', title: h.trackName, show: h.collectionName, image: h.artworkUrl600, duration: Math.round((h.trackTimeMillis || 0) / 1000), audio: h.episodeUrl };
+    const sh = j.results.find(x => x.feedUrl);
+    if (sh) return await (await fetch(API + '/api/resolve?url=' + encodeURIComponent(sh.feedUrl))).json();
+  } catch (e) {}
+  return null;
+}
+let cur = null, busy = false, lastShow = null;
+const out = $('out');
+function setBusy(b) { busy = b; $('bGo').disabled = b; $('goTxt').innerHTML = b ? '<span class="spin"></span>' : 'Get'; }
+function showErr(msg, title) { out.innerHTML = '<div class="err">' + (title ? '<b>' + esc(title) + '</b>' : '') + esc(msg) + '</div>'; }
+
+async function run() {
+  const link = $('link').value.trim();
+  if (!link || busy) return;
+  setBusy(true); out.innerHTML = '';
+  try {
+    const r = await fetch(API + '/api/resolve?url=' + encodeURIComponent(link));
+    let d = await r.json();
+    if (d.kind === 'needshow') { try { const j = await (await fetch('https://itunes.apple.com/search?media=podcast&limit=5&term=' + encodeURIComponent(d.title))).json(); const f = (j.results.find(x => nrm(x.collectionName) === nrm(d.title)) || j.results[0] || {}).feedUrl; if (f) d = await (await fetch(API + '/api/resolve?url=' + encodeURIComponent(f))).json(); } catch (e) {} if (d.kind === 'needshow') d = { error: 'showlink', message: "Couldn't open this show. Open one episode in Spotify, tap Share, Copy link, and paste it here." }; }
+    if (d.kind === 'needlookup' || d.kind === 'needapple') { const d2 = await clientLookup(d); if (d2) d = d2; }
+    if (d.kind === 'episode') { cur = { ...d, link }; showEpisode(); addRec(link, d.title); }
+    else if (d.kind === 'show') showShow(d, link);
+    else if (d.error === 'locked') showErr(d.message, 'Locked music');
+    else if (d.error === 'spotify-only') showErr(d.message, d.title ? d.title : 'Not available');
+    else showErr(d.message || "Couldn't read that link.");
+  } catch (e) { showErr('No connection. Check your internet and try again.'); }
+  setBusy(false);
+}
+$('form').onsubmit = e => { e.preventDefault(); run(); };
+$('link').addEventListener('paste', () => setTimeout(() => { if (/^https?:\/\//i.test($('link').value.trim())) run(); }, 60));
+$('bPaste').onclick = async () => { try { const t = await navigator.clipboard.readText(); if (t) { $('link').value = t.trim(); run(); } else toast('Clipboard is empty'); } catch (e) { $('link').focus(); toast('Press and hold to paste'); } };
+
+function showEpisode() {
+  const d = cur;
+  const bk = d.fromShow && lastShow ? '<button class="back" id="bBk"><svg><use href="#i-back"/></svg>All episodes</button>' : '';
+  const art = d.image ? '<img class="art" src="' + esc(d.image) + '" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<div class=art><svg><use href=#i-note /></svg></div>\'">' : '<div class="art"><svg><use href="#i-note"/></svg></div>';
+  const sub = [d.show, fmtDur(d.duration), d.size ? fmtMB(d.size) : ''].filter(Boolean).join(' · ');
+  out.innerHTML = '<div class="card">' + bk + '<div class="meta">' + art + '<div><div class="t">' + esc(d.title) + '</div><div class="s">' + esc(sub) + '</div></div></div>' +
+    '<div class="fh"><span>Format</span><button type="button" id="bInfo"><svg><use href="#i-info"/></svg>Which one?</button></div><div class="fmts" id="fmts"><button class="fmt" data-f="mp3-64"><svg><use href="#i-dl"/></svg><b>MP3 Small</b><span>Voice, fastest</span></button><button class="fmt" data-f="mp3-128"><svg><use href="#i-dl"/></svg><b>MP3</b><span>Standard</span></button><button class="fmt" data-f="mp3-192"><svg><use href="#i-dl"/></svg><b>MP3 High</b><span>Best quality</span></button><button class="fmt" data-f="m4a"><svg><use href="#i-dl"/></svg><b>M4A</b><span>Small, all phones</span></button></div>' +
+    '<span class="orig">Or <a href="' + proxied(d.audio, '&dl=1&name=' + encodeURIComponent(safeName(d.title))) + '" id="aOrig" download>get the original file</a> (instant)</span><div id="pz"></div></div>';
+  if (bk) $('bBk').onclick = () => showShow(lastShow.d, lastShow.link);
+  $('bInfo').onclick = () => openInfo();
+  $('fmts').onclick = e => { const b = e.target.closest('.fmt'); if (b) convert(b.dataset.f); };
+  $('aOrig').onclick = () => stat('downloads');
+}
+
+function showShow(d, link) {
+  const eps = d.episodes; lastShow = { d, link };
+  out.innerHTML = '<div class="card"><div class="meta"><img class="art" src="' + esc(d.image) + '" alt="" onerror="this.style.visibility=\'hidden\'"><div><div class="t">' + esc(d.show) + '</div><div class="s">Pick an episode</div></div></div><div class="sm"><input id="q" placeholder="Search episodes" autocomplete="off"></div><div class="list" id="eps"></div></div>';
+  const draw = f => { $('eps').innerHTML = eps.map((e, i) => [e, i]).filter(([e]) => !f || e.title.toLowerCase().includes(f)).map(([e, i]) => '<button class="ep" data-i="' + i + '"><div><div class="t">' + esc(e.title) + '</div><small>' + esc([fmtDur(e.duration), e.date ? e.date.slice(5, 16) : ''].filter(Boolean).join(' · ')) + '</small></div></button>').join(''); };
+  draw(''); $('q').oninput = e => draw(e.target.value.toLowerCase().trim());
+  $('eps').onclick = e => { const b = e.target.closest('.ep'); if (!b) return; const x = eps[+b.dataset.i]; cur = { kind: 'episode', title: x.title, show: d.show, image: x.image || d.image, duration: x.duration, audio: x.audio, link, fromShow: true }; showEpisode(); };
+}
+
+/* ---------- convert ---------- */
+let ff = null;
+async function loadFF(cb) {
+  if (ff) return ff;
+  const { FFmpeg } = await import('./vendor/ffmpeg/index.js');
+  const f = new FFmpeg();
+  await f.load({ coreURL: new URL('./vendor/core/ffmpeg-core.js', location.href).href, wasmURL: new URL('./vendor/core/ffmpeg-core.wasm', location.href).href });
+  ff = f; return f;
+}
+const MAXMB = 110;
+async function convert(f) {
+  if (busy) return; busy = true;
+  const d = cur, pz = $('pz'); const fm = $('fmts');
+  fm.querySelectorAll('button').forEach(b => b.disabled = true);
+  const t0 = Date.now(); let stage = 0, sT = Date.now();
+  const fmtT = s => s < 60 ? Math.max(1, Math.round(s)) + ' sec' : Math.floor(s / 60) + ' min ' + String(Math.round(s % 60)).padStart(2, '0') + ' sec';
+  const prog = (st, p, eta, extra) => {
+    if (st !== stage) { stage = st; sT = Date.now(); }
+    const pct = Math.round(p * 100);
+    const names = ['Fetching', 'Converting', 'Ready'];
+    pz.innerHTML = '<div class="prog"><div class="steps">' + names.map((n, i) => '<span class="' + (i < st ? 'dn' : i === st ? 'on' : '') + '">' + n + '</span>').join('') + '</div><div class="bar"><i style="width:' + pct + '%"></i></div><div class="big">' + pct + '%</div><div class="eta">' + (eta ? 'About ' + fmtT(eta) + ' left' : 'Starting') + (extra ? ' · ' + extra : '') + '</div></div>';
+  };
+  const fail = (m) => { pz.innerHTML = '<div class="err">' + esc(m) + '</div>'; fm.querySelectorAll('button').forEach(b => b.disabled = false); busy = false; };
+  try {
+    prog(0, 0, 0);
+    const url = proxied(d.audio);
+    const resp = await fetch(url);
+    if (!resp.ok) return fail(resp.status === 415 ? "That link isn't a plain audio file." : 'Could not fetch the audio. Try the original file link.');
+    const total = +resp.headers.get('content-length') || d.size || 0;
+    if (total && total > MAXMB * 1048576) return fail('This file is ' + fmtMB(total) + '. Converting works up to ' + MAXMB + ' MB on a phone. Use "original file" instead.');
+    const rd = resp.body.getReader(); const chunks = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; if (got > MAXMB * 1048576) { rd.cancel(); return fail('This file is too big to convert here. Use "original file" instead.'); } { const el = (Date.now() - t0) / 1000, sp = got / Math.max(el, 0.5); prog(0, total ? Math.min(got / total, 1) * 0.3 : 0.15, total && el > 1.5 ? (total - got) / sp + total / 1048576 * 0.9 : 0, fmtMB(got) + (total ? ' of ' + fmtMB(total) : '') + ' · ' + (sp / 1048576).toFixed(1) + ' MB/s'); } }
+    const buf = new Uint8Array(got); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+    prog(1, 0.3, 0, 'Loading converter');
+    const ffm = await loadFF();
+    const [kind, br] = f.split('-'); const ext = kind === 'mp3' ? 'mp3' : 'm4a';
+    let cT = Date.now();
+    const onp = ({ progress }) => { const p = Math.max(0, Math.min(progress, 1)); const el = (Date.now() - cT) / 1000; prog(1, 0.3 + p * 0.7, p > 0.03 ? el / p * (1 - p) : 0, Math.round(p * 100) + '% converted'); };
+    ffm.on('progress', onp);
+    await ffm.writeFile('in', buf);
+    const args = ['-i', 'in', '-vn', '-map_metadata', '-1', ...(kind === 'mp3' ? ['-c:a', 'libmp3lame', ...(br === '64' ? ['-ac', '1', '-ar', '22050'] : []), '-b:a', (br || '128') + 'k'] : ['-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart']), 'out.' + ext];
+    const code = await ffm.exec(args);
+    ffm.off('progress', onp);
+    if (code !== 0) { try { await ffm.deleteFile('in'); } catch (e) {} return fail('Could not convert this file. Try the original file.'); }
+    const data = await ffm.readFile('out.' + ext);
+    try { await ffm.deleteFile('in'); await ffm.deleteFile('out.' + ext); } catch (e) {}
+    const blob = new Blob([data], { type: ext === 'mp3' ? 'audio/mpeg' : 'audio/mp4' });
+    const href = URL.createObjectURL(blob); const name = safeName(d.title) + '.' + ext;
+    prog(2, 1, 0); pz.innerHTML = '<div class="done"><div class="ok"><svg><use href="#i-check"/></svg>Ready · ' + fmtMB(blob.size) + '</div><a class="btn2" id="aSave" href="' + href + '" download="' + esc(name) + '"><svg><use href="#i-dl"/></svg>Save ' + ext.toUpperCase() + '</a></div>';
+    $('aSave').onclick = () => stat('downloads');
+    $('aSave').click();
+    stat('downloads');
+    fm.querySelectorAll('button').forEach(b => b.disabled = false); busy = false;
+  } catch (e) { console.error(e); fail('Something went wrong. Try again, or use the original file.'); }
+}
+
+/* ---------- share / install ---------- */
+$('bShare').onclick = async () => {
+  stat('shares');
+  const data = { title: 'Kosher Audio', text: "Don't have Spotify? Paste the link, get the audio.", url: SITE };
+  if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
+  else { try { await navigator.clipboard.writeText(SITE); toast('Link copied'); } catch (e) { prompt('Copy this link', SITE); } }
+};
+let dip = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dip = e; $('bInstall').classList.remove('hide'); });
+$('bInstall').onclick = async () => { if (dip) { dip.prompt(); await dip.userChoice; dip = null; $('bInstall').classList.add('hide'); } };
+if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) { $('bInstall').classList.remove('hide'); $('bInstall').onclick = () => toast('Tap Share, then Add to Home Screen'); }
+if (/android/i.test(navigator.userAgent) && !matchMedia('(display-mode:standalone)').matches && !document.referrer.startsWith('android-app://')) $('apkLink').classList.remove('hide');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- feedback ---------- */
+const sheet = $('fbSheet'), sbg = $('sbg');
+const infoSheet = $('infoSheet');
+const openSheet = on => { sheet.classList.toggle('on', on); sbg.classList.toggle('on', on); if (on) setTimeout(() => $('fbText').focus(), 220); };
+function openInfo(on = true) { infoSheet.classList.toggle('on', on); sbg.classList.toggle('on', on); }
+$('bInfoOk').onclick = () => openInfo(false); $('bInfoX').onclick = () => openInfo(false); $('bFbX').onclick = () => openSheet(false);
+addEventListener('keydown', e => { if (e.key === 'Escape') { openSheet(false); openInfo(false); } });
+$('bFb').onclick = () => openSheet(true); sbg.onclick = () => { openSheet(false); openInfo(false); };
+let rec = null, audioData = '';
+$('bMic').onclick = async () => {
+  if (rec) { rec.stop(); return; }
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mr = new MediaRecorder(st, { audioBitsPerSecond: 24000 }); const parts = [];
+    mr.ondataavailable = e => parts.push(e.data);
+    mr.onstop = () => { st.getTracks().forEach(t => t.stop()); $('bMic').classList.remove('rec'); rec = null; const b = new Blob(parts, { type: mr.mimeType || 'audio/webm' }); const fr = new FileReader(); fr.onload = () => { audioData = fr.result; if (audioData.length > 2400000) { audioData = ''; toast('Voice note too long'); return; } const v = $('fbVn'); v.classList.remove('hide'); v.innerHTML = '<audio controls src="' + audioData + '"></audio>'; }; fr.readAsDataURL(b); };
+    rec = mr; mr.start(); $('bMic').classList.add('rec'); setTimeout(() => rec && rec.stop(), 90000);
+  } catch (e) { toast('Microphone not available'); }
+};
+$('bSend').onclick = async () => {
+  const text = $('fbText').value.trim(); if (!text && !audioData) { toast('Write or record something'); return; }
+  $('bSend').disabled = true;
+  try {
+    const r = await fetch(API + '/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, audio: audioData }) });
+    if (!r.ok) throw 0;
+    $('fbText').value = ''; audioData = ''; $('fbVn').classList.add('hide'); openSheet(false); toast('Thank you');
+  } catch (e) { toast('Could not send. Try again.'); }
+  $('bSend').disabled = false;
+};
+
+/* ---------- owner view ---------- */
+const FBCFG = { apiKey: 'AIzaSyDrisvfPogoX_bpiyQO2tpJrLbw_Dy6P2s', authDomain: 'map-for-rabbi-goldstein.firebaseapp.com', projectId: 'map-for-rabbi-goldstein', appId: '1:990836761457:web:e7be3c8f150f2d8f24ccd0' };
+let fbAuth = null;
+async function ownerView() {
+  $('home').classList.add('hide'); $('owner').classList.remove('hide');
+  const body = $('ownerBody');
+  const [{ initializeApp }, A] = await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'), import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js')]);
+  const app = initializeApp(FBCFG, 'ka'); fbAuth = A.getAuth(app);
+  A.onAuthStateChanged(fbAuth, async u => {
+    if (!u) {
+      $('ownerSub').textContent = 'Owner sign in';
+      body.innerHTML = '<div class="card"><form id="oform" autocomplete="on"><div class="sm" style="margin-top:0"><input id="oEmail" type="email" name="email" autocomplete="username" placeholder="Email" value="mendelgoldstein85@gmail.com"></div><div class="sm"><input id="oPass" type="password" name="password" autocomplete="current-password" placeholder="Password"></div><div class="row"><button type="button" class="del" id="oReset" style="color:var(--mute)">Set or reset password</button><div class="grow"></div><button class="go" type="submit">Sign in</button></div></form></div>';
+      $('oform').onsubmit = e => { e.preventDefault(); A.signInWithEmailAndPassword(fbAuth, $('oEmail').value.trim(), $('oPass').value).catch(() => toast('Wrong email or password')); };
+      $('oReset').onclick = () => { const em = $('oEmail').value.trim(); if (!em) return; A.sendPasswordResetEmail(fbAuth, em).then(() => toast('Check your email'), () => toast('Could not send')); };
+      return;
+    }
+    const tok = await u.getIdToken();
+    const r = await fetch(API + '/api/admin/feedback', { headers: { authorization: 'Bearer ' + tok } });
+    if (!r.ok) { $('ownerSub').textContent = 'Not the owner account'; body.innerHTML = '<div class="card"><button class="btn2" id="bOut">Sign out</button></div>'; $('bOut').onclick = () => A.signOut(fbAuth); return; }
+    const d = await r.json();
+    $('ownerSub').textContent = d.items.length + ' feedback';
+    const s = d.stats || {};
+    body.innerHTML = '<div class="tiles"><div class="tile"><b>' + (s.visits || 0) + '</b><span>Visits</span></div><div class="tile"><b>' + (s.downloads || 0) + '</b><span>Downloads</span></div><div class="tile"><b>' + (s.shares || 0) + '</b><span>Shares</span></div></div>' +
+      (d.items.length ? d.items.map(i => '<div class="fb" data-id="' + esc(i.id) + '">' + (i.text ? '<p>' + esc(i.text) + '</p>' : '') + (i.audio ? '<audio controls preload="none" src="' + esc(i.audio) + '"></audio>' : '') + '<div class="m"><span>' + esc(new Date(i.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })) + '</span><button class="del">Delete</button></div></div>').join('') : '<p class="note">No feedback yet.</p>') +
+      '<p class="note"><button id="bOut" class="del" style="color:var(--mute)">Sign out</button></p>';
+    $('bOut').onclick = () => A.signOut(fbAuth);
+    body.onclick = async e => { const b = e.target.closest('.del'); const c = e.target.closest('.fb'); if (!b || !c) return; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to delete'; return; } await fetch(API + '/api/admin/feedback?id=' + encodeURIComponent(c.dataset.id), { method: 'DELETE', headers: { authorization: 'Bearer ' + tok } }); c.remove(); };
+  });
+}
+$('bBack').onclick = () => { location.hash = ''; location.reload(); };
+$('brand').onclick = () => { if (location.hash === '#/owner') { location.hash = ''; location.reload(); } };
+if (location.hash === '#/owner') ownerView(); else if (!sessionStorage.getItem('ka_v')) { sessionStorage.setItem('ka_v', 1); stat('visits'); }
+if (qs.get('demo')) { $('link').value = qs.get('demo'); run(); }
+</script>
+</body>
+</html>
