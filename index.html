@@ -236,22 +236,22 @@ body.fp-open{overflow:hidden}
 .fp-s{display:block; margin:4px auto 0; background:none; border:none; color:var(--accent2);
   font-size:14.5px; font-family:inherit; padding:8px 12px; min-height:44px; max-width:100%;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.fp-seekrow{margin-top:14px}
+.fp-seekrow{margin-top:14px; width:100%; max-width:560px; margin-left:auto; margin-right:auto}
 #fpSeek{width:100%; accent-color:var(--accent); height:28px}
 .fp-times{display:flex; justify-content:space-between; font-size:12px; color:var(--accent2); margin-top:1px}
-.fp-ctl{display:flex; align-items:center; justify-content:space-between; max-width:430px; margin:14px auto 0}
+.fp-ctl{display:flex; align-items:center; justify-content:space-between; max-width:430px; margin:20px auto 0}
 .fp-ctl button{background:none; border:none; color:var(--ondeep); font-family:inherit; padding:0}
-.fp-ctl .fp-side{width:56px; min-height:52px; font-size:14.5px; color:var(--accent2);
+.fp-ctl .fp-side{width:56px; min-height:60px; font-size:14.5px; color:var(--accent2);
   display:flex; align-items:center; justify-content:center; flex-direction:column; gap:2px}
 .fp-ctl .fp-side.sleep-on{color:var(--accent)}
-.fp-skip{width:56px; height:56px; display:flex; align-items:center; justify-content:center}
+.fp-skip{width:60px; height:60px; display:flex; align-items:center; justify-content:center}
 .fp-ctl .main{width:72px; height:72px; min-width:72px; border-radius:50%; background:var(--accent); color:#fff;
   font-size:26px; padding-left:5px; display:flex; align-items:center; justify-content:center}
-.fp-acts{display:flex; justify-content:space-between; max-width:430px; margin:auto auto 0; padding-top:20px}
+.fp-acts{display:flex; justify-content:space-between; max-width:430px; margin:auto auto 0; padding-top:24px}
 .fp-acts button{flex:1; background:none; border:none; color:var(--ondeep); display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:6px; padding:10px 2px; min-height:60px; font-family:inherit}
-.fp-acts button svg{width:22px; height:22px}
-.fp-acts button small{font-size:10.5px; letter-spacing:.3px; color:var(--accent2); white-space:nowrap}
+  align-items:center; justify-content:center; gap:7px; padding:12px 2px; min-height:66px; font-family:inherit}
+.fp-acts button svg{width:28px; height:28px}
+.fp-acts button small{font-size:11px; letter-spacing:0; color:var(--accent2); white-space:nowrap}
 .fp-acts button.act{color:var(--accent)}
 .fp-acts button.act small{color:var(--accent)}
 #fpSpeedSlot #speedSheet{border-bottom:none; border-top:1px solid rgba(255,255,255,.22); margin:12px 0 0; padding:10px 0 2px}
@@ -403,9 +403,9 @@ nav.tabs button{position:relative}
   <div class="fp-seekrow"><input type="range" id="fpSeek" min="0" max="1000" value="0" aria-label="Seek"><div class="fp-times"><span id="fpCur">0:00</span><span id="fpRem">-0:00</span></div></div>
   <div class="fp-ctl">
     <button id="fpSpeed" type="button" class="fp-side" title="Playback speed"><span id="fpSpeedLbl">1.0x</span></button>
-    <button id="fpBack" type="button" class="fp-skip" title="Back 15 seconds" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8.7a8.6 8.6 0 1 1-.4 4.3"/><path d="M4 3.8v4.9h4.9"/><text x="12.6" y="15.8" font-size="7" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">15</text></svg></button>
+    <button id="fpBack" type="button" class="fp-skip" title="Back 15 seconds" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8.7a8.6 8.6 0 1 1-.4 4.3"/><path d="M4 3.8v4.9h4.9"/><text x="12.6" y="15.8" font-size="7" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">15</text></svg></button>
     <button id="fpPlay" type="button" class="main" title="Play or pause">&#9654;</button>
-    <button id="fpFwd" type="button" class="fp-skip" title="Forward 30 seconds" aria-label="Forward 30 seconds"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 8.7a8.6 8.6 0 1 0 .4 4.3"/><path d="M20 3.8v4.9h-4.9"/><text x="11.4" y="15.8" font-size="7" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">30</text></svg></button>
+    <button id="fpFwd" type="button" class="fp-skip" title="Forward 30 seconds" aria-label="Forward 30 seconds"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 8.7a8.6 8.6 0 1 0 .4 4.3"/><path d="M20 3.8v4.9h-4.9"/><text x="11.4" y="15.8" font-size="7" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">30</text></svg></button>
     <button id="fpSleep" type="button" class="fp-side" title="Sleep timer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 7 7 0 1 0 20 13.5z"/></svg><span id="fpSleepLbl" class="hp">Off</span></button>
   </div>
   <div class="fp-acts">
