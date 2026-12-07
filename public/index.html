@@ -1566,15 +1566,44 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     fbp.catch(function () { fbp = null; });
     return fbp;
   }
-  function fbPayload(x, text, audio) {
-    var dc = { text: String(text).slice(0, 1000), createdAt: x.F.serverTimestamp(), ts: x.F.serverTimestamp(), app: "kosher-audio",
-      page: (location.pathname + location.hash).slice(0, 120) };
+  function fbFields(text, audio) {
+    var dc = { text: String(text).slice(0, 1000), app: "kosher-audio", page: (location.pathname + location.hash).slice(0, 120) };
     var u = window.KASYNC && window.KASYNC.user, nm = u && (u.displayName || u.email || "");
     nm = String(nm || "").trim().slice(0, 40);
     if (nm) dc.name = nm;
     if (audio) dc.audio = audio;
     if (FLAG_RE.test(text)) dc.flagged = true;
     return dc;
+  }
+  function fbPayload(x, text, audio) {
+    var dc = fbFields(text, audio);
+    dc.createdAt = x.F.serverTimestamp(); dc.ts = x.F.serverTimestamp();
+    return dc;
+  }
+  /* The Firestore SDK write stream stalls silently in some browsers, so the
+     feedback doc goes through the plain REST commit API (same rules, same
+     doc shape, server timestamps) and reports a real success or failure. */
+  function fbRest(x, text, audio) {
+    var f = fbFields(text, audio), fields = {};
+    Object.keys(f).forEach(function (k) {
+      fields[k] = typeof f[k] === "boolean" ? { booleanValue: f[k] } : { stringValue: f[k] };
+    });
+    var id = "", al = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    for (var i = 0; i < 20; i++) id += al.charAt(Math.floor(Math.random() * al.length));
+    var base = "projects/" + CFG.projectId + "/databases/(default)/documents";
+    return x.auth.currentUser.getIdToken().then(function (tok) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var to = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+      return fetch("https://firestore.googleapis.com/v1/" + base + ":commit", {
+        method: "POST", signal: ctl ? ctl.signal : undefined,
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok },
+        body: JSON.stringify({ writes: [
+          { update: { name: base + "/feedback/" + id, fields: fields },
+            updateTransforms: [{ fieldPath: "createdAt", setToServerValue: "REQUEST_TIME" }, { fieldPath: "ts", setToServerValue: "REQUEST_TIME" }],
+            currentDocument: { exists: false } }
+        ] })
+      }).then(function (r) { clearTimeout(to); if (!r.ok) throw new Error("feedback " + r.status); return r; });
+    });
   }
   window.__kaFbTest = { payload: fbPayload, FLAG_RE: FLAG_RE };
   function recUI() {
@@ -1649,9 +1678,17 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         addBub("me", (text ? esc(text) : "\uD83C\uDFA4 Voice note") + (audio ? '<audio controls src="' + audio + '"></audio>' : ""));
         return fbInit().then(function (x) {
           return (x.auth.currentUser ? Promise.resolve() : x.U.signInAnonymously(x.auth)).then(function () {
-            return x.F.addDoc(x.F.collection(x.db, "feedback"), fbPayload(x, text, audio));
+            return fbRest(x, text, audio);
           }).then(function () {
-            try { x.F.setDoc(x.F.doc(x.db, "stats", "site"), { feedback: x.F.increment(1) }, { merge: true }).catch(function () {}); } catch (e) {}
+            try {
+              x.auth.currentUser.getIdToken().then(function (tok) {
+                var base = "projects/" + CFG.projectId + "/databases/(default)/documents";
+                return fetch("https://firestore.googleapis.com/v1/" + base + ":commit", { method: "POST",
+                  headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok },
+                  body: JSON.stringify({ writes: [{ transform: { document: base + "/stats/site",
+                    fieldTransforms: [{ fieldPath: "feedback", increment: { integerValue: "1" } }] } }] }) });
+              }).catch(function () {});
+            } catch (e) {}
           });
         }).then(function () {
           setTimeout(function () { addBub("bot", "Got it, thank you."); }, 500);
