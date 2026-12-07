@@ -1,8 +1,8 @@
 "use strict";
-/* Kosher Audio service worker: app shell cache + offline downloads.
+/* Jewdio service worker: app shell cache + offline downloads.
    Versioned shell cache; the downloads cache (ka-downloads-v1) is owned by
    the page and is never deleted here. */
-const SHELL = "ka-shell-v23";
+const SHELL = "ka-shell-v25";
 const DL = "ka-downloads-v1";
 const CORE = ["./", "./index.html", "./episodes.json", "./manifest.webmanifest", "./icon.svg"];
 

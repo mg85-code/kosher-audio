@@ -32,9 +32,9 @@
       "purpose": "maskable"
     }
   ],
-  "name": "Kosher Audio",
+  "name": "Jewdio",
   "scope": "./",
-  "short_name": "Kosher Audio",
+  "short_name": "Jewdio",
   "start_url": "./",
   "theme_color": "#ffffff"
 }

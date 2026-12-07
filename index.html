@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kosher Audio: Frum Podcasts and Shiurim</title>
+<title>Jewdio: Frum Podcasts and Shiurim</title>
 <meta name="description" content="The only free Frum podcasts app. 110+ frum podcasts: shiurim, Chassidus, halacha, history and interviews, with men's and women's sections.">
-<meta property="og:title" content="Kosher Audio">
+<meta property="og:title" content="Jewdio">
 <meta property="og:description" content="The only free Frum podcasts app. 110+ frum podcasts: shiurim, Chassidus, halacha, history and interviews, with men's and women's sections.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://mg85-code.github.io/kosher-audio/">
-<meta property="og:image" content="https://mg85-code.github.io/kosher-audio/og-card.jpg">
+<meta property="og:url" content="https://kosher-audio.web.app/">
+<meta property="og:image" content="https://kosher-audio.web.app/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kosher Audio">
+<meta name="twitter:title" content="Jewdio">
 <meta name="twitter:description" content="The only free Frum podcasts app. 110+ frum podcasts: shiurim, Chassidus, halacha, history and interviews, with men's and women's sections.">
-<meta name="twitter:image" content="https://mg85-code.github.io/kosher-audio/og-card.jpg">
+<meta name="twitter:image" content="https://kosher-audio.web.app/og-card.jpg">
 <meta name="theme-color" content="#ffffff" id="themeMeta">
 <script>(function(){try{var t=localStorage.getItem("kaTheme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){}})()</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -268,6 +268,26 @@ body.fp-open{overflow:hidden}
 .fp-acts button small{font-size:11px; letter-spacing:0; color:var(--accent2); white-space:nowrap}
 .fp-acts button.act{color:var(--accent)}
 .fp-acts button.act small{color:var(--accent)}
+/* settings */
+main>.greet:first-child{margin-top:10px}
+.sethint{font-size:13.5px; color:var(--muted); line-height:1.5; margin:-4px 0 10px}
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:4px; background:var(--card); border:1px solid var(--line); border-radius:999px}
+.seg button{border:none; background:none; min-height:44px; border-radius:999px; font-size:14.5px; color:var(--head); padding:0 6px}
+.seg button.on{background:var(--deep); color:var(--ondeep); font-weight:bold}
+.savebtn{display:block; width:100%; margin-top:12px; min-height:48px; border-radius:999px; border:none; background:var(--accent); color:#fff; font-size:15.5px; font-weight:bold; font-family:inherit}
+.savebtn:disabled{background:var(--card); color:var(--muted); border:1px solid var(--line)}
+.setplain{margin:0}
+.setplain .apkcard{margin:0}
+/* player extras */
+.fp-ctl .fp-side{width:56px; min-height:48px; height:48px; border-radius:24px; background:none; color:var(--ondeep); font-size:15px; font-weight:700}
+.fp-ctl .fp-side.sleep-on{background:var(--accent); color:#fff}
+.fp-ctl .fp-side svg{width:25px; height:25px}
+.fp-acts{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; width:100%; max-width:430px; margin:auto auto 0; padding:26px 2px calc(20px + env(safe-area-inset-bottom))}
+.fp-acts button{padding:0; min-height:0; gap:8px; justify-content:flex-start}
+.fp-acts button svg{width:44px; height:44px; padding:10px; box-sizing:border-box}
+.fp-acts button small{font-size:11px; font-weight:600; color:var(--ondeep); opacity:.7; line-height:1.2}
+.fp-acts button.act svg{color:var(--accent)}
+.fp-acts button.act small{color:var(--accent); opacity:1}
 #fpSpeedSlot #speedSheet{border-bottom:none; border-top:1px solid rgba(255,255,255,.22); margin:12px 0 0; padding:10px 0 2px}
 #sleepSheet{border-top:1px solid rgba(255,255,255,.22); margin-top:12px; padding:12px 0 2px}
 #sleepSheet .ss-t{text-align:center; font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--accent2)}
@@ -296,9 +316,9 @@ body.fp-open{overflow:hidden}
 #splash.bye{opacity:0; pointer-events:none}
 .sp-inner{display:flex; flex-direction:column; align-items:center; gap:16px; animation:spup .55s ease-out}
 @keyframes spup{ from{ transform:translateY(14px); opacity:0 } to{ transform:none; opacity:1 } }
-.sp-logo{width:118px; height:118px; border-radius:30px; background:var(--deep);
+.sp-logo{width:118px; height:118px; border-radius:30px; background:var(--accent);
   display:flex; align-items:center; justify-content:center; box-shadow:none}
-.sp-logo svg{width:62px; height:62px}
+.sp-logo svg{width:84px; height:84px}
 .sp-name{font-size:34px; font-weight:bold; color:var(--head); letter-spacing:.3px}
 .sp-sub{font-size:13px; letter-spacing:2.6px; text-transform:uppercase; color:var(--accent)}
 .sp-tap{position:absolute; bottom:calc(40px + env(safe-area-inset-bottom)); font-size:15px; font-weight:bold; color:var(--muted)}
@@ -345,10 +365,10 @@ nav.tabs button{position:relative}
 </style>
 </head>
 <body>
-<div id="splash" role="button" aria-label="Enter Kosher Audio">
+<div id="splash" role="button" aria-label="Enter Jewdio">
   <div class="sp-inner">
-    <div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fdf6e9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="2.6" y="14" width="3.6" height="6" rx="1.6" fill="#fdf6e9"/><rect x="17.8" y="14" width="3.6" height="6" rx="1.6" fill="#fdf6e9"/><path d="M12 11.2c-1.5-1.1-3.4-1.5-5.2-1.1v6.2c1.8-.4 3.7 0 5.2 1.1 1.5-1.1 3.4-1.5 5.2-1.1V10.1c-1.8-.4-3.7 0-5.2 1.1z" fill="#fdf6e9" stroke="none"/><path d="M12 11.2v6.1" stroke="#ffd0d5" stroke-width="1"/></svg></div>
-    <div class="sp-name">Kosher Audio</div>
+    <div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.7" d="M11 4.2v10.6a3.6 3.6 0 0 1-7.2 0"/><path stroke-width="2.1" d="M15.2 15.5v2M18.2 12.5v8M21.2 14v5"/></svg></div>
+    <div class="sp-name">Jewdio</div>
     <div class="sp-sub">Frum podcasts app</div>
   </div>
   <div class="sp-tap">Tap to start</div>
@@ -364,20 +384,15 @@ nav.tabs button{position:relative}
 </script>
 <header class="top">
   <div class="brand">
-    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="2.6" y="14" width="3.6" height="6" rx="1.6" fill="#ffffff"/><rect x="17.8" y="14" width="3.6" height="6" rx="1.6" fill="#ffffff"/><path d="M12 11.2c-1.5-1.1-3.4-1.5-5.2-1.1v6.2c1.8-.4 3.7 0 5.2 1.1 1.5-1.1 3.4-1.5 5.2-1.1V10.1c-1.8-.4-3.7 0-5.2 1.1z" fill="#ffffff" stroke="none"/><path d="M12 11.2v6.1" stroke="#ffd0d5" stroke-width="1"/></svg></div>
-    <div><h1>Kosher Audio</h1><small>Frum podcasts app</small></div>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.7" d="M11 4.2v10.6a3.6 3.6 0 0 1-7.2 0"/><path stroke-width="2.1" d="M15.2 15.5v2M18.2 12.5v8M21.2 14v5"/></svg></div>
+    <div><h1>Jewdio</h1><small>Frum podcasts app</small></div>
     <button id="menuBtn" class="menubtn" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <button id="themeBtn" class="themebtn" title="Switch between day and night mode" aria-label="Switch between day and night mode"></button>
   </div>
   <div class="searchrow"><input id="search" type="search" placeholder="Search shows, speakers, episodes..." aria-label="Search"></div>
-  <div class="sections" id="sections">
-    <button data-sec="both" class="on">For Everyone</button>
-    <button data-sec="men">Men</button>
-    <button data-sec="women">Women</button>
-  </div>
 </header>
 <main id="main"><p class="empty">Loading podcasts...</p></main>
-<footer>Kosher Audio is free. All audio streams directly from each podcast's own publisher.<br>New episodes are added automatically every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button></footer>
+<footer>Jewdio is free. All audio streams directly from each podcast's own publisher.<br>New episodes are added automatically every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button></footer>
 
 <nav class="tabs" id="tabs">
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Home</button>
@@ -452,7 +467,7 @@ nav.tabs button{position:relative}
 <div id="toast" class="hidden"><span id="toastMsg"></span><button id="toastAct" type="button" class="hidden">Undo</button></div>
 <div class="fchat" id="fchat" role="dialog" aria-label="Feedback">
   <div class="fch"><div><b>Feedback</b><small>Goes straight to the developer</small></div><button type="button" class="fcx" id="fx" aria-label="Close feedback">✕</button></div>
-  <div class="fmsgs" id="chat"><div class="bub bot">Hi! Tell me what you think of Kosher Audio, or what you wish it had. Tap the mic to leave a voice note.</div></div>
+  <div class="fmsgs" id="chat"><div class="bub bot">Hi! Tell me what you think of Jewdio, or what you wish it had. Tap the mic to leave a voice note.</div></div>
   <div class="fcomposer"><div class="recbar" id="recbar"></div><input class="hp" id="fh" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="finput"><textarea id="ft" rows="1" maxlength="900" placeholder="Type your feedback" aria-label="Your feedback"></textarea>
       <button type="button" class="fsend" id="fs" style="display:none" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
@@ -529,7 +544,7 @@ kaApplyTheme(kaStoredTheme());
   const f = ()=>{ if(kaStoredTheme() === "auto") kaApplyTheme("auto"); };
   if(mq.addEventListener) mq.addEventListener("change", f); })();
 let DATA = {shows:[]};
-let section = "both", tab = "home", category = "All", query = "", openShowId = null, openPlaylistId = null;
+let section = (function(){ try{ var v=localStorage.getItem("kaSection"); return (v==="men"||v==="women")?v:"both"; }catch(e){ return "both"; } })(), tab = "home", category = "All", query = "", openShowId = null, openPlaylistId = null;
 let menuOpen = false;
 
 const esc = s => String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -760,7 +775,7 @@ function renderHome(){
   const cont = lib.recent.map(id=>epById(id)).filter(x=>x && inSection(x.show) && isInProgress(x.ep.id)).slice(0,4);
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const nfy = homeNewFromShows();
-  let h = `<p class="hometag">The only frum and free kosher podcast app.</p><div class="greet">${greeting()}</div>`;
+  let h = `<p class="hometag">The only free Frum podcasts app.</p><div class="greet">${greeting()}</div>`;
   if(cont.length){ h += `<h2 class="sec">Continue Listening</h2><div class="jbgrid">` +
     cont.map(jbTile).join("") + `</div>`; }
   if(nfy.length){ h += `<h2 class="sec">New From Your Shows</h2><div class="eplist">` +
@@ -798,13 +813,15 @@ function renderNew(){
 function renderMenu(){
   const t = kaStoredTheme();
   const opt = (v,l)=> `<button type="button" class="${t===v?"on":""}" data-theme-pick="${v}">${l}</button>`;
-  let h = `<div class="greet">Menu</div>`;
-  h += `<h2 class="sec">Appearance</h2><div class="themerow">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`;
-  h += `<h2 class="sec">Account</h2><div class="libsec menucard"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`;
+  const sopt = (v,l)=> `<button type="button" class="${section===v?"on":""}" data-secpick="${v}">${l}</button>`;
+  let h = `<div class="greet">Settings</div>`;
+  h += `<h2 class="sec">Who do you want?</h2><p class="sethint">Men, women, or everyone. Set it once and it applies everywhere.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div><button type="button" class="savebtn" id="secSave" data-secsave="1" disabled>Saved</button>`;
+  h += `<h2 class="sec">Appearance</h2><div class="seg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`;
+  h += `<h2 class="sec">Account</h2><div class="setplain"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`;
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
-  if(!isIOS && !inApp) h += `<h2 class="sec">Android App</h2><div class="libsec menucard"><div class="apkcard"><p class="acctnote">The full Kosher Audio app for Android phones. Free, direct from us, no Play Store needed. Your phone may ask to allow the install, that is normal.</p><a class="bigbtn" href="https://mg85-code.github.io/kosher-audio/dl/kosher-audio.apk">Get the Android app</a></div></div>`;
-  h += `<h2 class="sec">Feedback</h2><div class="libsec menucard"><p class="acctnote">Tell us what you think of Kosher Audio, or what you wish it had. You can type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button></div>`;
+  if(!isIOS && !inApp) h += `<h2 class="sec">Android App</h2><div class="setplain"><div class="apkcard"><p class="acctnote">The full Jewdio app for Android phones. Free, direct from us, no Play Store needed. Your phone may ask to allow the install, that is normal.</p><a class="bigbtn" href="https://mg85-code.github.io/kosher-audio/dl/kosher-audio.apk">Get the Android app</a></div></div>`;
+  h += `<h2 class="sec">Feedback</h2><div class="libsec menucard"><p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. You can type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button></div>`;
   main.innerHTML = h;
 }
 function renderLibrary(){
@@ -1025,7 +1042,7 @@ function playEp(id, auto){
   syncFP();
   lib.recent = [id, ...lib.recent.filter(r=>r!==id)].slice(0,40); store.set(lib);
   if("mediaSession" in navigator){ try{
-    navigator.mediaSession.metadata = new MediaMetadata({title:x.ep.title, artist:x.show.title, album:"Kosher Audio",
+    navigator.mediaSession.metadata = new MediaMetadata({title:x.ep.title, artist:x.show.title, album:"Jewdio",
       artwork:[{src:x.ep.image||x.show.image, sizes:"512x512"}]});
   }catch(e){} }
 }
@@ -1312,7 +1329,7 @@ function epLink(id){ return location.origin + location.pathname + "#/ep/" + id; 
 function shareEp(id){
   const x = epById(id); if(!x) return;
   const url = epLink(id);
-  const text = "\u201C" + x.ep.title + "\u201D on " + x.show.title + " \u00B7 Kosher Audio";
+  const text = "\u201C" + x.ep.title + "\u201D on " + x.show.title + " \u00B7 Jewdio";
   if(navigator.share){ navigator.share({title: x.ep.title, text: text, url: url}).catch(()=>{}); return; }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text + " " + url)
@@ -1500,12 +1517,22 @@ document.addEventListener("click", e=>{
   if(e.target.closest("[data-back]")){ openShowId = null; setHash(""); render(); return; }
   const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; browseShown = 60; render(); return; }
 });
-$("#sections").addEventListener("click", e=>{
-  const b = e.target.closest("[data-sec]"); if(!b) return;
-  section = b.dataset.sec;
-  browseShown = 60;
-  document.querySelectorAll("#sections button").forEach(x=>x.classList.toggle("on", x===b));
-  render();
+document.addEventListener("click", e=>{
+  const sv = e.target.closest("[data-secsave]");
+  if(sv){
+    const on = document.querySelector(".seg button[data-secpick].on");
+    if(!on) return;
+    section = on.dataset.secpick;
+    try{ localStorage.setItem("kaSection", section); }catch(err){}
+    browseShown = 60;
+    kaToast("Saved. Showing " + (section==="men"?"Men":section==="women"?"Women":"Everyone") + ".");
+    render();
+    return;
+  }
+  const b = e.target.closest("[data-secpick]"); if(!b) return;
+  document.querySelectorAll(".seg button[data-secpick]").forEach(x=>x.classList.toggle("on", x===b));
+  const sb = document.getElementById("secSave");
+  if(sb){ const dirty = b.dataset.secpick !== section; sb.disabled = !dirty; sb.textContent = dirty ? "Save" : "Saved"; }
 });
 $("#tabs").addEventListener("click", e=>{
   const b = e.target.closest("[data-tab]"); if(!b) return;
@@ -1531,7 +1558,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         const nw = reg.installing; if(!nw) return;
         nw.addEventListener("statechange", ()=>{
           if(nw.state === "installed" && navigator.serviceWorker.controller){
-            kaToast("A new version of Kosher Audio is ready.", "Reload", ()=>{
+            kaToast("A new version of Jewdio is ready.", "Reload", ()=>{
               swWanted = true;
               if(reg.waiting) reg.waiting.postMessage("SKIP_WAITING");
             });
@@ -1702,7 +1729,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
 
 <script>
 /* ---------- account + cloud sync (learning-tracker-ca12f, app "kosher") ----------
-   Local-first: Kosher Audio works fully signed out. When signed in, the
+   Local-first: Jewdio works fully signed out. When signed in, the
    library (followed shows, saved episodes, recently played, resume
    positions, playback speed) syncs through kosherUsers/{uid}, the same
    pattern as the Chavrusa Timer. Also maintains the public dashboard
@@ -1802,7 +1829,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       return;
     }
     slot.innerHTML = '<div class="acctcard">' +
-      '<p class="acctnote">Sign in to keep your followed shows, saved episodes and listening place in sync on all your devices. Kosher Audio works without an account too.</p>' +
+      '<p class="acctnote">Sign in to keep your followed shows, saved episodes and listening place in sync on all your devices. Jewdio works without an account too.</p>' +
       '<input id="kaName" type="text" placeholder="Your name (for a new account)" autocomplete="name" value="' + escH(draft.name) + '">' +
       '<input id="kaEmail" type="email" placeholder="Email" autocomplete="email" value="' + escH(draft.email) + '">' +
       '<input id="kaPass" type="password" placeholder="Password" autocomplete="current-password" value="' + escH(draft.pass) + '">' +
@@ -1914,7 +1941,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             }
             status("Synced");
           } else {
-            // First time this account uses Kosher Audio: adopt the Google
+            // First time this account uses Jewdio: adopt the Google
             // profile name if no name is stored yet, count the new account,
             // and save the local library to the cloud.
             var isGoogle = false;
