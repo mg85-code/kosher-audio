@@ -373,10 +373,15 @@ nav.tabs button{position:relative}
   display:flex; align-items:center; justify-content:center; padding:0 5px; line-height:1}
 .cntline{color:var(--muted); font-size:13px; margin:10px 0 0; line-height:1.5; text-align:center}
 .morewrap{display:flex; justify-content:center; padding:18px 0 6px}
-.ctlrow{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 2px; justify-content:center}
-.ctlrow button{padding:10px 16px; min-height:44px; border-radius:999px; border:1px solid var(--line);
-  background:var(--card); color:var(--head); font-size:14px; font-family:inherit}
-.ctlrow button.on{background:var(--deep); color:var(--ondeep)}
+.ctlrow{display:flex; align-items:stretch; gap:22px; margin:16px 0 2px; border-bottom:1px solid var(--line)}
+.ctlrow button{background:none; border:none; border-bottom:3px solid transparent; border-radius:0; color:var(--muted); font-size:15.5px; font-weight:700; font-family:inherit; padding:10px 0; min-height:44px}
+.ctlrow button.on{color:var(--head); border-bottom-color:var(--accent)}
+.ctlrow button[data-hideplayed]{margin-left:auto; font-size:14.5px; display:inline-flex; align-items:center; gap:8px; border-bottom-color:transparent}
+.ctlrow .bx{width:18px; height:18px; border:2px solid var(--muted); border-radius:5px; display:inline-block; box-sizing:border-box}
+.ctlrow button[data-hideplayed].on{border-bottom-color:transparent}
+.ctlrow button[data-hideplayed].on .bx{background:var(--accent); border-color:var(--accent); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); background-size:100%}
+.followrow .bigbtn[data-follow]{background:var(--accent); color:#fff; border:none; border-radius:12px; font-weight:800; font-size:17px; min-height:52px; min-width:62%; padding:0 36px}
+.followrow .bigbtn.following[data-follow]{background:none; color:var(--accent); border:2px solid var(--accent)}
 #epSheet, #plSheet{position:fixed; inset:0; z-index:90; display:none}
 #epSheet.show, #plSheet.show{display:block}
 #epSheet .scrim, #plSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
@@ -931,8 +936,9 @@ function renderShow(id, keepScroll){
     <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div>
     <p class="showdesc clamp" data-descmore="1">${esc(cleanText(s.description))}</p>
     <div class="ctlrow">
-      <button type="button" data-sort="1" class="${lib.prefs.sort === "old" ? "" : "on"}">${lib.prefs.sort === "old" ? "Oldest first" : "Newest first"}</button>
-      <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}">Hide played</button>
+      <button type="button" data-sort="new" class="${lib.prefs.sort === "old" ? "" : "on"}">Newest</button>
+      <button type="button" data-sort="old" class="${lib.prefs.sort === "old" ? "on" : ""}">Oldest</button>
+      <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}"><span class="bx" aria-hidden="true"></span>Hide played</button>
     </div>
     <h2 class="sec">Episodes</h2><div class="eplist">` +
     vis.map(e=>epRow(s,e,{markNew:true})).join("") + `</div>` +
@@ -1522,7 +1528,7 @@ document.addEventListener("click", e=>{
     else if(more.dataset.more === "show"){ showShown += 20; renderShow(openShowId, true); }
     return; }
   const srt = e.target.closest("[data-sort]"); if(srt){
-    lib.prefs.sort = lib.prefs.sort === "old" ? "new" : "old";
+    lib.prefs.sort = srt.dataset.sort === "old" ? "old" : "new";
     showShown = 20; store.set(lib); render(); return; }
   const hp = e.target.closest("[data-hideplayed]"); if(hp){
     lib.prefs.hidePlayed = !lib.prefs.hidePlayed;
