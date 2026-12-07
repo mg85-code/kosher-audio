@@ -196,6 +196,8 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
 <div class="sheetbg" id="sbg"></div>
 <div class="sheet" id="fbSheet" role="dialog" aria-label="Feedback">
   <h2>Feedback<button class="sx" id="bFbX" aria-label="Close" title="Close"><svg><use href="#i-x"/></svg></button></h2>
+  <label class="sm" for="fbName" style="display:block;margin:0 0 8px;color:var(--mute);font-size:13px">Name (optional)</label>
+  <input class="sm" id="fbName" name="fb-name" type="text" maxlength="80" autocomplete="name" placeholder="Leave blank to stay anonymous" style="margin:0 0 12px">
   <textarea id="fbText" name="fb-msg" placeholder="What would make this better?" autocomplete="off"></textarea>
   <div class="vn hide" id="fbVn"></div>
   <div class="row"><button class="mic" id="bMic" aria-label="Record voice note"><svg><use href="#i-mic"/></svg></button><div class="grow"></div><button class="go" id="bSend">Send</button></div>
@@ -404,12 +406,12 @@ $('bMic').onclick = async () => {
   } catch (e) { toast('Microphone not available'); }
 };
 $('bSend').onclick = async () => {
-  const text = $('fbText').value.trim(); if (!text && !audioData) { toast('Write or record something'); return; }
+  const text = $('fbText').value.trim(); const name = $('fbName').value.trim().slice(0, 80); if (!text && !audioData) { toast('Write or record something'); return; }
   $('bSend').disabled = true;
   try {
-    const r = await fetch(API + '/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, audio: audioData }) });
+    const r = await fetch(API + '/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, audio: audioData, name }) });
     if (!r.ok) throw 0;
-    $('fbText').value = ''; audioData = ''; $('fbVn').classList.add('hide'); openSheet(false); toast('Thank you');
+    $('fbText').value = ''; $('fbName').value = ''; audioData = ''; $('fbVn').classList.add('hide'); openSheet(false); toast('Thank you');
   } catch (e) { toast('Could not send. Try again.'); }
   $('bSend').disabled = false;
 };
@@ -437,7 +439,7 @@ async function ownerView() {
     $('ownerSub').textContent = d.items.length + ' feedback';
     const s = d.stats || {};
     body.innerHTML = '<div class="tiles"><div class="tile"><b>' + (s.visits || 0) + '</b><span>Visits</span></div><div class="tile"><b>' + (s.downloads || 0) + '</b><span>Downloads</span></div><div class="tile"><b>' + (s.shares || 0) + '</b><span>Shares</span></div></div>' +
-      (d.items.length ? d.items.map(i => '<div class="fb" data-id="' + esc(i.id) + '">' + (i.text ? '<p>' + esc(i.text) + '</p>' : '') + (i.audio ? '<audio controls preload="none" src="' + esc(i.audio) + '"></audio>' : '') + '<div class="m"><span>' + esc(new Date(i.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })) + '</span><button class="del">Delete</button></div></div>').join('') : '<p class="note">No feedback yet.</p>') +
+      (d.items.length ? d.items.map(i => '<div class="fb" data-id="' + esc(i.id) + '">' + (i.text ? '<p>' + esc(i.text) + '</p>' : '') + (i.audio ? '<audio controls preload="none" src="' + esc(i.audio) + '"></audio>' : '') + '<div class="m"><span>' + (i.name ? esc(i.name) + ' · ' : '') + esc(new Date(i.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })) + '</span><button class="del">Delete</button></div></div>').join('') : '<p class="note">No feedback yet.</p>') +
       '<p class="note"><button id="bOut" class="del" style="color:var(--mute)">Sign out</button></p>';
     $('bOut').onclick = () => A.signOut(fbAuth);
     body.onclick = async e => { const b = e.target.closest('.del'); const c = e.target.closest('.fb'); if (!b || !c) return; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to delete'; return; } await fetch(API + '/api/admin/feedback?id=' + encodeURIComponent(c.dataset.id), { method: 'DELETE', headers: { authorization: 'Bearer ' + tok } }); c.remove(); };
