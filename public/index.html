@@ -49,6 +49,11 @@ header.top{background:var(--bg); color:var(--ink);
 .brand .logo{width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;
   display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:bold}
 .brand h1{font-size:23px; margin:0; letter-spacing:.3px; color:var(--head)}
+.brand h1.wm{margin:0; line-height:0; flex:none}
+.brand h1.wm img{height:46px; width:auto}
+.wm-l{display:none!important}
+[data-theme="dark"] .wm-d{display:none!important}
+[data-theme="dark"] .wm-l{display:block!important}
 .brand small{display:block; font-size:11px; color:var(--accent); letter-spacing:1.4px; text-transform:uppercase; margin-top:1px}
 .brand .tagline{font-size:13px; color:var(--muted); font-style:italic; margin-top:3px; letter-spacing:.2px}
 .brand{width:100%}
@@ -385,8 +390,7 @@ nav.tabs button{position:relative}
 </script>
 <header class="top">
   <div class="brand">
-    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.7" d="M11 4.2v10.6a3.6 3.6 0 0 1-7.2 0"/><path stroke-width="2.1" d="M15.2 15.5v2M18.2 12.5v8M21.2 14v5"/></svg></div>
-    <div><h1>Jewdio</h1><small>Frum podcasts app</small></div>
+    <h1 class="wm" aria-label="Jewdio"><img class="wm-d" src="wordmark-dark.png" alt="Jewdio" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></h1>
     <button id="menuBtn" class="menubtn" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <button id="themeBtn" class="themebtn" title="Switch between day and night mode" aria-label="Switch between day and night mode"></button>
   </div>
