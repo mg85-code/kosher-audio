@@ -132,7 +132,7 @@ async function resolveApple(u) {
 async function resolveFeed(feedUrl) {
   const f = await readFeed(feedUrl);
   if (!f.items.length) return { error: 'notfound', message: 'That feed has no audio episodes.' };
-  return { kind: 'show', show: f.showTitle, image: f.showImg, episodes: f.items.slice(0, 40).map(i => ({ title: i.title, audio: i.audio, duration: i.duration, date: i.date, image: i.image })) };
+  return { kind: 'show', show: f.showTitle, image: f.showImg, episodes: f.items.slice(0, 150).map(i => ({ title: i.title, audio: i.audio, duration: i.duration, date: i.date, image: i.image })) };
 }
 
 const lockedResp = () => ({ error: 'locked', message: "Songs from Spotify and Apple Music are locked by the service, so they can't be downloaded here. Podcasts and direct audio links work." });

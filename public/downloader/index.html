@@ -135,6 +135,7 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
 .apk svg{width:18px;height:18px;color:var(--acc)}
 .back{display:inline-flex;align-items:center;gap:2px;color:var(--acc);font-weight:600;font-size:14px;margin:-4px 0 10px -4px;padding:4px 6px;border-radius:8px}
 .back svg{width:18px;height:18px}
+.pv{display:flex;align-items:center;gap:6px;margin:12px auto 0;padding:8px 14px;border-radius:99px;background:var(--soft);color:var(--acc);font-weight:600;font-size:14px}.pv svg{width:16px;height:16px;fill:currentColor}.pva{width:100%;height:40px;margin-top:12px}
 .topback{margin:6px 0 0}
 @media(min-width:700px){.hero{padding-top:56px}.sheet{bottom:auto;top:50%;border-radius:22px;transform:translateY(-44%);opacity:0;transition:transform .2s,opacity .2s,visibility 0s .2s}.sheet.on{transform:translateY(-50%);opacity:1;transition:transform .2s,opacity .2s,visibility 0s}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -156,6 +157,7 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 </defs></svg>
@@ -177,7 +179,7 @@ main{max-width:640px;margin:0 auto;padding:12px 18px calc(40px + env(safe-area-i
     <p>Paste the link. Get the audio.</p>
   </section>
   <form class="field" id="form" autocomplete="off">
-    <input id="link" type="text" inputmode="url" name="audio-link" placeholder="Paste a link" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Link">
+    <input id="link" type="text" inputmode="url" name="audio-link" placeholder="Paste a link or search a show" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Link">
     <button type="button" class="paste" id="bPaste" aria-label="Paste" title="Paste"><svg><use href="#i-paste"/></svg></button>
     <button class="go" id="bGo" type="submit"><span id="goTxt">Get</span></button>
   </form>
@@ -269,6 +271,7 @@ async function clientLookup(d) {
   return null;
 }
 let cur = null, busy = false, lastShow = null;
+const isUrl = s => /^https?:\/\//i.test(s) || /^[\w-]+(\.[\w-]+)+(\/|$)/.test(s);
 const out = $('out');
 function setBusy(b) { busy = b; $('bGo').disabled = b; $('goTxt').innerHTML = b ? '<span class="spin"></span>' : 'Get'; }
 function showErr(msg, title) { out.innerHTML = '<div class="err">' + (title ? '<b>' + esc(title) + '</b>' : '') + esc(msg) + '</div>'; }
@@ -277,6 +280,7 @@ async function run() {
   const link = $('link').value.trim();
   if (!link || busy) return;
   setBusy(true); out.innerHTML = '';
+  if (!isUrl(link)) { await searchShows(link); setBusy(false); return; }
   try {
     const r = await fetch(API + '/api/resolve?url=' + encodeURIComponent(link));
     let d = await r.json();
@@ -290,6 +294,15 @@ async function run() {
   } catch (e) { showErr('No connection. Check your internet and try again.'); }
   setBusy(false);
 }
+async function searchShows(q) {
+  try {
+    const j = await (await fetch('https://itunes.apple.com/search?media=podcast&limit=12&term=' + encodeURIComponent(q))).json();
+    const rs = (j.results || []).filter(x => x.feedUrl);
+    if (!rs.length) return showErr('No shows found. Try other words, or paste a link.', 'Nothing for "' + q + '"');
+    out.innerHTML = '<div class="card"><div class="s" style="margin:0 0 6px">Pick a show</div><div class="list" id="shows">' + rs.map((x, i) => '<button class="ep" data-i="' + i + '"><img class="art" style="width:52px;height:52px;border-radius:10px" src="' + esc(x.artworkUrl100) + '" alt="" onerror="this.style.visibility=\'hidden\'"><div><div class="t">' + esc(x.collectionName) + '</div><small>' + esc(x.artistName) + '</small></div></button>').join('') + '</div></div>';
+    $('shows').onclick = async e => { const b = e.target.closest('.ep'); if (!b) return; const x = rs[+b.dataset.i]; setBusy(true); out.innerHTML = ''; try { const d = await (await fetch(API + '/api/resolve?url=' + encodeURIComponent(x.feedUrl))).json(); if (d.kind === 'show') showShow(d, x.feedUrl); else showErr(d.message || "Couldn't open that show."); } catch (e) { showErr('No connection. Check your internet and try again.'); } setBusy(false); };
+  } catch (e) { showErr('No connection. Check your internet and try again.'); }
+}
 $('form').onsubmit = e => { e.preventDefault(); run(); };
 $('link').addEventListener('paste', () => setTimeout(() => { if (/^https?:\/\//i.test($('link').value.trim())) run(); }, 60));
 $('bPaste').onclick = async () => { try { const t = await navigator.clipboard.readText(); if (t) { $('link').value = t.trim(); run(); } else toast('Clipboard is empty'); } catch (e) { $('link').focus(); toast('Press and hold to paste'); } };
@@ -300,9 +313,10 @@ function showEpisode() {
   const art = d.image ? '<img class="art" src="' + esc(d.image) + '" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<div class=art><svg><use href=#i-note /></svg></div>\'">' : '<div class="art"><svg><use href="#i-note"/></svg></div>';
   const sub = [d.show, fmtDur(d.duration), d.size ? fmtMB(d.size) : ''].filter(Boolean).join(' · ');
   out.innerHTML = '<div class="card">' + bk + '<div class="meta">' + art + '<div><div class="t">' + esc(d.title) + '</div><div class="s">' + esc(sub) + '</div></div></div>' +
-    '<div class="fh"><span>Format</span><button type="button" id="bInfo"><svg><use href="#i-info"/></svg>Which one?</button></div><div class="fmts" id="fmts"><button class="fmt" data-f="mp3-64"><svg><use href="#i-dl"/></svg><b>MP3 Small</b><span>Voice, fastest</span></button><button class="fmt" data-f="mp3-128"><svg><use href="#i-dl"/></svg><b>MP3</b><span>Standard</span></button><button class="fmt" data-f="mp3-192"><svg><use href="#i-dl"/></svg><b>MP3 High</b><span>Best quality</span></button><button class="fmt" data-f="m4a"><svg><use href="#i-dl"/></svg><b>M4A</b><span>Small, all phones</span></button></div>' +
+    '<button type="button" class="pv" id="bPv"><svg><use href="#i-play"/></svg>Listen first</button><div id="pvz"></div><div class="fh"><span>Format</span><button type="button" id="bInfo"><svg><use href="#i-info"/></svg>Which one?</button></div><div class="fmts" id="fmts"><button class="fmt" data-f="mp3-64"><svg><use href="#i-dl"/></svg><b>MP3 Small</b><span>Voice, fastest</span></button><button class="fmt" data-f="mp3-128"><svg><use href="#i-dl"/></svg><b>MP3</b><span>Standard</span></button><button class="fmt" data-f="mp3-192"><svg><use href="#i-dl"/></svg><b>MP3 High</b><span>Best quality</span></button><button class="fmt" data-f="m4a"><svg><use href="#i-dl"/></svg><b>M4A</b><span>Small, all phones</span></button></div>' +
     '<span class="orig">Or <a href="' + proxied(d.audio, '&dl=1&name=' + encodeURIComponent(safeName(d.title))) + '" id="aOrig" download>get the original file</a> (instant)</span><div id="pz"></div></div>';
   if (bk) $('bBk').onclick = () => showShow(lastShow.d, lastShow.link);
+  $('bPv').onclick = () => { $('bPv').classList.add('hide'); $('pvz').innerHTML = '<audio class="pva" controls autoplay preload="none" src="' + esc(proxied(d.audio)) + '"></audio>'; };
   $('bInfo').onclick = () => openInfo();
   $('fmts').onclick = e => { const b = e.target.closest('.fmt'); if (b) convert(b.dataset.f); };
   $('aOrig').onclick = () => stat('downloads');
@@ -356,7 +370,7 @@ async function convert(f) {
     const onp = ({ progress }) => { const p = Math.max(0, Math.min(progress, 1)); const el = (Date.now() - cT) / 1000; prog(1, 0.3 + p * 0.7, p > 0.03 ? el / p * (1 - p) : 0, Math.round(p * 100) + '% converted'); };
     ffm.on('progress', onp);
     await ffm.writeFile('in', buf);
-    const args = ['-i', 'in', '-vn', '-map_metadata', '-1', ...(kind === 'mp3' ? ['-c:a', 'libmp3lame', ...(br === '64' ? ['-ac', '1', '-ar', '22050'] : []), '-b:a', (br || '128') + 'k'] : ['-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart']), 'out.' + ext];
+    const args = ['-i', 'in', '-vn', '-map_metadata', '-1', '-metadata', 'title=' + (d.title || ''), '-metadata', 'artist=' + (d.show || ''), '-metadata', 'album=' + (d.show || ''), ...(kind === 'mp3' ? ['-c:a', 'libmp3lame', ...(br === '64' ? ['-ac', '1', '-ar', '22050'] : []), '-b:a', (br || '128') + 'k'] : ['-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart']), 'out.' + ext];
     const code = await ffm.exec(args);
     ffm.off('progress', onp);
     if (code !== 0) { try { await ffm.deleteFile('in'); } catch (e) {} return fail('Could not convert this file. Try the original file.'); }
@@ -448,6 +462,7 @@ async function ownerView() {
 $('bBack').onclick = () => { location.hash = ''; location.reload(); };
 $('brand').onclick = () => { if (location.hash === '#/owner') { location.hash = ''; location.reload(); } };
 if (location.hash === '#/owner') ownerView(); else if (!sessionStorage.getItem('ka_v')) { sessionStorage.setItem('ka_v', 1); stat('visits'); }
+{ const sh = [qs.get('url'), qs.get('text'), qs.get('title')].filter(Boolean).join(' ').match(/https?:\/\/[^\s]+/); if (sh && !qs.get('demo')) { $('link').value = sh[0]; history.replaceState(null, '', location.pathname); run(); } }
 if (qs.get('demo')) { $('link').value = qs.get('demo'); run(); }
 </script>
 </body>
