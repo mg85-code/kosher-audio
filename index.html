@@ -1828,22 +1828,23 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       countsRef = F.doc(db, "kosherStats", "counts");
       // Count this visit in the public dashboard counters. Silent on failure.
       F.updateDoc(countsRef, { visits: F.increment(1), updated: F.serverTimestamp() }).catch(function () {});
-      // Play and show-view counters for the owner dashboard. One doc, map fields
-      // keyed by show id, so no new collection or rules change is needed.
-      window.__kaCountPlay = function (showId) {
-        if (!FB || !countsRef || !showId) return;
-        var f = { plays: FB.F.increment(1) };
-        f["playsByShow." + showId] = FB.F.increment(1);
-        FB.F.updateDoc(countsRef, f).then(function () { window.__kaPlayStatOk = (window.__kaPlayStatOk || 0) + 1; },
-          function (e) { window.__kaPlayStatErr = String((e && e.code) || e); });
-      };
-      window.__kaCountView = function (showId) {
-        if (!FB || !countsRef || !showId) return;
-        var f = {};
-        f["viewsByShow." + showId] = FB.F.increment(1);
-        FB.F.updateDoc(countsRef, f).then(function () { window.__kaViewStatOk = (window.__kaViewStatOk || 0) + 1; },
-          function (e) { window.__kaViewStatErr = String((e && e.code) || e); });
-      };
+      // Play and show-view counters for the owner dashboard: one tiny doc per show
+      // in kosherShowStats/{showId} with number fields plays and views. Counts only.
+      function bump(showId, field, okKey, errKey) {
+        if (!FB || !showId) return;
+        var id = String(showId).replace(/\//g, "_").slice(0, 120);
+        var ref = FB.F.doc(FB.db, "kosherShowStats", id);
+        var upd = { updated: FB.F.serverTimestamp() }; upd[field] = FB.F.increment(1);
+        FB.F.updateDoc(ref, upd).then(function () { window[okKey] = (window[okKey] || 0) + 1; }, function (e) {
+          if (e && e.code === "not-found") {
+            var d = { plays: 0, views: 0, updated: FB.F.serverTimestamp() }; d[field] = 1;
+            FB.F.setDoc(ref, d).then(function () { window[okKey] = (window[okKey] || 0) + 1; },
+              function (e2) { window[errKey] = String((e2 && e2.code) || e2); });
+          } else window[errKey] = String((e && e.code) || e);
+        });
+      }
+      window.__kaCountPlay = function (showId) { bump(showId, "plays", "__kaPlayStatOk", "__kaPlayStatErr"); };
+      window.__kaCountView = function (showId) { bump(showId, "views", "__kaViewStatOk", "__kaViewStatErr"); };
       A.getRedirectResult(auth).catch(function (e) { msg(cleanErr(e)); });
       A.onAuthStateChanged(auth, async function (u) {
         window.KASYNC.user = u;
