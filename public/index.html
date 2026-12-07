@@ -1592,7 +1592,7 @@ $("#search").addEventListener("input", e=>{
   searchTimer = setTimeout(()=>{ query = e.target.value.trim(); openShowId = null; menuOpen = false; render(); }, 180);
 });
 
-fetch("episodes.json").then(r=>r.json()).then(d=>{ DATA = d; applyHash(); render(); })
+fetch("episodes.json").then(r=>r.json()).then(d=>{ const nd = x=> typeof x==="string" ? x.replace(/\s*[\u2014\u2015]\s*/g, ", ") : Array.isArray(x) ? x.map(nd) : (x && typeof x==="object") ? Object.fromEntries(Object.entries(x).map(([k,v])=>[k,nd(v)])) : x; DATA = nd(d); applyHash(); render(); })
   .catch(()=>{ main.innerHTML = `<p class="empty">Could not load the podcast list. Please check your connection and reload.</p>`; });
 
 /* ---------- service worker (app shell + offline) ---------- */
