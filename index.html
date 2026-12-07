@@ -539,6 +539,7 @@ function cleanText(s){
     .replace(/www\.\S+/gi, " ")
     .replace(/\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|fm|tv|be|ly|me|co)\/\S*/gi, " ")
     .replace(/watch\s+on\s+youtube\s*:?/gi, " ")
+    .replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
     .replace(/\s+/g, " ")
     .replace(/\s+([.,!?;:])/g, "$1")
     .trim();
@@ -613,7 +614,7 @@ function dlRow(d){
     <div class="m">${esc(d.x ? d.x.show.title : (d.meta.showTitle || ""))}${d.meta.size ? " \u00B7 " + fmtSize(d.meta.size) : ""} \u00B7 Downloaded</div></div>
     <div class="acts">
       <button class="iconbtn" data-dldel="${d.id}" title="Delete download" aria-label="Delete download">\u2715</button>
-      ${d.x ? `<button class="iconbtn play" data-play="${d.id}" title="Play">\u25B6</button>` : ""}
+      ${d.x ? `<button class="iconbtn play" data-play="${d.id}" title="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>` : ""}
     </div></div>`;
 }
 function bmRow(o){
@@ -1152,7 +1153,8 @@ $("#qvBody").addEventListener("click", e=>{
 let sleepMode = null, sleepMins = 0, sleepTO = null;
 function updateSleepUI(){
   const lbl = $("#fpSleepLbl"); if(!lbl) return;
-  lbl.textContent = sleepMode === "min" ? sleepMins + " min" : sleepMode === "end" ? "End of episode" : "Off";
+  lbl.textContent = sleepMode === "min" ? sleepMins + " min" : sleepMode === "end" ? "End" : "Off";
+  lbl.classList.toggle("hp", !sleepMode);
   const sb = $("#fpSleep"); if(sb) sb.classList.toggle("sleep-on", !!sleepMode);
   document.querySelectorAll("#sleepSheet [data-sleep]").forEach(b=>{
     const v = b.dataset.sleep;
