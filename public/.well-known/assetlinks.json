@@ -1,8 +1,15 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "app.web.kosher_audio.twa",
-        "sha256_cert_fingerprints": ["69:EF:FD:5B:3A:C2:2A:C1:57:40:EC:86:86:B2:F3:62:B2:76:42:AB:ED:01:5E:38:7B:61:43:27:15:F5:39:A8"]
-      }
-    }]
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "app.web.kosher_audio.twa",
+   "sha256_cert_fingerprints": [
+    "40:36:5C:F6:D4:CC:9D:AF:7B:CE:17:28:BB:EF:32:99:8C:21:D2:66:80:BB:A0:B0:22:E7:A7:F0:97:2D:E5:48",
+    "69:EF:FD:5B:3A:C2:2A:C1:57:40:EC:86:86:B2:F3:62:B2:76:42:AB:ED:01:5E:38:7B:61:43:27:15:F5:39:A8"
+   ]
+  }
+ }
+]
