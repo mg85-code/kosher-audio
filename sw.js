@@ -2,7 +2,7 @@
 /* Jewdio service worker: app shell cache + offline downloads.
    Versioned shell cache; the downloads cache (ka-downloads-v1) is owned by
    the page and is never deleted here. */
-const SHELL = "ka-shell-v35";
+const SHELL = "ka-shell-v36";
 const DL = "ka-downloads-v1";
 const CORE = ["./", "./index.html", "./episodes.json", "./manifest.webmanifest", "./icon.svg", "./wordmark-dark.png", "./wordmark-light.png"];
 
@@ -60,7 +60,23 @@ self.addEventListener("fetch", function (e) {
   if (req.destination === "audio" || /\.(mp3|m4a|aac|ogg|oga|wav|opus)(\?|$)/i.test(url.pathname)) {
     e.respondWith(
       caches.open(DL).then(function (c) { return c.match(req, { ignoreSearch: true }); })
-        .then(function (hit) { return hit || fetch(req); })
+        .then(function (hit) {
+          if (!hit) return fetch(req);
+          const rg = req.headers.get("range");
+          if (!rg || hit.type === "opaque") return hit;
+          const m = /bytes=(\d*)-(\d*)/.exec(rg);
+          if (!m) return hit;
+          return hit.blob().then(function (b) {
+            const size = b.size;
+            let start = m[1] === "" ? Math.max(0, size - parseInt(m[2], 10)) : parseInt(m[1], 10);
+            let end = m[1] === "" || m[2] === "" ? size - 1 : Math.min(parseInt(m[2], 10), size - 1);
+            if (start >= size) return new Response("", { status: 416, headers: { "Content-Range": "bytes */" + size } });
+            return new Response(b.slice(start, end + 1), { status: 206, headers: {
+              "Content-Type": hit.headers.get("Content-Type") || b.type || "audio/mpeg",
+              "Content-Range": "bytes " + start + "-" + end + "/" + size,
+              "Content-Length": String(end - start + 1), "Accept-Ranges": "bytes" } });
+          });
+        })
     );
   }
 });
