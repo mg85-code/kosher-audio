@@ -469,6 +469,7 @@ nav.tabs button{position:relative}
 .fp-ctl .fp-skip svg{width:48px!important; height:48px!important; stroke-width:2!important}
 .fp-ctl .main{width:76px!important; height:76px!important; background:var(--ondeep)!important; color:var(--deep)!important}
 .fp-ctl .main svg{width:34px!important; height:34px!important}
+.fp-ctl .fp-skip svg{stroke-width:1.8!important}
 </style>
 </head>
 <body>
@@ -549,9 +550,9 @@ nav.tabs button{position:relative}
   <div class="fp-seekrow"><input type="range" id="fpSeek" min="0" max="1000" value="0" aria-label="Seek"><div class="fp-times"><span id="fpCur">0:00</span><span id="fpRem">-0:00</span></div></div>
   <div class="fp-ctl">
     <button id="fpSpeed" type="button" class="fp-side" title="Playback speed"><span id="fpSpeedLbl">1.0x</span></button>
-    <button id="fpBack" type="button" class="fp-skip" title="Back 15 seconds" aria-label="Back 15 seconds"><svg viewBox="0 0 32 32" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g><path d="M16 6.5A11 11 0 1 1 7.6 10.3"/><path d="M16 2.2L11.6 6.5L16 10.8"/></g><text x="16" y="21" font-size="10.5" font-weight="800" fill="currentColor" stroke="none" text-anchor="middle" font-family="inherit">15</text></svg></button>
+    <button id="fpBack" type="button" class="fp-skip" title="Back 15 seconds" aria-label="Back 15 seconds"><svg viewBox="0 0 32 32" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g><path d="M16 6.5A11 11 0 1 1 6.2 12"/><path d="M16 2.2L11.6 6.5L16 10.8"/></g><text x="16" y="20.6" font-size="9.5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" letter-spacing="-0.3" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15</text></svg></button>
     <button id="fpPlay" type="button" class="main" title="Play or pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
-    <button id="fpFwd" type="button" class="fp-skip" title="Forward 30 seconds" aria-label="Forward 30 seconds"><svg viewBox="0 0 32 32" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(32 0) scale(-1 1)"><path d="M16 6.5A11 11 0 1 1 7.6 10.3"/><path d="M16 2.2L11.6 6.5L16 10.8"/></g><text x="16" y="21" font-size="10.5" font-weight="800" fill="currentColor" stroke="none" text-anchor="middle" font-family="inherit">30</text></svg></button>
+    <button id="fpFwd" type="button" class="fp-skip" title="Forward 30 seconds" aria-label="Forward 30 seconds"><svg viewBox="0 0 32 32" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(32 0) scale(-1 1)"><path d="M16 6.5A11 11 0 1 1 6.2 12"/><path d="M16 2.2L11.6 6.5L16 10.8"/></g><text x="16" y="20.6" font-size="9.5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" letter-spacing="-0.3" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">30</text></svg></button>
     <button id="fpSleep" type="button" class="fp-side" title="Sleep timer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 7 7 0 1 0 20 13.5z"/></svg><span id="fpSleepLbl" class="hp">Off</span></button>
   </div>
   <div class="fp-acts">
