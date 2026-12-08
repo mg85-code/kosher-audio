@@ -920,7 +920,8 @@ function renderBrowse(){
 function renderNew(){
   const news = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && isNew(x.ep));
   const seenS = {}, latest = [];
-  for(const x of allEpisodes()){ if(seenS[x.show.id]) continue; seenS[x.show.id] = 1; latest.push(x); if(latest.length >= 15) break; }
+  const todayS = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  for(const x of allEpisodes()){ if(x.ep.date && x.ep.date > todayS) continue; if(seenS[x.show.id]) continue; seenS[x.show.id] = 1; latest.push(x); if(latest.length >= 15) break; }
   let h = `<h2 class="sec">New From Shows You Follow</h2>`;
   h += news.length ? `<div class="eplist">` + news.map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`
     : `<p class="empty">${lib.follows.length? "Nothing new since your last visit." : "Follow some shows and their newest episodes will appear here."}</p>`;
