@@ -444,6 +444,20 @@ nav.tabs button{position:relative}
 .ordiv:before,.ordiv:after{content:""; flex:1; height:1px; background:var(--line)}
 .acctcard .fblink{display:block; margin:12px auto 0}
 .acctcard .acctrow .bigbtn,.acctcard .acctrow .gbtn{font-size:14.5px; padding:0 6px; white-space:nowrap}
+
+/* transport redesign v37 */
+.fp-ctl{display:flex!important; align-items:center!important; justify-content:space-between!important; padding:6px 14px 34px!important; gap:0!important}
+.fp-ctl .fp-side{position:relative; width:54px!important; height:54px!important; min-height:0!important; border-radius:50%!important; background:var(--deep2)!important; border:none!important; color:var(--ondeep)!important; font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:none; padding:0; gap:0}
+.fp-ctl .fp-side .cap{position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%); font-size:12.5px; font-weight:600; color:var(--ondeep); opacity:.8; white-space:nowrap}
+.fp-ctl .fp-side svg{width:24px!important; height:24px!important}
+.fp-ctl .fp-side .hp{display:none}
+.fp-ctl .fp-side.sleep-on{background:var(--accent)!important; color:#fff!important}
+.fp-ctl .fp-skip{width:60px!important; height:60px!important; border-radius:50%; background:none!important; border:none!important; color:var(--ondeep); display:flex; align-items:center; justify-content:center; padding:0; flex:none}
+.fp-ctl .fp-skip svg{width:46px!important; height:46px!important; stroke-width:1.5}
+.fp-ctl .fp-skip:active,.fp-ctl .fp-side:active{opacity:.6}
+.fp-ctl .main{width:78px!important; height:78px!important; border-radius:50%!important; flex:none}
+.fp-ctl .main svg{width:34px!important; height:34px!important}
+#fpSpeedLbl{border:none!important; padding:0!important; min-width:0!important; font-size:15.5px!important}
 </style>
 </head>
 <body>
@@ -912,7 +926,7 @@ function renderMenu(){
   let h = `<div class="greet">Settings</div>`;
   h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div><button type="button" class="savebtn" id="secSave" data-secsave="1" disabled>Saved</button>`);
   h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div><button type="button" class="savebtn" id="themeSave" data-themesave="1" disabled>Saved</button>`);
-  h += acc("acct","Account", `<div class="setplain"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`+SV);
+  h += acc("acct","Account", `<div class="setplain"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`);
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
   if(!isIOS && !inApp) h += acc("apk","Android App", `<div class="setplain"><div class="apkcard"><p class="acctnote">The full Jewdio app for Android phones. Free, direct from us, no Play Store needed. Your phone may ask to allow the install, that is normal.</p><a class="bigbtn" href="https://mg85-code.github.io/kosher-audio/dl/kosher-audio.apk">Get the Android app</a></div></div>`+SV);
