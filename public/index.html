@@ -105,7 +105,7 @@ main>h2.sec:first-child{margin-top:14px}
 .showcard img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:16px; background:var(--tile);
   box-shadow:none}
 .showcard .t{font-weight:bold; font-size:14.5px; margin-top:9px; line-height:1.3; min-height:38px;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
 .showcard .a{font-size:12.5px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .tag{display:inline-block; font-size:11px; letter-spacing:.4px; text-transform:uppercase;
   color:var(--muted); background:none; padding:0; margin-top:5px}
@@ -470,6 +470,9 @@ nav.tabs button{position:relative}
 .fp-ctl .main{width:76px!important; height:76px!important; background:var(--ondeep)!important; color:var(--deep)!important}
 .fp-ctl .main svg{width:34px!important; height:34px!important}
 .fp-ctl .fp-skip svg{stroke-width:1.8!important}
+.showsearch{width:100%; min-height:48px; padding:0 16px; margin-top:14px; border-radius:12px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-size:16px; font-family:inherit}
+.showsearch:focus{outline:none; border-color:var(--accent)}
+.ep .t{-webkit-line-clamp:3!important}
 </style>
 </head>
 <body>
@@ -674,8 +677,10 @@ window.imgErr = function(img){
   var fb = img.getAttribute && img.getAttribute("data-fb");
   if(fb){ img.removeAttribute("data-fb"); img.src = fb; return; }
   img.onerror = null;
+  var nm = (img.getAttribute("alt") || "K"), hh = 0; for(var k=0;k<nm.length;k++) hh = (hh*31 + nm.charCodeAt(k)) >>> 0;
+  var TILEC = ["#3d5a80","#6a4c93","#2a7f62","#b5532f","#8a5a44","#a23b5a","#4a6741","#34607d"][hh % 8];
   var L = ((img.getAttribute("alt") || "K").trim().charAt(0) || "K").toUpperCase();
-  img.src = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#1c1c1e'/><text x='50' y='69' font-size='54' font-family='Arial,Helvetica,sans-serif' font-weight='bold' fill='#8a8a93' text-anchor='middle'>" + L + "</text></svg>");
+  img.src = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='" + TILEC + "'/><text x='50' y='69' font-size='54' font-family='Arial,Helvetica,sans-serif' font-weight='bold' fill='#ffffff' text-anchor='middle'>" + L + "</text></svg>");
 };
 function cleanText(s){
   return String(s || "")
@@ -919,12 +924,15 @@ function renderBrowse(){
 }
 function renderNew(){
   const news = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && isNew(x.ep));
+  const todayS0 = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   const seenS = {}, latest = [];
   const todayS = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   for(const x of allEpisodes()){ if(x.ep.date && x.ep.date > todayS) continue; if(seenS[x.show.id]) continue; seenS[x.show.id] = 1; latest.push(x); if(latest.length >= 15) break; }
   let h = `<h2 class="sec">New From Shows You Follow</h2>`;
   h += news.length ? `<div class="eplist">` + news.map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`
-    : `<p class="empty">${lib.follows.length? "Nothing new since your last visit." : "Follow some shows and their newest episodes will appear here."}</p>`;
+    : (lib.follows.length ? (()=>{ const rec = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && !(x.ep.date && x.ep.date > todayS0)).sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")).slice(0,6);
+        return `<p class="empty">You're all caught up. Here are the latest from shows you follow.</p>` + (rec.length ? `<div class="eplist">` + rec.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>` : ""); })()
+      : `<p class="empty">Follow some shows and their newest episodes will appear here.</p>`);
   h += `<h2 class="sec">Just Added</h2><div class="eplist">` + latest.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`;
   main.innerHTML = h;
 }
@@ -1011,7 +1019,7 @@ function renderSearch(){
     (epsAll.length > eps.length ? `<p class="cntline">Showing the first ${eps.length} episodes. Try a more specific search.</p>` : "");
   main.innerHTML = h || `<p class="empty">Nothing found for "${esc(query)}".</p>`;
 }
-let showShown = 20;
+let showShown = 20, showQ = "";
 const countedViews = new Set();
 function renderShow(id, keepScroll){
   const s = showById(id); if(!s){ openShowId=null; render(); return; }
@@ -1020,6 +1028,7 @@ function renderShow(id, keepScroll){
   let eps = s.episodes.slice();
   eps.sort((a,b)=> lib.prefs.sort === "old" ? (a.date||"").localeCompare(b.date||"") : (b.date||"").localeCompare(a.date||""));
   if(lib.prefs.hidePlayed) eps = eps.filter(e=> !lib.played[e.id]);
+  if(showQ){ const q = showQ.toLowerCase(); eps = eps.filter(e=> (e.title||"").toLowerCase().includes(q) || (e.description||"").toLowerCase().includes(q)); }
   const vis = eps.slice(0, showShown);
   main.innerHTML = `<button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
     <div class="showhead"><img src="${esc(s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
@@ -1032,11 +1041,13 @@ function renderShow(id, keepScroll){
       <button type="button" data-sort="old" class="${lib.prefs.sort === "old" ? "on" : ""}">Oldest</button>
       <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}"><span class="bx" aria-hidden="true"></span>Hide played</button>
     </div>
-    <h2 class="sec">Episodes</h2><div class="eplist">` +
+    <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes</h2><div class="eplist">` +
     vis.map(e=>epRow(s,e,{markNew:true})).join("") + `</div>` +
     (eps.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="show">Show more (${eps.length - vis.length} more)</button></div>` : "") +
     (eps.length ? "" : `<p class="empty">Nothing to show here with these settings.</p>`);
   if(!keepScroll) window.scrollTo(0,0);
+  const ss = document.getElementById("showSearch");
+  if(ss) ss.addEventListener("input", function(){ showQ = ss.value; const pos = ss.selectionStart; renderShow(id, true); const n = document.getElementById("showSearch"); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } });
 }
 
 /* ---------- hooks for the account/sync script ---------- */
@@ -1665,7 +1676,7 @@ document.addEventListener("click", e=>{
     const id = save.dataset.save;
     lib.saved = lib.saved.includes(id) ? lib.saved.filter(x=>x!==id) : [id, ...lib.saved];
     store.set(lib); render(); return; }
-  const open = e.target.closest("[data-open]"); if(open){ openShowId = open.dataset.open; menuOpen = false; showShown = 20; setHash("#/show/" + openShowId); render(); return; }
+  const open = e.target.closest("[data-open]"); if(open){ openShowId = open.dataset.open; menuOpen = false; showShown = 20; showQ = ""; setHash("#/show/" + openShowId); render(); return; }
   const fol = e.target.closest("[data-follow]"); if(fol){
     const id = fol.dataset.follow;
     lib.follows = lib.follows.includes(id) ? lib.follows.filter(x=>x!==id) : [id, ...lib.follows];
