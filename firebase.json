@@ -51,6 +51,15 @@
             "value": "application/vnd.android.package-archive"
           }
         ]
+      },
+      {
+        "source": "/episodes.json",
+        "headers": [
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          }
+        ]
       }
     ]
   }
