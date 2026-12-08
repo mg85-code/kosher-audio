@@ -18,7 +18,7 @@ Daily refresh: run this script once a day (cron / GitHub Action) and commit
 the regenerated episodes.json:
     python3 tools/build_episodes.py
 """
-import json, time, re, sys, html, urllib.request, xml.etree.ElementTree as ET
+import hashlib, json, time, re, sys, html, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -28,6 +28,9 @@ OUT = ROOT / "episodes.json"
 MAX_EPISODES = 5
 UA = {"User-Agent": "Mozilla/5.0 (KosherAudio/1.0; +https://mg85-code.github.io/kosher-audio/)"}
 IT = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
+
+def stable_id(g):
+    return int(hashlib.sha1(g.encode('utf-8')).hexdigest()[:12], 16) % 10**10
 
 def fetch(url, timeout=30):
     req = urllib.request.Request(url, headers=UA)
@@ -111,7 +114,7 @@ def parse_feed(data, show):
             ep_img = n.get("href")
         guid = txt(it, "guid") or url
         episodes.append({
-            "id": f"{show['id']}:{abs(hash(guid)) % 10**10}",
+            "id": f"{show['id']}:{stable_id(guid)}",
             "title": clean(txt(it, "title"), 200) or "Untitled episode",
             "description": clean(txt(it, "description") or txt(it, IT + "summary"), 400),
             "audio": url,
