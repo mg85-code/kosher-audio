@@ -18,7 +18,7 @@ Daily refresh: run this script once a day (cron / GitHub Action) and commit
 the regenerated episodes.json:
     python3 tools/build_episodes.py
 """
-import json, re, sys, html, urllib.request, xml.etree.ElementTree as ET
+import json, time, re, sys, html, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -133,20 +133,42 @@ def parse_feed(data, show):
         "episodes": episodes,
     }
 
-def main():
-    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
-    shows_out, failed = [], []
-    for show in catalog["shows"]:
+def load_one(show):
+    last = None
+    for attempt in range(4):
         try:
-            data = fetch(show["feed"])
+            data = fetch(show["feed"], timeout=40)
             parsed = parse_feed(data, show)
             if not parsed["episodes"]:
                 raise ValueError("no audio episodes parsed")
+            return parsed, None
+        except Exception as e:
+            last = e
+            time.sleep(2 + attempt * 4)
+    return None, last
+
+def main():
+    from concurrent.futures import ThreadPoolExecutor
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    prev = {}
+    try:
+        for p in json.loads(OUT.read_text(encoding="utf-8")).get("shows", []):
+            prev[p["id"]] = p
+    except Exception:
+        pass
+    shows_out, failed = [], []
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        results = list(ex.map(load_one, catalog["shows"]))
+    for show, (parsed, err) in zip(catalog["shows"], results):
+        if parsed:
             shows_out.append(parsed)
             print(f"OK   {parsed['title'][:55]:55} eps={len(parsed['episodes'])}")
-        except Exception as e:
-            failed.append({"id": show["id"], "feed": show["feed"], "error": str(e)[:160]})
-            print(f"FAIL {show.get('title', show['id'])[:55]:55} :: {e}")
+        elif show["id"] in prev:
+            shows_out.append(prev[show["id"]])  # keep last good copy
+            print(f"STALE {show.get('title', show['id'])[:55]:55} :: {err}")
+        else:
+            failed.append({"id": show["id"], "feed": show["feed"], "error": str(err)[:160]})
+            print(f"FAIL {show.get('title', show['id'])[:55]:55} :: {err}")
     from datetime import datetime, timezone
     payload = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "shows": shows_out, "failed": failed}
