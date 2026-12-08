@@ -281,6 +281,9 @@ main>.greet:first-child{margin-top:10px}
 .seg{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:4px; background:var(--card); border:1px solid var(--line); border-radius:999px}
 .seg button{border:none; background:none; min-height:44px; border-radius:999px; font-size:14.5px; color:var(--head); padding:0 6px}
 .seg button.on{background:var(--deep); color:var(--ondeep); font-weight:bold}
+.passwrap{position:relative}
+.passwrap input{padding-right:52px!important}
+.eyebtn{position:absolute; right:2px; top:0; width:48px; height:100%; min-height:44px; background:none; border:none; color:var(--muted); display:flex; align-items:center; justify-content:center}
 .savebtn{display:block; width:100%; margin-top:12px; min-height:48px; border-radius:999px; border:none; background:var(--accent); color:#fff; font-size:15.5px; font-weight:bold; font-family:inherit}
 .savebtn:disabled{background:var(--card); color:var(--muted); border:1px solid var(--line)}
 .setplain{margin:0}
@@ -1878,7 +1881,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       '<p class="acctnote">Sign in to keep your followed shows, saved episodes and listening place in sync on all your devices. Jewdio works without an account too.</p>' +
       '<input id="kaName" type="text" placeholder="Your name (for a new account)" autocomplete="name" value="' + escH(draft.name) + '">' +
       '<input id="kaEmail" type="email" placeholder="Email" autocomplete="email" value="' + escH(draft.email) + '">' +
-      '<input id="kaPass" type="password" placeholder="Password" autocomplete="current-password" value="' + escH(draft.pass) + '">' +
+      '<div class="passwrap"><input id="kaPass" type="password" placeholder="Password" autocomplete="current-password" value="' + escH(draft.pass) + '"><button type="button" class="eyebtn" id="kaEye" aria-label="Show password"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18" style="display:none"/></svg></button></div>' +
       '<div class="acctrow"><button type="button" class="bigbtn" id="kaSignIn">Sign in</button>' +
       '<button type="button" class="gbtn" id="kaSignUp">Create account</button></div>' +
       '<div style="margin-top:8px"><button type="button" class="gbtn" id="kaGoogle" style="width:100%">Sign in with Google</button></div>' +
@@ -1888,9 +1891,19 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     document.getElementById("kaName").addEventListener("input", function (e) { draft.name = e.target.value; });
     document.getElementById("kaEmail").addEventListener("input", function (e) { draft.email = e.target.value; });
     document.getElementById("kaPass").addEventListener("input", function (e) { draft.pass = e.target.value; });
+    document.getElementById("kaEye").addEventListener("click", function () {
+      var pi = document.getElementById("kaPass"), show = pi.type === "password";
+      pi.type = show ? "text" : "password";
+      this.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      this.querySelector(".slash").style.display = show ? "" : "none";
+    });
+    document.getElementById("kaPass").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById("kaSignIn").click(); } });
+    document.getElementById("kaEmail").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById("kaPass").focus(); } });
     document.getElementById("kaSignIn").addEventListener("click", function () {
       if (needFb()) return;
       msg("");
+      if (!draft.email.trim() || !draft.pass) { msg("Type your email and password first."); return; }
+      msg("Signing in...");
       FB.A.signInWithEmailAndPassword(FB.auth, draft.email.trim(), draft.pass)
         .catch(function (e) { msg(cleanErr(e)); });
     });
@@ -1898,6 +1911,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (needFb()) return;
       msg("");
       var n = draft.name.trim();
+      if (!draft.email.trim() || !draft.pass) { msg("Type your email and a password first."); return; }
+      msg("Creating your account...");
       FB.A.createUserWithEmailAndPassword(FB.auth, draft.email.trim(), draft.pass)
         .then(function (c) {
           if (n) {
@@ -1909,12 +1924,19 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     });
     document.getElementById("kaGoogle").addEventListener("click", function () {
       if (needFb()) return;
-      msg("");
+      var ua = navigator.userAgent || "";
+      if (/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|; wv\)/i.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari|CriOS|FxiOS/.test(ua) && !matchMedia("(display-mode: standalone)").matches)) {
+        msg("Google does not allow sign-in inside this app's browser. Open Jewdio in Chrome or Safari, or use email.");
+        return;
+      }
+      msg("Opening Google...");
       var provider = new FB.A.GoogleAuthProvider();
-      FB.A.signInWithPopup(FB.auth, provider).catch(function (e) {
+      provider.setCustomParameters({ prompt: "select_account" });
+      FB.A.signInWithPopup(FB.auth, provider).then(function () { msg(""); }).catch(function (e) {
         var code = e && e.code ? e.code : "";
-        if (code === "auth/popup-blocked" || code === "auth/popup-closed-by-user" ||
-            code === "auth/cancelled-popup-request" || code === "auth/operation-not-supported-in-this-environment") {
+        if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") { msg("Sign-in was cancelled."); }
+        else if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+          msg("Opening Google...");
           FB.A.signInWithRedirect(FB.auth, provider).catch(function (e2) { msg(cleanErr(e2)); });
         } else {
           msg(cleanErr(e));
@@ -1926,7 +1948,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var em = draft.email.trim();
       if (!em) { msg("Type your email above first, then tap Forgot password."); return; }
       FB.A.sendPasswordResetEmail(FB.auth, em)
-        .then(function () { msg("Reset email sent."); })
+        .then(function () { msg("Reset email sent. Check your spam folder too."); })
         .catch(function (e) { msg(cleanErr(e)); });
     });
   }
