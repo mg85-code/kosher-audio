@@ -541,7 +541,8 @@ nav.tabs button{position:relative}
   var d = new Date(), k = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
   var sp = document.getElementById("splash");
   var force = /[?&]landing=1/.test(location.search);
-  if(localStorage.getItem("kaSplashDay") === k && !force){ if(sp) sp.remove(); }
+  var mode = localStorage.getItem("kaOpenMode") || "daily";
+  if(!force && (mode === "app" || (mode !== "landing" && localStorage.getItem("kaSplashDay") === k))){ if(sp) sp.remove(); }
   else localStorage.setItem("kaSplashDay", k);
 }catch(e){} })();
 </script>
@@ -551,31 +552,48 @@ nav.tabs button{position:relative}
   var sp = document.getElementById("splash"); if(!sp) return;
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var leaving = false, drag = null, suppress = false;
-  function exit(){
+  function exit(vel){
     if(leaving) return; leaving = true; sp.classList.add("leave");
     if(reduced){ sp.remove(); return; }
-    sp.style.transition = "transform .3s cubic-bezier(.22,.7,.22,1)";
+    var dur = 300;
+    if(vel < -0.45){
+      var dist = Math.max(0, sp.getBoundingClientRect().top + sp.offsetHeight * 1.05);
+      dur = Math.max(110, Math.min(260, dist / (-vel)));
+    }
+    sp.style.transition = "transform " + Math.round(dur) + "ms cubic-bezier(.22,.7,.22,1)";
     sp.style.transform = "translateY(-105%)";
-    setTimeout(function(){ sp.remove(); }, 330);
+    setTimeout(function(){ sp.remove(); }, dur + 30);
   }
-  document.getElementById("lpOpen").addEventListener("click", function(){ if(!suppress) exit(); });
-  document.getElementById("lpLogoOpen").addEventListener("click", function(){ if(!suppress) exit(); });
+  document.getElementById("lpOpen").addEventListener("click", function(){ if(!suppress) exit(0); });
+  document.getElementById("lpLogoOpen").addEventListener("click", function(){ if(!suppress) exit(0); });
   sp.addEventListener("pointerdown", function(e){
     if(!e.isPrimary || e.button !== 0 || leaving || innerHeight < 560) return;
-    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, active:false};
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, active:false, samples:[{t:e.timeStamp, y:e.clientY}]};
   });
   sp.addEventListener("pointermove", function(e){
     if(!drag || e.pointerId !== drag.id) return;
+    drag.samples.push({t:e.timeStamp, y:e.clientY});
+    while(drag.samples.length > 2 && e.timeStamp - drag.samples[0].t > 120) drag.samples.shift();
     var d = Math.max(0, drag.y - e.clientY), x = Math.abs(drag.x - e.clientX);
     if(!drag.active && x > d + 22){ drag = null; return; }
     if(d > 7 && !drag.active){ drag.active = true; try{ sp.setPointerCapture(e.pointerId); }catch(err){} sp.style.transition = "none"; }
-    if(drag.active && !reduced) sp.style.transform = "translate3d(0," + (-d) + "px,0)";
+    if(drag.active && !reduced){
+      drag.d = d;
+      if(!drag.raf) drag.raf = requestAnimationFrame(function(){
+        drag.raf = 0;
+        if(drag) sp.style.transform = "translate3d(0," + (-drag.d) + "px,0)";
+      });
+    }
   });
   function finish(e){
     if(!drag || e.pointerId !== drag.id) return;
-    var d = drag.y - e.clientY, active = drag.active; drag = null; if(!active) return;
+    var d = drag.y - e.clientY, active = drag.active, sm = drag.samples;
+    drag = null; if(!active) return;
+    var vel = 0;
+    if(sm && sm.length >= 2){ var a = sm[0], b = sm[sm.length - 1]; vel = (b.y - a.y) / Math.max(1, b.t - a.t); }
     suppress = true; setTimeout(function(){ suppress = false; }, 380);
-    if(e.type === "pointerup" && d >= Math.min(145, innerHeight * .18)){ exit(); return; }
+    sp.style.transform = "translate3d(0," + (-Math.max(0, d)) + "px,0)";
+    if(e.type === "pointerup" && (vel < -0.45 || d >= Math.min(145, innerHeight * .18))){ exit(vel); return; }
     sp.style.transition = reduced ? "none" : "transform .22s ease-out";
     sp.style.transform = "";
   }
@@ -1096,13 +1114,16 @@ let openSet = "";
 const SV = `<button type="button" class="savebtn" data-secdone="1">Save</button>`;
 function renderMenu(){
   const t = kaStoredTheme();
+  const om = (()=>{ try{ return localStorage.getItem("kaOpenMode") || "daily"; }catch(e){ return "daily"; } })();
+  const oopt = (v,l)=> `<button type="button" class="${om===v?"on":""}" data-open-pick="${v}">${l}</button>`;
   const opt = (v,l)=> `<button type="button" class="${t===v?"on":""}" data-theme-pick="${v}">${l}</button>`;
   const sopt = (v,l)=> `<button type="button" class="${section===v?"on":""}" data-secpick="${v}">${l}</button>`;
-  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
+  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
   const acc = (id, title, body)=> `<details class="libsec setacc" data-set="${id}"${openSet===id?" open":""}><summary><span class="sico">${(ICONS[id]||["",""])[0]}</span><span class="stxt"><b>${title}</b><small>${(ICONS[id]||["",""])[1]}</small></span></summary><div class="libbody">${body}</div></details>`;
   let h = `<div class="greet">Settings</div>`;
   h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div><button type="button" class="savebtn" id="secSave" data-secsave="1" disabled>Saved</button>`);
   h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div><button type="button" class="savebtn" id="themeSave" data-themesave="1" disabled>Saved</button>`);
+  h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg" id="openSeg">` + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div><button type="button" class="savebtn" id="openSave" data-opensave="1" disabled>Saved</button>`);
   h += acc("acct","Account", `<div class="setplain"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`);
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
@@ -1972,6 +1993,15 @@ document.addEventListener("click", e=>{
     document.querySelectorAll("#themeSeg button").forEach(x=>x.classList.toggle("on", x===tpick));
     const tb = document.getElementById("themeSave"); if(tb){ const dirty = tpick.dataset.themePick !== kaStoredTheme(); tb.disabled = !dirty; tb.textContent = dirty ? "Save" : "Saved"; }
     return; }
+  const opick = e.target.closest("[data-open-pick]"); if(opick){
+    document.querySelectorAll("#openSeg button").forEach(x=>x.classList.toggle("on", x===opick));
+    const ob = document.getElementById("openSave"); if(ob){ let cur = "daily"; try{ cur = localStorage.getItem("kaOpenMode") || "daily"; }catch(err){}
+      const dirty = opick.dataset.openPick !== cur; ob.disabled = !dirty; ob.textContent = dirty ? "Save" : "Saved"; }
+    return; }
+  const osv = e.target.closest("[data-opensave]"); if(osv){
+    const on = document.querySelector("#openSeg button.on"); if(!on) return;
+    try{ localStorage.setItem("kaOpenMode", on.dataset.openPick); }catch(err){}
+    kaToast("Saved. Jewdio will open that way."); render(); return; }
   const tsv = e.target.closest("[data-themesave]"); if(tsv){
     const on = document.querySelector("#themeSeg button.on"); if(!on) return;
     kaApplyTheme(on.dataset.themePick); kaToast("Saved. Appearance updated."); render(); return; }
