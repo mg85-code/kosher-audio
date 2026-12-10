@@ -540,7 +540,8 @@ nav.tabs button{position:relative}
 (function(){ try{
   var d = new Date(), k = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
   var sp = document.getElementById("splash");
-  if(localStorage.getItem("kaSplashDay") === k){ if(sp) sp.remove(); }
+  var force = /[?&]landing=1/.test(location.search);
+  if(localStorage.getItem("kaSplashDay") === k && !force){ if(sp) sp.remove(); }
   else localStorage.setItem("kaSplashDay", k);
 }catch(e){} })();
 </script>
