@@ -1151,6 +1151,22 @@ function renderNew(){
 let openSet = "";
 let stagedName = null;
 function savedSetName(){ try{ return (localStorage.getItem("kaGreetingName") || "").slice(0,40).trim(); }catch(e){ return ""; } }
+function settingsAccountName(){
+  const u=window.KASYNC?.user;
+  if(!u?.uid||typeof u.displayName!=="string")return "";
+  const name=u.displayName.trim().split(/\s+/u)[0]||"";
+  return name.includes("@")?"":Array.from(name).slice(0,40).join("");
+}
+function updateSettingsGreeting(){
+  const title=document.getElementById("setGreet"); if(!title)return;
+  const name=savedSetName()||settingsAccountName();
+  title.textContent=greeting();
+  if(name){const span=document.createElement("span");span.className="set-greet-name";span.textContent=name;title.append(", ",span);}
+  const field=document.getElementById("setName");
+  if(field)field.placeholder=settingsAccountName()||"Optional";
+  const help=document.getElementById("setNameHelp");
+  if(help)help.textContent=settingsAccountName()?"Leave blank to use your account's first name. A name you enter is used for everyone on this device.":"A name you enter is used for everyone on this device.";
+}
 function updateSetSaveAll(){
   const b = document.getElementById("setSaveAll"); if(!b) return;
   let om = "daily"; try{ om = localStorage.getItem("kaOpenMode") || "daily"; }catch(e){}
@@ -1166,7 +1182,7 @@ function renderMenu(){
   const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
   const acc = (id, title, body)=> `<details class="libsec setacc" data-set="${id}"${openSet===id?" open":""}><summary><span class="sico">${(ICONS[id]||["",""])[0]}</span><span class="stxt"><b>${title}</b><small>${(ICONS[id]||["",""])[1]}</small></span></summary><div class="libbody">${body}</div></details>`;
   const savedName = savedSetName();
-  let h = `<section class="set-hero" aria-labelledby="setGreet"><p class="kicker">Settings</p><h1 id="setGreet">${greeting()}${savedName ? `, <span class="set-greet-name">${esc(savedName)}</span>` : ""}</h1><p class="tagline">The only free Frum podcasts app.</p></section>`;
+  let h = `<section class="set-hero" aria-labelledby="setGreet"><p class="kicker">Settings</p><h1 id="setGreet">${greeting()}</h1><p class="tagline">The only free Frum podcasts app.</p></section>`;
   h += `<div class="set-name"><label for="setName">Your name</label><input id="setName" type="text" maxlength="40" autocomplete="off" placeholder="Optional" aria-describedby="setNameHelp"><small id="setNameHelp">Used for your greeting on this device only.</small></div>`;
 
   h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`);
@@ -1182,6 +1198,7 @@ function renderMenu(){
   const nameInput = document.getElementById("setName");
   nameInput.value = stagedName === null ? savedName : stagedName;
   nameInput.addEventListener("input", ()=>{ stagedName = nameInput.value; updateSetSaveAll(); });
+  updateSettingsGreeting();
   updateSetSaveAll();
 }
 function renderLibrary(){
@@ -2560,6 +2577,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       A.getRedirectResult(auth).catch(function (e) { msg(cleanErr(e)); });
       A.onAuthStateChanged(auth, async function (u) {
         window.KASYNC.user = u;
+        updateSettingsGreeting();
         paintedFor = null;
         paintAcct();
         if (!u) { userRef = null; status(""); return; }
