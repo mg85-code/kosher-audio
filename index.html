@@ -345,6 +345,7 @@ footer{font-size:13px}
   font-weight:bold; font-size:13.5px; border-radius:999px; padding:8px 14px; min-height:38px; font-family:inherit}
 #splash{position:fixed; inset:0; z-index:200; background:var(--bg); touch-action:none; overscroll-behavior:none; will-change:transform}
 #splash.leave{pointer-events:none}
+html:has(#splash){overflow:hidden}
 .lp{min-height:100%; min-height:100svh; width:min(100%,500px); margin:auto; display:grid;
   grid-template-rows:1fr auto auto; padding:0 clamp(22px,8vw,40px) max(33px,env(safe-area-inset-bottom)); text-align:center}
 .lp-focus{display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:clamp(32px,10svh,88px)}
@@ -603,6 +604,20 @@ nav.tabs button{position:relative}
   }
   sp.addEventListener("pointerup", finish);
   sp.addEventListener("pointercancel", finish);
+  // Desktop and keyboard: wheel up, Arrow Up, Enter, Space or Escape open the app.
+  var wheelSum = 0;
+  sp.addEventListener("wheel", function(e){
+    if(leaving) return; wheelSum += e.deltaY;
+    if(wheelSum > 40){ wheelSum = 0; exit(-0.3); }
+    clearTimeout(sp._wt); sp._wt = setTimeout(function(){ wheelSum = 0; }, 400);
+  }, {passive:true});
+  document.addEventListener("keydown", function(e){
+    if(!document.getElementById("splash") || leaving) return;
+    if(e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "PageDown" || e.key === "Escape" || e.key === "Enter" || e.key === " "){
+      e.preventDefault(); exit(0);
+    }
+  });
+  try{ document.getElementById("lpOpen").focus({preventScroll:true}); }catch(err){}
   fetch("catalog-totals.json").then(function(r){ return r.json(); }).then(function(t){
     var n = new Intl.NumberFormat("en-US");
     document.getElementById("lpPod").textContent = n.format(t.shows);
