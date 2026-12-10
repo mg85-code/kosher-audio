@@ -359,7 +359,8 @@ html:has(#splash){overflow:hidden}
 #lpOpen{font:inherit; border:0; background:none; color:var(--head); font-weight:720; letter-spacing:-.025em;
   display:inline-flex; min-height:52px; align-items:center; justify-content:center; gap:11px; cursor:pointer; padding:0 12px}
 #lpOpen svg{width:40px; height:40px; display:block; padding:9px; border:1px solid var(--line); border-radius:50%; color:var(--accent)}
-#lpOpen:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
+#lpOpen:focus{outline:none}
+#lpOpen:focus-visible{outline:2px solid var(--accent); outline-offset:4px; border-radius:10px}
 .lp-counts{display:grid; grid-template-columns:1fr 1fr; max-width:340px; width:100%; margin:0 auto; padding:0;
   background:#f5f5f6; border-radius:8px; overflow:hidden}
 [data-theme="dark"] .lp-counts{background:#27272c}
@@ -617,7 +618,6 @@ nav.tabs button{position:relative}
       e.preventDefault(); exit(0);
     }
   });
-  try{ document.getElementById("lpOpen").focus({preventScroll:true}); }catch(err){}
   fetch("catalog-totals.json").then(function(r){ return r.json(); }).then(function(t){
     var n = new Intl.NumberFormat("en-US");
     document.getElementById("lpPod").textContent = n.format(t.shows);
