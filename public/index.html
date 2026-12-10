@@ -1974,12 +1974,12 @@ function renderCatalogStatus(){
     if(!main.querySelector("#catalogRetry")) main.innerHTML = `<div class="catalog-retry" role="status"><p>Couldn't load podcasts. Check your connection and try again.</p><button class="bigbtn" type="button" id="catalogRetry">Retry</button></div>`;
   }
 }
-main.addEventListener("click", e=>{ if(e.target.closest("#catalogRetry") && catalogState==="error") loadCatalog(true); });
-async function loadCatalog(retry=false){
+main.addEventListener("click", e=>{ if(e.target.closest("#catalogRetry") && catalogState==="error") loadCatalog(); });
+async function loadCatalog(){
   catalogState = "loading";
   if(!menuOpen) renderCatalogStatus();
   try{
-    const response = await fetch("episodes.json", retry ? {cache:"reload"} : {});
+    const response = await fetch("episodes.json", {cache:"no-cache"});
     if(!response.ok) throw Error("catalog");
     const d = await response.json();
     if(!Array.isArray(d.shows) || !d.shows.length) throw Error("catalog");
@@ -1997,22 +1997,47 @@ loadCatalog();
 /* ---------- service worker (app shell + offline) ---------- */
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
   window.addEventListener("load", ()=>{
-    let swWanted = false;
-    navigator.serviceWorker.register("sw.js").then(reg=>{
-      reg.addEventListener("updatefound", ()=>{
-        const nw = reg.installing; if(!nw) return;
-        nw.addEventListener("statechange", ()=>{
-          if(nw.state === "installed" && navigator.serviceWorker.controller){
-            kaToast("A new version of Jewdio is ready.", "Reload", ()=>{
-              swWanted = true;
-              if(reg.waiting) reg.waiting.postMessage("SKIP_WAITING");
-            });
-          }
-        });
+    let swWanted = false, nextWorker = null, offered = false;
+    const alreadyControlled = !!navigator.serviceWorker.controller;
+    function offerReload(){
+      if(!alreadyControlled || offered || document.visibilityState === "hidden") return;
+      offered = true;
+      kaToast("A new Jewdio update is ready.", "Reload", ()=>{
+        swWanted = true;
+        if(nextWorker && nextWorker.state === "installed") nextWorker.postMessage("SKIP_WAITING");
+        else location.reload();
       });
-      navigator.serviceWorker.addEventListener("controllerchange", ()=>{
-        if(swWanted){ swWanted = false; location.reload(); }
-      });
+    }
+    navigator.serviceWorker.addEventListener("controllerchange", ()=>{
+      if(swWanted) { swWanted = false; location.reload(); }
+      else offerReload();
+    });
+    navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
+      function activate(worker){
+        if(!worker || worker.state !== "installed" || !alreadyControlled) return;
+        nextWorker = worker;
+        // A new worker can take over without reloading this page or its audio.
+        worker.postMessage("SKIP_WAITING");
+      }
+      function watch(worker){
+        if(!worker) return;
+        activate(worker);
+        worker.addEventListener("statechange", ()=>activate(worker));
+      }
+      watch(reg.installing);
+      activate(reg.waiting);
+      reg.addEventListener("updatefound", ()=>watch(reg.installing));
+      let lastCheck = Date.now();
+      function check(force){
+        if(document.visibilityState !== "visible") return;
+        if(nextWorker && nextWorker.state === "activated") offerReload();
+        if(!force && Date.now()-lastCheck < 60000) return;
+        lastCheck = Date.now();
+        reg.update().catch(()=>{});
+      }
+      document.addEventListener("visibilitychange", ()=>check(false));
+      window.addEventListener("pageshow", e=>{ if(e.persisted) check(false); });
+      window.addEventListener("online", ()=>check(true));
     }).catch(()=>{});
   });
 }

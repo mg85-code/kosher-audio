@@ -2,20 +2,20 @@
 /* Jewdio service worker: app shell cache + offline downloads.
    Versioned shell cache; the downloads cache (ka-downloads-v1) is owned by
    the page and is never deleted here. */
-const SHELL = "ka-shell-v47";
+const SHELL = "ka-shell-v48";
 const DL = "ka-downloads-v1";
 const CORE = ["./", "./index.html", "./episodes.json", "./manifest.webmanifest", "./icon.svg", "./wordmark-dark.png", "./wordmark-light.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
-    caches.open(SHELL).then(function (c) { return c.addAll(CORE); }).catch(function () {})
+    caches.open(SHELL).then(function (c) { return c.addAll(CORE.map(function (path) { return new Request(path, {cache: "reload"}); })); })
   );
 });
 
 self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== SHELL && k !== DL; })
+      return Promise.all(keys.filter(function (k) { return k.startsWith("ka-shell-") && k !== SHELL; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -31,29 +31,28 @@ self.addEventListener("fetch", function (e) {
   let url;
   try { url = new URL(req.url); } catch (err) { return; }
 
-  if (req.mode === "navigate") {
-    e.respondWith(
-      fetch(req).then(function (r) {
-        const cp = r.clone();
-        caches.open(SHELL).then(function (c) { c.put("./index.html", cp); }).catch(function () {});
-        return r;
-      }).catch(function () { return caches.match("./index.html"); })
-    );
-    return;
-  }
-
-  if (url.pathname.endsWith("episodes.json")) {
-    e.respondWith(
-      caches.open(SHELL).then(function (c) {
-        return c.match(req).then(function (hit) {
-          const net = fetch(req).then(function (r) {
-            if (r.ok) c.put(req, r.clone());
-            return r;
-          }).catch(function () { return hit; });
-          return hit || net;
-        });
-      })
-    );
+  const root = new URL(self.registration.scope);
+  const shell = new URL("index.html", root);
+  const catalog = new URL("episodes.json", root);
+  // Only control the Jewdio entry, not the legacy downloader below it.
+  const nav = req.mode === "navigate" && url.origin === root.origin &&
+    (url.pathname === root.pathname || url.pathname === shell.pathname);
+  const data = url.origin === root.origin && url.pathname === catalog.pathname;
+  if (nav || data) {
+    const key = nav ? shell.href : catalog.href;
+    e.respondWith((async function () {
+      let cache;
+      try { cache = await caches.open(SHELL); } catch (err) {}
+      let response;
+      try {
+        response = await fetch(req, {cache: "no-cache"});
+        if (response.ok) {
+          if (cache) { try { await cache.put(key, response.clone()); } catch (err) {} }
+          return response;
+        }
+      } catch (err) {}
+      return (cache && await cache.match(key)) || response || Response.error();
+    })());
     return;
   }
 
