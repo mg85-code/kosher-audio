@@ -342,17 +342,36 @@ footer{font-size:13px}
 #fp.show ~ #toast{top:calc(76px + env(safe-area-inset-top)); bottom:auto}
 #toastAct{background:rgba(255,255,255,.10); border:1px solid var(--accent); color:var(--accent2);
   font-weight:bold; font-size:13.5px; border-radius:999px; padding:8px 14px; min-height:38px; font-family:inherit}
-#splash{position:fixed; inset:0; z-index:200; background:var(--bg); display:flex; flex-direction:column;
-  align-items:center; justify-content:center; cursor:pointer; transition:opacity .45s ease; padding:24px}
-#splash.bye{opacity:0; pointer-events:none}
-.sp-inner{display:flex; flex-direction:column; align-items:center; gap:16px; animation:spup .55s ease-out}
-@keyframes spup{ from{ transform:translateY(14px); opacity:0 } to{ transform:none; opacity:1 } }
-.sp-logo{width:118px; height:118px; border-radius:30px; background:var(--accent);
-  display:flex; align-items:center; justify-content:center; box-shadow:none}
-.sp-logo svg{width:84px; height:84px}
-.sp-name{font-size:34px; font-weight:bold; color:var(--head); letter-spacing:.3px}
-.sp-sub{font-size:13px; letter-spacing:2.6px; text-transform:uppercase; color:var(--accent)}
-.sp-tap{position:absolute; bottom:calc(40px + env(safe-area-inset-bottom)); font-size:15px; font-weight:bold; color:var(--muted)}
+#splash{position:fixed; inset:0; z-index:200; background:var(--bg); touch-action:none; overscroll-behavior:none; will-change:transform}
+#splash.leave{pointer-events:none}
+.lp{min-height:100%; min-height:100svh; width:min(100%,500px); margin:auto; display:grid;
+  grid-template-rows:1fr auto auto; padding:0 clamp(22px,8vw,40px) max(33px,env(safe-area-inset-bottom)); text-align:center}
+.lp-focus{display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:clamp(32px,10svh,88px)}
+.lp-mark{margin:0; width:100%; line-height:1; position:relative}
+.lp-mark .lp-logo{display:block; width:min(100%,358px); height:auto; margin:auto}
+#lpLogoOpen{position:absolute; right:0; top:10%; height:65%; width:max(44px,19%); border:0; background:none;
+  border-radius:50%; cursor:pointer; padding:0}
+#lpLogoOpen:focus-visible{outline:2px solid var(--accent); outline-offset:5px}
+.lp-tag{font-size:clamp(15px,4.4vw,18px); font-weight:560; letter-spacing:-.025em; margin:21px 0 0; color:var(--head)}
+.lp-entry{margin:0 0 clamp(24px,6svh,52px); min-height:52px; display:grid; place-items:center}
+#lpOpen{font:inherit; border:0; background:none; color:var(--head); font-weight:720; letter-spacing:-.025em;
+  display:inline-flex; min-height:52px; align-items:center; justify-content:center; gap:11px; cursor:pointer; padding:0 12px}
+#lpOpen svg{width:40px; height:40px; display:block; padding:9px; border:1px solid var(--line); border-radius:50%; color:var(--accent)}
+#lpOpen:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
+.lp-counts{display:grid; grid-template-columns:1fr 1fr; max-width:340px; width:100%; margin:0 auto; padding:0;
+  background:#f5f5f6; border-radius:8px; overflow:hidden}
+[data-theme="dark"] .lp-counts{background:#27272c}
+.lp-counts[hidden]{display:none}
+.lp-counts div{display:flex; flex-direction:column; gap:2px; padding:12px 5px 10px}
+.lp-counts div+div{border-left:1px solid #dedee3}
+[data-theme="dark"] .lp-counts div+div{border-left-color:#434349}
+.lp-counts dt{color:#5d5d65; font-size:13px}
+[data-theme="dark"] .lp-counts dt{color:#c3c3cb}
+.lp-counts dd{margin:0; font-size:clamp(20px,6vw,26px); font-weight:745; letter-spacing:-.05em;
+  font-variant-numeric:tabular-nums; color:var(--accent)}
+@media(max-width:350px){.lp-tag{margin:17px 0 0}}
+@media(max-height:600px){.lp-focus{padding-top:35px}}
+@media(max-height:560px){#splash{touch-action:pan-y}}
 .libsec{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); margin:10px 0; overflow:hidden}
 .libsec>summary{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 16px;
   min-height:54px; font-weight:bold; font-size:16.5px; cursor:pointer; list-style:none; color:var(--ink)}
@@ -506,13 +525,15 @@ nav.tabs button{position:relative}
 </style>
 </head>
 <body>
-<div id="splash" role="button" aria-label="Enter Jewdio">
-  <div class="sp-inner">
-    <div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.7" d="M11 4.2v10.6a3.6 3.6 0 0 1-7.2 0"/><path stroke-width="2.1" d="M15.2 15.5v2M18.2 12.5v8M21.2 14v5"/></svg></div>
-    <div class="sp-name">Jewdio</div>
-    <div class="sp-sub">Frum podcasts app</div>
+<div id="splash" aria-label="Jewdio">
+  <div class="lp">
+    <section class="lp-focus" aria-label="Jewdio">
+      <h1 class="lp-mark"><img class="lp-logo wm-d" src="wordmark-dark.png" alt="Jewdio" width="638" height="220"><img class="lp-logo wm-l" src="wordmark-light.png" alt="" width="638" height="220"><button id="lpLogoOpen" type="button" aria-label="Open Jewdio"></button></h1>
+      <p class="lp-tag">The only free Frum podcasts app.</p>
+    </section>
+    <div class="lp-entry"><button id="lpOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m7 15 5-5 5 5"/></svg>Swipe up to open</button></div>
+    <dl class="lp-counts" id="lpCounts" hidden><div><dd id="lpPod"></dd><dt>Podcasts</dt></div><div><dd id="lpEp"></dd><dt>Episodes</dt></div></dl>
   </div>
-  <div class="sp-tap">Tap to start</div>
 </div>
 <script>
 /* Splash once per day: skip it on later loads the same day. */
@@ -522,6 +543,50 @@ nav.tabs button{position:relative}
   if(localStorage.getItem("kaSplashDay") === k){ if(sp) sp.remove(); }
   else localStorage.setItem("kaSplashDay", k);
 }catch(e){} })();
+</script>
+<script>
+/* Landing: opens by swiping up, tapping the chevron, or tapping the play mark in the logo. */
+(function(){
+  var sp = document.getElementById("splash"); if(!sp) return;
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var leaving = false, drag = null, suppress = false;
+  function exit(){
+    if(leaving) return; leaving = true; sp.classList.add("leave");
+    if(reduced){ sp.remove(); return; }
+    sp.style.transition = "transform .3s cubic-bezier(.22,.7,.22,1)";
+    sp.style.transform = "translateY(-105%)";
+    setTimeout(function(){ sp.remove(); }, 330);
+  }
+  document.getElementById("lpOpen").addEventListener("click", function(){ if(!suppress) exit(); });
+  document.getElementById("lpLogoOpen").addEventListener("click", function(){ if(!suppress) exit(); });
+  sp.addEventListener("pointerdown", function(e){
+    if(!e.isPrimary || e.button !== 0 || leaving || innerHeight < 560) return;
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, active:false};
+  });
+  sp.addEventListener("pointermove", function(e){
+    if(!drag || e.pointerId !== drag.id) return;
+    var d = Math.max(0, drag.y - e.clientY), x = Math.abs(drag.x - e.clientX);
+    if(!drag.active && x > d + 22){ drag = null; return; }
+    if(d > 7 && !drag.active){ drag.active = true; try{ sp.setPointerCapture(e.pointerId); }catch(err){} sp.style.transition = "none"; }
+    if(drag.active && !reduced) sp.style.transform = "translate3d(0," + (-d) + "px,0)";
+  });
+  function finish(e){
+    if(!drag || e.pointerId !== drag.id) return;
+    var d = drag.y - e.clientY, active = drag.active; drag = null; if(!active) return;
+    suppress = true; setTimeout(function(){ suppress = false; }, 380);
+    if(e.type === "pointerup" && d >= Math.min(145, innerHeight * .18)){ exit(); return; }
+    sp.style.transition = reduced ? "none" : "transform .22s ease-out";
+    sp.style.transform = "";
+  }
+  sp.addEventListener("pointerup", finish);
+  sp.addEventListener("pointercancel", finish);
+  fetch("catalog-totals.json").then(function(r){ return r.json(); }).then(function(t){
+    var n = new Intl.NumberFormat("en-US");
+    document.getElementById("lpPod").textContent = n.format(t.shows);
+    document.getElementById("lpEp").textContent = n.format(t.episodes);
+    document.getElementById("lpCounts").hidden = false;
+  }).catch(function(){});
+})();
 </script>
 <header class="top">
   <div class="brand">
@@ -1866,8 +1931,6 @@ window.__kaPlayerTest = {
 /* ---------- events ---------- */
 document.addEventListener("click", e=>{
   if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
-  const sp = e.target.closest("#splash");
-  if(sp){ sp.classList.add("bye"); setTimeout(()=>sp.remove(), 500); return; }
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
   const pld = e.target.closest("[data-pldel]");
   if(pld){
