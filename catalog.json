@@ -17266,6 +17266,14 @@
     "category": "Interviews",
     "audience": "women",
     "archive_note": "Back catalog"
+  },
+  {
+   "id": "lemaan-yishmeu-hebrew-machon-halacha-chabad",
+   "title": "למען ישמעו",
+   "author": "מכון הלכה חב״ד",
+   "feed": "https://anchor.fm/s/da0fcd5c/podcast/rss",
+   "category": "Halacha",
+   "audience": "both"
   }
  ]
 }
