@@ -1,22 +1,9 @@
 #!/usr/bin/env python3
-"""Kosher Audio episode pipeline.
+"""Refresh the daily five-episode shelf, merge per-show archive shards,
+and emit count metadata. Feed outages preserve the last known episodes.
 
-Reads catalog.json (curated list of frum podcast RSS feeds), fetches every
-feed, parses the latest episodes per show, and writes episodes.json next to
-the app (repo root) in the shape the static app loads:
-
-{
-  "generated": "2026-12-05T...",
-  "shows": [ {id, title, author, description, image, feed, category, audience,
-              episodes: [{id, title, description, audio, duration, date, image}]} ]
-}
-
-One bad feed never breaks the build: failures are logged and that show is
-skipped (or kept with zero episodes if it has none parseable).
-
-Daily refresh: run this script once a day (cron / GitHub Action) and commit
-the regenerated episodes.json:
-    python3 tools/build_episodes.py
+Run with --backfill-dir after tools/census_archives.py to merge publisher
+pages without advancing the daily timestamp.
 """
 import hashlib, json, time, re, sys, html, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -26,6 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog.json"
 OUT = ROOT / "episodes.json"
 MAX_EPISODES = 5
+ARCHIVE = ROOT / "archives"
+TOTALS = ROOT / "catalog-totals.json"
 UA = {"User-Agent": "Mozilla/5.0 (KosherAudio/1.0; +https://mg85-code.github.io/kosher-audio/)"}
 IT = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 
@@ -75,7 +64,7 @@ def parse_duration(raw):
     except Exception:
         return 0
 
-def parse_feed(data, show):
+def parse_feed(data, show, limit=MAX_EPISODES):
     root = ET.fromstring(data)
     ch = root.find("channel")
     if ch is None:
@@ -92,7 +81,7 @@ def parse_feed(data, show):
         n = ch.find(IT + "image")
         if n is not None:
             image = n.get("href", "")
-    episodes = []
+    episodes, seen = [], set()
     for it in ch.findall("item"):
         enc = it.find("enclosure")
         if enc is None:
@@ -113,8 +102,12 @@ def parse_feed(data, show):
         if n is not None and n.get("href"):
             ep_img = n.get("href")
         guid = txt(it, "guid") or url
+        key = f"{show['id']}:{stable_id(guid)}"
+        if key in seen:
+            continue
+        seen.add(key)
         episodes.append({
-            "id": f"{show['id']}:{stable_id(guid)}",
+            "id": key,
             "title": clean(txt(it, "title"), 200) or "Untitled episode",
             "description": clean(txt(it, "description") or txt(it, IT + "summary"), 400),
             "audio": url,
@@ -122,11 +115,11 @@ def parse_feed(data, show):
             "date": date,
             "image": ep_img,
         })
-        if len(episodes) >= MAX_EPISODES:
+        if limit is not None and len(episodes) >= limit:
             break
     return {
         "id": show["id"],
-        "title": title,
+        "title": show.get("title_override", title),
         "author": author,
         "description": desc,
         "image": image,
@@ -136,48 +129,118 @@ def parse_feed(data, show):
         "episodes": episodes,
     }
 
-def load_one(show):
+def load_one(show, limit=MAX_EPISODES):
     last = None
     for attempt in range(4):
         try:
             data = fetch(show["feed"], timeout=40)
-            parsed = parse_feed(data, show)
+            parsed = parse_feed(data, show, limit=limit)
             if not parsed["episodes"]:
                 raise ValueError("no audio episodes parsed")
             return parsed, None
         except Exception as e:
             last = e
-            time.sleep(2 + attempt * 4)
+            if attempt < 3: time.sleep(2 + attempt * 4)
     return None, last
 
+def load_json(path, default):
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path, obj, indent=None):
+    raw = json.dumps(obj, ensure_ascii=False, indent=indent, separators=(",", ":") if indent is None else None)
+    if path.exists() and path.read_text(encoding="utf-8") == raw:
+        return
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(raw, encoding="utf-8")
+    tmp.replace(path)
+
+
+def episode_union(*sources):
+    # Earlier sources have the more current metadata; keep source order for
+    # same-day entries. The date is useful for the archived catalog, not ID.
+    out = {}
+    for entries in sources:
+        for ep in entries:
+            out.setdefault(ep["id"], ep)
+    return list(out.values())
+
+
+def save_archive(show, fresh, before, backfill=()):
+    key = show["id"]
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", key):
+        raise ValueError("invalid show id")
+    path = ARCHIVE / (key + ".json")
+    stored = load_json(path, [])
+    # Preserve every public episode we've seen even when a publisher's feed
+    # rolls forward. The latest-five shelf remains separate and small.
+    entries = episode_union(fresh, backfill, before, stored)
+    entries.sort(key=lambda ep: ep["date"], reverse=True)
+    latest_ids = {ep["id"] for ep in show["episodes"]}
+    older = [ep for ep in entries if ep["id"] not in latest_ids]
+    if stored or older:
+        ARCHIVE.mkdir(exist_ok=True)
+        write_json(path, older)
+    dated = [ep["date"] for ep in entries if ep["date"]]
+    show["episode_count"] = len(entries)
+    if dated:
+        show["first_episode"] = min(dated)
+    return len(older)
+
+
 def main():
+    import argparse
     from concurrent.futures import ThreadPoolExecutor
-    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
-    prev = {}
-    try:
-        for p in json.loads(OUT.read_text(encoding="utf-8")).get("shows", []):
-            prev[p["id"]] = p
-    except Exception:
-        pass
-    shows_out, failed = [], []
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        results = list(ex.map(load_one, catalog["shows"]))
-    for show, (parsed, err) in zip(catalog["shows"], results):
-        if parsed:
-            shows_out.append(parsed)
-            print(f"OK   {parsed['title'][:55]:55} eps={len(parsed['episodes'])}")
-        elif show["id"] in prev:
-            shows_out.append(prev[show["id"]])  # keep last good copy
-            print(f"STALE {show.get('title', show['id'])[:55]:55} :: {err}")
-        else:
-            failed.append({"id": show["id"], "feed": show["feed"], "error": str(err)[:160]})
-            print(f"FAIL {show.get('title', show['id'])[:55]:55} :: {err}")
     from datetime import datetime, timezone
-    payload = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-               "shows": shows_out, "failed": failed}
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    total_eps = sum(len(s["episodes"]) for s in shows_out)
-    print(f"\nWrote {OUT} : {len(shows_out)} shows, {total_eps} episodes, {len(failed)} failed")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--backfill-dir", type=Path, help="Merge records from a publisher-feed archive census")
+    args = parser.parse_args()
+    catalog = load_json(CATALOG, {"shows": []})
+    previous = load_json(OUT, {"shows": []})
+    prev = {p["id"]: p for p in previous["shows"]}
+    shows_out, failed = [], []
+    if args.backfill_dir:
+        results = [(prev.get(show["id"]), None) for show in catalog["shows"]]
+    else:
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            results = list(ex.map(lambda show: load_one(show, limit=None), catalog["shows"]))
+    archived = 0
+    for show, (parsed, err) in zip(catalog["shows"], results):
+        key = show["id"]
+        before = prev.get(key, {}).get("episodes", [])
+        fresh = parsed["episodes"] if parsed else []
+        source = load_json(args.backfill_dir / (key + ".json"), {}) if args.backfill_dir else {}
+        backfill = source.get("episodes", [])
+        if args.backfill_dir and not parsed and backfill:
+            parsed = source
+            fresh = backfill
+        if not parsed and key not in prev:
+            failed.append({"id": key, "feed": show["feed"], "error": str(err)[:160]})
+            print(f"FAIL {show.get('title', key)[:55]:55} :: {err}")
+            continue
+        row = {field: value for field, value in (parsed or prev[key]).items()
+               if field in {"id", "title", "author", "description", "image", "feed", "category", "audience", "episodes"}}
+        if show.get("archive_note"):
+            row["archive_note"] = show["archive_note"]
+        if show.get("title_override"):
+            row["title"] = show["title_override"]
+        row["episodes"] = episode_union(fresh, before)[:MAX_EPISODES]
+        archived += save_archive(row, fresh, before, backfill)
+        print(f"{'OK   ' if parsed else 'STALE'} {row['title'][:55]:55} eps={len(row['episodes'])} total={row['episode_count']}")
+        shows_out.append(row)
+    previous_keys = set(prev)
+    now_keys = {p["id"] for p in shows_out}
+    if previous_keys - now_keys:
+        raise SystemExit(f"Refusing to remove {len(previous_keys - now_keys)} shows from the episode catalog")
+    # Backfill doesn't imply a successful fresh crawl or move the daily marker.
+    generated = previous.get("generated") if args.backfill_dir else datetime.now(timezone.utc).isoformat(timespec="seconds")
+    payload = {"generated": generated, "shows": shows_out, "failed": failed}
+    write_json(OUT, payload, indent=1)
+    total_eps = sum(s["episode_count"] for s in shows_out)
+    write_json(TOTALS, {"episodes": total_eps, "shows": len(shows_out)})
+    print(f"Wrote {OUT}: {len(shows_out)} shows, {total_eps} episodes ({archived} archived), {len(failed)} failed")
 
 if __name__ == "__main__":
     main()

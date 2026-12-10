@@ -17223,6 +17223,49 @@
    "feed": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80146&organizationId=301",
    "category": "Shiurim",
    "audience": "both"
+  },
+  {
+    "id": "home-front-derher",
+    "title": "Home Front",
+    "author": "A Chassidisher Derher",
+    "feed": "https://anchor.fm/s/119e84f80/podcast/rss",
+    "category": "Interviews",
+    "audience": "women"
+  },
+  {
+    "id": "lemaan-yishmeu-rabbi-braun",
+    "title": "Lemaan Yishmeu - Rabbi Braun",
+    "author": "Lemaan Yilmedu",
+    "feed": "https://feeds.transistor.fm/lemaan-yishmeu-rabbi-braun",
+    "category": "Halacha",
+    "audience": "both"
+  },
+  {
+    "id": "totally-unexpected-chavie-bruk",
+    "title": "Totally Unexpected!",
+    "author": "Chavie Bruk",
+    "feed": "https://feed.podbean.com/totallyunexpected/feed.xml",
+    "category": "Interviews",
+    "audience": "both"
+  },
+  {
+    "id": "the-ashira-cast",
+    "title": "The ASHIRA Cast",
+    "author": "The Ashira Hotline For Women & Girls",
+    "feed": "https://media.rss.com/welcome-to-ashiracast-presented-by-the-ashira-hotline-for-women-girls/feed.xml",
+    "category": "Hashkafa",
+    "audience": "women",
+    "archive_note": "Partial archive",
+    "title_override": "The ASHIRA Cast"
+  },
+  {
+    "id": "nshei-shmooze",
+    "title": "N'shei Shmooze",
+    "author": "N'shei Shmooze",
+    "feed": "https://anchor.fm/s/3f8fa824/podcast/rss",
+    "category": "Interviews",
+    "audience": "women",
+    "archive_note": "Back catalog"
   }
  ]
 }

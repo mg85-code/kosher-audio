@@ -1,0 +1,5 @@
+# Jewdio archive shards
+
+The recent-episode index (`episodes.json`) holds five episodes per show. Each of these shards holds the remaining entries for one show, excluding the five in the index. The app loads a shard only when it needs that show's history, including for a shared or favorited older episode. The main app's archive requests are served by the GitHub Pages mirror to avoid drawing on the shared Firebase project's transfer quota. Audio still comes from its publishers.
+
+Run `python3 tools/build_episodes.py` daily from the repository and publish updated shards along with the index and `catalog-totals.json`. For a new full census: `python3 tools/census_archives.py --output /tmp/jewdio-census`, then `python3 tools/build_episodes.py --backfill-dir /tmp/jewdio-census`. Commit the shards and verify GitHub Pages before deploying the matching recent index and app on Firebase. The RSS feed is not proof of a show's complete run; archived counts reflect recovered entries, not historical episodes that a publisher no longer provides.

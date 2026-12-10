@@ -696,7 +696,44 @@ function cleanText(s){
 }
 function inSection(show){ return section==="both" ? true : (show.audience===section || show.audience==="both"); }
 function showById(id){ return DATA.shows.find(s=>s.id===id); }
-function epById(id){ for(const s of DATA.shows){ const e=s.episodes.find(e=>e.id===id); if(e) return {show:s, ep:e}; } return null; }
+const recentIndex = new Map(), archiveIndex = new Map(), archiveLists = new Map(), archiveRequests = new Map(), archiveErrors = new Set();
+function epById(id){
+  const match = recentIndex.get(id) || archiveIndex.get(id);
+  if(match) return match;
+  const meta = dlMeta[id];
+  const show = meta && showById(episodeShowId(id));
+  return show && /^https?:\/\//i.test(meta.audio || '') ? {show, ep:{id, title:meta.title || 'Episode', audio:meta.audio, image:meta.image || show.image, description:'', duration:meta.duration || 0, date:meta.date || ''}} : null;
+}
+function episodeShowId(id){ const i = typeof id === 'string' ? id.lastIndexOf(':') : -1; return i>0 ? id.slice(0,i) : ''; }
+function allShowEpisodes(show){ return archiveLists.get(show.id) || show.episodes; }
+function hasArchive(show){ return show && show.episode_count > show.episodes.length; }
+function catalogText(s){ return String(s || '').replace(/\s*[\u2014\u2015]\s*/g, ', '); }
+function loadArchive(id){
+  const show = showById(id);
+  if(!hasArchive(show) || archiveLists.has(id)) return Promise.resolve(true);
+  if(archiveRequests.has(id)) return archiveRequests.get(id);
+  if(!/^[A-Za-z0-9_-]+$/.test(id)) return Promise.resolve(false);
+  const archiveBase = location.hostname === 'kosher-audio.web.app' ? 'https://mg85-code.github.io/kosher-audio/archives/' : 'archives/';
+  const url = archiveBase + encodeURIComponent(id) + '.json';
+  const request = fetch(url).then(r=>{ if(!r.ok) throw Error('archive'); return r.json(); }).then(items=>{
+    if(!Array.isArray(items)) throw Error('archive');
+    const eps = new Map(show.episodes.map(ep=>[ep.id, ep]));
+    for(const ep of items){
+      if(!ep || episodeShowId(ep.id) !== id || eps.has(ep.id) || !/^https?:\/\//i.test(ep.audio || '')) continue;
+      const normalized = {...ep, title:catalogText(ep.title), description:catalogText(ep.description)};
+      eps.set(ep.id, normalized); archiveIndex.set(ep.id, {show,ep:normalized});
+    }
+    archiveLists.set(id, [...eps.values()].sort((a,b)=>(b.date||'').localeCompare(a.date||'')));
+    archiveErrors.delete(id); return true;
+  }).catch(()=>{ archiveErrors.add(id); return false; }).finally(()=>archiveRequests.delete(id));
+  archiveRequests.set(id, request); return request;
+}
+function loadEpisodeArchives(ids){
+  const shows = [...new Set(ids.filter(id=>!recentIndex.has(id) && !archiveIndex.has(id)).map(episodeShowId))]
+    .filter(id=>hasArchive(showById(id)) && !archiveLists.has(id) && !archiveErrors.has(id));
+  if(!shows.length) return null;
+  return Promise.all(Array.from({length:Math.min(4,shows.length)}, async()=>{while(shows.length) await loadArchive(shows.shift());}));
+}
 function isNew(ep){ return lib.prevVisit && ep.date && (new Date(ep.date+"T23:59:59").getTime() > lib.prevVisit); }
 
 /* ---------- downloads (offline, this device only) ---------- */
@@ -718,7 +755,7 @@ function downloadEp(id){
   const t = x.ep.title.length > 42 ? x.ep.title.slice(0, 42) + "\u2026" : x.ep.title;
   kaToast("Downloading: " + t);
   const done = size=>{
-    dlMeta[id] = {size: size, title: x.ep.title, showTitle: x.show.title, audio: x.ep.audio, at: Date.now()};
+    dlMeta[id] = {size: size, title: x.ep.title, showTitle: x.show.title, audio: x.ep.audio, image:x.ep.image, duration:x.ep.duration, date:x.ep.date, at: Date.now()};
     dlSave(); syncDlUI(); render();
     kaToast("Downloaded. It will play offline.");
     return true;
@@ -743,7 +780,9 @@ function deleteDownload(id){
 }
 function dlResolveSrc(ep){
   if(!dlMeta[ep.id] || !("caches" in window)) return Promise.resolve(ep.audio);
-  return caches.open(DL_CACHE).then(c=> c.match(ep.audio)).then(r=> ep.audio).catch(()=> ep.audio);
+  const savedAudio = dlMeta[ep.id].audio;
+  if(!/^https?:\/\//i.test(savedAudio || '')) return Promise.resolve(ep.audio);
+  return caches.open(DL_CACHE).then(c=> c.match(savedAudio)).then(r=> r ? savedAudio : ep.audio).catch(()=> ep.audio);
 }
 function syncDlUI(){
   const l = document.getElementById("fpDlLbl");
@@ -811,7 +850,7 @@ function epRow(show, ep, opts={}){
   return `<div class="ep"${opts.removable ? ` data-lp="${ep.id}"` : ""}>
     <img loading="lazy" src="${esc(ep.image||show.image)}" alt="${esc(show.title)}" ${ep.image && show.image && ep.image!==show.image ? `data-fb="${esc(show.image)}"` : ""} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(ep.title)}${opts.markNew && isNew(ep) ? '<span class="newdot">NEW</span>' : ''}</div>
-    ${openShowId ? "" : `<div class="sn">${esc(show.title)}</div>`}<div class="m">${fmtDate(ep.date).replace(/, \d{4}$/,"")}${ep.duration? " · "+fmtT(ep.duration):""}${played? ' · <span class="pld">Played</span>' : inProg? " · "+fmtLeft(dur - pos.t) : ""}${dlMeta[ep.id] ? ' · <span class="pld">Downloaded</span>' : ""}</div>
+    ${openShowId ? "" : `<div class="sn">${esc(show.title)}</div>`}<div class="m">${(opts.fullDate ? fmtDate(ep.date) : fmtDate(ep.date).replace(/, \d{4}$/,""))}${ep.duration? " · "+fmtT(ep.duration):""}${played? ' · <span class="pld">Played</span>' : inProg? " · "+fmtLeft(dur - pos.t) : ""}${dlMeta[ep.id] ? ' · <span class="pld">Downloaded</span>' : ""}</div>
     ${dClean? `<div class="d">${esc(dClean)}</div>`:""}${inProg? `<div class="pbar"><i style="width:${pct}%"></i></div>`:""}</div>
     <div class="acts">
       ${opts.removable? `<button class="rmbtn" data-remove="${ep.id}" title="Remove from this list" aria-label="Remove from this list">✕</button>`:""}
@@ -830,9 +869,16 @@ function applyHash(){
   const m = String(location.hash || "").match(/^#\/(show|ep)\/([A-Za-z0-9\-_:.]+)(?:\/t\/(\d+))?/);
   if(!m) return;
   if(m[1] === "show"){ if(showById(m[2])) openShowId = m[2]; }
-  else { const x = epById(m[2]); if(x){ openShowId = x.show.id; linkPlay = {id: m[2], t: m[3] ? parseInt(m[3], 10) : 0}; } }
+  else {
+    const s = showById(episodeShowId(m[2])); if(s) openShowId=s.id;
+    const ready = epById(m[2]) ? Promise.resolve(true) : loadArchive(s?.id);
+    ready.then(()=>{
+      const x = epById(m[2]); if(!x || openShowId !== x.show.id) return;
+      const t = m[3] ? parseInt(m[3],10) : 0;
+      kaToast((t ? 'Shared from ' + fmtT(t) + ': ' : 'Shared: ') + x.ep.title, 'Play', ()=>{if(t) pendingSeek={id:x.ep.id,t}; playEp(x.ep.id);});
+    });
+  }
 }
-let linkPlay = null;
 function newForYouCount(){
   if(!lib.follows.length) return 0;
   let n = 0;
@@ -969,6 +1015,13 @@ function renderLibrary(){
     (pls.length ? pls.map(p=>`<div class="plrow" data-plopen="${p.id}" role="button" tabindex="0"><span class="pln">${esc(p.name)}</span><span class="plc">${p.eps.length} episode${p.eps.length===1?"":"s"}</span><button type="button" class="pldel" data-pldel="${p.id}" title="Delete playlist" aria-label="Delete playlist">\u2715</button></div>`).join("")
       : `<p class="empty">Make your own playlists. Open any episode's \u22EF menu and tap Add to playlist.</p>`) +
     `<div class="plnewrow"><input id="plNewName" type="text" placeholder="New playlist name" maxlength="40" aria-label="New playlist name"><button type="button" class="gbtn" id="plNewBtn">Create</button></div>`);
+  const hydrate = loadEpisodeArchives([...lib.saved,...lib.recent,...(lib.bookmarks || []).map(b=>b.id)]);
+  if(hydrate) hydrate.then(()=>{
+    if(tab!=="library" || menuOpen || openShowId || openPlaylistId || query) return;
+    const open = [...main.querySelectorAll('.libsec')].map(d=>d.open);
+    renderLibrary();
+    main.querySelectorAll('.libsec').forEach((d,i)=>{if(open[i]!==undefined) d.open=open[i];});
+  });
   const dls = Object.keys(dlMeta).map(id=>({id, meta: dlMeta[id], x: epById(id)})).sort((a,b)=> (b.meta.at || 0) - (a.meta.at || 0));
   let dlb;
   if(dls.length){
@@ -995,6 +1048,8 @@ function renderLibrary(){
 function renderPlaylist(id){
   const p = lib.playlists.find(p=>p.id===id);
   if(!p){ openPlaylistId = null; render(); return; }
+  const hydrate = loadEpisodeArchives(p.eps);
+  if(hydrate) hydrate.then(()=>{if(openPlaylistId === id && !menuOpen) renderPlaylist(id);});
   const eps = p.eps.map(e=>epById(e)).filter(x=>x && inSection(x.show));
   let h = `<button type="button" class="backbtn" data-plback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="greet">${esc(p.name)}</div>`;
   h += eps.length ? `<div class="eplist">` + eps.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`
@@ -1016,17 +1071,32 @@ function renderSearch(){
     h += `<p class="cntline">${showsAll.length} show${showsAll.length === 1 ? "" : "s"} \u00B7 ${epsAll.length} episode${epsAll.length === 1 ? "" : "s"} match \u201C${esc(query)}\u201D</p>`;
   if(shows.length) h += `<h2 class="sec">Shows</h2><div class="grid">` + shows.map(s=>showCard(s)).join("") + `</div>` +
     (showsAll.length > shows.length ? `<p class="cntline">Showing the first ${shows.length} shows. Try a more specific search.</p>` : "");
-  if(eps.length) h += `<h2 class="sec">Episodes</h2><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep)).join("") + `</div>` +
+  if(eps.length) h += `<h2 class="sec">Recent Episodes</h2><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep)).join("") + `</div>` +
     (epsAll.length > eps.length ? `<p class="cntline">Showing the first ${eps.length} episodes. Try a more specific search.</p>` : "");
   main.innerHTML = h || `<p class="empty">Nothing found for "${esc(query)}".</p>`;
 }
 let showShown = 20, showQ = "";
 const countedViews = new Set();
+const archiveWatched = new Set();
+function refreshShowArchive(id){
+  archiveWatched.add(id);
+  loadArchive(id).then(()=>{
+    archiveWatched.delete(id);
+    if(openShowId !== id || menuOpen) return;
+    // Don't replace the episode-search field while someone is typing in it.
+    const search = document.getElementById('showSearch');
+    const focused = document.activeElement === search;
+    renderShow(id,true);
+    if(focused) document.getElementById('showSearch')?.focus({preventScroll:true});
+  });
+}
 function renderShow(id, keepScroll){
   const s = showById(id); if(!s){ openShowId=null; render(); return; }
   if(!countedViews.has(id)){ countedViews.add(id); if(window.__kaCountView){ try{ window.__kaCountView(id); }catch(e){} } }
   const following = lib.follows.includes(s.id);
-  let eps = s.episodes.slice();
+  const pendingArchive = hasArchive(s) && !archiveLists.has(id) && !archiveErrors.has(id);
+  if(pendingArchive && !archiveWatched.has(id)) refreshShowArchive(id);
+  let eps = allShowEpisodes(s).slice();
   eps.sort((a,b)=> lib.prefs.sort === "old" ? (a.date||"").localeCompare(b.date||"") : (b.date||"").localeCompare(a.date||""));
   if(lib.prefs.hidePlayed) eps = eps.filter(e=> !lib.played[e.id]);
   if(showQ){ const q = showQ.toLowerCase(); eps = eps.filter(e=> (e.title||"").toLowerCase().includes(q) || (e.description||"").toLowerCase().includes(q)); }
@@ -1042,10 +1112,10 @@ function renderShow(id, keepScroll){
       <button type="button" data-sort="old" class="${lib.prefs.sort === "old" ? "on" : ""}">Oldest</button>
       <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}"><span class="bx" aria-hidden="true"></span>Hide played</button>
     </div>
-    <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes</h2><div class="eplist">` +
-    vis.map(e=>epRow(s,e,{markNew:true})).join("") + `</div>` +
+    <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes${s.episode_count ? ` · ${s.episode_count.toLocaleString()}` : ''}</h2>${s.archive_note ? `<p class="cntline">${esc(s.archive_note)}</p>` : ''}${pendingArchive ? '<p class="cntline" role="status">Loading older episodes…</p>' : archiveErrors.has(id) ? '<p class="cntline">Older episodes are unavailable right now.</p><button type="button" class="gbtn" data-archive-retry="1">Retry</button>' : ''}<div class="eplist">` +
+    vis.map(e=>epRow(s,e,{markNew:true,fullDate:true})).join("") + `</div>` +
     (eps.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="show">Show more (${eps.length - vis.length} more)</button></div>` : "") +
-    (eps.length ? "" : `<p class="empty">Nothing to show here with these settings.</p>`);
+    (eps.length || pendingArchive ? "" : `<p class="empty">Nothing to show here with these settings.</p>`);
   if(!keepScroll) window.scrollTo(0,0);
   const ss = document.getElementById("showSearch");
   if(ss) ss.addEventListener("input", function(){ showQ = ss.value; const pos = ss.selectionStart; renderShow(id, true); const n = document.getElementById("showSearch"); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } });
@@ -1293,7 +1363,7 @@ function queueNextEp(){
     if(x) return x.ep;
   }
   if(!cur) return null;
-  const eps = cur.show.episodes;
+  const eps = allShowEpisodes(cur.show);
   const i = eps.findIndex(e=>e.id===cur.ep.id);
   return (i >= 0 && i < eps.length - 1) ? eps[i + 1] : null;
 }
@@ -1306,17 +1376,20 @@ function addToQueue(id, front){
 }
 function queueUpcoming(){
   if(!cur) return [];
-  const eps = cur.show.episodes;
+  const eps = allShowEpisodes(cur.show);
   const i = eps.findIndex(e=>e.id===cur.ep.id);
   return i >= 0 ? eps.slice(i + 1) : [];
 }
 function renderQueue(){
   const body = $("#qvBody"); if(!body) return;
   if(!cur){ body.innerHTML = `<p class="empty">Nothing is playing right now.</p>`; return; }
-  const up = queueUpcoming();
+  const upcoming = queueUpcoming();
+  const up = upcoming.slice(0,30);
   let h = `<h2 class="sec">Now Playing</h2><div class="eplist"><div class="ep qvnow">
     <img src="${esc(cur.ep.image||cur.show.image)}" alt="${esc(cur.show.title)}" ${cur.ep.image && cur.show.image && cur.ep.image!==cur.show.image ? `data-fb="${esc(cur.show.image)}"` : ""} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(cur.ep.title)}</div><div class="m">${esc(cur.show.title)}</div></div></div></div>`;
+  const hydrate = loadEpisodeArchives(lib.queue);
+  if(hydrate) hydrate.then(()=>{if(!$('#qv').classList.contains('hidden')) renderQueue();});
   const uq = lib.queue.map(id=>epById(id)).filter(x=>x && (!cur || x.ep.id !== cur.ep.id));
   h += `<h2 class="sec">Your Queue</h2>`;
   h += uq.length ? `<div class="eplist">` + uq.map(x=>`<div class="ep qvrow" data-play="${x.ep.id}">
@@ -1331,6 +1404,7 @@ function renderQueue(){
       <div class="b"><div class="t">${esc(e.title)}</div><div class="m">${esc(cur.show.title)} · ${fmtDate(e.date)}${e.duration? " · "+fmtT(e.duration):""}</div></div>
       <div class="acts"><span class="iconbtn play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></div></div>`).join("") + `</div>`
     : `<p class="empty">This is the last episode in the list.</p>`;
+  if(upcoming.length>up.length) h += `<p class="cntline">Showing the next ${up.length} episodes.</p>`;
   body.innerHTML = h;
 }
 function openQueue(){ if(!cur) return; renderQueue(); $("#qv").classList.remove("hidden"); }
@@ -1649,6 +1723,7 @@ document.addEventListener("click", e=>{
   const bmd = e.target.closest("[data-bmdel]"); if(bmd){
     lib.bookmarks.splice(parseInt(bmd.dataset.bmdel, 10), 1);
     store.set(lib); render(); return; }
+  if(e.target.closest('[data-archive-retry]') && openShowId){ archiveErrors.delete(openShowId); renderShow(openShowId,true); return; }
   const more = e.target.closest("[data-more]"); if(more){
     if(more.dataset.more === "browse"){ browseShown += 60; render(); }
     else if(more.dataset.more === "show"){ showShown += 20; renderShow(openShowId, true); }
@@ -1717,9 +1792,11 @@ $("#search").addEventListener("input", e=>{
   searchTimer = setTimeout(()=>{ query = e.target.value.trim(); openShowId = null; menuOpen = false; render(); }, 180);
 });
 
-fetch("episodes.json").then(r=>r.json()).then(d=>{ const nd = x=> typeof x==="string" ? x.replace(/\s*[\u2014\u2015]\s*/g, ", ") : Array.isArray(x) ? x.map(nd) : (x && typeof x==="object") ? Object.fromEntries(Object.entries(x).map(([k,v])=>[k,nd(v)])) : x; DATA = nd(d); applyHash(); render();
-  if(linkPlay){ const lp = linkPlay, lx = epById(lp.id); linkPlay = null; if(lx) setTimeout(()=>{ kaToast((lp.t > 0 ? "Shared from " + fmtT(lp.t) + ": " : "Shared: ") + lx.ep.title, "Play", ()=>{ if(lp.t > 0) pendingSeek = {id: lp.id, t: lp.t}; playEp(lp.id); }); }, 600); } })
-  .catch(()=>{ main.innerHTML = `<p class="empty">Could not load the podcast list. Please check your connection and reload.</p>`; });
+fetch("episodes.json").then(r=>{if(!r.ok) throw Error('catalog'); return r.json();}).then(d=>{
+  DATA = {...d, shows:d.shows.map(s=>({...s,title:catalogText(s.title),author:catalogText(s.author),description:catalogText(s.description),episodes:s.episodes.map(e=>({...e,title:catalogText(e.title),description:catalogText(e.description)}))}))};
+  for(const show of DATA.shows) for(const ep of show.episodes) recentIndex.set(ep.id,{show,ep});
+  applyHash(); render();
+}).catch(()=>{ main.innerHTML = `<p class="empty">Could not load the podcast list. Please check your connection and reload.</p>`; });
 
 /* ---------- service worker (app shell + offline) ---------- */
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
