@@ -452,6 +452,8 @@ nav.tabs button{position:relative}
 .setacc .libbody>*:first-child{margin-top:12px}
 .setacc .seg{border-radius:12px; padding:4px; gap:4px}
 .setacc .seg button{border-radius:9px; font-size:15px; font-weight:600}
+.setacc .seg.col{grid-template-columns:1fr; gap:4px}
+.setacc .seg.col button{text-align:left; padding:0 16px; min-height:48px}
 .savebtn{border-radius:12px; min-height:50px}
 .acctcard{border:none; background:none; padding:0}
 .acctcard input{border-radius:12px; min-height:50px; font-size:16px}
@@ -1123,7 +1125,7 @@ function renderMenu(){
   let h = `<div class="greet">Settings</div>`;
   h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div><button type="button" class="savebtn" id="secSave" data-secsave="1" disabled>Saved</button>`);
   h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div><button type="button" class="savebtn" id="themeSave" data-themesave="1" disabled>Saved</button>`);
-  h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg" id="openSeg">` + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div><button type="button" class="savebtn" id="openSave" data-opensave="1" disabled>Saved</button>`);
+  h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg col" id="openSeg">` + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
   h += acc("acct","Account", `<div class="setplain"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`);
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
@@ -1995,13 +1997,8 @@ document.addEventListener("click", e=>{
     return; }
   const opick = e.target.closest("[data-open-pick]"); if(opick){
     document.querySelectorAll("#openSeg button").forEach(x=>x.classList.toggle("on", x===opick));
-    const ob = document.getElementById("openSave"); if(ob){ let cur = "daily"; try{ cur = localStorage.getItem("kaOpenMode") || "daily"; }catch(err){}
-      const dirty = opick.dataset.openPick !== cur; ob.disabled = !dirty; ob.textContent = dirty ? "Save" : "Saved"; }
-    return; }
-  const osv = e.target.closest("[data-opensave]"); if(osv){
-    const on = document.querySelector("#openSeg button.on"); if(!on) return;
-    try{ localStorage.setItem("kaOpenMode", on.dataset.openPick); }catch(err){}
-    kaToast("Saved. Jewdio will open that way."); render(); return; }
+    try{ localStorage.setItem("kaOpenMode", opick.dataset.openPick); }catch(err){}
+    kaToast("Saved. Jewdio will open that way."); return; }
   const tsv = e.target.closest("[data-themesave]"); if(tsv){
     const on = document.querySelector("#themeSeg button.on"); if(!on) return;
     kaApplyTheme(on.dataset.themePick); kaToast("Saved. Appearance updated."); render(); return; }
