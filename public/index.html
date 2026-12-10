@@ -1953,10 +1953,15 @@ $("#tabs").addEventListener("click", e=>{
   if(!query && !openShowId && !openPlaylistId && !menuOpen) tabScroll[tab] = window.scrollY;
   else if(showOrigin && !showOrigin.query) tabScroll[showOrigin.tab] = showOrigin.y;
   query = ""; $("#search").value = "";
+  const switched = tab !== b.dataset.tab;
   tab = b.dataset.tab; openShowId = null; showOrigin = null; openPlaylistId = null; menuOpen = false;
   if(!cur) setHash("");
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x===b));
   render(); restoreListScroll(tabScroll[tab]);
+  if(switched && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    main.getAnimations().forEach(a=>a.cancel());
+    main.animate([{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:165,easing:'cubic-bezier(.22,.7,.25,1)'});
+  }
 });
 let searchTimer = null;
 $("#search").addEventListener("input", e=>{
