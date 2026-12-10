@@ -101,10 +101,10 @@ main>h2.sec:first-child{margin-top:14px}
   background:var(--card); color:var(--head); font-size:14px}
 .chips button.on{background:var(--deep); color:var(--ondeep)}
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:18px 14px}
-.showcard{position:relative; background:none; border:none; border-radius:0; padding:0; text-align:left; width:100%; color:var(--ink)}
+.showcard{position:relative; background:none; border:none; border-radius:0; padding:0; text-align:left; width:100%; color:var(--ink); display:flex; flex-direction:column; align-items:stretch}
 .showcard img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:16px; background:var(--tile);
   box-shadow:none}
-.showcard .t{font-weight:bold; font-size:14.5px; margin-top:9px; line-height:1.3; min-height:38px;
+.showcard .t{font-weight:bold; font-size:14.5px; margin-top:9px; line-height:1.3; overflow-wrap:anywhere;
   display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
 .showcard .a{font-size:12.5px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .tag{display:inline-block; font-size:11px; letter-spacing:.4px; text-transform:uppercase;
@@ -133,7 +133,7 @@ main>h2.sec:first-child{margin-top:14px}
 .showhead>div:not(.followrow){flex:1; min-width:0}
 .showhead>.followrow{flex-basis:100%; text-align:center; margin-top:12px}
 .showhead img{width:118px; height:118px; border-radius:12px; object-fit:cover; background:var(--tile)}
-.showhead .t{font-size:20px; font-weight:bold; color:var(--head); line-height:1.2}
+.showhead .t{overflow-wrap:anywhere; font-size:20px; font-weight:bold; color:var(--head); line-height:1.2}
 .showhead .a{color:var(--muted); font-size:14px; margin-top:3px}
 .showdesc{font-size:14.5px; line-height:1.5; margin:12px 0; color:var(--muted)}
 .bigbtn{background:var(--deep); color:var(--ondeep); border:none; border-radius:999px;
@@ -167,12 +167,13 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 #speedSheet{border-bottom:1px solid rgba(255,255,255,.22); padding:8px 4px 12px; margin-bottom:9px}
 #speedSheet .sv{text-align:center; font-size:26px; font-weight:bold; color:var(--ondeep); line-height:1.1}
 #speedSheet .sv small{display:block; font-size:10.5px; letter-spacing:1.6px; text-transform:uppercase; color:var(--accent2); font-weight:normal; margin-top:2px}
-#speedSlider{-webkit-appearance:none; appearance:none; width:100%; height:34px; background:transparent; margin:2px 0 0; padding:0}
+#speedSlider{-webkit-appearance:none; appearance:none; display:block; width:100%; height:44px; background:transparent; margin:2px 0 0; padding:0}
 #speedSlider::-webkit-slider-runnable-track{height:5px; border-radius:3px; background:rgba(253,249,238,.35)}
-#speedSlider::-webkit-slider-thumb{-webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:var(--accent); border:2px solid var(--ondeep); margin-top:-10.5px; box-shadow:none}
+#speedSlider::-webkit-slider-thumb{-webkit-appearance:none; box-sizing:border-box; width:20px; height:20px; border-radius:50%; background:var(--accent); border:2px solid var(--ondeep); margin-top:-7.5px; box-shadow:none}
 #speedSlider::-moz-range-track{height:5px; border-radius:3px; background:rgba(253,249,238,.35)}
-#speedSlider::-moz-range-thumb{width:24px; height:24px; border-radius:50%; background:var(--accent); border:2px solid var(--ondeep)}
-#speedSheet .ticks{display:flex; justify-content:space-between; padding:0 1px}
+#speedSlider::-moz-range-thumb{box-sizing:border-box; width:20px; height:20px; border-radius:50%; background:var(--accent); border:2px solid var(--ondeep)}
+#speedSheet .ticks{position:relative; height:44px}
+#speedSheet .ticks button{position:absolute; top:0; left:clamp(22px,calc(10px + (100% - 20px) * var(--pos)),calc(100% - 22px)); transform:translateX(-50%); width:44px; height:44px}
 #speedSheet .ticks button{background:none; border:none; color:var(--accent2); font-size:11px; padding:3px 2px; font-family:inherit}
 #speedSheet .ticks button.on{color:var(--ondeep); font-weight:bold}
 .hidden{display:none !important}
@@ -514,7 +515,7 @@ nav.tabs button{position:relative}
   <div id="speedSheet" class="hidden">
     <div class="sv"><span id="speedVal">1.0x</span><small>Playback speed</small></div>
     <input type="range" id="speedSlider" min="0.5" max="3" step="0.05" value="1" aria-label="Playback speed">
-    <div class="ticks" id="speedTicks" style="position:relative;height:30px"><button type="button" data-speed="0.5" style="position:absolute;top:0;left:calc(13px + (100% - 26px) * 0.0000);transform:translateX(-50%)">0.5</button><button type="button" data-speed="1" style="position:absolute;top:0;left:calc(13px + (100% - 26px) * 0.2000);transform:translateX(-50%)">1.0</button><button type="button" data-speed="1.5" style="position:absolute;top:0;left:calc(13px + (100% - 26px) * 0.4000);transform:translateX(-50%)">1.5</button><button type="button" data-speed="2" style="position:absolute;top:0;left:calc(13px + (100% - 26px) * 0.6000);transform:translateX(-50%)">2.0</button><button type="button" data-speed="3" style="position:absolute;top:0;left:calc(13px + (100% - 26px) * 1.0000);transform:translateX(-50%)">3.0</button></div>
+    <div class="ticks" id="speedTicks"><button type="button" data-speed="0.5" style="--pos:0.0000">0.5</button><button type="button" data-speed="1" style="--pos:0.2000">1.0</button><button type="button" data-speed="1.5" style="--pos:0.4000">1.5</button><button type="button" data-speed="2" style="--pos:0.6000">2.0</button><button type="button" data-speed="3" style="--pos:1.0000">3.0</button></div>
   </div>
   <div class="row">
     <img id="pImg" alt="">
@@ -1091,7 +1092,7 @@ function applySpeed(v, save){
   const fsl = document.getElementById("fpSpeedLbl"); if(fsl) fsl.textContent = fmtSpeed(curSpeed);
   $("#speedVal").textContent = fmtSpeed(curSpeed);
   const sl = $("#speedSlider");
-  if(document.activeElement !== sl) sl.value = curSpeed;
+  sl.value = curSpeed;
   document.querySelectorAll("#speedTicks button").forEach(b => b.classList.toggle("on", Math.abs(parseFloat(b.dataset.speed) - curSpeed) < 0.001));
   if(save){ lib.speed = curSpeed; store.set(lib); }
 }
@@ -1704,7 +1705,9 @@ document.addEventListener("click", e=>{
 });
 $("#tabs").addEventListener("click", e=>{
   const b = e.target.closest("[data-tab]"); if(!b) return;
-  tab = b.dataset.tab; openShowId = null; menuOpen = false;
+  clearTimeout(searchTimer);
+  query = ""; $("#search").value = "";
+  tab = b.dataset.tab; openShowId = null; openPlaylistId = null; menuOpen = false;
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x===b));
   render();
 });
