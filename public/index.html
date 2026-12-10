@@ -1061,10 +1061,79 @@ function newPlaylist(name, epId){
   const p = {id:"pl" + Date.now().toString(36), name, eps: epId ? [epId] : []};
   lib.playlists.unshift(p); store.set(lib); return p;
 }
+/* ---------- catalog search ---------- */
+const searchFieldCache = new WeakMap();
+function searchWords(text){
+  return (String(text || "").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
+    .replace(/['’׳״"]/gu, "").match(/[\p{L}\p{N}]+/gu) || []);
+}
+function searchField(record, key){
+  let cache = searchFieldCache.get(record);
+  if(!cache) searchFieldCache.set(record, cache = Object.create(null));
+  if(!cache[key]){
+    const words = searchWords(key === "description" ? cleanText(record[key]) : record[key]);
+    cache[key] = {phrase: words.join(" "), words: Array.from(new Set(words))};
+  }
+  return cache[key];
+}
+function oneSearchEdit(a, b){
+  if(Math.abs(a.length - b.length) > 1) return false;
+  let i=0;
+  while(i<a.length && i<b.length && a[i]===b[i]) i++;
+  if(a.length===b.length){
+    if(i===a.length) return false;
+    if(a.slice(i+1)===b.slice(i+1)) return true;
+    return i+1<a.length && a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2);
+  }
+  return a.length>b.length ? a.slice(i+1)===b.slice(i) : a.slice(i)===b.slice(i+1);
+}
+function createCatalogSearch(query){
+  const words = searchWords(query), phrase = words.join(" "), terms = Array.from(new Set(words));
+  const typoMemo = new Map();
+  function isTypo(term, candidate){
+    if(term.length<4 || term.length>40 || Math.max(term.length,candidate.length)<5 ||
+      Math.abs(term.length-candidate.length)>1 || /\p{N}/u.test(term) || /\p{N}/u.test(candidate)) return false;
+    let memo = typoMemo.get(term);
+    if(!memo) typoMemo.set(term, memo = new Map());
+    if(!memo.has(candidate)) memo.set(candidate, oneSearchEdit(term,candidate));
+    return memo.get(candidate);
+  }
+  return function score(...fields){
+    if(!terms.length || terms.length>16) return null;
+    const singleLetter = terms.length===1 && /^\p{L}$/u.test(terms[0]);
+    const best = terms.map(()=>Infinity);
+    let bonus = 0;
+    for(const [record,key,weight,fuzzy] of fields){
+      if(singleLetter && (key==="description" || key==="category")) continue;
+      const field = searchField(record,key);
+      if (field.phrase === phrase) bonus = Math.max(bonus, 9 - weight);
+      else if ((" "+field.phrase+" ").includes(" "+phrase+" ")) bonus = Math.max(bonus, 5 - weight);
+      for(let i=0; i<terms.length; i++){
+        const term = terms[i];
+        if(best[i]<=weight) continue;
+        for(const candidate of field.words){
+          const cost = candidate===term ? weight : term.length>=3 && candidate.startsWith(term) ? 150+weight : fuzzy&&isTypo(term,candidate) ? 4000+weight : Infinity;
+          if(cost<best[i]) best[i]=cost;
+          if(best[i]===weight) break;
+        }
+      }
+    }
+    if(best.some(x=>x===Infinity) || best.filter(x=>x>=4000).length>1) return null;
+    return best.reduce((sum,n)=>sum+n,0)-bonus;
+  };
+}
+function rankedCatalogMatches(items, score){
+  const matches = [];
+  for(const item of items){
+    const rank = score(item);
+    if(rank!==null) matches.push({item,rank});
+  }
+  return matches.sort((a,b)=>a.rank-b.rank).map(x=>x.item);
+}
 function renderSearch(){
-  const q = query.toLowerCase();
-  const showsAll = DATA.shows.filter(s=> inSection(s) && (s.title.toLowerCase().includes(q) || s.author.toLowerCase().includes(q) || s.category.toLowerCase().includes(q)));
-  const epsAll = allEpisodes().filter(x=> x.ep.title.toLowerCase().includes(q) || x.ep.description.toLowerCase().includes(q) || x.show.title.toLowerCase().includes(q));
+  const score = createCatalogSearch(query);
+  const showsAll = rankedCatalogMatches(DATA.shows.filter(inSection), s=>score([s,"title",0,true],[s,"author",4,true],[s,"category",8,false]));
+  const epsAll = rankedCatalogMatches(allEpisodes(), ({ep,show})=>score([ep,"title",0,true],[show,"title",4,true],[ep,"description",8,false]));
   const shows = showsAll.slice(0, 40), eps = epsAll.slice(0, 25);
   let h = "";
   if(showsAll.length || epsAll.length)
@@ -1099,7 +1168,10 @@ function renderShow(id, keepScroll){
   let eps = allShowEpisodes(s).slice();
   eps.sort((a,b)=> lib.prefs.sort === "old" ? (a.date||"").localeCompare(b.date||"") : (b.date||"").localeCompare(a.date||""));
   if(lib.prefs.hidePlayed) eps = eps.filter(e=> !lib.played[e.id]);
-  if(showQ){ const q = showQ.toLowerCase(); eps = eps.filter(e=> (e.title||"").toLowerCase().includes(q) || (e.description||"").toLowerCase().includes(q)); }
+  if(showQ.trim()){
+    const score = createCatalogSearch(showQ);
+    eps = rankedCatalogMatches(eps, e=>score([e,"title",0,true],[e,"description",8,false]));
+  }
   const vis = eps.slice(0, showShown);
   main.innerHTML = `<button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
     <div class="showhead"><img src="${esc(s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
@@ -1115,7 +1187,7 @@ function renderShow(id, keepScroll){
     <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes${s.episode_count ? ` · ${s.episode_count.toLocaleString()}` : ''}</h2>${s.archive_note ? `<p class="cntline">${esc(s.archive_note)}</p>` : ''}${pendingArchive ? '<p class="cntline" role="status">Loading older episodes…</p>' : archiveErrors.has(id) ? '<p class="cntline">Older episodes are unavailable right now.</p><button type="button" class="gbtn" data-archive-retry="1">Retry</button>' : ''}<div class="eplist">` +
     vis.map(e=>epRow(s,e,{markNew:true,fullDate:true})).join("") + `</div>` +
     (eps.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="show">Show more (${eps.length - vis.length} more)</button></div>` : "") +
-    (eps.length || pendingArchive ? "" : `<p class="empty">Nothing to show here with these settings.</p>`);
+    (eps.length || pendingArchive ? "" : `<p class="empty">${showQ.trim() ? "No episodes match this search." : "Nothing to show here with these settings."}</p>`);
   if(!keepScroll) window.scrollTo(0,0);
   const ss = document.getElementById("showSearch");
   if(ss) ss.addEventListener("input", function(){ showQ = ss.value; const pos = ss.selectionStart; renderShow(id, true); const n = document.getElementById("showSearch"); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } });
