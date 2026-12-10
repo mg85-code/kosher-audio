@@ -474,6 +474,35 @@ nav.tabs button{position:relative}
 .showsearch{width:100%; min-height:48px; padding:0 16px; margin-top:14px; border-radius:12px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-size:16px; font-family:inherit}
 .showsearch:focus{outline:none; border-color:var(--accent)}
 .ep .t{-webkit-line-clamp:3!important}
+/* Catalog load and Now Playing */
+.sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap}
+.catalog-wait{padding-top:22px}.skeleton-title,.catalog-wait .grid span{display:block;background:var(--line);border-radius:10px}
+.skeleton-title{width:42%;height:23px;margin:0 0 18px}.catalog-wait .grid span{width:100%;aspect-ratio:1}
+.catalog-retry{text-align:center;padding:26px 12px;color:var(--muted)}.catalog-retry .bigbtn{margin:8px auto 0}
+#fp{padding-inline:18px;transform-origin:top left;overscroll-behavior:contain}
+#fp.show{animation:fpup .2s ease-out}
+#fp.show:has(#fpDrag:active){animation:none}
+#fpDrag{position:relative;padding-top:10px;touch-action:none;max-width:530px;width:100%;margin:0 auto}
+.fp-grab{position:absolute;top:0;left:50%;width:38px;height:4px;background:var(--ondeep);opacity:.38;border-radius:4px;transform:translateX(-50%)}
+.fp-label{color:var(--ondeep);font-size:15px;font-weight:740;text-transform:none;letter-spacing:0}
+.fp-artwrap{margin:clamp(12px,4vh,35px) 0 clamp(16px,3vh,28px)}
+#fpImg{width:min(74vw,38dvh,340px);height:min(74vw,38dvh,340px);border-radius:12px}
+.fp-t,.fp-s{width:100%;text-align:start;max-width:490px;margin-inline:auto}
+.fp-t{font-size:clamp(24px,7vw,34px);line-height:1.12;letter-spacing:-.035em;-webkit-line-clamp:3}
+.fp-s{margin-top:2px;padding:0;font-size:15px}
+.fp-seekrow{max-width:490px;margin-top:5px}#fpSeek{height:44px}.fp-times{margin-top:-5px}
+.fp-ctl{margin-top:15px;padding:3px 0 14px!important;width:100%;max-width:490px}
+.fp-ctl .fp-side,.fp-ctl .fp-skip{width:clamp(44px,14vw,60px)!important;height:clamp(44px,14vw,60px)!important}
+.fp-ctl .fp-skip svg{width:38px!important;height:38px!important}
+.fp-ctl .main{width:64px!important;height:64px!important;min-width:64px!important}
+.fp-acts{border-top:1px solid rgba(255,255,255,.2);width:100%;max-width:490px;padding-top:10px;margin-top:auto;gap:2px}
+.fp-acts button{min-width:44px;gap:6px;padding:4px 1px 0}.fp-acts button small{font-size:11px;color:var(--ondeep)}
+.fp-iconwell{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:var(--deep2)}
+.fp-acts button .fp-iconwell svg{width:22px;height:22px;padding:0;background:none;border-radius:0}.fp-acts #fpQueue:not(.act){color:#ff8792}.fp-acts #fpQueue .fp-iconwell{border-color:rgba(255,135,146,.48)}
+.fp-acts #fpQueue small{color:#ff8792}.fp-acts button:active .fp-iconwell{opacity:.7}
+.fp-acts button:focus-visible,#fpClose:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-height:760px){.fp-artwrap{margin:10px 0 12px}#fpImg{width:min(66vw,31dvh,340px);height:min(66vw,31dvh,340px)}.fp-ctl{margin-top:7px;padding-bottom:8px!important}}
+@media(prefers-reduced-motion:reduce){#splash,#fp.show{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -502,7 +531,7 @@ nav.tabs button{position:relative}
   </div>
   <div class="searchrow"><input id="search" type="search" placeholder="Search shows, speakers, episodes..." aria-label="Search"></div>
 </header>
-<main id="main"><p class="empty">Loading podcasts...</p></main>
+<main id="main" aria-busy="true"><div class="catalog-wait" role="status"><span class="sr-only">Loading podcasts</span><div class="skeleton-title" aria-hidden="true"></div><div class="grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></main>
 <footer>Jewdio is free. New episodes are added every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button></footer>
 
 <nav class="tabs" id="tabs">
@@ -530,14 +559,14 @@ nav.tabs button{position:relative}
   <div class="seekrow"><span id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="1000" value="0"><span id="pDur">0:00</span></div>
 </div>
 <div id="fp" aria-hidden="true">
-  <div class="fp-top">
+  <div class="fp-top" id="fpDrag"><span class="fp-grab" aria-hidden="true"></span>
     <button id="fpClose" type="button" aria-label="Minimize player"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>
     <div class="fp-label">Now Playing</div>
     <div class="fp-topsp"></div>
   </div>
   <div class="fp-artwrap"><img id="fpImg" alt=""></div>
-  <div class="fp-t" id="fpTitle"></div>
-  <button type="button" class="fp-s" id="fpShow"></button>
+  <div class="fp-t" id="fpTitle" dir="auto"></div>
+  <button type="button" class="fp-s" id="fpShow" dir="auto"></button>
   <div id="fpSpeedSlot"></div>
   <div id="sleepSheet" class="hidden">
     <div class="ss-t">Sleep timer</div>
@@ -560,11 +589,11 @@ nav.tabs button{position:relative}
     <button id="fpSleep" type="button" class="fp-side" title="Sleep timer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 7 7 0 1 0 20 13.5z"/></svg><span id="fpSleepLbl" class="hp">Off</span></button>
   </div>
   <div class="fp-acts">
-    <button id="fpDownload" type="button" aria-label="Download episode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v9.5m0 0-4-4m4 4 4-4"/><path d="M5 19.5h14"/></svg><small id="fpDlLbl">Download</small></button>
-    <button id="fpSave" type="button" aria-label="Favorite episode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg><small id="fpSaveLbl">Favorite</small></button>
-    <button id="fpQueue" type="button" aria-label="Up next queue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 11.5h9M4 16.5h9"/><path d="M16.5 13.8v5.4l4.7-2.7z" fill="currentColor" stroke="none"/></svg><small>Up Next</small></button>
-    <button id="fpBookmark" type="button" aria-label="Bookmark this moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10V20l-5-3.6L7 20z"/></svg><small>Bookmark</small></button>
-    <button id="fpShare" type="button" aria-label="Share episode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5V13m0-9.5L8.6 6.9M12 3.5l3.4 3.4"/><path d="M5.5 12.5v7h13v-7"/></svg><small>Share</small></button>
+    <button id="fpDownload" type="button" aria-label="Download episode"><span class="fp-iconwell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v9.5m0 0-4-4m4 4 4-4"/><path d="M5 19.5h14"/></svg></span><small id="fpDlLbl">Download</small></button>
+    <button id="fpSave" type="button" aria-label="Favorite episode"><span class="fp-iconwell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg></span><small id="fpSaveLbl">Favorite</small></button>
+    <button id="fpQueue" type="button" aria-label="Up next queue"><span class="fp-iconwell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 11.5h9M4 16.5h9"/><path d="M16.5 13.8v5.4l4.7-2.7z" fill="currentColor" stroke="none"/></svg></span><small>Up Next</small></button>
+    <button id="fpBookmark" type="button" aria-label="Bookmark this moment"><span class="fp-iconwell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10V20l-5-3.6L7 20z"/></svg></span><small>Bookmark</small></button>
+    <button id="fpShare" type="button" aria-label="Share episode"><span class="fp-iconwell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5V13m0-9.5L8.6 6.9M12 3.5l3.4 3.4"/><path d="M5.5 12.5v7h13v-7"/></svg></span><small>Share</small></button>
   </div>
 </div>
 <div id="qv" class="hidden">
@@ -667,6 +696,19 @@ kaApplyTheme(kaStoredTheme());
 let DATA = {shows:[]};
 let section = (function(){ try{ var v=localStorage.getItem("kaSection"); return (v==="men"||v==="women")?v:"both"; }catch(e){ return "both"; } })(), tab = "home", category = "All", query = "", openShowId = null, openPlaylistId = null;
 let menuOpen = false;
+let catalogState = "loading", showOrigin = null;
+const tabScroll = Object.create(null);
+function restoreListScroll(y){ window.scrollTo({top:y || 0,behavior:"instant"}); }
+function enterShow(id){
+  if(!openShowId) showOrigin = {tab, query, y:window.scrollY};
+  openShowId = id; menuOpen = false; openPlaylistId = null; showShown = 20; showQ = "";
+  setHash("#/show/" + id); render();
+}
+function backFromShow(){
+  const origin = showOrigin;
+  openShowId = null; showOrigin = null; setHash(""); render();
+  restoreListScroll(origin && origin.tab===tab && origin.query===query ? origin.y : 0);
+}
 
 const esc = s => String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fmtT(s){ s=Math.max(0,Math.floor(s||0)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60;
@@ -896,9 +938,10 @@ function updateNewBadge(){
 }
 function render(){
   updateNewBadge();
-  if(menuOpen){ renderMenu(); return; }
+  if(menuOpen){ main.removeAttribute("aria-busy"); renderMenu(); return; }
   if(openPlaylistId){ renderPlaylist(openPlaylistId); return; }
   if(openShowId){ renderShow(openShowId); return; }
+  if(catalogState!=="ready"){ renderCatalogStatus(); return; }
   if(query){ renderSearch(); return; }
   if(tab==="home") renderHome();
   else if(tab==="browse") renderBrowse();
@@ -1563,6 +1606,9 @@ function openFP(){
   document.body.classList.add("fp-open");
 }
 function closeFP(){
+  playerDrag = null;
+  clearPlayerTransform();
+  if(playerCloseAnimation){ playerCloseAnimation.cancel(); playerCloseAnimation = null; }
   $("#fp").classList.remove("show");
   $("#fp").setAttribute("aria-hidden", "true");
   document.body.classList.remove("fp-open");
@@ -1576,7 +1622,58 @@ playerEl.addEventListener("click", e=>{
   if(e.target.closest("button, input, a, #speedSheet")) return;
   openFP();
 });
-$("#fpClose").addEventListener("click", closeFP);
+const fpPanel = $("#fp"), fpDrag = $("#fpDrag");
+const reducedPlayerMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let playerDrag = null, playerCloseAnimation = null;
+function clearPlayerTransform(){ fpPanel.style.transform = ""; fpPanel.style.borderRadius = ""; }
+function motionClosePlayer(){
+  if(!fpPanel.classList.contains("show") || playerCloseAnimation) return;
+  const box = playerEl.getBoundingClientRect();
+  if(reducedPlayerMotion.matches || !fpPanel.animate || !box.width){ closeFP(); return; }
+  const start = getComputedStyle(fpPanel).transform;
+  const round = getComputedStyle(fpPanel).borderRadius;
+  const sx = box.width / fpPanel.offsetWidth, sy = box.height / fpPanel.offsetHeight;
+  const animation = fpPanel.animate([
+    {transform:start,borderRadius:round,opacity:1},
+    {transform:`translate(${box.left}px,${box.top}px) scale(${sx},${sy})`,borderRadius:"16px",opacity:.08}
+  ],{duration:220,easing:"cubic-bezier(.24,.72,.24,1)",fill:"forwards"});
+  playerCloseAnimation=animation;
+  animation.onfinish=()=>{ if(playerCloseAnimation===animation) closeFP(); };
+}
+fpDrag.addEventListener("pointerdown",e=>{
+  if(!e.isPrimary || e.button!==0 || e.target.closest("button") || playerCloseAnimation || fpPanel.scrollTop>1) return;
+  playerDrag={id:e.pointerId,x:e.clientX,y:e.clientY,lastY:e.clientY,lastT:e.timeStamp,speed:0};
+  fpDrag.setPointerCapture(e.pointerId);
+});
+fpDrag.addEventListener("pointermove",e=>{
+  const d=playerDrag;
+  if(!d || d.id!==e.pointerId) return;
+  const y=Math.max(0,e.clientY-d.y);
+  if(Math.abs(e.clientX-d.x)>y+28){ playerDrag=null; clearPlayerTransform(); return; }
+  const elapsed=e.timeStamp-d.lastT;
+  if(elapsed>0) d.speed=(e.clientY-d.lastY)/elapsed;
+  d.lastY=e.clientY; d.lastT=e.timeStamp;
+  if(reducedPlayerMotion.matches) return;
+  const scale=Math.max(.91,1-y/2000), x=(1-scale)*fpPanel.offsetWidth/2;
+  fpPanel.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
+  fpPanel.style.borderRadius=`${Math.min(16,y/10)}px`;
+});
+function endPlayerDrag(e){
+  const d=playerDrag;
+  if(!d || d.id!==e.pointerId) return;
+  playerDrag=null;
+  const y=e.clientY-d.y;
+  if(e.type==="pointerup" && (y>Math.min(112,innerHeight*.18) || (y>24 && d.speed>.65 && e.timeStamp-d.lastT<100))){ motionClosePlayer(); return; }
+  const from=getComputedStyle(fpPanel).transform, round=getComputedStyle(fpPanel).borderRadius;
+  clearPlayerTransform();
+  if(!reducedPlayerMotion.matches && from!=="none" && fpPanel.animate){
+    fpPanel.animate([{transform:from,borderRadius:round},{transform:"none",borderRadius:"0px"}],{duration:160,easing:"ease-out"});
+  }
+}
+fpDrag.addEventListener("pointerup",endPlayerDrag);
+fpDrag.addEventListener("pointercancel",endPlayerDrag);
+fpDrag.addEventListener("lostpointercapture",endPlayerDrag);
+$("#fpClose").addEventListener("click", motionClosePlayer);
 $("#fpPlay").addEventListener("click", togglePlay);
 $("#fpBack").addEventListener("click", ()=>{ audio.currentTime = Math.max(0, audio.currentTime - 15); });
 $("#fpFwd").addEventListener("click", ()=>{ audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 30); });
@@ -1584,7 +1681,7 @@ $("#fpSeek").addEventListener("input", e=>{ if(audio.duration) audio.currentTime
 $("#fpShow").addEventListener("click", ()=>{
   if(!cur) return;
   const id = cur.show.id;
-  closeFP(); openShowId = id; showShown = 20; setHash("#/show/" + id); render();
+  closeFP(); enterShow(id);
 });
 $("#fpSave").addEventListener("click", ()=>{
   if(!cur) return;
@@ -1824,12 +1921,12 @@ document.addEventListener("click", e=>{
     const id = save.dataset.save;
     lib.saved = lib.saved.includes(id) ? lib.saved.filter(x=>x!==id) : [id, ...lib.saved];
     store.set(lib); render(); return; }
-  const open = e.target.closest("[data-open]"); if(open){ openShowId = open.dataset.open; menuOpen = false; showShown = 20; showQ = ""; setHash("#/show/" + openShowId); render(); return; }
+  const open = e.target.closest("[data-open]"); if(open){ enterShow(open.dataset.open); return; }
   const fol = e.target.closest("[data-follow]"); if(fol){
     const id = fol.dataset.follow;
     lib.follows = lib.follows.includes(id) ? lib.follows.filter(x=>x!==id) : [id, ...lib.follows];
     store.set(lib); render(); return; }
-  if(e.target.closest("[data-back]")){ openShowId = null; setHash(""); render(); return; }
+  if(e.target.closest("[data-back]")){ backFromShow(); return; }
   const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; browseShown = 60; render(); return; }
 });
 document.addEventListener("click", e=>{
@@ -1853,22 +1950,49 @@ document.addEventListener("click", e=>{
 $("#tabs").addEventListener("click", e=>{
   const b = e.target.closest("[data-tab]"); if(!b) return;
   clearTimeout(searchTimer);
+  if(!query && !openShowId && !openPlaylistId && !menuOpen) tabScroll[tab] = window.scrollY;
+  else if(showOrigin && !showOrigin.query) tabScroll[showOrigin.tab] = showOrigin.y;
   query = ""; $("#search").value = "";
-  tab = b.dataset.tab; openShowId = null; openPlaylistId = null; menuOpen = false;
+  tab = b.dataset.tab; openShowId = null; showOrigin = null; openPlaylistId = null; menuOpen = false;
+  if(!cur) setHash("");
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x===b));
-  render();
+  render(); restoreListScroll(tabScroll[tab]);
 });
 let searchTimer = null;
 $("#search").addEventListener("input", e=>{
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(()=>{ query = e.target.value.trim(); openShowId = null; menuOpen = false; render(); }, 180);
+  searchTimer = setTimeout(()=>{ query = e.target.value.trim(); openShowId = null; showOrigin = null; menuOpen = false; render(); }, 180);
 });
 
-fetch("episodes.json").then(r=>{if(!r.ok) throw Error('catalog'); return r.json();}).then(d=>{
-  DATA = {...d, shows:d.shows.map(s=>({...s,title:catalogText(s.title),author:catalogText(s.author),description:catalogText(s.description),episodes:s.episodes.map(e=>({...e,title:catalogText(e.title),description:catalogText(e.description)}))}))};
-  for(const show of DATA.shows) for(const ep of show.episodes) recentIndex.set(ep.id,{show,ep});
-  applyHash(); render();
-}).catch(()=>{ main.innerHTML = `<p class="empty">Could not load the podcast list. Please check your connection and reload.</p>`; });
+const initialCatalogPlaceholder = main.innerHTML;
+function renderCatalogStatus(){
+  if(catalogState==="loading"){
+    if(!main.querySelector(".catalog-wait")) main.innerHTML = initialCatalogPlaceholder;
+    main.setAttribute("aria-busy","true");
+  }else{
+    main.removeAttribute("aria-busy");
+    if(!main.querySelector("#catalogRetry")) main.innerHTML = `<div class="catalog-retry" role="status"><p>Couldn't load podcasts. Check your connection and try again.</p><button class="bigbtn" type="button" id="catalogRetry">Retry</button></div>`;
+  }
+}
+main.addEventListener("click", e=>{ if(e.target.closest("#catalogRetry") && catalogState==="error") loadCatalog(true); });
+async function loadCatalog(retry=false){
+  catalogState = "loading";
+  if(!menuOpen) renderCatalogStatus();
+  try{
+    const response = await fetch("episodes.json", retry ? {cache:"reload"} : {});
+    if(!response.ok) throw Error("catalog");
+    const d = await response.json();
+    if(!Array.isArray(d.shows) || !d.shows.length) throw Error("catalog");
+    DATA = {...d, shows:d.shows.map(s=>({...s,title:catalogText(s.title),author:catalogText(s.author),description:catalogText(s.description),episodes:s.episodes.map(e=>({...e,title:catalogText(e.title),description:catalogText(e.description)}))}))};
+    for(const show of DATA.shows) for(const ep of show.episodes) recentIndex.set(ep.id,{show,ep});
+    catalogState = "ready";
+    applyHash(); render();
+  }catch(e){
+    catalogState = "error";
+    if(!menuOpen) renderCatalogStatus();
+  }finally{ main.removeAttribute("aria-busy"); }
+}
+loadCatalog();
 
 /* ---------- service worker (app shell + offline) ---------- */
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
