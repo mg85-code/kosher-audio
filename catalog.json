@@ -17274,6 +17274,14 @@
    "feed": "https://anchor.fm/s/da0fcd5c/podcast/rss",
    "category": "Halacha",
    "audience": "both"
+  },
+  {
+   "id": "iyun-with-rabbi-oster",
+   "title": "Iyun with Rabbi Oster",
+   "author": "Fishel Oster",
+   "feed": "https://anchor.fm/s/7213c730/podcast/rss",
+   "category": "Shiurim",
+   "audience": "men"
   }
  ]
 }
