@@ -3033,16 +3033,20 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (window.KA_sponsorBooked) window.KA_sponsorBooked().then(function (booked) {
         var cal = document.getElementById("kaSponsorCal");
         if (!cal) return;
-        var rows = "";
+        var rows = "", rowsMore = "";
         for (var i = 0; i < 30; i++) {
           var d = new Date(Date.now() + i * 86400000);
           var key = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
           var label = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
-          if (d.getDay() === 6) rows += '<div class="ownrow"><span>' + label + '</span><span>Shabbos</span></div>';
-          else if (booked[key]) rows += '<div class="ownrow"><span>' + label + '</span><span><b>' + escH(booked[key].text) + '</b>' + (booked[key].dedication ? ' \u00b7 ' + escH(booked[key].dedication) : '') + '</span></div>';
-          else rows += '<div class="ownrow"><span>' + label + '</span><span>Open</span></div>';
+          var rowHtml = "";
+          if (d.getDay() === 6) rowHtml = '<div class="ownrow"><span>' + label + '</span><span>Shabbos</span></div>';
+          else if (booked[key]) rowHtml = '<div class="ownrow"><span>' + label + '</span><span><b>' + escH(booked[key].text) + '</b>' + (booked[key].dedication ? ' \u00b7 ' + escH(booked[key].dedication) : '') + '</span></div>';
+          else rowHtml = '<div class="ownrow"><span>' + label + '</span><span>Open</span></div>';
+          if (i < 14) rows += rowHtml; else rowsMore += rowHtml;
         }
-        cal.innerHTML = '<p class="ownh">Sponsor calendar (next 30 days)</p>' + rows;
+        cal.innerHTML = '<p class="ownh">Sponsor calendar (next 30 days)</p>' + rows + '<div id="kaCalMore" style="display:none">' + rowsMore + '</div><button type="button" class="gbtn" id="kaCalToggle" style="margin-top:8px">Show more</button>';
+        var ct = document.getElementById("kaCalToggle");
+        if (ct) ct.addEventListener("click", function () { var m = document.getElementById("kaCalMore"); var open = m.style.display !== "none"; m.style.display = open ? "none" : ""; ct.textContent = open ? "Show more" : "Show less"; });
       }).catch(function () {});
       if (window.KA_sponsorRequests) window.KA_sponsorRequests().then(function (reqs) {
         var box = document.getElementById("kaSponsorReqs");
