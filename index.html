@@ -1215,7 +1215,7 @@ function renderHome(){
   const newCount = newForYouCount();
   if(newCount) h += `<button type="button" class="newline" data-gonew="1">${newCount} new episode${newCount===1?"":"s"} from shows you follow</button>`;
   const sicha = showById("the-daily-sicha");
-  if(sicha && sicha.episodes.length && inSection(sicha)){
+  if(lib.prefs.showSicha && sicha && sicha.episodes.length && inSection(sicha)){
     const ep = sicha.episodes[0];
     h += `<button type="button" class="newline" data-play="${ep.id}">Today's Sicha · ${esc(ep.title)}</button>`;
   }
@@ -1297,6 +1297,7 @@ function renderMenu(){
   h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`);
   h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`);
   h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg col" id="openSeg">` + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
+  h += acc("home","Home screen", `<p class="sethint">Show Today's Sicha at the top of Home. Off unless you choose it.</p><div class="seg" id="sichaSeg"><button type="button" data-showsicha="off" class="${lib.prefs.showSicha ? "" : "on"}">Off</button><button type="button" data-showsicha="on" class="${lib.prefs.showSicha ? "on" : ""}">On</button></div>`);
   h += acc("dl","Downloads", `<p class="sethint">Only if you turn this on: when Jewdio opens, download the newest episode of each show you follow, so it plays offline. Off unless you choose it.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
   h += acc("acct","Account", `<div class="setplain"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`);
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -2329,6 +2330,12 @@ document.addEventListener("click", e=>{
     stagedTheme = tpick.dataset.themePick;
     document.querySelectorAll("#themeSeg button").forEach(x=>x.classList.toggle("on", x===tpick));
     updateSetSaveAll(); return; }
+  const sch = e.target.closest("[data-showsicha]"); if(sch){
+    lib.prefs.showSicha = sch.dataset.showsicha === "on";
+    store.set(lib);
+    document.querySelectorAll("#sichaSeg button").forEach(x=>x.classList.toggle("on", x===sch));
+    kaToast(lib.prefs.showSicha ? "Today's Sicha will show on Home." : "Today's Sicha hidden from Home.");
+    return; }
   const adl = e.target.closest("[data-autodl]"); if(adl){
     lib.prefs.autoDownload = adl.dataset.autodl === "on";
     store.set(lib);
