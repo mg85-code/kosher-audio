@@ -2527,7 +2527,8 @@ function closeSponsor(){
 function checkSponsorAvail(){
   const d = document.getElementById("spDate").value;
   const out = document.getElementById("spAvail");
-  if(!d || !window.KA_checkSponsor){ out.textContent = ""; return; }
+  if(!d){ out.textContent = ""; return; }
+  if(!window.KA_checkSponsor){ out.textContent = "Checking…"; setTimeout(checkSponsorAvail, 1200); return; }
   out.textContent = "Checking…";
   window.KA_checkSponsor(d, spKind).then(function(r){
     out.textContent = r === "available" ? "Available." : r === "shabbos" ? "No sponsorship on Shabbos. Please pick another day." : "Already sponsored. Please pick another day.";
