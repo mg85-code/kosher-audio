@@ -1251,7 +1251,7 @@ function renderHome(){
   const feat = (window.KA_featured || []).map(showById).filter(s=>s && inSection(s));
   if(feat.length) h += `<h2 class="sec">Featured</h2><div class="grid">` + feat.slice(0,8).map(s=>showCard(s)).join("") + `</div>`;
   const newCount = newForYouCount();
-  if(newCount) h += `<button type="button" class="newline" data-gonew="1">${newCount} new episode${newCount===1?"":"s"} from shows you follow</button>`;
+  if(newCount) h += `<button type="button" class="newline" data-gonew="1">${newCount} new episode${newCount===1?"":"s"} from podcasts you follow</button>`;
   const shortcut = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
   if(shortcut && shortcut.episodes.length && inSection(shortcut)){
     const ep = shortcut.episodes[0];
@@ -1259,9 +1259,9 @@ function renderHome(){
   }
   if(cont.length){ h += `<h2 class="sec">Continue Listening</h2><div class="jbgrid">` +
     cont.map(jbTile).join("") + `</div>`; }
-  if(nfy.length){ h += `<h2 class="sec">New From Your Shows</h2><div class="eplist">` +
+  if(nfy.length){ h += `<h2 class="sec">New From Your Podcasts</h2><div class="eplist">` +
     nfy.map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`; }
-  if(fol.length){ h += `<h2 class="sec">Your Shows</h2><div class="grid">` +
+  if(fol.length){ h += `<h2 class="sec">Your Podcasts</h2><div class="grid">` +
     fol.slice(0,8).map(s=>showCard(s, unreadCount(s))).join("") + `</div>`; }
   if(fol.length){
     const cats = new Set(fol.map(s=>s.category));
@@ -1305,7 +1305,7 @@ function renderNew(){
   let h = `<h2 class="sec">New From Shows You Follow</h2>`;
   h += news.length ? `<div class="eplist">` + news.map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`
     : (lib.follows.length ? (()=>{ const rec = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && !(x.ep.date && x.ep.date > todayS0)).sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")).slice(0,6);
-        return `<p class="empty">You're all caught up. Here are the latest from shows you follow.</p>` + (rec.length ? `<div class="eplist">` + rec.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>` : ""); })()
+        return `<p class="empty">You're all caught up. Here are the latest from podcasts you follow.</p>` + (rec.length ? `<div class="eplist">` + rec.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>` : ""); })()
       : `<p class="empty">Follow some shows and their newest episodes will appear here.</p>`);
   h += `<h2 class="sec">Just Added</h2><div class="eplist">` + latest.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`;
   main.innerHTML = h;
