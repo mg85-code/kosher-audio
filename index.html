@@ -1257,13 +1257,17 @@ function renderHome(){
   main.innerHTML = h;
 }
 let browseShown = 60;
+let browseSort = "popular";
 function renderBrowse(){
   const cats = ["All", ...new Set(DATA.shows.map(s=>s.category))];
-  const shows = DATA.shows.filter(s=> inSection(s) && (category==="All" || s.category===category));
+  let shows = DATA.shows.filter(s=> inSection(s) && (category==="All" || s.category===category));
+  if(browseSort==="az") shows = [...shows].sort((a,b)=>a.title.localeCompare(b.title));
+  if(browseSort==="newest") shows = [...shows].sort((a,b)=>((b.episodes&&b.episodes[0]&&b.episodes[0].date)||"").localeCompare((a.episodes&&a.episodes[0]&&a.episodes[0].date)||""));
   const vis = shows.slice(0, browseShown);
   const catCount = c => DATA.shows.filter(s=> inSection(s) && (c==="All" || s.category===c)).length;
   main.innerHTML = `<div class="chips">` + cats.map(c=>
     `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)} <span class="cnt">(${catCount(c).toLocaleString()})</span></button>`).join("") + `</div>` +
+    `<div class="seg" style="margin:2px 0 14px"><button type="button" data-bsort="popular" class="${browseSort==="popular"?"on":""}">Popular</button><button type="button" data-bsort="az" class="${browseSort==="az"?"on":""}">A-Z</button><button type="button" data-bsort="newest" class="${browseSort==="newest"?"on":""}">Newest episode</button></div>` +
     `<div class="grid">` + vis.map(s=>showCard(s)).join("") + `</div>` +
     (shows.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="browse">Show more (${shows.length - vis.length} more)</button></div>` : "") +
     (shows.length? "" : `<p class="empty">No shows in this category yet.</p>`);
@@ -2411,6 +2415,7 @@ document.addEventListener("click", e=>{
     if(window.__kaCountFollow) window.__kaCountFollow(id, nowFollowing ? 1 : -1);
     store.set(lib); render(); return; }
   if(e.target.closest("[data-back]")){ backFromShow(); return; }
+  const bs = e.target.closest("[data-bsort]"); if(bs){ browseSort = bs.dataset.bsort; browseShown = 60; render(); return; }
   const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; browseShown = 60; render(); return; }
 });
 document.addEventListener("click", e=>{
