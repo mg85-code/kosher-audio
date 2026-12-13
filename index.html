@@ -3034,20 +3034,42 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (window.KA_sponsorBooked) window.KA_sponsorBooked().then(function (booked) {
         var cal = document.getElementById("kaSponsorCal");
         if (!cal) return;
-        var rows = "", rowsMore = "";
-        for (var i = 0; i < 30; i++) {
-          var d = new Date(Date.now() + i * 86400000);
-          var key = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-          var label = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
-          var rowHtml = "";
-          if (d.getDay() === 6) rowHtml = '<div class="ownrow"><span>' + label + '</span><span>Shabbos</span></div>';
-          else if (booked[key]) rowHtml = '<div class="ownrow"><span>' + label + '</span><span><b>' + escH(booked[key].text) + '</b>' + (booked[key].dedication ? ' \u00b7 ' + escH(booked[key].dedication) : '') + '</span></div>';
-          else rowHtml = '<div class="ownrow"><span>' + label + '</span><span>Open</span></div>';
-          if (i < 14) rows += rowHtml; else rowsMore += rowHtml;
+        var todayKey = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        function fmtDay(key) {
+          var d = new Date(key + "T12:00:00");
+          return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
         }
-        cal.innerHTML = '<p class="ownh">Sponsor calendar (next 30 days)</p>' + rows + '<div id="kaCalMore" style="display:none">' + rowsMore + '</div><button type="button" class="gbtn" id="kaCalToggle" style="margin-top:8px">Show more</button>';
-        var ct = document.getElementById("kaCalToggle");
-        if (ct) ct.addEventListener("click", function () { var m = document.getElementById("kaCalMore"); var open = m.style.display !== "none"; m.style.display = open ? "none" : ""; ct.textContent = open ? "Show more" : "Show less"; });
+        function bookedRow(key) {
+          var b = booked[key];
+          return '<div class="ownrow"><span>' + fmtDay(key) + '</span><span><b>' + escH(b.text) + '</b>' + (b.dedication ? ' \u00b7 ' + escH(b.dedication) : '') + (b.kind === "week" ? ' \u00b7 week' : '') + '</span></div>';
+        }
+        function renderCal(mode) {
+          var rows = "";
+          if (mode === "all") {
+            for (var i = 0; i < 30; i++) {
+              var d = new Date(Date.now() + i * 86400000);
+              var key = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+              if (d.getDay() === 6) rows += '<div class="ownrow"><span>' + fmtDay(key) + '</span><span>Shabbos</span></div>';
+              else if (booked[key]) rows += bookedRow(key);
+              else rows += '<div class="ownrow"><span>' + fmtDay(key) + '</span><span>Open</span></div>';
+            }
+          } else if (mode === "booked") {
+            var keys = Object.keys(booked).filter(function (k) { return k >= todayKey; }).sort();
+            rows = keys.length ? keys.map(bookedRow).join("") : '<p class="acctnote">No upcoming sponsored days.</p>';
+          } else {
+            var past = Object.keys(booked).filter(function (k) { return k < todayKey; }).sort().reverse();
+            rows = past.length ? past.map(bookedRow).join("") : '<p class="acctnote">No past sponsored days yet.</p>';
+          }
+          var seg = '<div class="seg" style="margin-bottom:10px">' +
+            '<button type="button" data-calmode="all" class="' + (mode === "all" ? "on" : "") + '">All days</button>' +
+            '<button type="button" data-calmode="booked" class="' + (mode === "booked" ? "on" : "") + '">Sponsored</button>' +
+            '<button type="button" data-calmode="past" class="' + (mode === "past" ? "on" : "") + '">Past</button></div>';
+          cal.innerHTML = '<p class="ownh">Sponsor calendar</p>' + seg + rows;
+          cal.querySelectorAll("[data-calmode]").forEach(function (b) {
+            b.addEventListener("click", function () { renderCal(b.dataset.calmode); });
+          });
+        }
+        renderCal("all");
       }).catch(function () {});
       if (window.KA_sponsorRequests) window.KA_sponsorRequests().then(function (reqs) {
         var box = document.getElementById("kaSponsorReqs");
