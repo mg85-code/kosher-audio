@@ -101,6 +101,11 @@ def parse_feed(data, show, limit=MAX_EPISODES):
         # (Daily Sicha pre-5786 files 404); never archive dead entries.
         if show.get("min_date") and date and date < show["min_date"]:
             continue
+        # Selected-episodes shows: only keep episodes matching keep list
+        if show.get("keep_episodes"):
+            _t = txt(it, "title")
+            if not any(k.lower() in _t.lower() for k in show["keep_episodes"]):
+                continue
         ep_img = image
         n = it.find(IT + "image")
         if n is not None and n.get("href"):
@@ -181,6 +186,8 @@ def save_archive(show, fresh, before, backfill=()):
     # Preserve every public episode we've seen even when a publisher's feed
     # rolls forward. The latest-five shelf remains separate and small.
     entries = episode_union(fresh, backfill, before, stored)
+    if show.get("keep_episodes"):
+        entries = [ep for ep in entries if any(k.lower() in ep["title"].lower() for k in show["keep_episodes"])]
     entries.sort(key=lambda ep: ep["date"], reverse=True)
     latest_ids = {ep["id"] for ep in show["episodes"]}
     older = [ep for ep in entries if ep["id"] not in latest_ids]
@@ -228,9 +235,14 @@ def main():
                if field in {"id", "title", "author", "description", "image", "feed", "category", "audience", "episodes"}}
         if show.get("archive_note"):
             row["archive_note"] = show["archive_note"]
+        if show.get("keep_episodes"):
+            row["keep_episodes"] = show["keep_episodes"]
         if show.get("title_override"):
             row["title"] = show["title_override"]
-        row["episodes"] = episode_union(fresh, before)[:MAX_EPISODES]
+        _eps = episode_union(fresh, before)
+        if show.get("keep_episodes"):
+            _eps = [ep for ep in _eps if any(k.lower() in ep["title"].lower() for k in show["keep_episodes"])]
+        row["episodes"] = _eps[:MAX_EPISODES]
         archived += save_archive(row, fresh, before, backfill)
         print(f"{'OK   ' if parsed else 'STALE'} {row['title'][:55]:55} eps={len(row['episodes'])} total={row['episode_count']}")
         shows_out.append(row)
