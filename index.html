@@ -2140,22 +2140,53 @@ document.addEventListener("click", e=>{
   document.querySelectorAll(".seg button[data-secpick]").forEach(x=>x.classList.toggle("on", x===b));
   updateSetSaveAll();
 });
-$("#tabs").addEventListener("click", e=>{
-  const b = e.target.closest("[data-tab]"); if(!b) return;
+const TAB_ORDER = ["home","browse","new","library"];
+function switchTab(name, dir){
+  if(!TAB_ORDER.includes(name)) return;
   clearTimeout(searchTimer);
   if(!query && !openShowId && !openPlaylistId && !menuOpen) tabScroll[tab] = window.scrollY;
   else if(showOrigin && !showOrigin.query) tabScroll[showOrigin.tab] = showOrigin.y;
   query = ""; $("#search").value = "";
-  const switched = tab !== b.dataset.tab;
-  tab = b.dataset.tab; openShowId = null; showOrigin = null; openPlaylistId = null; menuOpen = false;
+  const switched = tab !== name;
+  tab = name; openShowId = null; showOrigin = null; openPlaylistId = null; menuOpen = false;
   if(!cur) setHash("");
-  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x===b));
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x.dataset.tab===name));
   render(); restoreListScroll(tabScroll[tab]);
   if(switched && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     main.getAnimations().forEach(a=>a.cancel());
-    main.animate([{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:165,easing:'cubic-bezier(.22,.7,.25,1)'});
+    const from = dir ? 'translateX(' + (dir>0?26:-26) + 'px)' : 'translateY(5px)';
+    main.animate([{opacity:.45,transform:from},{opacity:1,transform:'translate(0,0)'}],{duration:165,easing:'cubic-bezier(.22,.7,.25,1)'});
   }
+}
+$("#tabs").addEventListener("click", e=>{
+  const b = e.target.closest("[data-tab]"); if(!b) return;
+  switchTab(b.dataset.tab, 0);
 });
+/* Swipe left/right to move between tabs. Vertical scrolling, chip rows,
+   inputs, the player, sheets and open shows keep their own gestures. */
+let tabSwipe = null;
+main.addEventListener("touchstart", e=>{
+  tabSwipe = null;
+  if(e.touches.length !== 1) return;
+  if(menuOpen || openShowId || openPlaylistId || query) return;
+  if($("#fp").classList.contains("show") || $("#epSheet").classList.contains("show")) return;
+  if(!$("#qv").classList.contains("hidden")) return;
+  if(e.target.closest(".chips,input,textarea,select,[data-menu]")) return;
+  const t = e.touches[0];
+  tabSwipe = {x:t.clientX, y:t.clientY, at:Date.now()};
+}, {passive:true});
+main.addEventListener("touchend", e=>{
+  if(!tabSwipe || e.changedTouches.length !== 1) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - tabSwipe.x, dy = t.clientY - tabSwipe.y;
+  const dt = Date.now() - tabSwipe.at;
+  tabSwipe = null;
+  if(dt > 700 || Math.abs(dx) < 72 || Math.abs(dy) > 56 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+  const i = TAB_ORDER.indexOf(tab);
+  const next = i + (dx < 0 ? 1 : -1);
+  if(next < 0 || next >= TAB_ORDER.length) return;
+  switchTab(TAB_ORDER[next], dx < 0 ? 1 : -1);
+}, {passive:true});
 let searchTimer = null;
 $("#search").addEventListener("input", e=>{
   clearTimeout(searchTimer);
