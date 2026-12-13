@@ -3198,6 +3198,10 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         "" + "</div>";
       var dt = document.getElementById("dashTab"); if (dt) dt.style.display = u.uid === ADMIN_UID ? "" : "none";
       if (u.uid === ADMIN_UID && window.KA_refreshBadge) window.KA_refreshBadge();
+      if (u.uid === ADMIN_UID && !window.__kaBadgeTimer) {
+        window.__kaBadgeTimer = setInterval(function () { if (window.KA_refreshBadge) window.KA_refreshBadge(); }, 30000);
+        document.addEventListener("visibilitychange", function () { if (!document.hidden && window.KA_refreshBadge) window.KA_refreshBadge(); });
+      }
       if (window.KA_myShows) window.KA_myShows().then(function (mine) {
         if (!mine.length) return;
         var card = slot.querySelector(".acctcard"); if (!card) return;
