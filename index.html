@@ -1147,6 +1147,11 @@ function renderHome(){
   let h = `<div class="greet">${greeting()}</div>`;
   const newCount = newForYouCount();
   if(newCount) h += `<button type="button" class="newline" data-gonew="1">${newCount} new episode${newCount===1?"":"s"} from shows you follow</button>`;
+  const sicha = showById("the-daily-sicha");
+  if(sicha && sicha.episodes.length && inSection(sicha)){
+    const ep = sicha.episodes[0];
+    h += `<button type="button" class="newline" data-play="${ep.id}">Today's Sicha · ${esc(ep.title)}</button>`;
+  }
   if(cont.length){ h += `<h2 class="sec">Continue Listening</h2><div class="jbgrid">` +
     cont.map(jbTile).join("") + `</div>`; }
   if(nfy.length){ h += `<h2 class="sec">New From Your Shows</h2><div class="eplist">` +
@@ -1224,7 +1229,7 @@ function renderMenu(){
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
   if(!isIOS && !inApp) h += acc("apk","Android App", `<div class="setplain"><div class="apkcard"><p class="acctnote">The full Jewdio app for Android phones. Free, direct from us, no Play Store needed. Your phone may ask to allow the install, that is normal.</p><a class="bigbtn" href="https://mg85-code.github.io/kosher-audio/dl/kosher-audio.apk">Get the Android app</a></div></div>`);
-  h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`);
+  h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button><button class="bigbtn" type="button" data-shareapp="1" style="margin-top:10px">Share Jewdio</button>`);
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled>Saved</button>`;
   main.innerHTML = h;
   updateSettingsGreeting();
@@ -1754,9 +1759,13 @@ function setSleep(mode, mins){
   if(mode === "min"){
     sleepTO = setTimeout(()=>{
       sleepTO = null; sleepMode = null; sleepMins = 0;
-      audio.pause(); updateSleepUI();
-      kaToast("Sleep timer finished. Playback paused.");
-    }, sleepMins * 60000);
+      const startVol = audio.volume, t0 = Date.now();
+      const fade = setInterval(()=>{
+        const k = Math.max(0, 1 - (Date.now() - t0) / 10000);
+        audio.volume = startVol * k;
+        if(k <= 0){ clearInterval(fade); audio.pause(); audio.volume = startVol; updateSleepUI(); kaToast("Sleep timer finished. Playback paused."); }
+      }, 250);
+    }, Math.max(0, sleepMins * 60000 - 10000));
   }
   updateSleepUI();
 }
@@ -2111,6 +2120,11 @@ document.addEventListener("click", e=>{
   if(e.target.closest("[data-libsettings]")){ menuOpen = true; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-setback]")){ menuOpen = false; tab = "library"; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-gonew]")){ switchTab("new", 0); return; }
+  if(e.target.closest("[data-shareapp]")){
+    const shareText = "Jewdio, the only free Frum podcasts app: 2,100+ frum podcasts and 500,000+ episodes of shiurim, Chassidus, halacha and more. https://kosher-audio.web.app";
+    if(navigator.share){ navigator.share({title:"Jewdio", text:shareText}).catch(()=>{}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(shareText).then(()=>kaToast("Copied. Paste it anywhere to share Jewdio.")); }
+    return; }
   const rsh = e.target.closest("[data-reportshow]"); if(rsh){ const s = showById(rsh.dataset.reportshow); openReport("show", rsh.dataset.reportshow, s ? s.title : "Show"); return; }
   const pld = e.target.closest("[data-pldel]");
   if(pld){
@@ -2572,7 +2586,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       F.getDocs(F.collection(db, "kosherReports")).catch(function () { return null; }),
       F.getDocs(F.collection(db, "kosherHidden")).catch(function () { return null; }),
       F.getDocs(F.collection(db, "kosherUsers")).catch(function () { return null; }),
-      F.getDocs(F.collection(db, "kosherFeedback")).catch(function () { return null; })
+      F.getDocs(F.collection(db, "kosherFeedback")).catch(function () { return null; }),
+      F.getDocs(F.collection(db, "kosherDaily")).catch(function () { return null; })
     ]).then(function (res) {
       var el = document.getElementById("kaOwner"); if (!el) return;
       var counts = res[0] && res[0].exists() ? res[0].data() : {};
@@ -2593,6 +2608,19 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         statRow("Shows", cat.shows) + statRow("Episodes", cat.episodes) +
         statRow("Show views", views) + statRow("New reports", newReports) +
         statRow("Hidden items", hidden);
+      var daily = {};
+      if (res[6]) res[6].forEach(function (d) { daily[d.id] = d.data(); });
+      var todayKey = new Date().toISOString().slice(0, 10);
+      var weekPlays = 0, weekVisits = 0;
+      for (var di = 0; di < 7; di++) {
+        var dk = new Date(Date.now() - di * 864e5).toISOString().slice(0, 10);
+        if (daily[dk]) { weekPlays += daily[dk].plays || 0; weekVisits += daily[dk].visits || 0; }
+      }
+      h += '<p class="acctnote" style="margin-top:14px"><b>Growth</b></p>' +
+        statRow("Plays today", daily[todayKey] ? daily[todayKey].plays : 0) +
+        statRow("Visits today", daily[todayKey] ? daily[todayKey].visits : 0) +
+        statRow("Plays last 7 days", weekPlays) +
+        statRow("Visits last 7 days", weekVisits);
       h += '<p class="acctnote"><b>Check any show</b></p>' +
         '<input id="kaOwnerSearch" type="search" placeholder="Type a show name" aria-label="Search shows by name" style="margin-bottom:8px">' +
         '<div id="kaOwnerHits"></div>';
@@ -2851,6 +2879,17 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       countsRef = F.doc(db, "kosherStats", "counts");
       // Count this visit in the public dashboard counters. Silent on failure.
       F.updateDoc(countsRef, { visits: F.increment(1), updated: F.serverTimestamp() }).catch(function () {});
+      function bumpDaily(field) {
+        var day = new Date().toISOString().slice(0, 10);
+        var ref = F.doc(db, "kosherDaily", day);
+        var upd = { updated: F.serverTimestamp() }; upd[field] = F.increment(1);
+        F.updateDoc(ref, upd).catch(function () {
+          var d = { plays: 0, visits: 0, updated: F.serverTimestamp() }; d[field] = 1;
+          F.setDoc(ref, d).catch(function () {});
+        });
+      }
+      bumpDaily("visits");
+      window.__kaBumpDailyPlay = function () { bumpDaily("plays"); };
       // Play and show-view counters for the owner dashboard: one tiny doc per show
       // in kosherShowStats/{showId} with number fields plays and views. Counts only.
       function bump(showId, field, okKey, errKey) {
@@ -2866,7 +2905,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           } else window[errKey] = String((e && e.code) || e);
         });
       }
-      window.__kaCountPlay = function (showId) { bump(showId, "plays", "__kaPlayStatOk", "__kaPlayStatErr"); };
+      window.__kaCountPlay = function (showId) { bump(showId, "plays", "__kaPlayStatOk", "__kaPlayStatErr"); if (window.__kaBumpDailyPlay) window.__kaBumpDailyPlay(); };
       window.__kaCountView = function (showId) { bump(showId, "views", "__kaViewStatOk", "__kaViewStatErr"); };
       // Owner-confirmed hides (public read): filter hidden shows/episodes.
       F.getDocs(F.collection(db, "kosherHidden")).then(function (snap) {
