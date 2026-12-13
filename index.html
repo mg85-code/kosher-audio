@@ -2790,7 +2790,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             } catch (e) {}
           });
         }).then(function () {
-          setTimeout(function () { addBub("bot", "Thank you for the feedback! Would you consider sponsoring a day of Jewdio?<br><button type=\"button\" data-sponsoropen=\"1\" style=\"margin-top:8px;background:var(--accent);color:#fff;border:none;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer\">Sponsor a day</button>"); }, 500);
+          setTimeout(function () { addBub("bot", "Thank you for the feedback! Would you consider sponsoring a day of Jewdio? It\u2019s only $36, in the merit of anyone \u2014 a birthday, a yahrzeit, leilui nishmas.<br><button type=\"button\" data-sponsoropen=\"1\" style=\"margin-top:8px;background:var(--accent);color:#fff;border:none;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer\">Sponsor a day</button>"); }, 500);
           if (tooBig) setTimeout(function () { addBub("bot", "The voice note was too long to attach, but your message still reached us."); }, 1100);
         }, function () { addBub("bot", "Could not send. Please try again."); });
       });
