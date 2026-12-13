@@ -1511,20 +1511,22 @@ function rankedCatalogMatches(items, score){
   }
   return matches.sort((a,b)=>a.rank-b.rank).map(x=>x.item);
 }
+let searchShowsShown = 40, searchEpsShown = 25, searchQ = "";
 function renderSearch(){
+  if(searchQ !== query){ searchQ = query; searchShowsShown = 40; searchEpsShown = 25; }
   const score = createCatalogSearch(query);
   const showsAll = rankedCatalogMatches(DATA.shows.filter(inSection), s=>score([s,"title",0,true],[s,"author",4,true],[s,"category",8,false]));
   const epsAll = rankedCatalogMatches(allEpisodes(), ({ep,show})=>score([ep,"title",0,true],[show,"title",4,true],[ep,"description",8,false]));
-  const shows = showsAll.slice(0, 40), eps = epsAll.slice(0, 25);
+  const shows = showsAll.slice(0, searchShowsShown), eps = epsAll.slice(0, searchEpsShown);
   let h = "";
   try{ var hist = JSON.parse(localStorage.getItem("kaSearchHist")||"[]").filter(x=>x.toLowerCase()!==query.toLowerCase());
     if(hist.length) h += `<div class="chips">` + hist.map(x=>`<button type="button" data-hist="${esc(x)}">${esc(x)}</button>`).join("") + `<button type="button" data-histclear="1">Clear</button></div>`; }catch(err){}
   if(showsAll.length || epsAll.length)
     h += `<p class="cntline">${showsAll.length} show${showsAll.length === 1 ? "" : "s"} \u00B7 ${epsAll.length} episode${epsAll.length === 1 ? "" : "s"} match \u201C${esc(query)}\u201D</p>`;
-  if(shows.length) h += `<h2 class="sec">Shows</h2><div class="grid">` + shows.map(s=>showCard(s)).join("") + `</div>` +
-    (showsAll.length > shows.length ? `<p class="cntline">Showing the first ${shows.length} shows. Try a more specific search.</p>` : "");
+  if(shows.length) h += `<h2 class="sec">Podcasts</h2><div class="grid">` + shows.map(s=>showCard(s)).join("") + `</div>` +
+    (showsAll.length > shows.length ? `<div class="morewrap"><button class="bigbtn" data-more="searchshows">More results (${showsAll.length - shows.length} more)</button></div>` : "");
   if(eps.length) h += `<h2 class="sec">Recent Episodes</h2><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep)).join("") + `</div>` +
-    (epsAll.length > eps.length ? `<p class="cntline">Showing the first ${eps.length} episodes. Try a more specific search.</p>` : "");
+    (epsAll.length > eps.length ? `<div class="morewrap"><button class="bigbtn" data-more="searcheps">More results (${epsAll.length - eps.length} more)</button></div>` : "");
   main.innerHTML = h || `<p class="empty">Nothing found for "${esc(query)}".</p>`;
 }
 let showShown = 20, showQ = "";
@@ -2394,6 +2396,8 @@ document.addEventListener("click", e=>{
   const more = e.target.closest("[data-more]"); if(more){
     if(more.dataset.more === "browse"){ browseShown += 60; render(); }
     else if(more.dataset.more === "show"){ showShown += 20; renderShow(openShowId, true); }
+    else if(more.dataset.more === "searchshows"){ searchShowsShown += 40; render(); }
+    else if(more.dataset.more === "searcheps"){ searchEpsShown += 25; render(); }
     return; }
   const srt = e.target.closest("[data-sort]"); if(srt){
     lib.prefs.sort = srt.dataset.sort === "old" ? "old" : "new";
