@@ -2484,7 +2484,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   window.KASYNC = { on: true, user: null, status: "" };
   window.KA_profileName = "";
   window.KA_hidden = { shows: new Set(), eps: new Set() };
-  function encode(state, updatedMs, name) { return { data: JSON.stringify(state), name: name || "", updated: updatedMs }; }
+  function encode(state, updatedMs, name, email) { return { data: JSON.stringify(state), name: name || "", email: email || "", updated: updatedMs }; }
   function decode(docData) {
     if (!docData || typeof docData.data !== "string") return null;
     try { return JSON.parse(docData.data); } catch (e) { return null; }
@@ -2528,7 +2528,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     if (!FB || !userRef || !FB.auth.currentUser) return Promise.resolve();
     var state = window.KA_getState(); if (!state) return Promise.resolve();
     var ms = Date.now();
-    return FB.F.setDoc(userRef, encode(state, ms, pushName(FB.auth.currentUser))).then(function () {
+    return FB.F.setDoc(userRef, encode(state, ms, pushName(FB.auth.currentUser), FB.auth.currentUser.email || "")).then(function () {
       window.KA_setLocalUpdated(ms);
     });
   }
@@ -2601,11 +2601,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         }
       }
       var accounts = [];
-      if (res[4]) res[4].forEach(function (d) { var v = d.data(); accounts.push({ name: v.name || "", updated: v.updated || 0 }); });
+      if (res[4]) res[4].forEach(function (d) { var v = d.data(); accounts.push({ name: v.name || "", email: v.email || "", updated: v.updated || 0 }); });
       accounts.sort(function (a, b) { return b.updated - a.updated; });
       h += '<p class="acctnote" style="margin-top:14px"><b>Accounts · ' + accounts.length + '</b></p>';
       h += accounts.length ? accounts.map(function (a) {
-        return '<div class="ownrow"><span>' + escH(a.name || "No name") + '</span><span>' + (a.updated ? new Date(a.updated).toLocaleDateString() : "") + '</span></div>';
+        return '<div class="ownrow"><span>' + escH(a.name || "No name") + (a.email ? ' · ' + escH(a.email) : '') + '</span><span>' + (a.updated ? new Date(a.updated).toLocaleDateString() : "") + '</span></div>';
       }).join('') : '<p class="acctnote">No accounts yet.</p>';
       var feedback = [];
       if (res[5]) res[5].forEach(function (d) { var v = d.data(); v.id = d.id; feedback.push(v); });
@@ -2638,8 +2638,10 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           "new reports," + newReports, "hidden items," + hidden, "",
           "Show,Plays,Views"];
         shows.forEach(function (x) { lines.push(esc(titles[x.id] || x.id) + "," + x.plays + "," + x.views); });
-        lines.push("", "Account name,Last active");
-        accounts.forEach(function (a) { lines.push(esc(a.name || "No name") + "," + (a.updated ? new Date(a.updated).toISOString() : "")); });
+        lines.push("", "Account name,Email,Last active");
+        accounts.forEach(function (a) { lines.push(esc(a.name || "No name") + "," + esc(a.email || "") + "," + (a.updated ? new Date(a.updated).toISOString() : "")); });
+        lines.push("", "Feedback from,Email,Date,Message");
+        feedback.forEach(function (f) { lines.push(esc(f.name || "Unknown") + "," + esc(f.email || "") + "," + (f.created && f.created.toDate ? f.created.toDate().toISOString() : "") + "," + esc(f.text || "")); });
         var blob = new Blob([lines.join("\n")], { type: "text/csv" });
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
