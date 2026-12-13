@@ -2563,7 +2563,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       F.getDoc(F.doc(db, "kosherStats", "counts")).catch(function () { return null; }),
       F.getDocs(F.collection(db, "kosherShowStats")).catch(function () { return null; }),
       F.getDocs(F.collection(db, "kosherReports")).catch(function () { return null; }),
-      F.getDocs(F.collection(db, "kosherHidden")).catch(function () { return null; })
+      F.getDocs(F.collection(db, "kosherHidden")).catch(function () { return null; }),
+      F.getDocs(F.collection(db, "kosherUsers")).catch(function () { return null; })
     ]).then(function (res) {
       var el = document.getElementById("kaOwner"); if (!el) return;
       var counts = res[0] && res[0].exists() ? res[0].data() : {};
@@ -2595,8 +2596,35 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             '<button type="button" class="gbtn" id="kaOwnerAll" style="margin-top:10px">Show all ' + shows.length + ' shows</button>';
         }
       }
+      var accounts = [];
+      if (res[4]) res[4].forEach(function (d) { var v = d.data(); accounts.push({ name: v.name || "", updated: v.updated || 0 }); });
+      accounts.sort(function (a, b) { return b.updated - a.updated; });
+      h += '<p class="acctnote" style="margin-top:14px"><b>Accounts · ' + accounts.length + '</b></p>';
+      h += accounts.length ? accounts.map(function (a) {
+        return '<div class="ownrow"><span>' + escH(a.name || "No name") + '</span><span>' + (a.updated ? new Date(a.updated).toLocaleDateString() : "") + '</span></div>';
+      }).join('') : '<p class="acctnote">No accounts yet.</p>';
+      h += '<button type="button" class="gbtn" id="kaOwnerExport" style="margin-top:14px">Export data (CSV)</button>';
       h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load. Feedback is in your My Apps dashboard.</p>';
       el.innerHTML = h;
+      var exportBtn = document.getElementById("kaOwnerExport");
+      if (exportBtn) exportBtn.addEventListener("click", function () {
+        var esc = function (s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; };
+        var lines = ["Jewdio owner export," + new Date().toISOString(), "",
+          "visits," + (counts.visits || 0), "accounts," + accounts.length,
+          "plays," + plays, "show views," + views,
+          "shows," + (cat.shows || 0), "episodes," + (cat.episodes || 0),
+          "new reports," + newReports, "hidden items," + hidden, "",
+          "Show,Plays,Views"];
+        shows.forEach(function (x) { lines.push(esc(titles[x.id] || x.id) + "," + x.plays + "," + x.views); });
+        lines.push("", "Account name,Last active");
+        accounts.forEach(function (a) { lines.push(esc(a.name || "No name") + "," + (a.updated ? new Date(a.updated).toISOString() : "")); });
+        var blob = new Blob([lines.join("\n")], { type: "text/csv" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "jewdio-owner-export.csv";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      });
       var searchBox = document.getElementById("kaOwnerSearch");
       if (searchBox) searchBox.addEventListener("input", function () {
         var q = searchBox.value.trim().toLowerCase();
