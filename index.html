@@ -2887,6 +2887,24 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     return true;
   }
   window.KA_paintOwner = paintOwner;
+  window.KA_refreshBadge = function () {
+    var badge = document.getElementById("dashBadge");
+    if (!badge || !window.KASYNC.user || window.KASYNC.user.uid !== ADMIN_UID) return;
+    var cols = ["kosherReports", "kosherClaims", "kosherSponsorRequests"];
+    Promise.all(cols.map(function (c) {
+      return FB.F.getDocs(FB.F.collection(FB.db, c)).then(function (snap) {
+        var n = 0;
+        snap.forEach(function (d) { if ((d.data() || {}).status === "new") n++; });
+        return n;
+      }).catch(function () { return 0; });
+    }).concat([
+      FB.F.getDocs(FB.F.collection(FB.db, "kosherFeedback")).then(function (snap) { return snap.size; }).catch(function () { return 0; })
+    ])).then(function (counts) {
+      var total = counts.reduce(function (a, b) { return a + b; }, 0);
+      badge.textContent = total;
+      badge.classList.toggle("hidden", !total);
+    }).catch(function () {});
+  };
   window.KA_paintReports = paintReports;
   function paintOwner() {
     var slot = document.getElementById("kaOwner");
@@ -2989,12 +3007,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             .catch(function () { b.disabled = false; });
         });
       });
-      var badge = document.getElementById("dashBadge");
-      if (badge) { var bn = newReports + feedback.length; badge.textContent = bn; badge.classList.toggle("hidden", !bn);
-        if (window.KA_ownerClaims) window.KA_ownerClaims().then(function (claims) {
-          var nc = claims.filter(function (c) { return c.status === "new"; }).length;
-          var total = bn + nc; badge.textContent = total; badge.classList.toggle("hidden", !total);
-        }).catch(function () {}); }
+      if (window.KA_refreshBadge) window.KA_refreshBadge();
       var sponsorDateEl = document.getElementById("kaSponsorDate");
       function sponsorAvailCheck() {
         var out = document.getElementById("kaSponsorAvail");
@@ -3181,6 +3194,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div>" +
         "" + "</div>";
       var dt = document.getElementById("dashTab"); if (dt) dt.style.display = u.uid === ADMIN_UID ? "" : "none";
+      if (u.uid === ADMIN_UID && window.KA_refreshBadge) window.KA_refreshBadge();
       if (window.KA_myShows) window.KA_myShows().then(function (mine) {
         if (!mine.length) return;
         var card = slot.querySelector(".acctcard"); if (!card) return;
