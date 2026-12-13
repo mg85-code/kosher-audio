@@ -1076,7 +1076,7 @@ function bmRow(o){
 function showCard(s, badge){
   return `<button class="showcard" data-open="${s.id}">
     ${badge ? `<span class="cbadge">${badge} new</span>` : ""}
-    <img loading="lazy" src="${esc(s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
+    <img loading="lazy" src="${esc((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
     <div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div></button>`;
 }
 function fmtLeft(s){
@@ -1494,7 +1494,7 @@ function renderShow(id, keepScroll){
   }
   const vis = eps.slice(0, showShown);
   main.innerHTML = `<button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
-    <div class="showhead"><img src="${esc(s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
+    <div class="showhead"><img src="${esc((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
     <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
     <div class="cat">${esc(s.category)}</div></div>
     <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div>
@@ -3010,11 +3010,14 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             '<div class="prodstat"><b>' + m.views + '</b><span>Views</span></div>' +
             '<div class="prodstat"><b>' + m.followers + '</b><span>Followers</span></div></div>' +
             '<div class="acctrow"><button type="button" class="gbtn" data-prodshare="' + escH(m.showId) + '" data-prodtitle="' + escH(m.title) + '">Share my podcast</button>' +
-            '<button type="button" class="gbtn" data-prodedit="' + escH(m.showId) + '">Edit description</button></div>' +
+            '<button type="button" class="gbtn" data-prodedit="' + escH(m.showId) + '">Edit show page</button></div>' +
             '<div data-prodeditbox="' + escH(m.showId) + '" style="display:none">' +
             '<textarea maxlength="2000" placeholder="Your show description" style="width:100%;box-sizing:border-box;min-height:90px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0">' +
             escH((window.KA_edits && window.KA_edits[String(m.showId).replace(/\//g, "_")] && window.KA_edits[String(m.showId).replace(/\//g, "_")].description) || "") + '</textarea>' +
-            '<div class="acctrow"><button type="button" class="gbtn" data-prodsave="' + escH(m.showId) + '">Save description</button></div></div>';
+            '<input type="url" maxlength="500" placeholder="Artwork picture link (https://...)" value="' +
+            escH((window.KA_edits && window.KA_edits[String(m.showId).replace(/\//g, "_")] && window.KA_edits[String(m.showId).replace(/\//g, "_")].image) || "") +
+            '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:0 0 8px">' +
+            '<div class="acctrow"><button type="button" class="gbtn" data-prodsave="' + escH(m.showId) + '">Save</button></div></div>';
         });
         card.insertAdjacentHTML("beforeend", ph);
         card.querySelectorAll("[data-prodshare]").forEach(function (b) {
@@ -3032,11 +3035,15 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         });
         card.querySelectorAll("[data-prodsave]").forEach(function (b) {
           b.addEventListener("click", function () {
-            var box = card.querySelector('[data-prodeditbox="' + CSS.escape(b.dataset.prodsave) + '"] textarea');
+            var wrap = card.querySelector('[data-prodeditbox="' + CSS.escape(b.dataset.prodsave) + '"]');
+            var box = wrap && wrap.querySelector("textarea");
+            var img = wrap && wrap.querySelector("input");
             if (!box || !window.KA_saveShowEdit) return;
+            var imgVal = img ? img.value.trim() : "";
+            if (imgVal && !/^https:\/\//.test(imgVal)) { msg("Artwork link must start with https://"); return; }
             b.disabled = true;
-            window.KA_saveShowEdit(b.dataset.prodsave, box.value.trim(), "").then(function () {
-              b.disabled = false; msg("Description saved. It shows on your podcast page.");
+            window.KA_saveShowEdit(b.dataset.prodsave, box.value.trim(), imgVal).then(function () {
+              b.disabled = false; msg("Saved. It shows on your podcast page.");
             }).catch(function () { b.disabled = false; msg("Could not save. Please try again."); });
           });
         });
