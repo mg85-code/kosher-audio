@@ -2898,8 +2898,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           (f.audio ? '<audio controls src="' + f.audio + '" style="width:100%;margin-bottom:8px"></audio>' : '') +
           '<div class="acctrow"><button type="button" class="gbtn" data-fbdel="' + escH(f.id) + '">Delete</button></div></div>';
       }).join('') : '<p class="acctnote">No feedback yet.</p>';
-      h += '</div><div class="owncard"><p class="ownh">Sponsor line for today</p>' +
-        '<input id="kaSponsorText" maxlength="160" placeholder="Today\'s learning sponsored by…" value="' + escH(window.KA_sponsor || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit">' +
+      var todayD = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      h += '</div><div class="owncard"><p class="ownh">Sponsor line</p>' +
+        '<input type="date" id="kaSponsorDate" value="' + todayD + '" min="' + todayD + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-bottom:8px">' +
+        '<input id="kaSponsorText" maxlength="160" placeholder="by the Cohen family…" value="' + escH(window.KA_sponsor || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit">' +
+        '<p class="acctnote" style="margin-top:8px">Pick today or a future date. It shows on Home only on that day. Clear the text and save to remove.</p>' +
         '<div class="acctrow"><button type="button" class="gbtn" id="kaSponsorSave">Save sponsor line</button></div>';
       h += '</div><button type="button" class="gbtn" id="kaOwnerExport" style="margin-top:14px;width:100%">Export data (CSV)</button>';
       h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load.</p>';
@@ -2921,8 +2924,9 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var sponsorBtn = document.getElementById("kaSponsorSave");
       if (sponsorBtn) sponsorBtn.addEventListener("click", function () {
         var text = document.getElementById("kaSponsorText").value.trim();
+        var sdate = document.getElementById("kaSponsorDate").value;
         sponsorBtn.disabled = true;
-        window.KA_setSponsor(text).then(function () { window.KA_sponsor = text; sponsorBtn.disabled = false; msg(text ? "Sponsor line is live on Home for today." : "Sponsor line cleared."); })
+        window.KA_setSponsor(text, sdate).then(function () { sponsorBtn.disabled = false; msg(text ? "Sponsor line saved for " + sdate + "." : "Sponsor line cleared for " + sdate + "."); })
           .catch(function () { sponsorBtn.disabled = false; msg("Could not save. Please try again."); });
       });
       var exportBtn = document.getElementById("kaOwnerExport");
@@ -3277,10 +3281,13 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         if (snap.size && window.render) render();
       }).catch(function () {});
       window.KA_sponsor = "";
-      F.getDoc(F.doc(db, "kosherSponsor", "today")).then(function (s) {
-        if (s.exists()) { var v = s.data() || {};
-          var today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-          if (v.text && (!v.date || v.date === today)) { window.KA_sponsor = v.text; if (window.render) render(); } }
+      var todayS = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      F.getDoc(F.doc(db, "kosherSponsor", todayS)).then(function (s) {
+        if (s.exists() && s.data().text) { window.KA_sponsor = s.data().text; if (window.render) render(); return; }
+        return F.getDoc(F.doc(db, "kosherSponsor", "today")).then(function (s2) {
+          if (s2.exists()) { var v = s2.data() || {};
+            if (v.text && (!v.date || v.date === todayS)) { window.KA_sponsor = v.text; if (window.render) render(); } }
+        });
       }).catch(function () {});
       window.KA_edits = {};
       F.getDocs(F.collection(db, "kosherShowEdits")).then(function (snap) {
@@ -3292,9 +3299,10 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var ref = F.doc(db, "kosherFeatured", sid);
         return on ? F.setDoc(ref, { showId: showId, updated: F.serverTimestamp() }) : F.deleteDoc(ref);
       };
-      window.KA_setSponsor = function (text) {
+      window.KA_setSponsor = function (text, date) {
         var today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-        return F.setDoc(F.doc(db, "kosherSponsor", "today"), { text: String(text || "").slice(0, 160), date: today, updated: F.serverTimestamp() });
+        var d = /^\d{4}-\d{2}-\d{2}$/.test(date || "") ? date : today;
+        return F.setDoc(F.doc(db, "kosherSponsor", d), { text: String(text || "").slice(0, 160), date: d, updated: F.serverTimestamp() });
       };
       window.KA_saveShowEdit = function (showId, description, image) {
         var sid = String(showId).replace(/\//g, "_").slice(0, 160);
