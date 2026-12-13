@@ -1658,15 +1658,18 @@ function syncCar(){
     $("#carLeft").textContent = "-" + fmtT(Math.max(0, audio.duration - audio.currentTime));
   }
 }
+let carWakeLock = null;
 function openCar(){
   if(!cur){ kaToast("Press play on an episode first."); return; }
   carOpen = true;
+  if("wakeLock" in navigator){ navigator.wakeLock.request("screen").then(w=>{ carWakeLock = w; }).catch(()=>{}); }
   const cm = $("#carMode"); cm.classList.add("show"); cm.setAttribute("aria-hidden","false");
   document.body.classList.add("fp-open");
   syncCar();
 }
 function closeCar(){
   carOpen = false;
+  if(carWakeLock){ try{ carWakeLock.release(); }catch(e){} carWakeLock = null; }
   const cm = $("#carMode"); cm.classList.remove("show"); cm.setAttribute("aria-hidden","true");
   document.body.classList.remove("fp-open");
 }
@@ -1687,8 +1690,8 @@ audio.addEventListener("pause", syncCar);
 ["#pPlay", "#fpPlay"].forEach(sel=>{
   const btn = $(sel); if(!btn) return;
   let t = null, fired = false;
-  btn.addEventListener("pointerdown", ()=>{ fired = false; t = setTimeout(()=>{ fired = true; openCar(); }, 600); });
-  ["pointerup","pointercancel","pointerleave"].forEach(ev=>btn.addEventListener(ev, ()=>{ if(t){ clearTimeout(t); t = null; } }));
+  btn.addEventListener("pointerdown", ()=>{ fired = false; t = setTimeout(()=>{ fired = true; if(navigator.vibrate) navigator.vibrate(60); openCar(); }, 1200); });
+  ["pointerup","pointercancel","pointerleave","pointermove"].forEach(ev=>btn.addEventListener(ev, ()=>{ if(t){ clearTimeout(t); t = null; } }));
   btn.addEventListener("click", e=>{ if(fired){ e.stopImmediatePropagation(); e.preventDefault(); fired = false; } }, true);
   btn.addEventListener("contextmenu", e=>e.preventDefault());
 });
