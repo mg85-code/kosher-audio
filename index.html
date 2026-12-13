@@ -205,7 +205,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 /* feedback chat (same pattern as Chitas / AI Finds) */
 .fchat{position:fixed; z-index:120; display:none; flex-direction:column; background:var(--bg); inset:0; animation:kapop .22s ease-out}
 .fchat.show{display:flex}
-@media (min-width:700px){ .fchat{ inset:auto 24px 24px auto; width:400px; height:min(600px, calc(100vh - 48px)); border:2px solid var(--accent); border-radius:18px; overflow:hidden; box-shadow:none} }
+@media (min-width:700px){ .fchat{ inset:auto 24px 24px auto; width:400px; height:min(600px, calc(100dvh - 48px)); border:2px solid var(--accent); border-radius:18px; overflow:hidden; box-shadow:none} }
 .fch{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; border-bottom:1px solid var(--line); background:var(--card); padding-top:calc(14px + env(safe-area-inset-top))}
 .fch b{font-size:20px; display:block; color:var(--head)}
 .fch small{color:var(--muted); font-size:12.5px}
@@ -447,7 +447,7 @@ nav.tabs button{position:relative}
 #epSheet, #plSheet, #shareSheet, #repSheet{position:fixed; inset:0; z-index:95; display:none}
 #epSheet.show, #plSheet.show, #shareSheet.show, #repSheet.show{display:block}
 #epSheet .scrim, #plSheet .scrim, #shareSheet .scrim, #repSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
-#epSheet .sheet, #plSheet .sheet, #shareSheet .sheet, #repSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg);
+#epSheet .sheet, #plSheet .sheet, #shareSheet .sheet, #repSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg); max-height:88dvh; overflow-y:auto; box-sizing:border-box;
   border-radius:18px 18px 0 0; padding:16px 18px calc(16px + env(safe-area-inset-bottom));
   max-width:860px; margin:0 auto; animation:fpup .22s ease-out}
 #epSheet .sh-t, #plSheet .sh-t, #shareSheet .sh-t{font-weight:bold; font-size:15.5px; color:var(--head); line-height:1.3;
