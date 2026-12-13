@@ -2576,12 +2576,22 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         num(newReports, "new reports") + num(hidden, "hidden items") + '</div>';
       if (shows.length) {
         h += '<p class="acctnote"><b>Most played</b></p>';
-        shows.slice(0, 10).forEach(function (x) {
-          h += '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views</span></div>';
-        });
+        var rowHtml = function (x) { return '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views</span></div>'; };
+        h += shows.slice(0, 10).map(rowHtml).join('');
+        if (shows.length > 10) {
+          h += '<div id="kaOwnerMore" style="display:none">' + shows.slice(10).map(rowHtml).join('') + '</div>' +
+            '<button type="button" class="gbtn" id="kaOwnerAll" style="margin-top:10px">Show all ' + shows.length + ' shows</button>';
+        }
       }
       h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load. Feedback is in your My Apps dashboard.</p>';
       el.innerHTML = h;
+      var allBtn = document.getElementById("kaOwnerAll");
+      if (allBtn) allBtn.addEventListener("click", function () {
+        var more = document.getElementById("kaOwnerMore");
+        var open = more.style.display !== "none";
+        more.style.display = open ? "none" : "";
+        allBtn.textContent = open ? "Show all " + shows.length + " shows" : "Show top 10 only";
+      });
     }).catch(function () {
       var el2 = document.getElementById("kaOwner");
       if (el2) el2.innerHTML = '<p class="acctnote">Owner dashboard could not load.</p>';
