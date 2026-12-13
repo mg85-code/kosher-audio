@@ -2556,7 +2556,9 @@ function sendSponsor(){
     const ded = document.getElementById("spDed").value.trim();
     return window.KA_sponsorRequest({kind:spKind, amount:spAmount, date:date, text:text, dedication:ded, name:name, email:email}).then(function(){
       closeSponsor();
-      kaToast("Thank you! We will email you the payment link.");
+      var links = {36:"https://buy.stripe.com/8x26oH8qU3HFa8R3X1bbG04",72:"https://buy.stripe.com/6oU28r22w6TRbcV8dhbbG05",180:"https://buy.stripe.com/4gMfZhcHagurgxfbptbbG06"};
+      kaToast("Thank you! Opening secure payment.");
+      window.open(links[spAmount] + "?prefilled_email=" + encodeURIComponent(email), "_blank");
     });
   }).catch(function(){ kaToast("Could not send. Please try again."); });
 }
