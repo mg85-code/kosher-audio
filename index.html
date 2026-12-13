@@ -357,7 +357,7 @@ body.fp-open{overflow:hidden}
 
 main>.greet:first-child{margin-top:10px}
 .sethint{font-size:13.5px; color:var(--muted); line-height:1.5; margin:-4px 0 10px}
-.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:4px; background:var(--card); border:1px solid var(--line); border-radius:999px}
+.seg{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; padding:4px; background:var(--card); border:1px solid var(--line); border-radius:999px}
 .seg button{border:1px solid transparent; background:none; min-height:44px; border-radius:999px; font-size:14.5px; color:var(--head); padding:0 6px}
 .seg button.on{background:rgba(255,71,87,.12); color:var(--accent); font-weight:bold; border-color:var(--accent)}
 .seg button.on::before{content:"\2713"; margin-right:6px}
