@@ -166,7 +166,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .prodstat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
 .prodstat b{display:block;font-size:22px;color:var(--head)}
 .prodstat span{font-size:12px;color:var(--muted)}
-.sponsorline{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:2px 0 14px}
+.sponsorline{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 20px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
 .sponsorline .sl{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);font-weight:700}
 .sponsorline .st{font-size:16px;font-weight:700;color:var(--head);margin-top:3px;line-height:1.4}
 .sponsorline .sd{font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.4}
@@ -277,7 +277,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 body.fb-open{overflow:hidden}
 .fblink{background:none; border:none; color:var(--head); font-size:12.5px; text-decoration:underline; padding:2px 0; font-family:inherit}
 @keyframes kapop{ from{ transform:translateY(10px) scale(.98); opacity:0 } to{ transform:none; opacity:1 } }
-.greet{font-size:23px; font-weight:bold; color:var(--head); margin:14px 0 0; letter-spacing:.2px}
+.greet{font-size:24px; font-weight:800; color:var(--head); margin:18px 0 16px; letter-spacing:-.2px}
 .hometag{font-size:13.5px; color:var(--muted); text-align:center; margin:12px 0 0}
 .jbgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0 4px}
 .jbtile{position:relative; display:flex; align-items:center; gap:10px; min-width:0; background:var(--card);
@@ -1272,7 +1272,6 @@ function renderHome(){
     if(sugg.length) h += `<h2 class="sec">Because You Follow</h2><div class="grid">` + sugg.map(s=>showCard(s)).join("") + `</div>`;
   }
   if(!cont.length && !nfy.length && !fol.length){
-    h += `<p class="empty">Follow your favorite podcasts and this page fills up with their newest episodes. Tap \u22EF on any episode for download, playlist and more.</p>`;
     const byCat = {};
     DATA.shows.filter(inSection).forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
     const pop = [], catKeys = Object.keys(byCat);
