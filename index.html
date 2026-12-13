@@ -165,6 +165,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .prodstat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
 .prodstat b{display:block;font-size:22px;color:var(--head)}
 .prodstat span{font-size:12px;color:var(--muted)}
+.sponsorline{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 10px}
 .claimbtn{background:none;border:none;color:var(--accent);font:inherit;font-weight:700;font-size:14.5px;padding:10px 2px;min-height:44px;cursor:pointer}
 #claimSend{background:var(--accent);color:#fff;border:none;border-radius:999px;width:100%;min-height:52px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
 #repSend{background:#e5232f;color:#fff;border:none;border-radius:999px;width:100%;min-height:52px;font-size:16px;font-weight:bold;cursor:pointer}
@@ -1206,6 +1207,9 @@ function renderHome(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const nfy = homeNewFromShows();
   let h = `<div class="greet">${greeting()}</div>`;
+  if(window.KA_sponsor) h += `<p class="sponsorline">${esc(window.KA_sponsor)}</p>`;
+  const feat = (window.KA_featured || []).map(showById).filter(s=>s && inSection(s));
+  if(feat.length) h += `<h2 class="sec">Featured</h2><div class="grid">` + feat.slice(0,8).map(s=>showCard(s)).join("") + `</div>`;
   const newCount = newForYouCount();
   if(newCount) h += `<button type="button" class="newline" data-gonew="1">${newCount} new episode${newCount===1?"":"s"} from shows you follow</button>`;
   const sicha = showById("the-daily-sicha");
@@ -1493,7 +1497,7 @@ function renderShow(id, keepScroll){
     <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
     <div class="cat">${esc(s.category)}</div></div>
     <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div>
-    <p class="showdesc clamp" data-descmore="1">${esc(cleanText(s.description))}</p>
+    <p class="showdesc clamp" data-descmore="1">${esc(cleanText((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].description) || s.description))}</p>
     <button type="button" class="claimbtn" data-claimshow="${s.id}">Is this your podcast? Claim it</button>
     <div class="ctlrow">
       <button type="button" data-sort="new" class="${lib.prefs.sort === "old" ? "" : "on"}">Newest</button>
@@ -2818,6 +2822,9 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           (f.audio ? '<audio controls src="' + f.audio + '" style="width:100%;margin-bottom:8px"></audio>' : '') +
           '<div class="acctrow"><button type="button" class="gbtn" data-fbdel="' + escH(f.id) + '">Delete</button></div></div>';
       }).join('') : '<p class="acctnote">No feedback yet.</p>';
+      h += '<p class="acctnote" style="margin-top:14px"><b>Sponsor line for today</b></p>' +
+        '<input id="kaSponsorText" maxlength="160" placeholder="Today\'s learning sponsored by..." value="' + escH(window.KA_sponsor || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit">' +
+        '<div class="acctrow"><button type="button" class="gbtn" id="kaSponsorSave">Save sponsor line</button></div>';
       h += '<button type="button" class="gbtn" id="kaOwnerExport" style="margin-top:14px">Export data (CSV)</button>';
       h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load. Feedback is in your My Apps dashboard.</p>';
       el.innerHTML = h;
@@ -2835,6 +2842,13 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           var nc = claims.filter(function (c) { return c.status === "new"; }).length;
           var total = bn + nc; badge.textContent = total; badge.classList.toggle("hidden", !total);
         }).catch(function () {}); }
+      var sponsorBtn = document.getElementById("kaSponsorSave");
+      if (sponsorBtn) sponsorBtn.addEventListener("click", function () {
+        var text = document.getElementById("kaSponsorText").value.trim();
+        sponsorBtn.disabled = true;
+        window.KA_setSponsor(text).then(function () { window.KA_sponsor = text; sponsorBtn.disabled = false; msg(text ? "Sponsor line is live on Home for today." : "Sponsor line cleared."); })
+          .catch(function () { sponsorBtn.disabled = false; msg("Could not save. Please try again."); });
+      });
       var exportBtn = document.getElementById("kaOwnerExport");
       if (exportBtn) exportBtn.addEventListener("click", function () {
         var esc = function (s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; };
@@ -2870,8 +2884,20 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           return { id: id, plays: st.plays, views: st.views, followers: st.followers || 0 };
         }).sort(function (a, b) { return b.plays - a.plays || b.views - a.views; }).slice(0, 20);
         hits.innerHTML = found.length ? found.map(function (x) {
-          return '<div class="ownrow"><span>' + escH(titles[x.id]) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views · ' + x.followers + ' followers</span></div>';
+          var isF = (window.KA_featured || []).indexOf(x.id) !== -1;
+          return '<div class="ownrow"><span>' + escH(titles[x.id]) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views · ' + x.followers + ' followers</span></div>' +
+            '<div class="acctrow" style="margin:0 0 8px"><button type="button" class="gbtn" data-feature="' + escH(x.id) + '" data-on="' + (isF ? "0" : "1") + '">' + (isF ? "Remove from Featured" : "Feature on Home") + '</button></div>';
         }).join('') : '<p class="acctnote">No show with that name.</p>';
+        hits.querySelectorAll("[data-feature]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            b.disabled = true;
+            window.KA_setFeatured(b.dataset.feature, b.dataset.on === "1").then(function () {
+              if (b.dataset.on === "1") { window.KA_featured = window.KA_featured || []; window.KA_featured.push(b.dataset.feature); b.textContent = "Remove from Featured"; b.dataset.on = "0"; }
+              else { window.KA_featured = (window.KA_featured || []).filter(function (id) { return id !== b.dataset.feature; }); b.textContent = "Feature on Home"; b.dataset.on = "1"; }
+              b.disabled = false;
+            }).catch(function () { b.disabled = false; });
+          });
+        });
       });
       var allBtn = document.getElementById("kaOwnerAll");
       if (allBtn) allBtn.addEventListener("click", function () {
@@ -2972,9 +2998,38 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             '<div class="prodstats">' +
             '<div class="prodstat"><b>' + m.plays + '</b><span>Plays</span></div>' +
             '<div class="prodstat"><b>' + m.views + '</b><span>Views</span></div>' +
-            '<div class="prodstat"><b>' + m.followers + '</b><span>Followers</span></div></div>';
+            '<div class="prodstat"><b>' + m.followers + '</b><span>Followers</span></div></div>' +
+            '<div class="acctrow"><button type="button" class="gbtn" data-prodshare="' + escH(m.showId) + '" data-prodtitle="' + escH(m.title) + '">Share my podcast</button>' +
+            '<button type="button" class="gbtn" data-prodedit="' + escH(m.showId) + '">Edit description</button></div>' +
+            '<div data-prodeditbox="' + escH(m.showId) + '" style="display:none">' +
+            '<textarea maxlength="2000" placeholder="Your show description" style="width:100%;box-sizing:border-box;min-height:90px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0">' +
+            escH((window.KA_edits && window.KA_edits[String(m.showId).replace(/\//g, "_")] && window.KA_edits[String(m.showId).replace(/\//g, "_")].description) || "") + '</textarea>' +
+            '<div class="acctrow"><button type="button" class="gbtn" data-prodsave="' + escH(m.showId) + '">Save description</button></div></div>';
         });
         card.insertAdjacentHTML("beforeend", ph);
+        card.querySelectorAll("[data-prodshare]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var text = "Listen to " + b.dataset.prodtitle + " on Jewdio, the free Frum podcasts app: https://kosher-audio.web.app/#/show/" + encodeURIComponent(b.dataset.prodshare);
+            if (navigator.share) navigator.share({ text: text }).catch(function () {});
+            else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { msg("Share text copied. Paste it anywhere."); });
+          });
+        });
+        card.querySelectorAll("[data-prodedit]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var box = card.querySelector('[data-prodeditbox="' + CSS.escape(b.dataset.prodedit) + '"]');
+            if (box) box.style.display = box.style.display === "none" ? "" : "none";
+          });
+        });
+        card.querySelectorAll("[data-prodsave]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var box = card.querySelector('[data-prodeditbox="' + CSS.escape(b.dataset.prodsave) + '"] textarea');
+            if (!box || !window.KA_saveShowEdit) return;
+            b.disabled = true;
+            window.KA_saveShowEdit(b.dataset.prodsave, box.value.trim(), "").then(function () {
+              b.disabled = false; msg("Description saved. It shows on your podcast page.");
+            }).catch(function () { b.disabled = false; msg("Could not save. Please try again."); });
+          });
+        });
       });
       document.getElementById("kaSignOut").addEventListener("click", function () { if (FB) FB.A.signOut(FB.auth); });
       document.getElementById("kaSaveName").addEventListener("click", function () {
@@ -3132,6 +3187,39 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         });
         if (snap.size && window.render) render();
       }).catch(function () {});
+      // Featured shows, sponsor line, producer edits (public read).
+      window.KA_featured = [];
+      F.getDocs(F.collection(db, "kosherFeatured")).then(function (snap) {
+        snap.forEach(function (d) { var v = d.data() || {}; if (v.showId) window.KA_featured.push(v.showId); });
+        if (snap.size && window.render) render();
+      }).catch(function () {});
+      window.KA_sponsor = "";
+      F.getDoc(F.doc(db, "kosherSponsor", "today")).then(function (s) {
+        if (s.exists()) { var v = s.data() || {};
+          var today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+          if (v.text && (!v.date || v.date === today)) { window.KA_sponsor = v.text; if (window.render) render(); } }
+      }).catch(function () {});
+      window.KA_edits = {};
+      F.getDocs(F.collection(db, "kosherShowEdits")).then(function (snap) {
+        snap.forEach(function (d) { window.KA_edits[d.id] = d.data() || {}; });
+        if (snap.size && window.render) render();
+      }).catch(function () {});
+      window.KA_setFeatured = function (showId, on) {
+        var sid = String(showId).replace(/\//g, "_").slice(0, 160);
+        var ref = F.doc(db, "kosherFeatured", sid);
+        return on ? F.setDoc(ref, { showId: showId, updated: F.serverTimestamp() }) : F.deleteDoc(ref);
+      };
+      window.KA_setSponsor = function (text) {
+        var today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        return F.setDoc(F.doc(db, "kosherSponsor", "today"), { text: String(text || "").slice(0, 160), date: today, updated: F.serverTimestamp() });
+      };
+      window.KA_saveShowEdit = function (showId, description, image) {
+        var sid = String(showId).replace(/\//g, "_").slice(0, 160);
+        var data = { updated: F.serverTimestamp() };
+        if (description) data.description = String(description).slice(0, 2000);
+        if (image) data.image = String(image).slice(0, 500);
+        return F.setDoc(F.doc(db, "kosherShowEdits", sid), data, { merge: true });
+      };
       // Listener reports: one per user per target (deterministic doc id,
       // create-only in rules). Reporting never removes anything.
       window.KA_sendReport = function (type, targetId, targetTitle, reason) {
@@ -3188,8 +3276,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             var sid = String(m.showId).replace(/\//g, "_").slice(0, 120);
             return F.getDoc(F.doc(db, "kosherShowStats", sid)).then(function (s) {
               var v = s.exists() ? s.data() : {};
-              return { title: m.showTitle || m.showId, plays: v.plays || 0, views: v.views || 0, followers: v.followers || 0 };
-            }).catch(function () { return { title: m.showTitle || m.showId, plays: 0, views: 0, followers: 0 }; });
+              return { title: m.showTitle || m.showId, showId: m.showId, plays: v.plays || 0, views: v.views || 0, followers: v.followers || 0 };
+            }).catch(function () { return { title: m.showTitle || m.showId, showId: m.showId, plays: 0, views: 0, followers: 0 }; });
           }));
         }).catch(function () { return []; });
       };
