@@ -1214,10 +1214,10 @@ function renderHome(){
   if(feat.length) h += `<h2 class="sec">Featured</h2><div class="grid">` + feat.slice(0,8).map(s=>showCard(s)).join("") + `</div>`;
   const newCount = newForYouCount();
   if(newCount) h += `<button type="button" class="newline" data-gonew="1">${newCount} new episode${newCount===1?"":"s"} from shows you follow</button>`;
-  const sicha = showById("the-daily-sicha");
-  if(lib.prefs.showSicha && sicha && sicha.episodes.length && inSection(sicha)){
-    const ep = sicha.episodes[0];
-    h += `<button type="button" class="newline" data-play="${ep.id}">Today's Sicha · ${esc(ep.title)}</button>`;
+  const shortcut = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
+  if(shortcut && shortcut.episodes.length && inSection(shortcut)){
+    const ep = shortcut.episodes[0];
+    h += `<button type="button" class="newline" data-play="${ep.id}">${esc(shortcut.title)} · ${esc(ep.title)}</button>`;
   }
   if(cont.length){ h += `<h2 class="sec">Continue Listening</h2><div class="jbgrid">` +
     cont.map(jbTile).join("") + `</div>`; }
@@ -1297,7 +1297,8 @@ function renderMenu(){
   h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`);
   h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`);
   h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg col" id="openSeg">` + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
-  h += acc("home","Home screen", `<p class="sethint">Show Today's Sicha at the top of Home. Off unless you choose it.</p><div class="seg" id="sichaSeg"><button type="button" data-showsicha="off" class="${lib.prefs.showSicha ? "" : "on"}">Off</button><button type="button" data-showsicha="on" class="${lib.prefs.showSicha ? "on" : ""}">On</button></div>`);
+  const scShow = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
+  h += acc("home","Home screen", `<p class="sethint">A shortcut at the top of Home to the newest episode of one podcast. Off unless you choose it.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`);
   h += acc("dl","Downloads", `<p class="sethint">Only if you turn this on: when Jewdio opens, download the newest episode of each show you follow, so it plays offline. Off unless you choose it.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
   h += acc("acct","Account", `<div class="setplain"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`);
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -1306,6 +1307,17 @@ function renderMenu(){
   h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button><button class="bigbtn" type="button" data-shareapp="1" style="margin-top:10px">Share Jewdio</button><p class="acctnote" style="margin-top:12px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled>Saved</button>`;
   main.innerHTML = h;
+  const scIn = document.getElementById("shortcutSearch");
+  if(scIn) scIn.addEventListener("input", function(){
+    const q = scIn.value.trim().toLowerCase();
+    const box = document.getElementById("shortcutResults");
+    if(!box) return;
+    if(q.length < 2){ box.innerHTML = ""; return; }
+    const hits = (typeof DATA !== "undefined" && DATA.shows ? DATA.shows : [])
+      .filter(s=> inSection(s) && (s.title||"").toLowerCase().includes(q)).slice(0,8);
+    box.innerHTML = hits.map(s=> `<button type="button" class="gbtn" data-shortcut="${esc(s.id)}" style="display:block;width:100%;text-align:left;margin-top:8px">${esc(s.title)}</button>`).join("") ||
+      '<p class="acctnote" style="margin-top:8px">No podcast matches.</p>';
+  });
   updateSettingsGreeting();
   updateSetSaveAll();
 }
@@ -2330,11 +2342,12 @@ document.addEventListener("click", e=>{
     stagedTheme = tpick.dataset.themePick;
     document.querySelectorAll("#themeSeg button").forEach(x=>x.classList.toggle("on", x===tpick));
     updateSetSaveAll(); return; }
-  const sch = e.target.closest("[data-showsicha]"); if(sch){
-    lib.prefs.showSicha = sch.dataset.showsicha === "on";
+  const sch = e.target.closest("[data-shortcut]"); if(sch){
+    lib.prefs.homeShortcut = sch.dataset.shortcut === "off" ? "" : sch.dataset.shortcut;
     store.set(lib);
-    document.querySelectorAll("#sichaSeg button").forEach(x=>x.classList.toggle("on", x===sch));
-    kaToast(lib.prefs.showSicha ? "Today's Sicha will show on Home." : "Today's Sicha hidden from Home.");
+    renderSettings();
+    const s2 = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
+    kaToast(s2 ? s2.title + " shortcut will show on Home." : "Home shortcut off.");
     return; }
   const adl = e.target.closest("[data-autodl]"); if(adl){
     lib.prefs.autoDownload = adl.dataset.autodl === "on";
