@@ -2574,6 +2574,9 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         num(plays, "plays") + num(views, "show views") +
         num(cat.shows, "shows") + num(cat.episodes, "episodes") +
         num(newReports, "new reports") + num(hidden, "hidden items") + '</div>';
+      h += '<p class="acctnote"><b>Check any show</b></p>' +
+        '<input id="kaOwnerSearch" type="search" placeholder="Type a show name" aria-label="Search shows by name" style="margin-bottom:8px">' +
+        '<div id="kaOwnerHits"></div>';
       if (shows.length) {
         h += '<p class="acctnote"><b>Most played</b></p>';
         var rowHtml = function (x) { return '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views</span></div>'; };
@@ -2585,6 +2588,23 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       }
       h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load. Feedback is in your My Apps dashboard.</p>';
       el.innerHTML = h;
+      var searchBox = document.getElementById("kaOwnerSearch");
+      if (searchBox) searchBox.addEventListener("input", function () {
+        var q = searchBox.value.trim().toLowerCase();
+        var hits = document.getElementById("kaOwnerHits");
+        if (!q) { hits.innerHTML = ""; return; }
+        var byId = {};
+        shows.forEach(function (x) { byId[x.id] = x; });
+        var found = Object.keys(titles).filter(function (id) {
+          return titles[id].toLowerCase().indexOf(q) !== -1;
+        }).map(function (id) {
+          var st = byId[id] || { plays: 0, views: 0 };
+          return { id: id, plays: st.plays, views: st.views };
+        }).sort(function (a, b) { return b.plays - a.plays || b.views - a.views; }).slice(0, 20);
+        hits.innerHTML = found.length ? found.map(function (x) {
+          return '<div class="ownrow"><span>' + escH(titles[x.id]) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views</span></div>';
+        }).join('') : '<p class="acctnote">No show with that name.</p>';
+      });
       var allBtn = document.getElementById("kaOwnerAll");
       if (allBtn) allBtn.addEventListener("click", function () {
         var more = document.getElementById("kaOwnerMore");
