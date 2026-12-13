@@ -2857,7 +2857,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<input id="kaSponsorText" maxlength="160" placeholder="Today\'s learning sponsored by..." value="' + escH(window.KA_sponsor || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit">' +
         '<div class="acctrow"><button type="button" class="gbtn" id="kaSponsorSave">Save sponsor line</button></div>';
       h += '<button type="button" class="gbtn" id="kaOwnerExport" style="margin-top:14px">Export data (CSV)</button>';
-      h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load. Feedback is in your My Apps dashboard.</p>';
+      h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load.</p>';
       el.innerHTML = h;
       el.querySelectorAll("[data-fbdel]").forEach(function (b) {
         b.addEventListener("click", function () {
