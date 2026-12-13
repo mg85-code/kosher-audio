@@ -102,6 +102,10 @@ def parse_feed(data, show, limit=MAX_EPISODES):
         if show.get("min_date") and date and date < show["min_date"]:
             continue
         # Selected-episodes shows: only keep episodes matching keep list
+        if show.get("block_episodes"):
+            _bt = txt(it, "title")
+            if any(k.lower() in _bt.lower() for k in show["block_episodes"]):
+                continue
         if show.get("keep_episodes"):
             _t = txt(it, "title")
             if not any(k.lower() in _t.lower() for k in show["keep_episodes"]):
@@ -188,6 +192,8 @@ def save_archive(show, fresh, before, backfill=()):
     entries = episode_union(fresh, backfill, before, stored)
     if show.get("keep_episodes"):
         entries = [ep for ep in entries if any(k.lower() in ep["title"].lower() for k in show["keep_episodes"])]
+    if show.get("block_episodes"):
+        entries = [ep for ep in entries if not any(k.lower() in ep["title"].lower() for k in show["block_episodes"])]
     entries.sort(key=lambda ep: ep["date"], reverse=True)
     latest_ids = {ep["id"] for ep in show["episodes"]}
     older = [ep for ep in entries if ep["id"] not in latest_ids]
@@ -237,11 +243,15 @@ def main():
             row["archive_note"] = show["archive_note"]
         if show.get("keep_episodes"):
             row["keep_episodes"] = show["keep_episodes"]
+        if show.get("block_episodes"):
+            row["block_episodes"] = show["block_episodes"]
         if show.get("title_override"):
             row["title"] = show["title_override"]
         _eps = episode_union(fresh, before)
         if show.get("keep_episodes"):
             _eps = [ep for ep in _eps if any(k.lower() in ep["title"].lower() for k in show["keep_episodes"])]
+        if show.get("block_episodes"):
+            _eps = [ep for ep in _eps if not any(k.lower() in ep["title"].lower() for k in show["block_episodes"])]
         row["episodes"] = _eps[:MAX_EPISODES]
         archived += save_archive(row, fresh, before, backfill)
         print(f"{'OK   ' if parsed else 'STALE'} {row['title'][:55]:55} eps={len(row['episodes'])} total={row['episode_count']}")
