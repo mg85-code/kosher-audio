@@ -2345,7 +2345,7 @@ document.addEventListener("click", e=>{
   const sch = e.target.closest("[data-shortcut]"); if(sch){
     lib.prefs.homeShortcut = sch.dataset.shortcut === "off" ? "" : sch.dataset.shortcut;
     store.set(lib);
-    renderSettings();
+    openSet = "home"; render();
     const s2 = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
     kaToast(s2 ? s2.title + " shortcut will show on Home." : "Home shortcut off.");
     return; }
