@@ -1695,8 +1695,11 @@ audio.addEventListener("pause", syncCar);
 ["#pPlay", "#fpPlay"].forEach(sel=>{
   const btn = $(sel); if(!btn) return;
   let t = null, fired = false;
-  btn.addEventListener("pointerdown", ()=>{ fired = false; t = setTimeout(()=>{ fired = true; if(navigator.vibrate) navigator.vibrate(60); openCar(); }, 1200); });
-  ["pointerup","pointercancel","pointerleave","pointermove"].forEach(ev=>btn.addEventListener(ev, ()=>{ if(t){ clearTimeout(t); t = null; } }));
+  let sx = 0, sy = 0;
+  btn.addEventListener("pointerdown", e=>{ fired = false; sx = e.clientX; sy = e.clientY;
+    t = setTimeout(()=>{ fired = true; if(navigator.vibrate) navigator.vibrate(60); openCar(); }, 1000); });
+  btn.addEventListener("pointermove", e=>{ if(t && Math.hypot(e.clientX - sx, e.clientY - sy) > 14){ clearTimeout(t); t = null; } });
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>btn.addEventListener(ev, ()=>{ if(t){ clearTimeout(t); t = null; } }));
   btn.addEventListener("click", e=>{ if(fired){ e.stopImmediatePropagation(); e.preventDefault(); fired = false; } }, true);
   btn.addEventListener("contextmenu", e=>e.preventDefault());
 });
