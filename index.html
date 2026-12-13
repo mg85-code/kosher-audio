@@ -1245,7 +1245,6 @@ function renderHome(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const nfy = homeNewFromShows();
   let h = `<div class="greet">${greeting()}</div>`;
-  h += `<button type="button" class="sponsorcta" data-sponsoropen="1">Sponsor a day</button>`;
   if(window.KA_sponsor) h += `<div class="sponsorline"><div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
   const feat = (window.KA_featured || []).map(showById).filter(s=>s && inSection(s));
   if(feat.length) h += `<h2 class="sec">Featured</h2><div class="grid">` + feat.slice(0,8).map(s=>showCard(s)).join("") + `</div>`;
@@ -1276,6 +1275,7 @@ function renderHome(){
     h += `<h2 class="sec">Popular Shows</h2><div class="grid">` +
       pop.map(s=>showCard(s)).join("") + `</div>`;
   }
+  h += `<button type="button" class="sponsorcta" data-sponsoropen="1" style="margin-top:18px">Sponsor a day</button>`;
   main.innerHTML = h;
 }
 let browseShown = 60;
