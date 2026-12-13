@@ -179,6 +179,15 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .ownnum span{font-size:12.5px;color:var(--muted)}
 .ownrow{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
 .owncard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.cnt{font-size:.78em;color:var(--muted);font-weight:600}
+.libsec{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;margin:0}
+.libsec>summary{display:flex;align-items:center;gap:14px;padding:14px 4px;min-height:56px;font-size:16px;font-weight:700;list-style:none;cursor:pointer}
+.libsec>summary::-webkit-details-marker{display:none}
+.libsec>summary .lic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--accent)}
+.libsec>summary .lchev{margin-left:auto;color:var(--muted);font-size:20px;transition:transform .2s}
+.libsec[open]>summary .lchev{transform:rotate(90deg)}
+.libbody{padding:4px 0 16px}
+.libsec:not(.setacc)>summary::after{display:none}
 .ownh{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
 .owncard .ownrow:last-child{border-bottom:none}
 .ownhero .ownnum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center}
@@ -516,6 +525,7 @@ nav.tabs button{position:relative}
 .passwrap{margin-bottom:10px}
 .passwrap input{margin-bottom:0!important}
 .eyebtn{top:50%!important; height:44px!important; min-height:0!important; transform:translateY(-50%)}
+.libsec:not(.setacc){background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;margin:0}
 .libsec.setacc{border-radius:14px; margin:12px 0}
 .libsec.setacc>summary{min-height:64px; padding:10px 16px; justify-content:flex-start}
 .libsec.setacc>summary::after{margin-left:auto}
@@ -1253,7 +1263,7 @@ function renderBrowse(){
   const vis = shows.slice(0, browseShown);
   const catCount = c => DATA.shows.filter(s=> inSection(s) && (c==="All" || s.category===c)).length;
   main.innerHTML = `<div class="chips">` + cats.map(c=>
-    `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)} · ${catCount(c).toLocaleString()}</button>`).join("") + `</div>` +
+    `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)} <span class="cnt">(${catCount(c).toLocaleString()})</span></button>`).join("") + `</div>` +
     `<div class="grid">` + vis.map(s=>showCard(s)).join("") + `</div>` +
     (shows.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="browse">Show more (${shows.length - vis.length} more)</button></div>` : "") +
     (shows.length? "" : `<p class="empty">No shows in this category yet.</p>`);
@@ -1335,15 +1345,22 @@ function renderLibrary(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const sav = lib.saved.map(id=>epById(id)).filter(x=>x && inSection(x.show));
   const rec = lib.recent.map(id=>epById(id)).filter(x=>x && inSection(x.show)).slice(0,12);
-  const sec = (title, body, open) => `<details class="libsec"${open?" open":""}><summary>${title}</summary><div class="libbody">${body}</div></details>`;
+  const LICONS = {"Your Shows":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v3M12 18v3M5 8v8M19 8v8M8.5 5.5v13M15.5 5.5v13"/></svg>',
+    "Favorites":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg>',
+    "Playlists":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6.5h16M4 11.5h9M4 16.5h9"/><path d="M16.5 13.8v5.4l4.7-2.7z" fill="currentColor" stroke="none"/></svg>',
+    "Downloads":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v9.5m0 0-4-4m4 4 4-4"/><path d="M5 19.5h14"/></svg>',
+    "Bookmarks":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M7 4.5h10V20l-5-3.6L7 20z"/></svg>',
+    "Recently Played":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9a8 8 0 1 1-1 5"/><path d="M4 4v5h5"/><path d="M12 8v4.5l3 2"/></svg>'};
+  const sec = (title, body, open) => { const key = Object.keys(LICONS).find(k=>title.startsWith(k)) || "";
+    return `<details class="libsec"${open?" open":""}><summary><span class="lic">${LICONS[key]||""}</span><span>${title}</span><span class="lchev" aria-hidden="true">\u203a</span></summary><div class="libbody">${body}</div></details>`; };
   let h = `<button type="button" class="libsettings" data-libsettings="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings<span class="chev" aria-hidden="true">\u203a</span></button>`;
   if(!window.KA_signedIn) h += `<button type="button" class="libsettings" data-signinrow="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in to sync<span class="chev" aria-hidden="true">\u203a</span></button>`;
-  h += sec("Your Shows" + (fol.length ? " · " + fol.length : ""),
+  h += sec("Your Shows" + (fol.length ? " <span class=\"cnt\">(" + fol.length + ")</span>" : ""),
     (fol.length ? `<div class="grid">` + fol.map(s=>showCard(s)).join("") + `</div>` : `<p class="empty">Shows you follow will live here.</p>`));
-  h += sec("Favorites" + (sav.length ? " · " + sav.length : ""),
+  h += sec("Favorites" + (sav.length ? " <span class=\"cnt\">(" + sav.length + ")</span>" : ""),
     sav.length ? `<div class="eplist">` + sav.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Tap the star on any episode and it will always be here.</p>`);
   const pls = lib.playlists;
-  h += sec("Playlists" + (pls.length ? " · " + pls.length : ""),
+  h += sec("Playlists" + (pls.length ? " <span class=\"cnt\">(" + pls.length + ")</span>" : ""),
     (pls.length ? pls.map(p=>`<div class="plrow" data-plopen="${p.id}" role="button" tabindex="0"><span class="pln">${esc(p.name)}</span><span class="plc">${p.eps.length} episode${p.eps.length===1?"":"s"}</span><button type="button" class="pldel" data-pldel="${p.id}" title="Delete playlist" aria-label="Delete playlist">\u2715</button></div>`).join("")
       : `<p class="empty">Make your own playlists. Open any episode's \u22EF menu and tap Add to playlist.</p>`) +
     `<div class="plnewrow"><input id="plNewName" type="text" placeholder="New playlist name" maxlength="40" aria-label="New playlist name"><button type="button" class="gbtn" id="plNewBtn">Create</button></div>`);
@@ -1363,9 +1380,9 @@ function renderLibrary(){
   } else {
     dlb = `<p class="empty">Downloaded episodes play offline. Tap the \u22EF button on any episode to download it.</p>`;
   }
-  h += sec("Downloads" + (dls.length ? " · " + dls.length : ""), dlb);
+  h += sec("Downloads" + (dls.length ? " <span class=\"cnt\">(" + dls.length + ")</span>" : ""), dlb);
   const bms = (lib.bookmarks || []).map((b,i)=>({b, i, x: epById(b.id)})).filter(o=> o.x);
-  h += sec("Bookmarks" + (bms.length ? " · " + bms.length : ""),
+  h += sec("Bookmarks" + (bms.length ? " <span class=\"cnt\">(" + bms.length + ")</span>" : ""),
     bms.length ? `<div class="eplist">` + bms.map(bmRow).join("") + `</div>`
     : `<p class="empty">While an episode plays, tap Bookmark in the full player to save a moment here.</p>`);
   h += sec("Recently Played",
@@ -2852,14 +2869,14 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var accounts = [];
       if (res[4]) res[4].forEach(function (d) { var v = d.data(); accounts.push({ name: v.name || "", email: v.email || "", updated: v.updated || 0 }); });
       accounts.sort(function (a, b) { return b.updated - a.updated; });
-      h += '</div><div class="owncard"><p class="ownh">Accounts · ' + accounts.length + '</p>';
+      h += '</div><div class="owncard"><p class="ownh">Accounts <span class="cnt">(' + accounts.length + ')</span></p>';
       h += accounts.length ? accounts.map(function (a) {
         return '<div class="ownrow"><span>' + escH(a.name || "No name") + (a.email ? ' · ' + escH(a.email) : '') + '</span><span>' + (a.updated ? new Date(a.updated).toLocaleDateString() : "") + '</span></div>';
       }).join('') : '<p class="acctnote">No accounts yet.</p>';
       var feedback = [];
       if (res[5]) res[5].forEach(function (d) { var v = d.data(); v.id = d.id; feedback.push(v); });
       feedback.sort(function (a, b) { return String(b.created && b.created.toDate ? b.created.toDate() : "").localeCompare(String(a.created && a.created.toDate ? a.created.toDate() : "")); });
-      h += '</div><div class="owncard"><p class="ownh">Feedback · ' + feedback.length + '</p>';
+      h += '</div><div class="owncard"><p class="ownh">Feedback <span class="cnt">(' + feedback.length + ')</span></p>';
       h += feedback.length ? feedback.slice(0, 50).map(function (f) {
         var when = f.created && f.created.toDate ? f.created.toDate().toLocaleDateString() : "";
         return '<div class="acctcard" style="margin-bottom:10px"><p class="acctwho">From: <b>' + escH(f.name || "Unknown") + '</b>' + (f.email ? ' · ' + escH(f.email) : '') + (when ? ' · ' + when : '') + '</p>' +
@@ -2962,7 +2979,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     window.KA_ownerReports().then(function (data) {
       var slot2 = document.getElementById("kaReports"); if (!slot2) return;
       var open = data.reports.filter(function (r) { return r.status === "new"; });
-      var h = '<div class="owncard"><p class="ownh">Reports · ' + open.length + ' new</p>';
+      var h = '<div class="owncard"><p class="ownh">Reports <span class="cnt">(' + open.length + ' new)</span></p>';
       if (!open.length) h += '<p class="acctnote">No new reports.</p>';
       open.forEach(function (r) {
         h += '<div class="acctcard"><p class="acctwho">' + escH(r.type === "show" ? "Show" : "Episode") + ': <b>' + escH(r.targetTitle || r.targetId) + '</b></p>' +
@@ -2972,7 +2989,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           '<button type="button" class="gbtn" data-repact="hide" data-repid="' + escH(r.id) + '" style="color:#e5232f;border-color:#e5232f">Hide it</button></div></div>';
       });
       if (data.hidden.length) {
-        h += '<p class="ownh" style="margin-top:16px">Hidden · ' + data.hidden.length + '</p>';
+        h += '<p class="ownh" style="margin-top:16px">Hidden <span class="cnt">(' + data.hidden.length + ')</span></p>';
         data.hidden.forEach(function (x) {
           h += '<div class="acctcard"><p class="acctwho">' + escH(x.type === "show" ? "Show" : "Episode") + ': <b>' + escH(x.title || x.id) + '</b></p>' +
             '<div class="acctrow"><button type="button" class="gbtn" data-repact="unhide" data-repid="' + escH(x.id) + '">Unhide</button></div></div>';
@@ -2982,7 +2999,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (window.KA_ownerClaims) window.KA_ownerClaims().then(function (claims) {
         var cs = document.getElementById("kaClaims"); if (!cs) return;
         var openC = claims.filter(function (c) { return c.status === "new"; });
-        var ch = '<div class="owncard"><p class="ownh">Producer claims · ' + openC.length + ' new</p>';
+        var ch = '<div class="owncard"><p class="ownh">Producer claims <span class="cnt">(' + openC.length + ' new)</span></p>';
         if (!openC.length) ch += '<p class="acctnote">No new claims.</p>';
         openC.forEach(function (c) {
           ch += '<div class="acctcard"><p class="acctwho">Show: <b>' + escH(c.showTitle || c.showId) + '</b></p>' +
