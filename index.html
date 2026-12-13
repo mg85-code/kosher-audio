@@ -2187,7 +2187,9 @@ document.addEventListener("click", e=>{
   const open = e.target.closest("[data-open]"); if(open){ enterShow(open.dataset.open); return; }
   const fol = e.target.closest("[data-follow]"); if(fol){
     const id = fol.dataset.follow;
-    lib.follows = lib.follows.includes(id) ? lib.follows.filter(x=>x!==id) : [id, ...lib.follows];
+    const nowFollowing = !lib.follows.includes(id);
+    lib.follows = nowFollowing ? [id, ...lib.follows] : lib.follows.filter(x=>x!==id);
+    if(window.__kaCountFollow) window.__kaCountFollow(id, nowFollowing ? 1 : -1);
     store.set(lib); render(); return; }
   if(e.target.closest("[data-back]")){ backFromShow(); return; }
   const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; browseShown = 60; render(); return; }
@@ -2592,7 +2594,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var el = document.getElementById("kaOwner"); if (!el) return;
       var counts = res[0] && res[0].exists() ? res[0].data() : {};
       var shows = [];
-      if (res[1]) res[1].forEach(function (d) { var v = d.data(); shows.push({ id: d.id, plays: v.plays || 0, views: v.views || 0 }); });
+      if (res[1]) res[1].forEach(function (d) { var v = d.data(); shows.push({ id: d.id, plays: v.plays || 0, views: v.views || 0, followers: v.followers || 0 }); });
       shows.sort(function (a, b) { return b.plays - a.plays || b.views - a.views; });
       var plays = shows.reduce(function (t, x) { return t + x.plays; }, 0);
       var views = shows.reduce(function (t, x) { return t + x.views; }, 0);
@@ -2626,13 +2628,18 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<div id="kaOwnerHits"></div>';
       if (shows.length) {
         h += '<p class="acctnote"><b>Most played</b></p>';
-        var rowHtml = function (x) { return '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views</span></div>'; };
+        var rowHtml = function (x) { return '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views · ' + (x.followers || 0) + ' followers</span></div>'; };
         h += shows.slice(0, 10).map(rowHtml).join('');
         if (shows.length > 10) {
           h += '<div id="kaOwnerMore" style="display:none">' + shows.slice(10).map(rowHtml).join('') + '</div>' +
             '<button type="button" class="gbtn" id="kaOwnerAll" style="margin-top:10px">Show all ' + shows.length + ' shows</button>';
         }
       }
+      var byFollowers = shows.filter(function (x) { return x.followers > 0; }).sort(function (a, b) { return b.followers - a.followers; });
+      h += '<p class="acctnote" style="margin-top:14px"><b>Most followed</b></p>';
+      h += byFollowers.length ? byFollowers.slice(0, 10).map(function (x) {
+        return '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + x.followers + ' followers</span></div>';
+      }).join('') : '<p class="acctnote">No followers counted yet. Counting starts now, each new follow adds one.</p>';
       var accounts = [];
       if (res[4]) res[4].forEach(function (d) { var v = d.data(); accounts.push({ name: v.name || "", email: v.email || "", updated: v.updated || 0 }); });
       accounts.sort(function (a, b) { return b.updated - a.updated; });
@@ -2672,8 +2679,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           "plays," + plays, "show views," + views,
           "shows," + (cat.shows || 0), "episodes," + (cat.episodes || 0),
           "new reports," + newReports, "hidden items," + hidden, "",
-          "Show,Plays,Views"];
-        shows.forEach(function (x) { lines.push(esc(titles[x.id] || x.id) + "," + x.plays + "," + x.views); });
+          "Show,Plays,Views,Followers"];
+        shows.forEach(function (x) { lines.push(esc(titles[x.id] || x.id) + "," + x.plays + "," + x.views + "," + (x.followers || 0)); });
         lines.push("", "Account name,Email,Last active");
         accounts.forEach(function (a) { lines.push(esc(a.name || "No name") + "," + esc(a.email || "") + "," + (a.updated ? new Date(a.updated).toISOString() : "")); });
         lines.push("", "Feedback from,Email,Date,Message");
@@ -2695,11 +2702,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var found = Object.keys(titles).filter(function (id) {
           return titles[id].toLowerCase().indexOf(q) !== -1;
         }).map(function (id) {
-          var st = byId[id] || { plays: 0, views: 0 };
-          return { id: id, plays: st.plays, views: st.views };
+          var st = byId[id] || { plays: 0, views: 0, followers: 0 };
+          return { id: id, plays: st.plays, views: st.views, followers: st.followers || 0 };
         }).sort(function (a, b) { return b.plays - a.plays || b.views - a.views; }).slice(0, 20);
         hits.innerHTML = found.length ? found.map(function (x) {
-          return '<div class="ownrow"><span>' + escH(titles[x.id]) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views</span></div>';
+          return '<div class="ownrow"><span>' + escH(titles[x.id]) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views · ' + x.followers + ' followers</span></div>';
         }).join('') : '<p class="acctnote">No show with that name.</p>';
       });
       var allBtn = document.getElementById("kaOwnerAll");
@@ -2907,6 +2914,15 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       }
       window.__kaCountPlay = function (showId) { bump(showId, "plays", "__kaPlayStatOk", "__kaPlayStatErr"); if (window.__kaBumpDailyPlay) window.__kaBumpDailyPlay(); };
       window.__kaCountView = function (showId) { bump(showId, "views", "__kaViewStatOk", "__kaViewStatErr"); };
+      window.__kaCountFollow = function (showId, delta) {
+        if (!FB || !showId) return;
+        var id = String(showId).replace(/\//g, "_").slice(0, 120);
+        var ref = FB.F.doc(FB.db, "kosherShowStats", id);
+        FB.F.updateDoc(ref, { followers: FB.F.increment(delta), updated: FB.F.serverTimestamp() })
+          .catch(function () {
+            if (delta > 0) FB.F.setDoc(ref, { plays: 0, views: 0, followers: 1, updated: FB.F.serverTimestamp() }).catch(function () {});
+          });
+      };
       // Owner-confirmed hides (public read): filter hidden shows/episodes.
       F.getDocs(F.collection(db, "kosherHidden")).then(function (snap) {
         snap.forEach(function (d) {
