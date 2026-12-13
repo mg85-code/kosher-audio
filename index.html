@@ -1679,7 +1679,13 @@ function closeCar(){
   document.body.classList.remove("fp-open");
 }
 $("#carExit").addEventListener("click", closeCar);
-$("#carPlay").addEventListener("click", ()=>{ togglePlay(); setTimeout(syncCar, 60); });
+let carFired = false, carTimer = null, carSX = 0, carSY = 0;
+$("#carPlay").addEventListener("pointerdown", e=>{ carFired = false; carSX = e.clientX; carSY = e.clientY;
+  carTimer = setTimeout(()=>{ carFired = true; if(navigator.vibrate) navigator.vibrate(60); closeCar(); }, 1000); });
+$("#carPlay").addEventListener("pointermove", e=>{ if(carTimer && Math.hypot(e.clientX - carSX, e.clientY - carSY) > 14){ clearTimeout(carTimer); carTimer = null; } });
+["pointerup","pointercancel","pointerleave"].forEach(ev=>$("#carPlay").addEventListener(ev, ()=>{ if(carTimer){ clearTimeout(carTimer); carTimer = null; } }));
+$("#carPlay").addEventListener("click", ()=>{ if(carFired){ carFired = false; return; } togglePlay(); setTimeout(syncCar, 60); });
+$("#carPlay").addEventListener("contextmenu", e=>e.preventDefault());
 $("#carBack").addEventListener("click", ()=>{ try{ audio.currentTime = Math.max(0, audio.currentTime - 15); }catch(e){} syncCar(); });
 $("#carFwd").addEventListener("click", ()=>{ try{ audio.currentTime = Math.min(audio.duration || 1e9, audio.currentTime + 30); }catch(e){} syncCar(); });
 $("#carNext").addEventListener("click", ()=>{ const n = queueNextEp(); if(n){ playEp(n.id); setTimeout(syncCar, 120); } else kaToast("No next episode."); });
