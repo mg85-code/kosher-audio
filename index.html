@@ -144,7 +144,10 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .libsettings{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 16px;margin:0 0 14px;background:var(--card);color:var(--head);border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-weight:bold;text-align:left;cursor:pointer}
 .libsettings svg{flex:none;color:var(--accent)}
 .libsettings .chev{margin-left:auto;color:var(--muted);font-weight:normal}
-#repSheet textarea{width:100%;box-sizing:border-box;min-height:96px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0}
+#repSheet textarea, #claimSheet textarea{width:100%;box-sizing:border-box;min-height:96px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0}
+#claimSheet input{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0 0}
+.claimbtn{background:none;border:none;color:var(--accent);font:inherit;font-weight:700;font-size:14.5px;padding:10px 2px;min-height:44px;cursor:pointer}
+#claimSend{background:var(--accent);color:#fff;border:none;border-radius:999px;width:100%;min-height:52px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
 #repSend{background:#e5232f;color:#fff;border:none;border-radius:999px;width:100%;min-height:52px;font-size:16px;font-weight:bold;cursor:pointer}
 .repbtn{background:none;border:none;color:#e5232f;font-size:14px;font-weight:bold;padding:10px 4px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 #kaOwnerSearch{width:100%;box-sizing:border-box;padding:12px 14px;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--head);font-size:16px}
@@ -444,10 +447,10 @@ nav.tabs button{position:relative}
 .ctlrow button[data-hideplayed].on .bx{background:var(--accent); border-color:var(--accent); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); background-size:100%}
 .followrow .bigbtn[data-follow]{background:var(--accent); color:#fff; border:none; border-radius:12px; font-weight:800; font-size:17px; min-height:52px; min-width:62%; padding:0 36px}
 .followrow .bigbtn.following[data-follow]{background:none; color:var(--accent); border:2px solid var(--accent)}
-#epSheet, #plSheet, #shareSheet, #repSheet{position:fixed; inset:0; z-index:95; display:none}
-#epSheet.show, #plSheet.show, #shareSheet.show, #repSheet.show{display:block}
-#epSheet .scrim, #plSheet .scrim, #shareSheet .scrim, #repSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
-#epSheet .sheet, #plSheet .sheet, #shareSheet .sheet, #repSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg); max-height:88dvh; overflow-y:auto; box-sizing:border-box;
+#epSheet, #plSheet, #shareSheet, #repSheet, #claimSheet{position:fixed; inset:0; z-index:95; display:none}
+#epSheet.show, #plSheet.show, #shareSheet.show, #repSheet.show, #claimSheet.show{display:block}
+#epSheet .scrim, #plSheet .scrim, #shareSheet .scrim, #repSheet .scrim, #claimSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
+#epSheet .sheet, #plSheet .sheet, #shareSheet .sheet, #repSheet .sheet, #claimSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg); max-height:88dvh; overflow-y:auto; box-sizing:border-box;
   border-radius:18px 18px 0 0; padding:16px 18px calc(16px + env(safe-area-inset-bottom));
   max-width:860px; margin:0 auto; animation:fpup .22s ease-out}
 #epSheet .sh-t, #plSheet .sh-t, #shareSheet .sh-t{font-weight:bold; font-size:15.5px; color:var(--head); line-height:1.3;
@@ -784,6 +787,19 @@ nav.tabs button{position:relative}
     <textarea id="repReason" maxlength="500" placeholder="Why are you reporting this? (required)" aria-label="Reason for report"></textarea>
     <button type="button" id="repSend">Send report</button>
     <button type="button" class="sh-act cancel" id="repCancel">Cancel</button>
+  </div>
+</div>
+<div id="claimSheet" role="dialog" aria-modal="true" aria-labelledby="claimTitle" aria-hidden="true">
+  <div class="scrim" data-claimclose="1"></div>
+  <div class="sheet">
+    <div class="sh-t" id="claimTitle">Claim this podcast</div>
+    <div class="sh-s" id="claimTarget"></div>
+    <p class="acctnote">Tell us who you are. Once approved, you will see your plays, views and followers in Jewdio.</p>
+    <input id="claimName" maxlength="80" placeholder="Your name (required)" aria-label="Your name">
+    <input id="claimEmail" maxlength="120" placeholder="Your email (required)" aria-label="Your email" inputmode="email">
+    <textarea id="claimNote" maxlength="500" placeholder="How can we verify it is yours? A link to your site or feed helps. (required)" aria-label="Verification note"></textarea>
+    <button type="button" id="claimSend">Send claim</button>
+    <button type="button" class="sh-act cancel" id="claimCancel">Cancel</button>
   </div>
 </div>
 <div id="shareSheet" aria-hidden="true">
@@ -1435,6 +1451,7 @@ function renderShow(id, keepScroll){
     <div class="cat">${esc(s.category)}</div></div>
     <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div>
     <p class="showdesc clamp" data-descmore="1">${esc(cleanText(s.description))}</p>
+    <button type="button" class="claimbtn" data-claimshow="${s.id}">Is this your podcast? Claim it</button>
     <div class="ctlrow">
       <button type="button" data-sort="new" class="${lib.prefs.sort === "old" ? "" : "on"}">Newest</button>
       <button type="button" data-sort="old" class="${lib.prefs.sort === "old" ? "on" : ""}">Oldest</button>
@@ -2033,6 +2050,31 @@ $("#repSend").addEventListener("click", async ()=>{
   try{ await window.KA_sendReport(t.type, t.id, t.title, reason); kaToast("Thank you. Your report was sent for review."); }
   catch(e){ kaToast(e && e.code === "already-reported" ? "You already reported this. Thank you." : "Could not send the report. Please try again."); }
 });
+let claimTarget = null;
+function openClaim(id, title){
+  if(!window.KASYNC || !window.KASYNC.user){
+    kaToast("Please sign in to claim your podcast.");
+    menuOpen = true; openShowId = null; openPlaylistId = null; query = ""; tab = "library"; openSet = "acct"; render(); return;
+  }
+  claimTarget = {id, title};
+  $("#claimTarget").textContent = title || "";
+  $("#claimName").value = window.KA_profileName || "";
+  $("#claimEmail").value = (window.KASYNC.user && window.KASYNC.user.email) || "";
+  $("#claimNote").value = "";
+  const sh = $("#claimSheet"); sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
+}
+function closeClaim(){ const sh = $("#claimSheet"); sh.classList.remove("show"); sh.setAttribute("aria-hidden","true"); claimTarget = null; }
+$("#claimCancel").addEventListener("click", closeClaim);
+$("#claimSheet").addEventListener("click", e=>{ if(e.target.closest("[data-claimclose]")) closeClaim(); });
+$("#claimSend").addEventListener("click", async ()=>{
+  if(!claimTarget) return;
+  const name = $("#claimName").value.trim(), email = $("#claimEmail").value.trim(), note = $("#claimNote").value.trim();
+  if(!name || !email || !note){ kaToast("Please fill in name, email and the verification note."); return; }
+  if(!window.KA_sendClaim){ kaToast("Still connecting. Please try again in a moment."); return; }
+  const t = claimTarget; closeClaim();
+  try{ await window.KA_sendClaim(t.id, t.title, name, email, note); kaToast("Claim sent. We will review it and let you know."); }
+  catch(e){ kaToast("Could not send the claim. Please try again."); }
+});
 let plSheetEp = null;
 function openPlSheet(id){
   plSheetEp = id; syncPlSheet();
@@ -2134,6 +2176,7 @@ document.addEventListener("click", e=>{
     else if(navigator.clipboard){ navigator.clipboard.writeText(shareText).then(()=>kaToast("Copied. Paste it anywhere to share Jewdio.")); }
     return; }
   const rsh = e.target.closest("[data-reportshow]"); if(rsh){ const s = showById(rsh.dataset.reportshow); openReport("show", rsh.dataset.reportshow, s ? s.title : "Show"); return; }
+  const csh = e.target.closest("[data-claimshow]"); if(csh){ const s = showById(csh.dataset.claimshow); openClaim(csh.dataset.claimshow, s ? s.title : "Show"); return; }
   const pld = e.target.closest("[data-pldel]");
   if(pld){
     const p = lib.playlists.find(p=>p.id===pld.dataset.pldel);
@@ -2751,7 +2794,30 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             '<div class="acctrow"><button type="button" class="gbtn" data-repact="unhide" data-repid="' + escH(x.id) + '">Unhide</button></div></div>';
         });
       }
-      slot2.innerHTML = h;
+      slot2.innerHTML = h + '<div id="kaClaims"></div>';
+      if (window.KA_ownerClaims) window.KA_ownerClaims().then(function (claims) {
+        var cs = document.getElementById("kaClaims"); if (!cs) return;
+        var openC = claims.filter(function (c) { return c.status === "new"; });
+        var ch = '<p class="acctnote"><b>Producer claims</b> · ' + openC.length + ' new</p>';
+        if (!openC.length) ch += '<p class="acctnote">No new claims.</p>';
+        openC.forEach(function (c) {
+          ch += '<div class="acctcard"><p class="acctwho">Show: <b>' + escH(c.showTitle || c.showId) + '</b></p>' +
+            '<p class="acctnote">' + escH(c.note || "") + '</p>' +
+            '<p class="acctnote">From: <b>' + escH(c.name || "Unknown") + '</b>' + (c.email ? ' · ' + escH(c.email) : '') + '</p>' +
+            '<div class="acctrow"><button type="button" class="gbtn" data-claimact="approve" data-claimid="' + escH(c.id) + '">Approve</button>' +
+            '<button type="button" class="gbtn" data-claimact="reject" data-claimid="' + escH(c.id) + '" style="color:#e5232f;border-color:#e5232f">Reject</button></div></div>';
+        });
+        cs.innerHTML = ch;
+        cs.querySelectorAll("[data-claimact]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var claim = claims.find(function (c) { return c.id === b.dataset.claimid; });
+            if (!claim) return;
+            b.disabled = true;
+            window.KA_claimAction(b.dataset.claimact, claim).then(function () { paintReports(); })
+              .catch(function () { b.disabled = false; msg("Could not do that. Please try again."); });
+          });
+        });
+      }).catch(function () {});
       slot2.querySelectorAll("[data-repact]").forEach(function (b) {
         b.addEventListener("click", function () {
           var act = b.dataset.repact, id = b.dataset.repid;
@@ -2784,6 +2850,15 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div>" +
         "" + "</div>";
       var dt = document.getElementById("dashTab"); if (dt) dt.style.display = u.uid === ADMIN_UID ? "" : "none";
+      if (window.KA_myShows) window.KA_myShows().then(function (mine) {
+        if (!mine.length) return;
+        var card = slot.querySelector(".acctcard"); if (!card) return;
+        var ph = '<p class="acctnote" style="margin-top:14px"><b>Your podcast' + (mine.length > 1 ? 's' : '') + ' in Jewdio</b></p>';
+        mine.forEach(function (m) {
+          ph += '<div class="ownrow"><span>' + escH(m.title) + '</span><span>' + m.plays + ' plays · ' + m.views + ' views · ' + m.followers + ' followers</span></div>';
+        });
+        card.insertAdjacentHTML("beforeend", ph);
+      });
       document.getElementById("kaSignOut").addEventListener("click", function () { if (FB) FB.A.signOut(FB.auth); });
       document.getElementById("kaSaveName").addEventListener("click", function () {
         if (needFb()) return;
@@ -2957,6 +3032,49 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           if (e && e.code === "permission-denied") { var err = new Error("already"); err.code = "already-reported"; throw err; }
           throw e;
         });
+      };
+      window.KA_sendClaim = function (showId, showTitle, name, email, note) {
+        var u = auth.currentUser;
+        if (!u) return Promise.reject(new Error("signed-out"));
+        return F.addDoc(F.collection(db, "kosherClaims"), {
+          uid: u.uid, showId: String(showId).slice(0, 160),
+          showTitle: String(showTitle || "").slice(0, 200),
+          name: String(name || "").slice(0, 80), email: String(email || "").slice(0, 120),
+          note: String(note || "").slice(0, 500), status: "new",
+          created: F.serverTimestamp()
+        });
+      };
+      window.KA_ownerClaims = function () {
+        return F.getDocs(F.collection(db, "kosherClaims")).then(function (snap) {
+          var out = []; snap.forEach(function (d) { var v = d.data(); v.id = d.id; out.push(v); });
+          return out;
+        });
+      };
+      window.KA_claimAction = function (act, claim) {
+        var ref = F.doc(db, "kosherClaims", claim.id);
+        if (act === "approve") {
+          var sid = String(claim.showId).replace(/\//g, "_").slice(0, 160);
+          return F.setDoc(F.doc(db, "kosherProducers", sid), {
+            uid: claim.uid, showId: claim.showId, showTitle: claim.showTitle || "",
+            name: claim.name || "", email: claim.email || "", approved: F.serverTimestamp()
+          }).then(function () { return F.updateDoc(ref, { status: "approved" }); });
+        }
+        return F.updateDoc(ref, { status: "rejected" });
+      };
+      window.KA_myShows = function () {
+        var u = auth.currentUser;
+        if (!u) return Promise.resolve([]);
+        var q = F.query(F.collection(db, "kosherProducers"), F.where("uid", "==", u.uid));
+        return F.getDocs(q).then(function (snap) {
+          var mine = []; snap.forEach(function (d) { mine.push(d.data()); });
+          return Promise.all(mine.map(function (m) {
+            var sid = String(m.showId).replace(/\//g, "_").slice(0, 120);
+            return F.getDoc(F.doc(db, "kosherShowStats", sid)).then(function (s) {
+              var v = s.exists() ? s.data() : {};
+              return { title: m.showTitle || m.showId, plays: v.plays || 0, views: v.views || 0, followers: v.followers || 0 };
+            }).catch(function () { return { title: m.showTitle || m.showId, plays: 0, views: 0, followers: 0 }; });
+          }));
+        }).catch(function () { return []; });
       };
       // Owner review queue (admin only; rules enforce read/write).
       window.KA_ownerReports = function () {
