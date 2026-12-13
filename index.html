@@ -2533,6 +2533,7 @@ function checkSponsorAvail(){
   }).catch(function(){ out.textContent = ""; });
 }
 document.getElementById("spDate").addEventListener("change", checkSponsorAvail);
+document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#fchat [data-sponsoropen]")){ var fc=document.getElementById("fchat"); if(fc) fc.classList.remove("show"); openSponsor(); } });
 function sendSponsor(){
   const date = document.getElementById("spDate").value;
   const text = document.getElementById("spText").value.trim();
