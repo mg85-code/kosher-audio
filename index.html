@@ -155,6 +155,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .ownnum span{font-size:12.5px;color:var(--muted)}
 .ownrow{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
 .ownrow span:last-child{color:var(--muted);white-space:nowrap}
+.newline{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:8px 0 4px;color:var(--accent);font-weight:700;font-size:15px;cursor:pointer}
 .backbtn{background:none; border:none; color:var(--head); font-size:16px; padding:0 14px 0 0; min-height:44px; font-weight:bold; display:inline-flex; align-items:center; gap:2px; margin-left:-4px}
 .backbtn svg{display:block; flex:none}
 .empty{color:var(--muted); font-size:14.5px; padding:14px 0; margin:0; line-height:1.55; text-align:center}
@@ -1144,6 +1145,8 @@ function renderHome(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const nfy = homeNewFromShows();
   let h = `<div class="greet">${greeting()}</div>`;
+  const newCount = newForYouCount();
+  if(newCount) h += `<button type="button" class="newline" data-gonew="1">${newCount} new episode${newCount===1?"":"s"} from shows you follow</button>`;
   if(cont.length){ h += `<h2 class="sec">Continue Listening</h2><div class="jbgrid">` +
     cont.map(jbTile).join("") + `</div>`; }
   if(nfy.length){ h += `<h2 class="sec">New From Your Shows</h2><div class="eplist">` +
@@ -2107,6 +2110,7 @@ document.addEventListener("click", e=>{
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
   if(e.target.closest("[data-libsettings]")){ menuOpen = true; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-setback]")){ menuOpen = false; tab = "library"; window.scrollTo(0,0); render(); return; }
+  if(e.target.closest("[data-gonew]")){ switchTab("new", 0); return; }
   const rsh = e.target.closest("[data-reportshow]"); if(rsh){ const s = showById(rsh.dataset.reportshow); openReport("show", rsh.dataset.reportshow, s ? s.title : "Show"); return; }
   const pld = e.target.closest("[data-pldel]");
   if(pld){
