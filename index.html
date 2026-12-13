@@ -364,6 +364,7 @@ main>.greet:first-child{margin-top:10px}
 .seg button{border:1px solid transparent; background:none; min-height:44px; border-radius:999px; font-size:14.5px; color:var(--head); padding:0 6px}
 .seg button.on{background:rgba(255,71,87,.12); color:var(--accent); font-weight:bold; border-color:var(--accent)}
 .seg button.on::before{content:"\2713"; margin-right:6px}
+.segthin button{min-height:34px;font-size:13px;padding:0 4px}
 .passwrap{position:relative}
 .passwrap input{padding-right:52px!important}
 .eyebtn{position:absolute; right:2px; top:0; width:48px; height:100%; min-height:44px; background:none; border:none; color:var(--muted); display:flex; align-items:center; justify-content:center}
@@ -1293,7 +1294,7 @@ function renderBrowse(){
   const catCount = c => DATA.shows.filter(s=> inSection(s) && (c==="All" || s.category===c)).length;
   main.innerHTML = `<div class="chips">` + cats.map(c=>
     `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)} <span class="cnt">(${catCount(c).toLocaleString()})</span></button>`).join("") + `</div>` +
-    `<div class="seg" style="margin:2px 0 14px"><button type="button" data-bsort="popular" class="${browseSort==="popular"?"on":""}">Popular</button><button type="button" data-bsort="az" class="${browseSort==="az"?"on":""}">A-Z</button><button type="button" data-bsort="newest" class="${browseSort==="newest"?"on":""}">Newest episode</button></div>` +
+    `<div class="seg segthin" style="margin:2px 0 12px"><button type="button" data-bsort="popular" class="${browseSort==="popular"?"on":""}">Popular</button><button type="button" data-bsort="az" class="${browseSort==="az"?"on":""}">A-Z</button><button type="button" data-bsort="newest" class="${browseSort==="newest"?"on":""}">Newest episode</button></div>` +
     `<div class="grid">` + vis.map(s=>showCard(s)).join("") + `</div>` +
     (shows.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="browse">Show more (${shows.length - vis.length} more)</button></div>` : "") +
     (shows.length? "" : `<p class="empty">No shows in this category yet.</p>`);
