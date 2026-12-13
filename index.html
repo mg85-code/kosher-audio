@@ -706,7 +706,7 @@ nav.tabs button{position:relative}
   <div class="brand">
     <h1 class="wm" aria-label="Jewdio"><img class="wm-d" src="wordmark-dark.png" alt="Jewdio" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></h1>
   </div>
-  <div class="searchrow"><input id="search" type="search" placeholder="Search shows, speakers, episodes..." aria-label="Search"></div>
+  <div class="searchrow"><input id="search" type="search" placeholder="Search shows, speakers, episodes…" aria-label="Search"></div>
 </header>
 <main id="main" aria-busy="true"><div class="catalog-wait" role="status"><span class="sr-only">Loading podcasts</span><div class="skeleton-title" aria-hidden="true"></div><div class="grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></main>
 <footer>Jewdio is free. New episodes are added every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button></footer>
@@ -2868,7 +2868,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           '<div class="acctrow"><button type="button" class="gbtn" data-fbdel="' + escH(f.id) + '">Delete</button></div></div>';
       }).join('') : '<p class="acctnote">No feedback yet.</p>';
       h += '</div><div class="owncard"><p class="ownh">Sponsor line for today</p>' +
-        '<input id="kaSponsorText" maxlength="160" placeholder="Today\'s learning sponsored by..." value="' + escH(window.KA_sponsor || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit">' +
+        '<input id="kaSponsorText" maxlength="160" placeholder="Today\'s learning sponsored by…" value="' + escH(window.KA_sponsor || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit">' +
         '<div class="acctrow"><button type="button" class="gbtn" id="kaSponsorSave">Save sponsor line</button></div>';
       h += '</div><button type="button" class="gbtn" id="kaOwnerExport" style="margin-top:14px;width:100%">Export data (CSV)</button>';
       h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load.</p>';
