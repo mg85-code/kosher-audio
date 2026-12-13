@@ -2291,7 +2291,7 @@ window.__kaPlayerTest = {
 document.addEventListener("click", e=>{
   if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
-  if(e.target.closest("[data-libsettings]")){ menuOpen = true; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
+  if(e.target.closest("[data-libsettings]")){ menuOpen = true; openSet = ""; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-setback]")){ menuOpen = false; tab = "library"; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-gonew]")){ switchTab("new", 0); return; }
   if(e.target.closest("[data-shareapp]")){
