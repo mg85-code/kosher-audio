@@ -149,7 +149,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .repbtn{background:none;border:none;color:#e5232f;font-size:14px;font-weight:bold;padding:10px 4px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 #kaOwnerSearch{width:100%;box-sizing:border-box;padding:12px 14px;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--head);font-size:16px}
 #kaOwnerSearch:focus{outline:none;border-color:var(--accent)}
-.ownnums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.ownhero{display:flex;gap:10px;margin:10px 0}.ownhero .ownnum{flex:1}.ownhero .ownnum b{font-size:30px}
 .ownnum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
 .ownnum b{display:block;font-size:24px;color:var(--accent)}
 .ownnum span{font-size:12.5px;color:var(--muted)}
@@ -2583,11 +2583,12 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var cat = window.KA_catalog || {};
       var titles = cat.titles || {};
       var num = function (n, label) { return '<div class="ownnum"><b>' + Number(n || 0).toLocaleString() + '</b><span>' + label + '</span></div>'; };
-      var h = '<p class="acctnote" style="margin-top:14px"><b>Owner dashboard</b></p><div class="ownnums">' +
-        num(counts.visits, "visits") + num(counts.accounts, "accounts") +
-        num(plays, "plays") + num(views, "show views") +
-        num(cat.shows, "shows") + num(cat.episodes, "episodes") +
-        num(newReports, "new reports") + num(hidden, "hidden items") + '</div>';
+      var statRow = function (label, n) { return '<div class="ownrow"><span>' + label + '</span><span><b>' + Number(n || 0).toLocaleString() + '</b></span></div>'; };
+      var h = '<div class="ownhero">' + num(plays, "plays") + num(counts.visits, "visits") + num(counts.accounts, "accounts") + '</div>' +
+        '<p class="acctnote" style="margin-top:14px"><b>Catalog</b></p>' +
+        statRow("Shows", cat.shows) + statRow("Episodes", cat.episodes) +
+        statRow("Show views", views) + statRow("New reports", newReports) +
+        statRow("Hidden items", hidden);
       h += '<p class="acctnote"><b>Check any show</b></p>' +
         '<input id="kaOwnerSearch" type="search" placeholder="Type a show name" aria-label="Search shows by name" style="margin-bottom:8px">' +
         '<div id="kaOwnerHits"></div>';
