@@ -673,6 +673,7 @@ nav.tabs button{position:relative}
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Home</button>
   <button data-tab="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="1.4" fill="currentColor"/><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="5" cy="18" r="1.4" fill="currentColor"/><path d="M9.5 6H20M9.5 12H20M9.5 18H20"/></svg>Browse</button>
   <button data-tab="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="2.6"/></svg>New<span class="tabbadge hidden" id="newBadge"></span></button>
+  <button data-tab="dashboard" id="dashTab" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard</button>
   <button data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6"/></svg>Library</button>
 </nav>
 <div id="player" class="hidden">
@@ -1094,6 +1095,12 @@ function render(){
   else if(tab==="browse") renderBrowse();
   else if(tab==="new") renderNew();
   else if(tab==="library") renderLibrary();
+  else if(tab==="dashboard") renderDashboard();
+}
+function renderDashboard(){
+  main.innerHTML = `<section class="set-hero"><p class="kicker">Owner</p><h1>Dashboard</h1><p class="tagline">Jewdio numbers, reports and most played.</p></section><div id="kaOwner"><p class="acctnote">Loading...</p></div><div id="kaReports"></div>`;
+  if(window.KA_paintOwner) window.KA_paintOwner();
+  if(window.KA_paintReports) window.KA_paintReports();
 }
 function greeting(){
   const h = new Date().getHours();
@@ -2172,9 +2179,9 @@ document.addEventListener("click", e=>{
   document.querySelectorAll(".seg button[data-secpick]").forEach(x=>x.classList.toggle("on", x===b));
   updateSetSaveAll();
 });
-const TAB_ORDER = ["home","browse","new","library"];
+function tabOrder(){ const b = document.getElementById("dashTab"); return (b && b.style.display !== "none") ? ["home","browse","new","dashboard","library"] : ["home","browse","new","library"]; }
 function switchTab(name, dir){
-  if(!TAB_ORDER.includes(name)) return;
+  if(!tabOrder().includes(name)) return;
   clearTimeout(searchTimer);
   if(!query && !openShowId && !openPlaylistId && !menuOpen) tabScroll[tab] = window.scrollY;
   else if(showOrigin && !showOrigin.query) tabScroll[showOrigin.tab] = showOrigin.y;
@@ -2214,10 +2221,10 @@ main.addEventListener("touchend", e=>{
   const dt = Date.now() - tabSwipe.at;
   tabSwipe = null;
   if(dt > 700 || Math.abs(dx) < 72 || Math.abs(dy) > 56 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
-  const i = TAB_ORDER.indexOf(tab);
+  const order = tabOrder(); const i = order.indexOf(tab);
   const next = i + (dx < 0 ? 1 : -1);
-  if(next < 0 || next >= TAB_ORDER.length) return;
-  switchTab(TAB_ORDER[next], dx < 0 ? 1 : -1);
+  if(next < 0 || next >= order.length) return;
+  switchTab(order[next], dx < 0 ? 1 : -1);
 }, {passive:true});
 let searchTimer = null;
 $("#search").addEventListener("input", e=>{
@@ -2546,6 +2553,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     msg("Still connecting. Please try again in a moment.");
     return true;
   }
+  window.KA_paintOwner = paintOwner;
+  window.KA_paintReports = paintReports;
   function paintOwner() {
     var slot = document.getElementById("kaOwner");
     if (!slot || !FB) return;
@@ -2669,8 +2678,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<div class="acctrow"><button type="button" class="gbtn" id="kaSaveName">Save name</button>' +
         '<button type="button" class="gbtn" id="kaSignOut">Sign out</button></div>' +
         '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div>" +
-        (u.uid === ADMIN_UID ? '<div id="kaOwner"><p class="acctnote">Loading owner dashboard...</p></div><div id="kaReports"><p class="acctnote">Loading reports...</p></div>' : "") + "</div>";
-      if (u.uid === ADMIN_UID) { paintOwner(); paintReports(); }
+        "" + "</div>";
+      var dt = document.getElementById("dashTab"); if (dt) dt.style.display = u.uid === ADMIN_UID ? "" : "none";
       document.getElementById("kaSignOut").addEventListener("click", function () { if (FB) FB.A.signOut(FB.auth); });
       document.getElementById("kaSaveName").addEventListener("click", function () {
         if (needFb()) return;
@@ -2850,6 +2859,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       A.getRedirectResult(auth).catch(function (e) { msg(cleanErr(e)); });
       A.onAuthStateChanged(auth, async function (u) {
         window.KASYNC.user = u;
+        var dtb = document.getElementById("dashTab");
+        if (dtb) dtb.style.display = u && u.uid === ADMIN_UID ? "" : "none";
         updateSettingsGreeting();
         paintedFor = null;
         paintAcct();
