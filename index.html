@@ -1186,6 +1186,11 @@ function renderHome(){
     nfy.map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`; }
   if(fol.length){ h += `<h2 class="sec">Your Shows</h2><div class="grid">` +
     fol.slice(0,8).map(s=>showCard(s, unreadCount(s))).join("") + `</div>`; }
+  if(fol.length){
+    const cats = new Set(fol.map(s=>s.category));
+    const sugg = DATA.shows.filter(s=> inSection(s) && cats.has(s.category) && !lib.follows.includes(s.id)).slice(0,8);
+    if(sugg.length) h += `<h2 class="sec">Because You Follow</h2><div class="grid">` + sugg.map(s=>showCard(s)).join("") + `</div>`;
+  }
   if(!cont.length && !nfy.length && !fol.length){
     h += `<p class="empty">Follow your favorite shows and this page fills up with their newest episodes.</p>`;
     h += `<h2 class="sec">Popular Shows</h2><div class="grid">` +
@@ -1253,6 +1258,7 @@ function renderMenu(){
   h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`);
   h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`);
   h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg col" id="openSeg">` + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
+  h += acc("dl","Downloads", `<p class="sethint">Only if you turn this on: when Jewdio opens, download the newest episode of each show you follow, so it plays offline. Off unless you choose it.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
   h += acc("acct","Account", `<div class="setplain"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`);
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
@@ -1514,7 +1520,7 @@ function applySpeed(v, save){
   const sl = $("#speedSlider");
   sl.value = curSpeed;
   document.querySelectorAll("#speedTicks button").forEach(b => b.classList.toggle("on", Math.abs(parseFloat(b.dataset.speed) - curSpeed) < 0.001));
-  if(save){ lib.speed = curSpeed; store.set(lib); }
+  if(save){ lib.speed = curSpeed; if(cur && cur.show){ lib.speedByShow = lib.speedByShow || {}; lib.speedByShow[cur.show.id] = curSpeed; } store.set(lib); }
 }
 /* ---------- playback failure handling ---------- */
 let loadSeq = 0, failedLoad = -1, retriedLoad = 0, confirmedLoad = -1, skipArmed = true, watchdogTO = null, lastPlayAt = 0;
@@ -1570,6 +1576,8 @@ function playEp(id, auto){
   if(cur && cur.ep.id === id){ togglePlay(); return; }
   if(window.__kaCountPlay){ try{ window.__kaCountPlay(x.show.id); }catch(e){} }
   cur = x;
+  const showSpeed = lib.speedByShow && lib.speedByShow[x.show.id];
+  if(typeof showSpeed === "number" && showSpeed >= 0.5 && showSpeed <= 3) applySpeed(showSpeed, false);
   setHash("#/ep/" + id);
   if(lib.played[id]){ delete lib.played[id]; store.set(lib); }
   loadSeq++; failedLoad = -1; confirmedLoad = -1; skipArmed = !auto; lastPlayAt = Date.now();
@@ -2220,6 +2228,12 @@ document.addEventListener("click", e=>{
     stagedTheme = tpick.dataset.themePick;
     document.querySelectorAll("#themeSeg button").forEach(x=>x.classList.toggle("on", x===tpick));
     updateSetSaveAll(); return; }
+  const adl = e.target.closest("[data-autodl]"); if(adl){
+    lib.prefs.autoDownload = adl.dataset.autodl === "on";
+    store.set(lib);
+    document.querySelectorAll("#autoDlSeg button").forEach(x=>x.classList.toggle("on", x===adl));
+    kaToast(lib.prefs.autoDownload ? "Auto-download on. Newest episode of each followed show will download when Jewdio opens." : "Auto-download off.");
+    return; }
   const opick = e.target.closest("[data-open-pick]"); if(opick){
     stagedOpen = opick.dataset.openPick;
     document.querySelectorAll("#openSeg button").forEach(x=>x.classList.toggle("on", x===opick));
@@ -2333,6 +2347,11 @@ async function loadCatalog(){
     for(const show of DATA.shows) for(const ep of show.episodes) recentIndex.set(ep.id,{show,ep});
     catalogState = "ready";
     applyHash(); render();
+    if(lib.prefs.autoDownload && lib.follows.length){
+      const todo = lib.follows.map(showById).filter(s=>s && s.episodes.length && !dlMeta[s.episodes[0].id])
+        .slice(0,5).map(s=>s.episodes[0].id);
+      (async ()=>{ for(const id of todo){ try{ await downloadEp(id); }catch(e){} } })();
+    }
   }catch(e){
     catalogState = "error";
     if(!menuOpen) renderCatalogStatus();
