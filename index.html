@@ -1279,7 +1279,7 @@ function renderHome(){
     h += `<h2 class="sec">Popular Podcasts</h2><div class="grid">` +
       pop.map(s=>showCard(s)).join("") + `</div>`;
   }
-  h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="sl">Sponsor a day</span><span class="st">Only $36</span></button>`;
+  h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
   main.innerHTML = h;
 }
 let browseShown = 60;
