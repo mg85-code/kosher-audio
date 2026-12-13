@@ -146,6 +146,21 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .libsettings .chev{margin-left:auto;color:var(--muted);font-weight:normal}
 #repSheet textarea, #claimSheet textarea{width:100%;box-sizing:border-box;min-height:96px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0}
 #claimSheet input{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0 0}
+#carMode{position:fixed;inset:0;z-index:120;background:#0e0e12;color:#fdf9ee;display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;height:100dvh}
+#carMode.show{display:flex}
+.car-top{display:flex;justify-content:flex-start}
+#carExit{background:none;border:none;color:#cbbf9f;font:inherit;font-size:16px;min-height:48px;padding:8px 4px;cursor:pointer}
+#carImg{width:min(52vw,24dvh,210px);height:min(52vw,24dvh,210px);object-fit:cover;border-radius:18px;margin:14px auto 16px;background:#1d1d24}
+#carTitle{font-size:24px;text-align:center;margin:0 8px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#carShow{text-align:center;color:#cbbf9f;margin:8px 0 0;font-size:16px}
+.car-bar{height:6px;background:#333;border-radius:3px;margin:24px 4px 8px}
+.car-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px}
+.car-times{display:flex;justify-content:space-between;color:#cbbf9f;font-size:14px}
+.car-ctl{display:flex;align-items:center;justify-content:space-between;margin-top:26px}
+.car-skip{width:84px;height:84px;border-radius:50%;border:2px solid #444;background:none;color:#fdf9ee;font-size:19px;font-weight:800;cursor:pointer}
+.car-play{width:118px;height:118px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:40px;cursor:pointer}
+.car-bottom{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.car-big{min-height:74px;border-radius:16px;border:2px solid #444;background:#17171e;color:#fdf9ee;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 .prodstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0 4px}
 .prodstat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
 .prodstat b{display:block;font-size:22px;color:var(--head)}
@@ -779,8 +794,26 @@ nav.tabs button{position:relative}
     <button type="button" class="sh-act" id="shShare"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V14m0-10.5L8.6 6.9M12 3.5l3.4 3.4"/><path d="M5.5 12.5v7h13v-7"/></svg><span class="lbl">Share episode</span></button>
     <button type="button" class="sh-act" id="shSave"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg><span class="lbl">Favorite episode</span></button>
     <button type="button" class="sh-act" id="shPlaylist"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h10M4 11.5h10M4 16.5h6"/><path d="M17 15.5V8l4-1.2v7.2"/><circle cx="15.2" cy="16" r="1.9"/><circle cx="19.2" cy="14" r="1.9"/></svg><span class="lbl">Add to playlist</span></button>
+    <button type="button" class="sh-act" id="shCar"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16 6.5 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 2 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg><span class="lbl">Car mode</span></button>
     <button type="button" class="sh-act rep" id="shReport"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg><span class="lbl">Report episode</span></button>
     <button type="button" class="sh-act cancel" id="shCancel">Cancel</button>
+  </div>
+</div>
+<div id="carMode" aria-hidden="true">
+  <div class="car-top"><button type="button" id="carExit">✕ Exit car mode</button></div>
+  <img id="carImg" alt="">
+  <h1 id="carTitle"></h1>
+  <p id="carShow"></p>
+  <div class="car-bar"><i id="carBarFill"></i></div>
+  <div class="car-times"><span id="carPos">0:00</span><span id="carLeft"></span></div>
+  <div class="car-ctl">
+    <button type="button" class="car-skip" id="carBack">-15</button>
+    <button type="button" class="car-play" id="carPlay" aria-label="Play or pause">❚❚</button>
+    <button type="button" class="car-skip" id="carFwd">+30</button>
+  </div>
+  <div class="car-bottom">
+    <button type="button" class="car-big" id="carNext">Next episode</button>
+    <button type="button" class="car-big" id="carSpeed">Speed 1x</button>
   </div>
 </div>
 <div id="repSheet" role="dialog" aria-modal="true" aria-labelledby="repTitle" aria-hidden="true">
@@ -1610,6 +1643,55 @@ function playEp(id, auto){
   }catch(e){} }
 }
 function togglePlay(){ if(!cur) return; if(audio.paused){ if(audio.error){ try{ audio.load(); }catch(e){} } audio.play().catch(()=>{ playFailed(loadSeq, true); }); } else { audio.pause(); } }
+/* ---------- car mode (long-press play, or More menu) ---------- */
+let carOpen = false;
+function syncCar(){
+  if(!carOpen || !cur) return;
+  $("#carImg").src = cur.ep.image || cur.show.image || "";
+  $("#carTitle").textContent = cur.ep.title;
+  $("#carShow").textContent = cur.show.title;
+  $("#carPlay").textContent = audio.paused ? "▶" : "❚❚";
+  $("#carSpeed").textContent = "Speed " + fmtSpeed(curSpeed);
+  if(audio.duration){
+    $("#carBarFill").style.width = (audio.currentTime / audio.duration * 100) + "%";
+    $("#carPos").textContent = fmtT(audio.currentTime);
+    $("#carLeft").textContent = "-" + fmtT(Math.max(0, audio.duration - audio.currentTime));
+  }
+}
+function openCar(){
+  if(!cur){ kaToast("Press play on an episode first."); return; }
+  carOpen = true;
+  const cm = $("#carMode"); cm.classList.add("show"); cm.setAttribute("aria-hidden","false");
+  document.body.classList.add("fp-open");
+  syncCar();
+}
+function closeCar(){
+  carOpen = false;
+  const cm = $("#carMode"); cm.classList.remove("show"); cm.setAttribute("aria-hidden","true");
+  document.body.classList.remove("fp-open");
+}
+$("#carExit").addEventListener("click", closeCar);
+$("#carPlay").addEventListener("click", ()=>{ togglePlay(); setTimeout(syncCar, 60); });
+$("#carBack").addEventListener("click", ()=>{ try{ audio.currentTime = Math.max(0, audio.currentTime - 15); }catch(e){} syncCar(); });
+$("#carFwd").addEventListener("click", ()=>{ try{ audio.currentTime = Math.min(audio.duration || 1e9, audio.currentTime + 30); }catch(e){} syncCar(); });
+$("#carNext").addEventListener("click", ()=>{ const n = queueNextEp(); if(n){ playEp(n.id); setTimeout(syncCar, 120); } else kaToast("No next episode."); });
+$("#carSpeed").addEventListener("click", ()=>{
+  const steps = [0.75, 1, 1.25, 1.5, 1.75, 2];
+  const i = steps.findIndex(s=>Math.abs(s - curSpeed) < 0.001);
+  applySpeed(steps[(i + 1) % steps.length], true); syncCar();
+});
+audio.addEventListener("timeupdate", syncCar);
+audio.addEventListener("play", syncCar);
+audio.addEventListener("pause", syncCar);
+/* long-press play opens car mode */
+["#pPlay", "#fpPlay"].forEach(sel=>{
+  const btn = $(sel); if(!btn) return;
+  let t = null, fired = false;
+  btn.addEventListener("pointerdown", ()=>{ fired = false; t = setTimeout(()=>{ fired = true; openCar(); }, 600); });
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>btn.addEventListener(ev, ()=>{ if(t){ clearTimeout(t); t = null; } }));
+  btn.addEventListener("click", e=>{ if(fired){ e.stopImmediatePropagation(); e.preventDefault(); fired = false; } }, true);
+  btn.addEventListener("contextmenu", e=>e.preventDefault());
+});
 ["loadedmetadata","playing","play","ratechange"].forEach(evn=>audio.addEventListener(evn, ()=>{ if(Math.abs(audio.playbackRate - curSpeed) > 0.001){ audio.defaultPlaybackRate = curSpeed; audio.playbackRate = curSpeed; } }));
 audio.addEventListener("play", ()=>{ $("#pPlay").innerHTML = KA_PAUSE; $("#fpPlay").innerHTML = KA_PAUSE; });
 audio.addEventListener("pause", ()=>{ $("#pPlay").innerHTML = KA_PLAY; $("#fpPlay").innerHTML = KA_PLAY; saveProgress(); });
@@ -2051,6 +2133,7 @@ function openReport(type, id, title){
 }
 function closeReport(){ const sh = $("#repSheet"); sh.classList.remove("show"); sh.setAttribute("aria-hidden","true"); repTarget = null; }
 $("#shReport").addEventListener("click", ()=>{ const id = sheetEpId; closeSheet(); if(!id) return; const x = epById(id); openReport("episode", id, x ? x.ep.title : "Episode"); });
+$("#shCar").addEventListener("click", ()=>{ const id = sheetEpId; closeSheet(); if(id && (!cur || cur.ep.id !== id)) playEp(id); setTimeout(openCar, 80); });
 $("#repCancel").addEventListener("click", closeReport);
 $("#repSheet").addEventListener("click", e=>{ if(e.target.closest("[data-repclose]")) closeReport(); });
 $("#repSend").addEventListener("click", async ()=>{
