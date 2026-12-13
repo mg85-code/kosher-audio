@@ -3599,6 +3599,13 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         window.KA_signedIn = !!u;
         var dtb = document.getElementById("dashTab");
         if (dtb) dtb.style.display = u && u.uid === ADMIN_UID ? "" : "none";
+        if (u && u.uid === ADMIN_UID) {
+          setTimeout(function () { if (window.KA_refreshBadge) window.KA_refreshBadge(); }, 800);
+          if (!window.__kaBadgeTimer) {
+            window.__kaBadgeTimer = setInterval(function () { if (window.KA_refreshBadge) window.KA_refreshBadge(); }, 30000);
+            document.addEventListener("visibilitychange", function () { if (!document.hidden && window.KA_refreshBadge) window.KA_refreshBadge(); });
+          }
+        }
         updateSettingsGreeting();
         paintedFor = null;
         paintAcct();
