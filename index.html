@@ -158,7 +158,8 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .car-times{display:flex;justify-content:space-between;color:#cbbf9f;font-size:14px}
 .car-ctl{display:flex;align-items:center;justify-content:space-between;margin-top:26px}
 .car-skip{width:84px;height:84px;border-radius:50%;border:2px solid #444;background:none;color:#fdf9ee;font-size:19px;font-weight:800;cursor:pointer}
-.car-play{width:118px;height:118px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:40px;cursor:pointer}
+.car-play{width:118px;height:118px;border-radius:50%;border:none;background:var(--accent);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.car-play svg{width:46px;height:46px;display:block}
 .car-bottom{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .car-big{min-height:74px;border-radius:16px;border:2px solid #444;background:#17171e;color:#fdf9ee;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 .prodstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0 4px}
@@ -809,7 +810,7 @@ nav.tabs button{position:relative}
   <div class="car-times"><span id="carPos">0:00</span><span id="carLeft"></span></div>
   <div class="car-ctl">
     <button type="button" class="car-skip" id="carBack">-15</button>
-    <button type="button" class="car-play" id="carPlay" aria-label="Play or pause">❚❚</button>
+    <button type="button" class="car-play" id="carPlay" aria-label="Play or pause"></button>
     <button type="button" class="car-skip" id="carFwd">+30</button>
   </div>
   <div class="car-bottom">
@@ -1654,7 +1655,7 @@ function syncCar(){
   $("#carImg").src = cur.ep.image || cur.show.image || "";
   $("#carTitle").textContent = cur.ep.title;
   $("#carShow").textContent = cur.show.title;
-  $("#carPlay").textContent = audio.paused ? "▶" : "❚❚";
+  $("#carPlay").innerHTML = audio.paused ? KA_PLAY : KA_PAUSE;
   $("#carSpeed").textContent = "Speed " + fmtSpeed(curSpeed);
   if(audio.duration){
     $("#carBarFill").style.width = (audio.currentTime / audio.duration * 100) + "%";
