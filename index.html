@@ -144,8 +144,8 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .libsettings{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 16px;margin:0 0 14px;background:var(--card);color:var(--head);border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-weight:bold;text-align:left;cursor:pointer}
 .libsettings svg{flex:none;color:var(--accent)}
 .libsettings .chev{margin-left:auto;color:var(--muted);font-weight:normal}
-#repSheet textarea, #claimSheet textarea{width:100%;box-sizing:border-box;min-height:96px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0}
-#claimSheet input{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0 0}
+#repSheet textarea, #claimSheet textarea, #sponsorSheet textarea{width:100%;box-sizing:border-box;min-height:96px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0}
+#claimSheet input, #sponsorSheet input{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0 0}
 #carMode{position:fixed;inset:0;z-index:120;background:#0e0e12;color:#fdf9ee;display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;height:100dvh}
 #carMode.show{display:flex}
 .car-top{display:flex;justify-content:flex-start}
@@ -168,7 +168,8 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .prodstat span{font-size:12px;color:var(--muted)}
 .sponsorline{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:2px 0 14px}
 .sponsorline .sl{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);font-weight:700}
-.sponsorline .st{font-size:15px;color:var(--head);margin-top:3px;line-height:1.45}
+.sponsorline .st{font-size:16px;font-weight:700;color:var(--head);margin-top:3px;line-height:1.4}
+.sponsorline .sd{font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.4}
 .showtop{display:flex;align-items:center;justify-content:space-between}.showmenu-wrap{position:relative}.showdots{background:none;border:none;color:var(--head);width:44px;height:44px;display:grid;place-items:center;cursor:pointer}.showmenu{position:absolute;right:0;top:48px;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.25);padding:6px;min-width:230px}.showmenu button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--head);font:inherit;font-weight:600;padding:12px 14px;border-radius:10px;cursor:pointer}.showmenu button.rep{color:#d92d20}.claimbtn{background:none;border:none;color:var(--accent);font:inherit;font-weight:700;font-size:14.5px;padding:10px 2px;min-height:44px;cursor:pointer}
 #claimSend{background:var(--accent);color:#fff;border:none;border-radius:999px;width:100%;min-height:52px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
 #repSend{background:#e5232f;color:#fff;border:none;border-radius:999px;width:100%;min-height:52px;font-size:16px;font-weight:bold;cursor:pointer}
@@ -485,10 +486,10 @@ nav.tabs button{position:relative}
 .ctlrow button[data-hideplayed].on .bx{background:var(--accent); border-color:var(--accent); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); background-size:100%}
 .followrow .bigbtn[data-follow]{background:var(--accent); color:#fff; border:none; border-radius:12px; font-weight:800; font-size:17px; min-height:52px; min-width:62%; padding:0 36px}
 .followrow .bigbtn.following[data-follow]{background:none; color:var(--accent); border:2px solid var(--accent)}
-#epSheet, #plSheet, #shareSheet, #repSheet, #claimSheet{position:fixed; inset:0; z-index:95; display:none}
-#epSheet.show, #plSheet.show, #shareSheet.show, #repSheet.show, #claimSheet.show{display:block}
-#epSheet .scrim, #plSheet .scrim, #shareSheet .scrim, #repSheet .scrim, #claimSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
-#epSheet .sheet, #plSheet .sheet, #shareSheet .sheet, #repSheet .sheet, #claimSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg); max-height:88dvh; overflow-y:auto; box-sizing:border-box;
+#epSheet, #plSheet, #shareSheet, #repSheet, #claimSheet, #sponsorSheet{position:fixed; inset:0; z-index:95; display:none}
+#epSheet.show, #plSheet.show, #shareSheet.show, #repSheet.show, #claimSheet.show, #sponsorSheet.show{display:block}
+#epSheet .scrim, #plSheet .scrim, #shareSheet .scrim, #repSheet .scrim, #claimSheet .scrim, #sponsorSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
+#epSheet .sheet, #plSheet .sheet, #shareSheet .sheet, #repSheet .sheet, #claimSheet .sheet, #sponsorSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg); max-height:88dvh; overflow-y:auto; box-sizing:border-box;
   border-radius:18px 18px 0 0; padding:16px 18px calc(16px + env(safe-area-inset-bottom));
   max-width:860px; margin:0 auto; animation:fpup .22s ease-out}
 #epSheet .sh-t, #plSheet .sh-t, #shareSheet .sh-t{font-weight:bold; font-size:15.5px; color:var(--head); line-height:1.3;
@@ -502,7 +503,7 @@ nav.tabs button{position:relative}
 #epSheet .sh-act .shi{flex:none; width:22px; height:22px; color:var(--accent)}
 #epSheet .sh-act.rep, #epSheet .sh-act.rep .shi{color:#e5232f}
 #epSheet .sh-act.cancel{justify-content:center; background:var(--card); border:1px solid var(--line); margin-top:10px}
-#repSheet .sh-act.cancel, #claimSheet .sh-act.cancel{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--head);font:inherit;font-weight:700;cursor:pointer}
+#repSheet .sh-act.cancel, #claimSheet .sh-act.cancel, #sponsorSheet .sh-act.cancel{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--head);font:inherit;font-weight:700;cursor:pointer}
 /* player controls pass */
 .fp-ctl{justify-content:space-between; margin-top:26px}
 .fp-ctl .fp-side{flex-direction:column; width:64px; height:auto; min-height:62px; gap:4px; border-radius:14px; justify-content:center; display:flex; align-items:center}
@@ -857,6 +858,23 @@ nav.tabs button{position:relative}
     <textarea id="claimNote" maxlength="500" placeholder="How can we verify it is yours? A link to your site or feed helps. (required)" aria-label="Verification note"></textarea>
     <button type="button" id="claimSend">Send claim</button>
     <button type="button" class="sh-act cancel" id="claimCancel">Cancel</button>
+  </div>
+</div>
+<div id="sponsorSheet" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="scrim" data-sponsorclose="1"></div>
+  <div class="sheet">
+    <div class="sh-t">Sponsor a day</div>
+    <p class="acctnote">Your dedication shows on the Jewdio home page. For a birthday, a yahrzeit, leilui nishmas, or just to support.</p>
+    <div class="seg" id="spKind"><button type="button" data-spkind="day" class="on">One day</button><button type="button" data-spkind="week">One week</button></div>
+    <input type="date" id="spDate" aria-label="Sponsor date">
+    <p class="acctnote" id="spAvail" style="margin-top:8px"></p>
+    <input id="spText" maxlength="80" placeholder="Sponsored by, e.g. the Cohen family (required)" aria-label="Sponsored by">
+    <input id="spDed" maxlength="120" placeholder="In honor / memory of… (optional)" aria-label="In honor or memory of">
+    <input id="spName" maxlength="80" placeholder="Your name" aria-label="Your name">
+    <input id="spEmail" maxlength="120" placeholder="Your email (required)" aria-label="Your email" inputmode="email">
+    <div class="seg" id="spAmt" style="margin-top:10px"><button type="button" data-spamt="36" class="on">$36</button><button type="button" data-spamt="72">$72</button></div>
+    <button type="button" id="spSend" style="width:100%;min-height:52px;margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:999px;font:inherit;font-weight:800;cursor:pointer">Continue to payment</button>
+    <button type="button" class="sh-act cancel" id="spCancel">Cancel</button>
   </div>
 </div>
 <div id="shareSheet" aria-hidden="true">
@@ -1226,7 +1244,7 @@ function renderHome(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const nfy = homeNewFromShows();
   let h = `<div class="greet">${greeting()}</div>`;
-  if(window.KA_sponsor) h += `<div class="sponsorline"><div class="sl">Today is sponsored by</div><div class="st">${esc(window.KA_sponsor)}</div></div>`;
+  if(window.KA_sponsor) h += `<div class="sponsorline"><div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
   const feat = (window.KA_featured || []).map(showById).filter(s=>s && inSection(s));
   if(feat.length) h += `<h2 class="sec">Featured</h2><div class="grid">` + feat.slice(0,8).map(s=>showCard(s)).join("") + `</div>`;
   const newCount = newForYouCount();
@@ -1330,7 +1348,7 @@ function renderMenu(){
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
   if(!isIOS && !inApp) h += acc("apk","Android App", `<div class="setplain"><div class="apkcard"><p class="acctnote">The full Jewdio app for Android phones. Free, direct from us, no Play Store needed. Your phone may ask to allow the install, that is normal.</p><a class="bigbtn" href="https://mg85-code.github.io/kosher-audio/dl/kosher-audio.apk">Get the Android app</a></div></div>`);
-  h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button><button class="bigbtn" type="button" data-shareapp="1" style="margin-top:10px">Share Jewdio</button><p class="acctnote" style="margin-top:12px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
+  h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button><button class="bigbtn" type="button" data-sponsoropen="1" style="margin-top:10px">Sponsor a day</button><button class="bigbtn" type="button" data-shareapp="1" style="margin-top:10px">Share Jewdio</button><p class="acctnote" style="margin-top:12px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled>Saved</button>`;
   main.innerHTML = h;
   const scIn = document.getElementById("shortcutSearch");
@@ -2422,6 +2440,15 @@ document.addEventListener("click", e=>{
   if(e.target.closest("[data-back]")){ backFromShow(); return; }
   const hc = e.target.closest("[data-histclear]"); if(hc){ try{ localStorage.removeItem("kaSearchHist"); }catch(err){} render(); return; }
   const hb = e.target.closest("[data-hist]"); if(hb){ query = hb.dataset.hist; const si2 = document.getElementById("search"); if(si2) si2.value = query; render(); return; }
+  if(e.target.closest("[data-sponsoropen]")){ openSponsor(); return; }
+  if(e.target.closest("[data-sponsorclose]") || e.target.closest("#spCancel")){ closeSponsor(); return; }
+  const sk = e.target.closest("[data-spkind]"); if(sk){ spKind = sk.dataset.spkind;
+    document.querySelectorAll("[data-spkind]").forEach(b=>b.classList.toggle("on", b===sk));
+    document.getElementById("spAmt").innerHTML = spKind==="week" ? '<button type="button" data-spamt="180" class="on">$180</button>' : '<button type="button" data-spamt="36" class="on">$36</button><button type="button" data-spamt="72">$72</button>';
+    spAmount = spKind==="week" ? 180 : 36; checkSponsorAvail(); return; }
+  const sa = e.target.closest("[data-spamt]"); if(sa){ spAmount = +sa.dataset.spamt;
+    document.querySelectorAll("[data-spamt]").forEach(b=>b.classList.toggle("on", b===sa)); return; }
+  if(e.target.closest("#spSend")){ sendSponsor(); return; }
   const bs = e.target.closest("[data-bsort]"); if(bs){ browseSort = bs.dataset.bsort; browseShown = 60; render(); return; }
   const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; browseShown = 60; render(); return; }
 });
@@ -2479,6 +2506,46 @@ main.addEventListener("touchend", e=>{
   if(next < 0 || next >= order.length) return;
   switchTab(order[next], dx < 0 ? 1 : -1);
 }, {passive:true});
+let spKind = "day", spAmount = 36;
+function openSponsor(){
+  const sh = document.getElementById("sponsorSheet");
+  const d = document.getElementById("spDate");
+  const today = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  d.min = today; if(!d.value) d.value = today;
+  sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
+  checkSponsorAvail();
+}
+function closeSponsor(){
+  const sh = document.getElementById("sponsorSheet");
+  sh.classList.remove("show"); sh.setAttribute("aria-hidden","true");
+}
+function checkSponsorAvail(){
+  const d = document.getElementById("spDate").value;
+  const out = document.getElementById("spAvail");
+  if(!d || !window.KA_checkSponsor){ out.textContent = ""; return; }
+  out.textContent = "Checking…";
+  window.KA_checkSponsor(d, spKind).then(function(r){
+    out.textContent = r === "available" ? "Available." : r === "shabbos" ? "No sponsorship on Shabbos. Please pick another day." : "Already sponsored. Please pick another day.";
+    out.style.color = r === "available" ? "var(--accent)" : "";
+  }).catch(function(){ out.textContent = ""; });
+}
+document.getElementById("spDate").addEventListener("change", checkSponsorAvail);
+function sendSponsor(){
+  const date = document.getElementById("spDate").value;
+  const text = document.getElementById("spText").value.trim();
+  const name = document.getElementById("spName").value.trim();
+  const email = document.getElementById("spEmail").value.trim();
+  if(!date || !text || !email){ kaToast("Please fill the date, dedication and email."); return; }
+  if(!window.KA_checkSponsor){ kaToast("Please try again in a moment."); return; }
+  window.KA_checkSponsor(date, spKind).then(function(r){
+    if(r !== "available"){ kaToast(r === "shabbos" ? "No sponsorship on Shabbos." : "That day is already sponsored."); return; }
+    const ded = document.getElementById("spDed").value.trim();
+    return window.KA_sponsorRequest({kind:spKind, amount:spAmount, date:date, text:text, dedication:ded, name:name, email:email}).then(function(){
+      closeSponsor();
+      kaToast("Thank you! We will email you the payment link.");
+    });
+  }).catch(function(){ kaToast("Could not send. Please try again."); });
+}
 let searchTimer = null;
 $("#search").addEventListener("input", e=>{
   clearTimeout(searchTimer);
@@ -2901,9 +2968,10 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var todayD = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       h += '</div><div class="owncard"><p class="ownh">Sponsor line</p>' +
         '<input type="date" id="kaSponsorDate" value="' + todayD + '" min="' + todayD + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-bottom:8px">' +
-        '<input id="kaSponsorText" maxlength="160" placeholder="by the Cohen family…" value="' + escH(window.KA_sponsor || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit">' +
+        '<input id="kaSponsorText" maxlength="80" placeholder="Sponsored by, e.g. the Cohen family" value="' + escH(window.KA_sponsor || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit">' +
+        '<input id="kaSponsorDed" maxlength="120" placeholder="In honor / memory of… (optional)" value="' + escH(window.KA_sponsorDed || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:8px">' +
         '<p class="acctnote" style="margin-top:8px">Pick today or a future date. It shows on Home only on that day. Clear the text and save to remove.</p>' +
-        '<div class="acctrow"><button type="button" class="gbtn" id="kaSponsorSave">Save sponsor line</button></div>';
+        '<div class="acctrow"><button type="button" class="gbtn" id="kaSponsorSave">Save sponsor line</button></div><div id="kaSponsorReqs" style="margin-top:12px"></div>';
       h += '</div><button type="button" class="gbtn" id="kaOwnerExport" style="margin-top:14px;width:100%">Export data (CSV)</button>';
       h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load.</p>';
       el.innerHTML = h;
@@ -2924,11 +2992,31 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var sponsorBtn = document.getElementById("kaSponsorSave");
       if (sponsorBtn) sponsorBtn.addEventListener("click", function () {
         var text = document.getElementById("kaSponsorText").value.trim();
+        var ded = document.getElementById("kaSponsorDed").value.trim();
         var sdate = document.getElementById("kaSponsorDate").value;
         sponsorBtn.disabled = true;
-        window.KA_setSponsor(text, sdate).then(function () { sponsorBtn.disabled = false; msg(text ? "Sponsor line saved for " + sdate + "." : "Sponsor line cleared for " + sdate + "."); })
+        window.KA_setSponsor(text, sdate, ded).then(function () { sponsorBtn.disabled = false; msg(text ? "Sponsor line saved for " + sdate + "." : "Sponsor line cleared for " + sdate + "."); })
           .catch(function () { sponsorBtn.disabled = false; msg("Could not save. Please try again."); });
       });
+      if (window.KA_sponsorRequests) window.KA_sponsorRequests().then(function (reqs) {
+        var box = document.getElementById("kaSponsorReqs");
+        if (!box) return;
+        var news = reqs.filter(function (r) { return r.status === "new"; });
+        box.innerHTML = '<p class="ownh">Sponsor requests <span class="cnt">(' + news.length + ' new)</span></p>' +
+          (reqs.length ? reqs.map(function (r) {
+            return '<div class="acctcard" style="margin-bottom:10px"><p class="acctwho"><b>' + escH(r.date) + '</b> · ' + escH(r.kind) + ' · $' + r.amount + ' · ' + escH(r.status) + '</p>' +
+              '<p class="acctnote">' + escH(r.text) + (r.dedication ? ' — ' + escH(r.dedication) : '') + '<br>' + escH(r.name || "") + ' · ' + escH(r.email || "") + '</p>' +
+              (r.status === "new" ? '<div class="acctrow"><button type="button" class="gbtn" data-spapprove="' + escH(r.id) + '">Approve and publish</button></div>' : '') + '</div>';
+          }).join('') : '<p class="acctnote">No sponsor requests yet.</p>');
+        box.querySelectorAll("[data-spapprove]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var req = reqs.filter(function (r) { return r.id === b.dataset.spapprove; })[0];
+            b.disabled = true;
+            window.KA_approveSponsor(req).then(function () { paintOwner(); })
+              .catch(function () { b.disabled = false; msg("Could not approve."); });
+          });
+        });
+      }).catch(function () {});
       var exportBtn = document.getElementById("kaOwnerExport");
       if (exportBtn) exportBtn.addEventListener("click", function () {
         var esc = function (s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; };
@@ -3283,7 +3371,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       window.KA_sponsor = "";
       var todayS = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       F.getDoc(F.doc(db, "kosherSponsor", todayS)).then(function (s) {
-        if (s.exists() && s.data().text) { window.KA_sponsor = s.data().text; if (window.render) render(); return; }
+        if (s.exists() && s.data().text) { window.KA_sponsor = s.data().text; window.KA_sponsorDed = s.data().dedication || ""; window.KA_sponsorKind = s.data().kind || "day"; if (window.render) render(); return; }
         return F.getDoc(F.doc(db, "kosherSponsor", "today")).then(function (s2) {
           if (s2.exists()) { var v = s2.data() || {};
             if (v.text && (!v.date || v.date === todayS)) { window.KA_sponsor = v.text; if (window.render) render(); } }
@@ -3299,10 +3387,56 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var ref = F.doc(db, "kosherFeatured", sid);
         return on ? F.setDoc(ref, { showId: showId, updated: F.serverTimestamp() }) : F.deleteDoc(ref);
       };
-      window.KA_setSponsor = function (text, date) {
+      window.KA_setSponsor = function (text, date, dedication, kind) {
         var today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
         var d = /^\d{4}-\d{2}-\d{2}$/.test(date || "") ? date : today;
-        return F.setDoc(F.doc(db, "kosherSponsor", d), { text: String(text || "").slice(0, 160), date: d, updated: F.serverTimestamp() });
+        return F.setDoc(F.doc(db, "kosherSponsor", d), { text: String(text || "").slice(0, 80), dedication: String(dedication || "").slice(0, 120), kind: kind === "week" ? "week" : "day", date: d, updated: F.serverTimestamp() });
+      };
+      window.KA_sponsorRequests = function () {
+        return F.getDocs(F.collection(db, "kosherSponsorRequests")).then(function (snap) {
+          var out = [];
+          snap.forEach(function (d) { var v = d.data() || {}; v.id = d.id; out.push(v); });
+          return out.sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
+        });
+      };
+      window.KA_approveSponsor = function (req) {
+        var days = [];
+        var start = new Date(req.date + "T12:00:00");
+        var n = req.kind === "week" ? 7 : 1;
+        for (var i = 0; i < n; i++) {
+          var d = new Date(start.getTime() + i * 86400000);
+          if (d.getDay() === 6) continue;
+          days.push(d.toISOString().slice(0, 10));
+        }
+        return Promise.all(days.map(function (day) {
+          return window.KA_setSponsor(req.text, day, req.dedication, req.kind);
+        })).then(function () {
+          return F.updateDoc(F.doc(db, "kosherSponsorRequests", req.id), { status: "approved" });
+        });
+      };
+      window.KA_checkSponsor = function (date, kind) {
+        var days = [];
+        var start = new Date(date + "T12:00:00");
+        var n = kind === "week" ? 7 : 1;
+        for (var i = 0; i < n; i++) {
+          var d = new Date(start.getTime() + i * 86400000);
+          if (d.getDay() === 6) { if (kind === "day") return Promise.resolve("shabbos"); continue; }
+          days.push(d.toISOString().slice(0, 10));
+        }
+        return Promise.all(days.map(function (day) {
+          return F.getDoc(F.doc(db, "kosherSponsor", day)).then(function (s) {
+            return s.exists() && s.data().text ? day : null;
+          });
+        })).then(function (taken) {
+          return taken.some(Boolean) ? "taken" : "available";
+        });
+      };
+      window.KA_sponsorRequest = function (req) {
+        return F.addDoc(F.collection(db, "kosherSponsorRequests"), {
+          kind: req.kind, amount: req.amount, date: req.date,
+          text: String(req.text).slice(0, 80), dedication: String(req.dedication || "").slice(0, 120), name: String(req.name || "").slice(0, 80),
+          email: String(req.email).slice(0, 120), status: "new", created: F.serverTimestamp()
+        });
       };
       window.KA_saveShowEdit = function (showId, description, image) {
         var sid = String(showId).replace(/\//g, "_").slice(0, 160);
