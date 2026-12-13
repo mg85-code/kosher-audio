@@ -1286,7 +1286,7 @@ function renderHome(){
 let browseShown = 60;
 let browseSort = "popular";
 function renderBrowse(){
-  const cats = ["All", ...new Set(DATA.shows.map(s=>s.category))];
+  const cats = ["All", ...[...new Set(DATA.shows.map(s=>s.category))].sort((a,b)=>a.localeCompare(b))];
   let shows = DATA.shows.filter(s=> inSection(s) && (category==="All" || s.category===category));
   if(browseSort==="az") shows = [...shows].sort((a,b)=>a.title.localeCompare(b.title));
   if(browseSort==="newest") shows = [...shows].sort((a,b)=>((b.episodes&&b.episodes[0]&&b.episodes[0].date)||"").localeCompare((a.episodes&&a.episodes[0]&&a.episodes[0].date)||""));
