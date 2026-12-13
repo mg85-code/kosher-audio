@@ -2998,7 +2998,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<input id="kaSponsorDed" maxlength="120" placeholder="In honor / memory of… (optional)" value="' + escH(window.KA_sponsorDed || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:8px">' +
         '<p class="acctnote" id="kaSponsorAvail" style="margin-top:8px"></p>' +
         '<p class="acctnote" style="margin-top:8px">Pick today or a future date. It shows on Home only on that day. Clear the text and save to remove.</p>' +
-        '<div class="acctrow"><button type="button" class="gbtn" id="kaSponsorSave">Save sponsor line</button></div><div id="kaSponsorReqs" style="margin-top:12px"></div>';
+        '<div class="acctrow"><button type="button" class="gbtn" id="kaSponsorSave">Save sponsor line</button></div><div id="kaSponsorCal" style="margin-top:12px"></div><div id="kaSponsorReqs" style="margin-top:12px"></div>';
       h += '</div><button type="button" class="gbtn" id="kaOwnerExport" style="margin-top:14px;width:100%">Export data (CSV)</button>';
       h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load.</p>';
       el.innerHTML = h;
@@ -3030,6 +3030,20 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         window.KA_setSponsor(text, sdate, ded).then(function () { sponsorBtn.disabled = false; msg(text ? "Sponsor line saved for " + sdate + "." : "Sponsor line cleared for " + sdate + "."); })
           .catch(function () { sponsorBtn.disabled = false; msg("Could not save. Please try again."); });
       });
+      if (window.KA_sponsorBooked) window.KA_sponsorBooked().then(function (booked) {
+        var cal = document.getElementById("kaSponsorCal");
+        if (!cal) return;
+        var rows = "";
+        for (var i = 0; i < 30; i++) {
+          var d = new Date(Date.now() + i * 86400000);
+          var key = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+          var label = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+          if (d.getDay() === 6) rows += '<div class="ownrow"><span>' + label + '</span><span>Shabbos</span></div>';
+          else if (booked[key]) rows += '<div class="ownrow"><span>' + label + '</span><span><b>' + escH(booked[key].text) + '</b>' + (booked[key].dedication ? ' \u00b7 ' + escH(booked[key].dedication) : '') + '</span></div>';
+          else rows += '<div class="ownrow"><span>' + label + '</span><span>Open</span></div>';
+        }
+        cal.innerHTML = '<p class="ownh">Sponsor calendar (next 30 days)</p>' + rows;
+      }).catch(function () {});
       if (window.KA_sponsorRequests) window.KA_sponsorRequests().then(function (reqs) {
         var box = document.getElementById("kaSponsorReqs");
         if (!box) return;
@@ -3436,6 +3450,13 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
         var d = /^\d{4}-\d{2}-\d{2}$/.test(date || "") ? date : today;
         return F.setDoc(F.doc(db, "kosherSponsor", d), { text: String(text || "").slice(0, 80), dedication: String(dedication || "").slice(0, 120), kind: kind === "week" ? "week" : "day", date: d, updated: F.serverTimestamp() });
+      };
+      window.KA_sponsorBooked = function () {
+        return F.getDocs(F.collection(db, "kosherSponsor")).then(function (snap) {
+          var out = {};
+          snap.forEach(function (d) { var v = d.data() || {}; if (v.text) out[d.id] = v; });
+          return out;
+        });
       };
       window.KA_sponsorRequests = function () {
         return F.getDocs(F.collection(db, "kosherSponsorRequests")).then(function (snap) {
