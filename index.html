@@ -3071,7 +3071,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             b.addEventListener("click", function () { renderCal(b.dataset.calmode); });
           });
         }
-        renderCal("all");
+        cal.innerHTML = '<button type="button" class="gbtn" id="kaCalOpen" style="width:100%">Sponsor calendar</button>';
+        document.getElementById("kaCalOpen").addEventListener("click", function () { renderCal("all"); });
       }).catch(function () {});
       if (window.KA_sponsorRequests) window.KA_sponsorRequests().then(function (reqs) {
         var box = document.getElementById("kaSponsorReqs");
