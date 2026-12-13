@@ -1154,8 +1154,7 @@ function renderNew(){
   main.innerHTML = h;
 }
 let openSet = "";
-let stagedName = null;
-function savedSetName(){ try{ return (localStorage.getItem("kaGreetingName") || "").slice(0,40).trim(); }catch(e){ return ""; } }
+function savedSetName(){ return (window.KA_profileName || "").slice(0,40).trim(); }
 function settingsAccountName(){
   const u=window.KASYNC?.user;
   if(!u?.uid||typeof u.displayName!=="string")return "";
@@ -1167,15 +1166,12 @@ function updateSettingsGreeting(){
   const name=savedSetName()||settingsAccountName();
   title.textContent=greeting();
   if(name){const span=document.createElement("span");span.className="set-greet-name";span.textContent=name;title.append(", ",span);}
-  const field=document.getElementById("setName");
-  if(field)field.placeholder=settingsAccountName()||"Optional";
-  const help=document.getElementById("setNameHelp");
-  if(help)help.textContent=settingsAccountName()?"Leave blank to use your account's first name. A name you enter is used for everyone on this device.":"A name you enter is used for everyone on this device.";
+
 }
 function updateSetSaveAll(){
   const b = document.getElementById("setSaveAll"); if(!b) return;
   let om = "daily"; try{ om = localStorage.getItem("kaOpenMode") || "daily"; }catch(e){}
-  const dirty = (stagedName !== null && stagedName.trim() !== savedSetName()) || (stagedTheme && stagedTheme !== kaStoredTheme()) || (stagedSection && stagedSection !== section) || (stagedOpen && stagedOpen !== om);
+  const dirty = (stagedTheme && stagedTheme !== kaStoredTheme()) || (stagedSection && stagedSection !== section) || (stagedOpen && stagedOpen !== om);
   b.disabled = !dirty; b.textContent = dirty ? "Save" : "Saved";
 }
 function renderMenu(){
@@ -1186,10 +1182,8 @@ function renderMenu(){
   const sopt = (v,l)=> `<button type="button" class="${(stagedSection||section)===v?"on":""}" data-secpick="${v}">${l}</button>`;
   const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
   const acc = (id, title, body)=> `<details class="libsec setacc" data-set="${id}"${openSet===id?" open":""}><summary><span class="sico">${(ICONS[id]||["",""])[0]}</span><span class="stxt"><b>${title}</b><small>${(ICONS[id]||["",""])[1]}</small></span></summary><div class="libbody">${body}</div></details>`;
-  const savedName = savedSetName();
   let h = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Library</button>`;
   h += `<section class="set-hero" aria-labelledby="setGreet"><p class="kicker">Settings</p><h1 id="setGreet">${greeting()}</h1><p class="tagline">The only free Frum podcasts app.</p></section>`;
-  h += `<div class="set-name"><label for="setName">Your name</label><input id="setName" type="text" maxlength="40" autocomplete="off" placeholder="Optional" aria-describedby="setNameHelp"><small id="setNameHelp">Used for your greeting on this device only.</small></div>`;
 
   h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`);
   h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`);
@@ -1201,9 +1195,6 @@ function renderMenu(){
   h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`);
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled>Saved</button>`;
   main.innerHTML = h;
-  const nameInput = document.getElementById("setName");
-  nameInput.value = stagedName === null ? savedName : stagedName;
-  nameInput.addEventListener("input", ()=>{ stagedName = nameInput.value; updateSetSaveAll(); });
   updateSettingsGreeting();
   updateSetSaveAll();
 }
@@ -2103,14 +2094,6 @@ document.addEventListener("click", e=>{
     document.querySelectorAll("#openSeg button").forEach(x=>x.classList.toggle("on", x===opick));
     updateSetSaveAll(); return; }
   const sall = e.target.closest("[data-setsaveall]"); if(sall){
-    if(stagedName !== null){
-      try{
-        const name = stagedName.trim();
-        if(name) localStorage.setItem("kaGreetingName", name);
-        else localStorage.removeItem("kaGreetingName");
-      }catch(err){ kaToast("Couldn't save your name on this device."); return; }
-      stagedName = null;
-    }
     if(stagedTheme) kaApplyTheme(stagedTheme);
     if(stagedSection){ section = stagedSection; try{ localStorage.setItem("kaSection", section); }catch(err){} browseShown = 60; }
     if(stagedOpen){ try{ localStorage.setItem("kaOpenMode", stagedOpen); }catch(err){} }
@@ -2439,6 +2422,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   var CFG = {apiKey:"AIzaSyCOf7YXC2Zi10BxPcRpS0zZ8Q1uPuqmCAc",authDomain:"learning-tracker-ca12f.firebaseapp.com",projectId:"learning-tracker-ca12f",storageBucket:"learning-tracker-ca12f.firebasestorage.app",messagingSenderId:"823203705737",appId:"1:823203705737:web:0fa13036537fd34521a758"};
   var ADMIN_UID = "r8JNkCKeq5c5bSquMuyVwbJasgI3";
   window.KASYNC = { on: true, user: null, status: "" };
+  window.KA_profileName = "";
   function encode(state, updatedMs, name) { return { data: JSON.stringify(state), name: name || "", updated: updatedMs }; }
   function decode(docData) {
     if (!docData || typeof docData.data !== "string") return null;
@@ -2522,9 +2506,23 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       slot.innerHTML = '<div class="acctcard"><p class="acctwho">Signed in as <b>' +
         escH(u.displayName ? u.displayName + " · " : "") + escH(u.email || "") + '</b></p>' +
         '<p class="acctnote">Your followed shows, saved episodes and listening place sync to your account on every device.</p>' +
-        '<div class="acctrow"><button type="button" class="gbtn" id="kaSignOut">Sign out</button></div>' +
+        '<label class="acctnote" for="kaProfileName">Your name in Jewdio</label>' +
+        '<input id="kaProfileName" type="text" maxlength="40" autocomplete="off" placeholder="Leave blank to use your account name" value="' + escH(window.KA_profileName || "") + '">' +
+        '<div class="acctrow"><button type="button" class="gbtn" id="kaSaveName">Save name</button>' +
+        '<button type="button" class="gbtn" id="kaSignOut">Sign out</button></div>' +
         '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div></div>";
       document.getElementById("kaSignOut").addEventListener("click", function () { if (FB) FB.A.signOut(FB.auth); });
+      document.getElementById("kaSaveName").addEventListener("click", function () {
+        if (needFb()) return;
+        var n = document.getElementById("kaProfileName").value.trim().slice(0, 40);
+        FB.F.setDoc(FB.F.doc(FB.db, "kosherProfiles", u.uid), { name: n, updated: FB.F.serverTimestamp() })
+          .then(function () {
+            window.KA_profileName = n;
+            if (window.updateSettingsGreeting) updateSettingsGreeting();
+            msg(n ? "Saved. Jewdio will greet you as " + n + "." : "Saved. Jewdio will use your account name.");
+          })
+          .catch(function () { msg("Could not save your name. Please try again."); });
+      });
       return;
     }
     slot.innerHTML = '<div class="acctcard">' +
@@ -2646,7 +2644,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         updateSettingsGreeting();
         paintedFor = null;
         paintAcct();
-        if (!u) { userRef = null; status(""); return; }
+        if (!u) { userRef = null; window.KA_profileName = ""; status(""); return; }
+        F.getDoc(F.doc(db, "kosherProfiles", u.uid)).then(function (ps) {
+          window.KA_profileName = ps.exists() ? String(ps.data().name || "").slice(0, 40) : "";
+          updateSettingsGreeting(); paintedFor = null; paintAcct();
+        }).catch(function () {});
         status("Syncing...");
         userRef = F.doc(db, "kosherUsers", u.uid);
         try {
