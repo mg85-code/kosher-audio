@@ -1272,6 +1272,7 @@ function renderHome(){
     if(sugg.length) h += `<h2 class="sec">Because You Follow</h2><div class="grid">` + sugg.map(s=>showCard(s)).join("") + `</div>`;
   }
   if(!cont.length && !nfy.length && !fol.length){
+    h += `<p class="empty">Follow podcasts to fill this page.</p>`;
     const byCat = {};
     DATA.shows.filter(inSection).forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
     const pop = [], catKeys = Object.keys(byCat);
