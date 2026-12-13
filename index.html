@@ -178,6 +178,11 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .ownnum b{display:block;font-size:24px;color:var(--accent)}
 .ownnum span{font-size:12.5px;color:var(--muted)}
 .ownrow{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.owncard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.ownh{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.owncard .ownrow:last-child{border-bottom:none}
+.ownhero .ownnum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center}
+.ownhero .ownnum span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
 .ownrow span:last-child{color:var(--muted);white-space:nowrap}
 .newline{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:8px 0 4px;color:var(--accent);font-weight:700;font-size:15px;cursor:pointer}
 .backbtn{background:none; border:none; color:var(--head); font-size:16px; padding:0 14px 0 0; min-height:44px; font-weight:bold; display:inline-flex; align-items:center; gap:2px; margin-left:-4px}
@@ -2801,10 +2806,10 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var num = function (n, label) { return '<div class="ownnum"><b>' + Number(n || 0).toLocaleString() + '</b><span>' + label + '</span></div>'; };
       var statRow = function (label, n) { return '<div class="ownrow"><span>' + label + '</span><span><b>' + Number(n || 0).toLocaleString() + '</b></span></div>'; };
       var h = '<div class="ownhero">' + num(plays, "plays") + num(counts.visits, "visits") + num(counts.accounts, "accounts") + '</div>' +
-        '<p class="acctnote" style="margin-top:14px"><b>Catalog</b></p>' +
+        '<div class="owncard"><p class="ownh">Catalog</p>' +
         statRow("Shows", cat.shows) + statRow("Episodes", cat.episodes) +
         statRow("Show views", views) + statRow("New reports", newReports) +
-        statRow("Hidden items", hidden);
+        statRow("Hidden items", hidden) + '</div>';
       var daily = {};
       if (res[6]) res[6].forEach(function (d) { daily[d.id] = d.data(); });
       var todayKey = new Date().toISOString().slice(0, 10);
@@ -2813,16 +2818,16 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var dk = new Date(Date.now() - di * 864e5).toISOString().slice(0, 10);
         if (daily[dk]) { weekPlays += daily[dk].plays || 0; weekVisits += daily[dk].visits || 0; }
       }
-      h += '<p class="acctnote" style="margin-top:14px"><b>Growth</b></p>' +
+      h += '<div class="owncard"><p class="ownh">Growth</p>' +
         statRow("Plays today", daily[todayKey] ? daily[todayKey].plays : 0) +
         statRow("Visits today", daily[todayKey] ? daily[todayKey].visits : 0) +
         statRow("Plays last 7 days", weekPlays) +
-        statRow("Visits last 7 days", weekVisits);
-      h += '<p class="acctnote"><b>Check any show</b></p>' +
+        statRow("Visits last 7 days", weekVisits) + '</div>';
+      h += '<div class="owncard"><p class="ownh">Check any show</p>' +
         '<input id="kaOwnerSearch" type="search" placeholder="Type a show name" aria-label="Search shows by name" style="margin-bottom:8px">' +
-        '<div id="kaOwnerHits"></div>';
+        '<div id="kaOwnerHits"></div></div>';
       if (shows.length) {
-        h += '<p class="acctnote"><b>Most played</b></p>';
+        h += '<div class="owncard"><p class="ownh">Most played</p>';
         var rowHtml = function (x) { return '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views · ' + (x.followers || 0) + ' followers</span></div>'; };
         h += shows.slice(0, 10).map(rowHtml).join('');
         if (shows.length > 10) {
@@ -2831,21 +2836,22 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         }
       }
       var byFollowers = shows.filter(function (x) { return x.followers > 0; }).sort(function (a, b) { return b.followers - a.followers; });
-      h += '<p class="acctnote" style="margin-top:14px"><b>Most followed</b></p>';
+      if (shows.length) h += '</div>';
+      h += '<div class="owncard"><p class="ownh">Most followed</p>';
       h += byFollowers.length ? byFollowers.slice(0, 10).map(function (x) {
         return '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + x.followers + ' followers</span></div>';
       }).join('') : '<p class="acctnote">No followers counted yet. Counting starts now, each new follow adds one.</p>';
       var accounts = [];
       if (res[4]) res[4].forEach(function (d) { var v = d.data(); accounts.push({ name: v.name || "", email: v.email || "", updated: v.updated || 0 }); });
       accounts.sort(function (a, b) { return b.updated - a.updated; });
-      h += '<p class="acctnote" style="margin-top:14px"><b>Accounts · ' + accounts.length + '</b></p>';
+      h += '</div><div class="owncard"><p class="ownh">Accounts · ' + accounts.length + '</p>';
       h += accounts.length ? accounts.map(function (a) {
         return '<div class="ownrow"><span>' + escH(a.name || "No name") + (a.email ? ' · ' + escH(a.email) : '') + '</span><span>' + (a.updated ? new Date(a.updated).toLocaleDateString() : "") + '</span></div>';
       }).join('') : '<p class="acctnote">No accounts yet.</p>';
       var feedback = [];
       if (res[5]) res[5].forEach(function (d) { var v = d.data(); v.id = d.id; feedback.push(v); });
       feedback.sort(function (a, b) { return String(b.created && b.created.toDate ? b.created.toDate() : "").localeCompare(String(a.created && a.created.toDate ? a.created.toDate() : "")); });
-      h += '<p class="acctnote" style="margin-top:14px"><b>Feedback · ' + feedback.length + '</b></p>';
+      h += '</div><div class="owncard"><p class="ownh">Feedback · ' + feedback.length + '</p>';
       h += feedback.length ? feedback.slice(0, 50).map(function (f) {
         var when = f.created && f.created.toDate ? f.created.toDate().toLocaleDateString() : "";
         return '<div class="acctcard" style="margin-bottom:10px"><p class="acctwho">From: <b>' + escH(f.name || "Unknown") + '</b>' + (f.email ? ' · ' + escH(f.email) : '') + (when ? ' · ' + when : '') + '</p>' +
@@ -2853,10 +2859,10 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           (f.audio ? '<audio controls src="' + f.audio + '" style="width:100%;margin-bottom:8px"></audio>' : '') +
           '<div class="acctrow"><button type="button" class="gbtn" data-fbdel="' + escH(f.id) + '">Delete</button></div></div>';
       }).join('') : '<p class="acctnote">No feedback yet.</p>';
-      h += '<p class="acctnote" style="margin-top:14px"><b>Sponsor line for today</b></p>' +
+      h += '</div><div class="owncard"><p class="ownh">Sponsor line for today</p>' +
         '<input id="kaSponsorText" maxlength="160" placeholder="Today\'s learning sponsored by..." value="' + escH(window.KA_sponsor || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit">' +
         '<div class="acctrow"><button type="button" class="gbtn" id="kaSponsorSave">Save sponsor line</button></div>';
-      h += '<button type="button" class="gbtn" id="kaOwnerExport" style="margin-top:14px">Export data (CSV)</button>';
+      h += '</div><button type="button" class="gbtn" id="kaOwnerExport" style="margin-top:14px;width:100%">Export data (CSV)</button>';
       h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load.</p>';
       el.innerHTML = h;
       el.querySelectorAll("[data-fbdel]").forEach(function (b) {
@@ -2948,7 +2954,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     window.KA_ownerReports().then(function (data) {
       var slot2 = document.getElementById("kaReports"); if (!slot2) return;
       var open = data.reports.filter(function (r) { return r.status === "new"; });
-      var h = '<p class="acctnote"><b>Reports</b> · ' + open.length + ' new</p>';
+      var h = '<div class="owncard"><p class="ownh">Reports · ' + open.length + ' new</p>';
       if (!open.length) h += '<p class="acctnote">No new reports.</p>';
       open.forEach(function (r) {
         h += '<div class="acctcard"><p class="acctwho">' + escH(r.type === "show" ? "Show" : "Episode") + ': <b>' + escH(r.targetTitle || r.targetId) + '</b></p>' +
@@ -2958,17 +2964,17 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           '<button type="button" class="gbtn" data-repact="hide" data-repid="' + escH(r.id) + '" style="color:#e5232f;border-color:#e5232f">Hide it</button></div></div>';
       });
       if (data.hidden.length) {
-        h += '<p class="acctnote"><b>Hidden</b> · ' + data.hidden.length + '</p>';
+        h += '<p class="ownh" style="margin-top:16px">Hidden · ' + data.hidden.length + '</p>';
         data.hidden.forEach(function (x) {
           h += '<div class="acctcard"><p class="acctwho">' + escH(x.type === "show" ? "Show" : "Episode") + ': <b>' + escH(x.title || x.id) + '</b></p>' +
             '<div class="acctrow"><button type="button" class="gbtn" data-repact="unhide" data-repid="' + escH(x.id) + '">Unhide</button></div></div>';
         });
       }
-      slot2.innerHTML = h + '<div id="kaClaims"></div>';
+      slot2.innerHTML = h + '</div><div id="kaClaims"></div>';
       if (window.KA_ownerClaims) window.KA_ownerClaims().then(function (claims) {
         var cs = document.getElementById("kaClaims"); if (!cs) return;
         var openC = claims.filter(function (c) { return c.status === "new"; });
-        var ch = '<p class="acctnote"><b>Producer claims</b> · ' + openC.length + ' new</p>';
+        var ch = '<div class="owncard"><p class="ownh">Producer claims · ' + openC.length + ' new</p>';
         if (!openC.length) ch += '<p class="acctnote">No new claims.</p>';
         openC.forEach(function (c) {
           ch += '<div class="acctcard"><p class="acctwho">Show: <b>' + escH(c.showTitle || c.showId) + '</b></p>' +
@@ -2977,7 +2983,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             '<div class="acctrow"><button type="button" class="gbtn" data-claimact="approve" data-claimid="' + escH(c.id) + '">Approve</button>' +
             '<button type="button" class="gbtn" data-claimact="reject" data-claimid="' + escH(c.id) + '" style="color:#e5232f;border-color:#e5232f">Reject</button></div></div>';
         });
-        cs.innerHTML = ch;
+        cs.innerHTML = ch + '</div>';
         cs.querySelectorAll("[data-claimact]").forEach(function (b) {
           b.addEventListener("click", function () {
             var claim = claims.find(function (c) { return c.id === b.dataset.claimid; });
