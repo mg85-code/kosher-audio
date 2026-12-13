@@ -2970,6 +2970,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<input type="date" id="kaSponsorDate" value="' + todayD + '" min="' + todayD + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-bottom:8px">' +
         '<input id="kaSponsorText" maxlength="80" placeholder="Sponsored by, e.g. the Cohen family" value="' + escH(window.KA_sponsor || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit">' +
         '<input id="kaSponsorDed" maxlength="120" placeholder="In honor / memory of… (optional)" value="' + escH(window.KA_sponsorDed || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:8px">' +
+        '<p class="acctnote" id="kaSponsorAvail" style="margin-top:8px"></p>' +
         '<p class="acctnote" style="margin-top:8px">Pick today or a future date. It shows on Home only on that day. Clear the text and save to remove.</p>' +
         '<div class="acctrow"><button type="button" class="gbtn" id="kaSponsorSave">Save sponsor line</button></div><div id="kaSponsorReqs" style="margin-top:12px"></div>';
       h += '</div><button type="button" class="gbtn" id="kaOwnerExport" style="margin-top:14px;width:100%">Export data (CSV)</button>';
@@ -2989,6 +2990,16 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           var nc = claims.filter(function (c) { return c.status === "new"; }).length;
           var total = bn + nc; badge.textContent = total; badge.classList.toggle("hidden", !total);
         }).catch(function () {}); }
+      var sponsorDateEl = document.getElementById("kaSponsorDate");
+      function sponsorAvailCheck() {
+        var out = document.getElementById("kaSponsorAvail");
+        if (!out || !window.KA_checkSponsor) return;
+        out.textContent = "Checking…";
+        window.KA_checkSponsor(sponsorDateEl.value, "day").then(function (r) {
+          out.textContent = r === "available" ? "Available." : r === "shabbos" ? "Shabbos — no sponsorship." : "Already sponsored that day.";
+        }).catch(function () { out.textContent = ""; });
+      }
+      if (sponsorDateEl) { sponsorDateEl.addEventListener("change", sponsorAvailCheck); sponsorAvailCheck(); }
       var sponsorBtn = document.getElementById("kaSponsorSave");
       if (sponsorBtn) sponsorBtn.addEventListener("click", function () {
         var text = document.getElementById("kaSponsorText").value.trim();
@@ -3006,8 +3017,16 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           (reqs.length ? reqs.map(function (r) {
             return '<div class="acctcard" style="margin-bottom:10px"><p class="acctwho"><b>' + escH(r.date) + '</b> · ' + escH(r.kind) + ' · $' + r.amount + ' · ' + escH(r.status) + '</p>' +
               '<p class="acctnote">' + escH(r.text) + (r.dedication ? ' — ' + escH(r.dedication) : '') + '<br>' + escH(r.name || "") + ' · ' + escH(r.email || "") + '</p>' +
-              (r.status === "new" ? '<div class="acctrow"><button type="button" class="gbtn" data-spapprove="' + escH(r.id) + '">Approve and publish</button></div>' : '') + '</div>';
+              (r.status === "new" ? '<div class="acctrow"><button type="button" class="gbtn" data-spapprove="' + escH(r.id) + '">Approve and publish</button><button type="button" class="gbtn" data-spdeny="' + escH(r.id) + '">Deny</button></div>' : '') + '</div>';
           }).join('') : '<p class="acctnote">No sponsor requests yet.</p>');
+        box.querySelectorAll("[data-spdeny]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            b.disabled = true;
+            FB.F.updateDoc(FB.F.doc(FB.db, "kosherSponsorRequests", b.dataset.spdeny), { status: "denied" })
+              .then(function () { paintOwner(); })
+              .catch(function () { b.disabled = false; msg("Could not deny."); });
+          });
+        });
         box.querySelectorAll("[data-spapprove]").forEach(function (b) {
           b.addEventListener("click", function () {
             var req = reqs.filter(function (r) { return r.id === b.dataset.spapprove; })[0];
