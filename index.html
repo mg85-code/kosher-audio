@@ -1379,7 +1379,7 @@ function renderLibrary(){
   let dlb;
   if(dls.length){
     const tot = dls.reduce((a,d)=> a + (d.meta.size || 0), 0);
-    dlb = `<p class="cntline">${dls.length} episode${dls.length > 1 ? "s" : ""}${tot ? " \u00B7 " + fmtSize(tot) : ""} on this device</p><div class="eplist">` +
+    dlb = `<p class="cntline">${dls.length} episode${dls.length > 1 ? "s" : ""}${tot ? " \u00B7 " + fmtSize(tot) : ""} on this device</p><button type="button" class="gbtn" data-dlclear="1" style="margin-bottom:10px">Delete all downloads</button><div class="eplist">` +
       dls.map(dlRow).join("") + `</div>`;
   } else {
     dlb = `<p class="empty">Downloaded episodes play offline. Tap the \u22EF button on any episode to download it.</p>`;
@@ -1489,6 +1489,8 @@ function renderSearch(){
   const epsAll = rankedCatalogMatches(allEpisodes(), ({ep,show})=>score([ep,"title",0,true],[show,"title",4,true],[ep,"description",8,false]));
   const shows = showsAll.slice(0, 40), eps = epsAll.slice(0, 25);
   let h = "";
+  try{ var hist = JSON.parse(localStorage.getItem("kaSearchHist")||"[]").filter(x=>x.toLowerCase()!==query.toLowerCase());
+    if(hist.length) h += `<div class="chips">` + hist.map(x=>`<button type="button" data-hist="${esc(x)}">${esc(x)}</button>`).join("") + `<button type="button" data-histclear="1">Clear</button></div>`; }catch(err){}
   if(showsAll.length || epsAll.length)
     h += `<p class="cntline">${showsAll.length} show${showsAll.length === 1 ? "" : "s"} \u00B7 ${epsAll.length} episode${epsAll.length === 1 ? "" : "s"} match \u201C${esc(query)}\u201D</p>`;
   if(shows.length) h += `<h2 class="sec">Shows</h2><div class="grid">` + shows.map(s=>showCard(s)).join("") + `</div>` +
@@ -1539,11 +1541,12 @@ function renderShow(id, keepScroll){
     eps = rankedCatalogMatches(eps, e=>score([e,"title",0,true],[e,"description",8,false]));
   }
   const vis = eps.slice(0, showShown);
+  if(window.KA_showFollowers) window.KA_showFollowers(id).then(function(n){ var el = document.getElementById("folCount"); if(el && n > 0) el.textContent = "Followed by " + n; }).catch(function(){});
   main.innerHTML = `<div class="showtop"><button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="showmenu-wrap"><button type="button" class="showdots" data-showmenu="1" aria-label="Show options"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="showmenu hidden" id="showMenu"><button type="button" data-claimshow="${s.id}">Is this your podcast? Claim it</button><button type="button" class="rep" data-reportshow="${s.id}">Report show</button></div></div></div>
     <div class="showhead"><img src="${esc((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
     <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
     <div class="cat">${esc(s.category)}</div></div>
-    <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div>
+    <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button><div class="cntline" id="folCount"></div></div></div>
     <p class="showdesc clamp" data-descmore="1">${esc(cleanText((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].description) || s.description))}</p>
     <div class="ctlrow">
       <button type="button" data-sort="new" class="${lib.prefs.sort === "old" ? "" : "on"}">Newest</button>
@@ -2346,6 +2349,7 @@ document.addEventListener("click", e=>{
   const plo = e.target.closest("[data-plopen]");
   if(plo && !e.target.closest("[data-pldel]")){ openPlaylistId = plo.dataset.plopen; window.scrollTo(0,0); render(); return; }
   const menu = e.target.closest("[data-menu]"); if(menu){ openSheet(menu.dataset.menu, menu); return; }
+  const dlc = e.target.closest("[data-dlclear]"); if(dlc){ if(confirm("Delete all downloads?")){ Object.keys(dlMeta).forEach(function(k){ deleteDownload(k); }); } return; }
   const dld = e.target.closest("[data-dldel]"); if(dld){ deleteDownload(dld.dataset.dldel); return; }
   const bmp = e.target.closest("[data-bmplay]"); if(bmp){
     const b = (lib.bookmarks || [])[parseInt(bmp.dataset.bmplay, 10)];
@@ -2415,6 +2419,8 @@ document.addEventListener("click", e=>{
     if(window.__kaCountFollow) window.__kaCountFollow(id, nowFollowing ? 1 : -1);
     store.set(lib); render(); return; }
   if(e.target.closest("[data-back]")){ backFromShow(); return; }
+  const hc = e.target.closest("[data-histclear]"); if(hc){ try{ localStorage.removeItem("kaSearchHist"); }catch(err){} render(); return; }
+  const hb = e.target.closest("[data-hist]"); if(hb){ query = hb.dataset.hist; const si2 = document.getElementById("search"); if(si2) si2.value = query; render(); return; }
   const bs = e.target.closest("[data-bsort]"); if(bs){ browseSort = bs.dataset.bsort; browseShown = 60; render(); return; }
   const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; browseShown = 60; render(); return; }
 });
@@ -2475,7 +2481,9 @@ main.addEventListener("touchend", e=>{
 let searchTimer = null;
 $("#search").addEventListener("input", e=>{
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(()=>{ query = e.target.value.trim(); openShowId = null; showOrigin = null; openPlaylistId = null; menuOpen = false; setHash(cur ? "#/ep/" + cur.ep.id : ""); render(); }, 180);
+  searchTimer = setTimeout(()=>{ query = e.target.value.trim();
+    if(query.length > 2){ try{ var hs = JSON.parse(localStorage.getItem("kaSearchHist")||"[]"); hs = [query, ...hs.filter(x=>x.toLowerCase()!==query.toLowerCase())].slice(0,6); localStorage.setItem("kaSearchHist", JSON.stringify(hs)); }catch(err){} }
+    openShowId = null; showOrigin = null; openPlaylistId = null; menuOpen = false; setHash(cur ? "#/ep/" + cur.ep.id : ""); render(); }, 180);
 });
 
 const initialCatalogPlaceholder = main.innerHTML;
@@ -3310,6 +3318,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         }).catch(function (e) {
           if (e && e.code === "permission-denied") { var err = new Error("already"); err.code = "already-reported"; throw err; }
           throw e;
+        });
+      };
+      window.KA_showFollowers = function (showId) {
+        return F.getDoc(F.doc(db, "kosherShowStats", showId)).then(function (snap) {
+          return snap.exists() ? (snap.data().followers || 0) : 0;
         });
       };
       window.KA_sendClaim = function (showId, showTitle, name, email, note) {
