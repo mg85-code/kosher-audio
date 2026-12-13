@@ -144,6 +144,9 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .libsettings{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 16px;margin:0 0 14px;background:var(--card);color:var(--head);border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-weight:bold;text-align:left;cursor:pointer}
 .libsettings svg{flex:none;color:var(--accent)}
 .libsettings .chev{margin-left:auto;color:var(--muted);font-weight:normal}
+#repSheet textarea{width:100%;box-sizing:border-box;min-height:96px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0}
+#repSend{background:#e5232f;color:#fff;border:none;border-radius:999px;width:100%;min-height:52px;font-size:16px;font-weight:bold;cursor:pointer}
+.repbtn{background:none;border:none;color:#e5232f;font-size:14px;font-weight:bold;padding:10px 4px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .backbtn{background:none; border:none; color:var(--head); font-size:16px; padding:0 14px 0 0; min-height:44px; font-weight:bold; display:inline-flex; align-items:center; gap:2px; margin-left:-4px}
 .backbtn svg{display:block; flex:none}
 .empty{color:var(--muted); font-size:14.5px; padding:14px 0; margin:0; line-height:1.55; text-align:center}
@@ -424,10 +427,10 @@ nav.tabs button{position:relative}
 .ctlrow button[data-hideplayed].on .bx{background:var(--accent); border-color:var(--accent); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); background-size:100%}
 .followrow .bigbtn[data-follow]{background:var(--accent); color:#fff; border:none; border-radius:12px; font-weight:800; font-size:17px; min-height:52px; min-width:62%; padding:0 36px}
 .followrow .bigbtn.following[data-follow]{background:none; color:var(--accent); border:2px solid var(--accent)}
-#epSheet, #plSheet, #shareSheet{position:fixed; inset:0; z-index:90; display:none}
-#epSheet.show, #plSheet.show, #shareSheet.show{display:block}
-#epSheet .scrim, #plSheet .scrim, #shareSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
-#epSheet .sheet, #plSheet .sheet, #shareSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg);
+#epSheet, #plSheet, #shareSheet, #repSheet{position:fixed; inset:0; z-index:95; display:none}
+#epSheet.show, #plSheet.show, #shareSheet.show, #repSheet.show{display:block}
+#epSheet .scrim, #plSheet .scrim, #shareSheet .scrim, #repSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
+#epSheet .sheet, #plSheet .sheet, #shareSheet .sheet, #repSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg);
   border-radius:18px 18px 0 0; padding:16px 18px calc(16px + env(safe-area-inset-bottom));
   max-width:860px; margin:0 auto; animation:fpup .22s ease-out}
 #epSheet .sh-t, #plSheet .sh-t, #shareSheet .sh-t{font-weight:bold; font-size:15.5px; color:var(--head); line-height:1.3;
@@ -751,7 +754,18 @@ nav.tabs button{position:relative}
     <button type="button" class="sh-act" id="shShare"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V14m0-10.5L8.6 6.9M12 3.5l3.4 3.4"/><path d="M5.5 12.5v7h13v-7"/></svg><span class="lbl">Share episode</span></button>
     <button type="button" class="sh-act" id="shSave"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg><span class="lbl">Favorite episode</span></button>
     <button type="button" class="sh-act" id="shPlaylist"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h10M4 11.5h10M4 16.5h6"/><path d="M17 15.5V8l4-1.2v7.2"/><circle cx="15.2" cy="16" r="1.9"/><circle cx="19.2" cy="14" r="1.9"/></svg><span class="lbl">Add to playlist</span></button>
+    <button type="button" class="sh-act rep" id="shReport"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg><span class="lbl">Report episode</span></button>
     <button type="button" class="sh-act cancel" id="shCancel">Cancel</button>
+  </div>
+</div>
+<div id="repSheet" role="dialog" aria-modal="true" aria-labelledby="repTitle" aria-hidden="true">
+  <div class="scrim" data-repclose="1"></div>
+  <div class="sheet">
+    <div class="sh-t" id="repTitle">Report</div>
+    <div class="sh-s" id="repTarget"></div>
+    <textarea id="repReason" maxlength="500" placeholder="Why are you reporting this? (required)" aria-label="Reason for report"></textarea>
+    <button type="button" id="repSend">Send report</button>
+    <button type="button" class="sh-act cancel" id="repCancel">Cancel</button>
   </div>
 </div>
 <div id="shareSheet" aria-hidden="true">
@@ -863,7 +877,7 @@ function cleanText(s){
     .replace(/\s+([.,!?;:])/g, "$1")
     .trim();
 }
-function inSection(show){ return section==="both" ? true : (show.audience===section || show.audience==="both"); }
+function inSection(show){ if(window.KA_hidden && window.KA_hidden.shows.has(show.id)) return false; return section==="both" ? true : (show.audience===section || show.audience==="both"); }
 function showById(id){ return DATA.shows.find(s=>s.id===id); }
 const recentIndex = new Map(), archiveIndex = new Map(), archiveLists = new Map(), archiveRequests = new Map(), archiveErrors = new Set();
 function epById(id){
@@ -874,7 +888,7 @@ function epById(id){
   return show && /^https?:\/\//i.test(meta.audio || '') ? {show, ep:{id, title:meta.title || 'Episode', audio:meta.audio, image:meta.image || show.image, description:'', duration:meta.duration || 0, date:meta.date || ''}} : null;
 }
 function episodeShowId(id){ const i = typeof id === 'string' ? id.lastIndexOf(':') : -1; return i>0 ? id.slice(0,i) : ''; }
-function allShowEpisodes(show){ return archiveLists.get(show.id) || show.episodes; }
+function allShowEpisodes(show){ const eps = archiveLists.get(show.id) || show.episodes; return window.KA_hidden && window.KA_hidden.eps.size ? eps.filter(e=>!window.KA_hidden.eps.has(e.id)) : eps; }
 function hasArchive(show){ return show && show.episode_count > show.episodes.length; }
 function catalogText(s){ return String(s || '').replace(/\s*[\u2014\u2015]\s*/g, ', '); }
 function loadArchive(id){
@@ -1394,6 +1408,7 @@ function renderShow(id, keepScroll){
       <button type="button" data-sort="new" class="${lib.prefs.sort === "old" ? "" : "on"}">Newest</button>
       <button type="button" data-sort="old" class="${lib.prefs.sort === "old" ? "on" : ""}">Oldest</button>
       <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}"><span class="bx" aria-hidden="true"></span>Hide played</button>
+      <button type="button" class="repbtn" data-reportshow="${s.id}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg>Report show</button>
     </div>
     <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes${s.episode_count ? ` · ${s.episode_count.toLocaleString()}` : ''}</h2>${s.archive_note ? `<p class="cntline">${esc(s.archive_note)}</p>` : ''}${pendingArchive ? '<p class="cntline" role="status">Loading older episodes…</p>' : archiveErrors.has(id) ? '<p class="cntline">Older episodes are unavailable right now.</p><button type="button" class="gbtn" data-archive-retry="1">Retry</button>' : ''}<div class="eplist">` +
     vis.map(e=>epRow(s,e,{markNew:true,fullDate:true})).join("") + `</div>` +
@@ -1956,6 +1971,33 @@ $("#shSave").addEventListener("click", ()=>{
   store.set(lib); renderEpisodeMutation();
 });
 $("#shCancel").addEventListener("click", closeSheet);
+/* ---------- listener reports (owner review; reporting never removes) ---------- */
+let repTarget = null;
+function openReport(type, id, title){
+  if(!window.KASYNC || !window.KASYNC.user){
+    kaToast("Please sign in to send a report.");
+    menuOpen = true; openShowId = null; openPlaylistId = null; query = ""; tab = "library"; openSet = "acct"; render(); return;
+  }
+  repTarget = {type, id, title};
+  $("#repTitle").textContent = type === "show" ? "Report show" : "Report episode";
+  $("#repTarget").textContent = title || "";
+  $("#repReason").value = "";
+  const sh = $("#repSheet"); sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
+  setTimeout(()=>{ const t = $("#repReason"); if(t) t.focus(); }, 60);
+}
+function closeReport(){ const sh = $("#repSheet"); sh.classList.remove("show"); sh.setAttribute("aria-hidden","true"); repTarget = null; }
+$("#shReport").addEventListener("click", ()=>{ const id = sheetEpId; closeSheet(); if(!id) return; const x = epById(id); openReport("episode", id, x ? x.ep.title : "Episode"); });
+$("#repCancel").addEventListener("click", closeReport);
+$("#repSheet").addEventListener("click", e=>{ if(e.target.closest("[data-repclose]")) closeReport(); });
+$("#repSend").addEventListener("click", async ()=>{
+  if(!repTarget) return;
+  const reason = $("#repReason").value.trim();
+  if(!reason){ kaToast("Please write a short reason."); return; }
+  if(!window.KA_sendReport){ kaToast("Still connecting. Please try again in a moment."); return; }
+  const t = repTarget; closeReport();
+  try{ await window.KA_sendReport(t.type, t.id, t.title, reason); kaToast("Thank you. Your report was sent for review."); }
+  catch(e){ kaToast(e && e.code === "already-reported" ? "You already reported this. Thank you." : "Could not send the report. Please try again."); }
+});
 let plSheetEp = null;
 function openPlSheet(id){
   plSheetEp = id; syncPlSheet();
@@ -2050,6 +2092,7 @@ document.addEventListener("click", e=>{
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
   if(e.target.closest("[data-libsettings]")){ menuOpen = true; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-setback]")){ menuOpen = false; tab = "library"; window.scrollTo(0,0); render(); return; }
+  const rsh = e.target.closest("[data-reportshow]"); if(rsh){ const s = showById(rsh.dataset.reportshow); openReport("show", rsh.dataset.reportshow, s ? s.title : "Show"); return; }
   const pld = e.target.closest("[data-pldel]");
   if(pld){
     const p = lib.playlists.find(p=>p.id===pld.dataset.pldel);
@@ -2423,6 +2466,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   var ADMIN_UID = "r8JNkCKeq5c5bSquMuyVwbJasgI3";
   window.KASYNC = { on: true, user: null, status: "" };
   window.KA_profileName = "";
+  window.KA_hidden = { shows: new Set(), eps: new Set() };
   function encode(state, updatedMs, name) { return { data: JSON.stringify(state), name: name || "", updated: updatedMs }; }
   function decode(docData) {
     if (!docData || typeof docData.data !== "string") return null;
@@ -2495,6 +2539,42 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     msg("Still connecting. Please try again in a moment.");
     return true;
   }
+  function paintReports() {
+    var slot = document.getElementById("kaReports");
+    if (!slot || !window.KA_ownerReports) return;
+    window.KA_ownerReports().then(function (data) {
+      var slot2 = document.getElementById("kaReports"); if (!slot2) return;
+      var open = data.reports.filter(function (r) { return r.status === "new"; });
+      var h = '<p class="acctnote"><b>Reports</b> · ' + open.length + ' new</p>';
+      if (!open.length) h += '<p class="acctnote">No new reports.</p>';
+      open.forEach(function (r) {
+        h += '<div class="acctcard"><p class="acctwho">' + escH(r.type === "show" ? "Show" : "Episode") + ': <b>' + escH(r.targetTitle || r.targetId) + '</b></p>' +
+          '<p class="acctnote">' + escH(r.reason || "") + '</p>' +
+          '<div class="acctrow"><button type="button" class="gbtn" data-repact="dismiss" data-repid="' + escH(r.id) + '">Dismiss</button>' +
+          '<button type="button" class="gbtn" data-repact="hide" data-repid="' + escH(r.id) + '" style="color:#e5232f;border-color:#e5232f">Hide it</button></div></div>';
+      });
+      if (data.hidden.length) {
+        h += '<p class="acctnote"><b>Hidden</b> · ' + data.hidden.length + '</p>';
+        data.hidden.forEach(function (x) {
+          h += '<div class="acctcard"><p class="acctwho">' + escH(x.type === "show" ? "Show" : "Episode") + ': <b>' + escH(x.title || x.id) + '</b></p>' +
+            '<div class="acctrow"><button type="button" class="gbtn" data-repact="unhide" data-repid="' + escH(x.id) + '">Unhide</button></div></div>';
+        });
+      }
+      slot2.innerHTML = h;
+      slot2.querySelectorAll("[data-repact]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var act = b.dataset.repact, id = b.dataset.repid;
+          var report = data.reports.find(function (r) { return r.id === id; }) || { id: id, targetId: id };
+          b.disabled = true;
+          window.KA_reportAction(act, report).then(function () { paintReports(); })
+            .catch(function () { b.disabled = false; msg("Could not do that. Please try again."); });
+        });
+      });
+    }).catch(function () {
+      var slot3 = document.getElementById("kaReports");
+      if (slot3) slot3.innerHTML = '<p class="acctnote">Reports could not load.</p>';
+    });
+  }
   function paintAcct() {
     var slot = document.getElementById("kaAcctSlot");
     if (!slot) { paintedFor = null; return; }
@@ -2510,7 +2590,9 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<input id="kaProfileName" type="text" maxlength="40" autocomplete="off" placeholder="Leave blank to use your account name" value="' + escH(window.KA_profileName || "") + '">' +
         '<div class="acctrow"><button type="button" class="gbtn" id="kaSaveName">Save name</button>' +
         '<button type="button" class="gbtn" id="kaSignOut">Sign out</button></div>' +
-        '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div></div>";
+        '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div>" +
+        (u.uid === ADMIN_UID ? '<div id="kaReports"><p class="acctnote">Loading reports...</p></div>' : "") + "</div>";
+      if (u.uid === ADMIN_UID) paintReports();
       document.getElementById("kaSignOut").addEventListener("click", function () { if (FB) FB.A.signOut(FB.auth); });
       document.getElementById("kaSaveName").addEventListener("click", function () {
         if (needFb()) return;
@@ -2638,6 +2720,55 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       }
       window.__kaCountPlay = function (showId) { bump(showId, "plays", "__kaPlayStatOk", "__kaPlayStatErr"); };
       window.__kaCountView = function (showId) { bump(showId, "views", "__kaViewStatOk", "__kaViewStatErr"); };
+      // Owner-confirmed hides (public read): filter hidden shows/episodes.
+      F.getDocs(F.collection(db, "kosherHidden")).then(function (snap) {
+        snap.forEach(function (d) {
+          var v = d.data() || {};
+          if (v.type === "show") window.KA_hidden.shows.add(d.id);
+          else if (v.type === "episode") window.KA_hidden.eps.add(d.id);
+        });
+        if (snap.size && window.render) render();
+      }).catch(function () {});
+      // Listener reports: one per user per target (deterministic doc id,
+      // create-only in rules). Reporting never removes anything.
+      window.KA_sendReport = function (type, targetId, targetTitle, reason) {
+        var u = auth.currentUser;
+        if (!u) return Promise.reject(new Error("signed-out"));
+        var id = (u.uid + "__" + type + "__" + targetId).replace(/[^A-Za-z0-9_\-]/g, "_").slice(0, 300);
+        return F.setDoc(F.doc(db, "kosherReports", id), {
+          uid: u.uid, type: type, targetId: String(targetId).slice(0, 160),
+          targetTitle: String(targetTitle || "").slice(0, 200),
+          reason: String(reason || "").slice(0, 500), status: "new",
+          created: F.serverTimestamp()
+        }).catch(function (e) {
+          if (e && e.code === "permission-denied") { var err = new Error("already"); err.code = "already-reported"; throw err; }
+          throw e;
+        });
+      };
+      // Owner review queue (admin only; rules enforce read/write).
+      window.KA_ownerReports = function () {
+        return Promise.all([
+          F.getDocs(F.collection(db, "kosherReports")),
+          F.getDocs(F.collection(db, "kosherHidden"))
+        ]).then(function (res) {
+          var reports = [], hidden = [];
+          res[0].forEach(function (d) { var v = d.data(); v.id = d.id; reports.push(v); });
+          res[1].forEach(function (d) { var v = d.data(); v.id = d.id; hidden.push(v); });
+          reports.sort(function (a, b) { return String(b.created && b.created.toDate ? b.created.toDate() : "").localeCompare(String(a.created && a.created.toDate ? a.created.toDate() : "")); });
+          return { reports: reports, hidden: hidden };
+        });
+      };
+      window.KA_reportAction = function (action, report) {
+        var ref = F.doc(db, "kosherReports", report.id);
+        if (action === "dismiss") return F.updateDoc(ref, { status: "dismissed" });
+        if (action === "hide") {
+          return F.setDoc(F.doc(db, "kosherHidden", report.targetId), {
+            type: report.type, title: report.targetTitle || "", hiddenAt: F.serverTimestamp()
+          }).then(function () { return F.updateDoc(ref, { status: "hidden" }); });
+        }
+        if (action === "unhide") return F.deleteDoc(F.doc(db, "kosherHidden", report.targetId));
+        return Promise.resolve();
+      };
       A.getRedirectResult(auth).catch(function (e) { msg(cleanErr(e)); });
       A.onAuthStateChanged(auth, async function (u) {
         window.KASYNC.user = u;
