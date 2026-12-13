@@ -197,6 +197,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .ownhero .ownnum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center}
 .ownhero .ownnum span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
 .ownrow span:last-child{color:var(--muted);white-space:nowrap}
+.newpill{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;border-radius:999px;padding:2px 8px;margin-right:8px;vertical-align:2px}
 .newline{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:8px 0 4px;color:var(--accent);font-weight:700;font-size:15px;cursor:pointer}
 .backbtn{background:none; border:none; color:var(--head); font-size:16px; padding:0 14px 0 0; min-height:44px; font-weight:bold; display:inline-flex; align-items:center; gap:2px; margin-left:-4px}
 .backbtn svg{display:block; flex:none}
@@ -2983,7 +2984,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       h += '</div><div class="owncard"><p class="ownh">Feedback <span class="cnt">(' + feedback.length + ')</span></p>';
       h += feedback.length ? feedback.slice(0, 50).map(function (f) {
         var when = f.created && f.created.toDate ? f.created.toDate().toLocaleDateString() : "";
-        return '<div class="acctcard" style="margin-bottom:10px"><p class="acctwho">From: <b>' + escH(f.name || "Unknown") + '</b>' + (f.email ? ' · ' + escH(f.email) : '') + (when ? ' · ' + when : '') + '</p>' +
+        var isNewFb = f.created && f.created.toDate && (Date.now() - f.created.toDate().getTime() < 48*3600*1000);
+        return '<div class="acctcard" style="margin-bottom:10px"><p class="acctwho">' + (isNewFb ? '<span class="newpill">NEW</span>' : '') + 'From: <b>' + escH(f.name || "Unknown") + '</b>' + (f.email ? ' · ' + escH(f.email) : '') + (when ? ' · ' + when : '') + '</p>' +
           '<p class="acctnote">' + escH(f.text || "") + '</p>' +
           (f.audio ? '<audio controls src="' + f.audio + '" style="width:100%;margin-bottom:8px"></audio>' : '') +
           '<div class="acctrow"><button type="button" class="gbtn" data-fbdel="' + escH(f.id) + '">Delete</button></div></div>';
@@ -3033,7 +3035,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var news = reqs.filter(function (r) { return r.status === "new"; });
         box.innerHTML = '<p class="ownh">Sponsor requests <span class="cnt">(' + news.length + ' new)</span></p>' +
           (reqs.length ? reqs.map(function (r) {
-            return '<div class="acctcard" style="margin-bottom:10px"><p class="acctwho"><b>' + escH(r.date) + '</b> · ' + escH(r.kind) + ' · $' + r.amount + ' · ' + escH(r.status) + '</p>' +
+            return '<div class="acctcard" style="margin-bottom:10px"><p class="acctwho">' + (r.status === "new" ? '<span class="newpill">NEW</span>' : '') + '<b>' + escH(r.date) + '</b> · ' + escH(r.kind) + ' · $' + r.amount + ' · ' + escH(r.status) + '</p>' +
               '<p class="acctnote">' + escH(r.text) + (r.dedication ? ' — ' + escH(r.dedication) : '') + '<br>' + escH(r.name || "") + ' · ' + escH(r.email || "") + '</p>' +
               (r.status === "new" ? '<div class="acctrow"><button type="button" class="gbtn" data-spapprove="' + escH(r.id) + '">Approve and publish</button><button type="button" class="gbtn" data-spdeny="' + escH(r.id) + '">Deny</button></div>' : '') + '</div>';
           }).join('') : '<p class="acctnote">No sponsor requests yet.</p>');
@@ -3125,7 +3127,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var h = '<div class="owncard"><p class="ownh">Reports <span class="cnt">(' + open.length + ' new)</span></p>';
       if (!open.length) h += '<p class="acctnote">No new reports.</p>';
       open.forEach(function (r) {
-        h += '<div class="acctcard"><p class="acctwho">' + escH(r.type === "show" ? "Show" : "Episode") + ': <b>' + escH(r.targetTitle || r.targetId) + '</b></p>' +
+        h += '<div class="acctcard"><p class="acctwho"><span class="newpill">NEW</span>' + escH(r.type === "show" ? "Show" : "Episode") + ': <b>' + escH(r.targetTitle || r.targetId) + '</b></p>' +
           '<p class="acctnote">' + escH(r.reason || "") + '</p>' +
           '<p class="acctnote">From: <b>' + escH(r.reporterName || "Unknown") + '</b>' + (r.reporterEmail ? ' · ' + escH(r.reporterEmail) : '') + '</p>' +
           '<div class="acctrow"><button type="button" class="gbtn" data-repact="dismiss" data-repid="' + escH(r.id) + '">Dismiss</button>' +
@@ -3145,7 +3147,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var ch = '<div class="owncard"><p class="ownh">Producer claims <span class="cnt">(' + openC.length + ' new)</span></p>';
         if (!openC.length) ch += '<p class="acctnote">No new claims.</p>';
         openC.forEach(function (c) {
-          ch += '<div class="acctcard"><p class="acctwho">Show: <b>' + escH(c.showTitle || c.showId) + '</b></p>' +
+          ch += '<div class="acctcard"><p class="acctwho"><span class="newpill">NEW</span>Show: <b>' + escH(c.showTitle || c.showId) + '</b></p>' +
             '<p class="acctnote">' + escH(c.note || "") + '</p>' +
             '<p class="acctnote">From: <b>' + escH(c.name || "Unknown") + '</b>' + (c.email ? ' · ' + escH(c.email) : '') + '</p>' +
             '<div class="acctrow"><button type="button" class="gbtn" data-claimact="approve" data-claimid="' + escH(c.id) + '">Approve</button>' +
