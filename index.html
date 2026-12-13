@@ -167,7 +167,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .prodstat b{display:block;font-size:22px;color:var(--head)}
 .prodstat span{font-size:12px;color:var(--muted)}
 .sponsorline{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 10px}
-.claimbtn{background:none;border:none;color:var(--accent);font:inherit;font-weight:700;font-size:14.5px;padding:10px 2px;min-height:44px;cursor:pointer}
+.showtop{display:flex;align-items:center;justify-content:space-between}.showmenu-wrap{position:relative}.showdots{background:none;border:none;color:var(--head);width:44px;height:44px;display:grid;place-items:center;cursor:pointer}.showmenu{position:absolute;right:0;top:48px;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.25);padding:6px;min-width:230px}.showmenu button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--head);font:inherit;font-weight:600;padding:12px 14px;border-radius:10px;cursor:pointer}.showmenu button.rep{color:#d92d20}.claimbtn{background:none;border:none;color:var(--accent);font:inherit;font-weight:700;font-size:14.5px;padding:10px 2px;min-height:44px;cursor:pointer}
 #claimSend{background:var(--accent);color:#fff;border:none;border-radius:999px;width:100%;min-height:52px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
 #repSend{background:#e5232f;color:#fff;border:none;border-radius:999px;width:100%;min-height:52px;font-size:16px;font-weight:bold;cursor:pointer}
 .repbtn{background:none;border:none;color:#e5232f;font-size:14px;font-weight:bold;padding:10px 4px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -1493,18 +1493,16 @@ function renderShow(id, keepScroll){
     eps = rankedCatalogMatches(eps, e=>score([e,"title",0,true],[e,"description",8,false]));
   }
   const vis = eps.slice(0, showShown);
-  main.innerHTML = `<button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+  main.innerHTML = `<div class="showtop"><button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="showmenu-wrap"><button type="button" class="showdots" data-showmenu="1" aria-label="Show options"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="showmenu hidden" id="showMenu"><button type="button" data-claimshow="${s.id}">Is this your podcast? Claim it</button><button type="button" class="rep" data-reportshow="${s.id}">Report show</button></div></div></div>
     <div class="showhead"><img src="${esc((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
     <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
     <div class="cat">${esc(s.category)}</div></div>
     <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div>
     <p class="showdesc clamp" data-descmore="1">${esc(cleanText((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].description) || s.description))}</p>
-    <button type="button" class="claimbtn" data-claimshow="${s.id}">Is this your podcast? Claim it</button>
     <div class="ctlrow">
       <button type="button" data-sort="new" class="${lib.prefs.sort === "old" ? "" : "on"}">Newest</button>
       <button type="button" data-sort="old" class="${lib.prefs.sort === "old" ? "on" : ""}">Oldest</button>
       <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}"><span class="bx" aria-hidden="true"></span>Hide played</button>
-      <button type="button" class="repbtn" data-reportshow="${s.id}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg>Report show</button>
     </div>
     <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes${s.episode_count ? ` · ${s.episode_count.toLocaleString()}` : ''}</h2>${s.archive_note ? `<p class="cntline">${esc(s.archive_note)}</p>` : ''}${pendingArchive ? '<p class="cntline" role="status">Loading older episodes…</p>' : archiveErrors.has(id) ? '<p class="cntline">Older episodes are unavailable right now.</p><button type="button" class="gbtn" data-archive-retry="1">Retry</button>' : ''}<div class="eplist">` +
     vis.map(e=>epRow(s,e,{markNew:true,fullDate:true})).join("") + `</div>` +
@@ -2287,6 +2285,8 @@ document.addEventListener("click", e=>{
     if(navigator.share){ navigator.share({title:"Jewdio", text:shareText}).catch(()=>{}); }
     else if(navigator.clipboard){ navigator.clipboard.writeText(shareText).then(()=>kaToast("Copied. Paste it anywhere to share Jewdio.")); }
     return; }
+  const smb = e.target.closest("[data-showmenu]"); if(smb){ const m = document.getElementById("showMenu"); if(m) m.classList.toggle("hidden"); return; }
+  if(!e.target.closest(".showmenu-wrap")){ const m = document.getElementById("showMenu"); if(m) m.classList.add("hidden"); }
   const rsh = e.target.closest("[data-reportshow]"); if(rsh){ const s = showById(rsh.dataset.reportshow); openReport("show", rsh.dataset.reportshow, s ? s.title : "Show"); return; }
   const csh = e.target.closest("[data-claimshow]"); if(csh){ const s = showById(csh.dataset.claimshow); openClaim(csh.dataset.claimshow, s ? s.title : "Show"); return; }
   const pld = e.target.closest("[data-pldel]");
