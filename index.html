@@ -1226,7 +1226,7 @@ function renderHome(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const nfy = homeNewFromShows();
   let h = `<div class="greet">${greeting()}</div>`;
-  if(window.KA_sponsor) h += `<div class="sponsorline"><div class="sl">Today\u2019s learning is sponsored</div><div class="st">${esc(window.KA_sponsor)}</div></div>`;
+  if(window.KA_sponsor) h += `<div class="sponsorline"><div class="sl">Today is sponsored</div><div class="st">${esc(window.KA_sponsor)}</div></div>`;
   const feat = (window.KA_featured || []).map(showById).filter(s=>s && inSection(s));
   if(feat.length) h += `<h2 class="sec">Featured</h2><div class="grid">` + feat.slice(0,8).map(s=>showCard(s)).join("") + `</div>`;
   const newCount = newForYouCount();
