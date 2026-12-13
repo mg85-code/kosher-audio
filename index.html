@@ -1271,12 +1271,12 @@ function renderHome(){
     if(sugg.length) h += `<h2 class="sec">Because You Follow</h2><div class="grid">` + sugg.map(s=>showCard(s)).join("") + `</div>`;
   }
   if(!cont.length && !nfy.length && !fol.length){
-    h += `<p class="empty">Follow your favorite shows and this page fills up with their newest episodes. Tap \u22EF on any episode for download, playlist and more.</p>`;
+    h += `<p class="empty">Follow your favorite podcasts and this page fills up with their newest episodes. Tap \u22EF on any episode for download, playlist and more.</p>`;
     const byCat = {};
     DATA.shows.filter(inSection).forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
     const pop = [], catKeys = Object.keys(byCat);
     for(let i=0; pop.length<8 && i<8; i++) for(const c of catKeys){ if(byCat[c][i] && pop.length<8) pop.push(byCat[c][i]); }
-    h += `<h2 class="sec">Popular Shows</h2><div class="grid">` +
+    h += `<h2 class="sec">Popular Podcasts</h2><div class="grid">` +
       pop.map(s=>showCard(s)).join("") + `</div>`;
   }
   h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="sl">Sponsor a day</span><span class="st">Only $36</span></button>`;
@@ -1304,11 +1304,11 @@ function renderNew(){
   const seenS = {}, latest = [];
   const todayS = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   for(const x of allEpisodes()){ if(x.ep.date && x.ep.date > todayS) continue; if(seenS[x.show.id]) continue; seenS[x.show.id] = 1; latest.push(x); if(latest.length >= 15) break; }
-  let h = `<h2 class="sec">New From Shows You Follow</h2>`;
+  let h = `<h2 class="sec">New From Podcasts You Follow</h2>`;
   h += news.length ? `<div class="eplist">` + news.map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`
     : (lib.follows.length ? (()=>{ const rec = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && !(x.ep.date && x.ep.date > todayS0)).sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")).slice(0,6);
         return `<p class="empty">You're all caught up. Here are the latest from podcasts you follow.</p>` + (rec.length ? `<div class="eplist">` + rec.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>` : ""); })()
-      : `<p class="empty">Follow some shows and their newest episodes will appear here.</p>`);
+      : `<p class="empty">Follow some podcasts and their newest episodes will appear here.</p>`);
   h += `<h2 class="sec">Just Added</h2><div class="eplist">` + latest.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`;
   main.innerHTML = h;
 }
@@ -1387,7 +1387,7 @@ function renderLibrary(){
   let h = `<button type="button" class="libsettings" data-libsettings="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings<span class="chev" aria-hidden="true">\u203a</span></button>`;
   if(!window.KA_signedIn) h += `<button type="button" class="libsettings" data-signinrow="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in to sync<span class="chev" aria-hidden="true">\u203a</span></button>`;
   h += sec("Following" + (fol.length ? " <span class=\"cnt\">(" + fol.length + ")</span>" : ""),
-    (fol.length ? `<div class="grid">` + fol.map(s=>showCard(s)).join("") + `</div>` : `<p class="empty">Shows you follow will live here.</p>`));
+    (fol.length ? `<div class="grid">` + fol.map(s=>showCard(s)).join("") + `</div>` : `<p class="empty">Podcasts you follow will live here.</p>`));
   h += sec("Favorites" + (sav.length ? " <span class=\"cnt\">(" + sav.length + ")</span>" : ""),
     sav.length ? `<div class="eplist">` + sav.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Tap the star on any episode and it will always be here.</p>`);
   const pls = lib.playlists;
@@ -1579,7 +1579,7 @@ function renderShow(id, keepScroll){
       <button type="button" data-sort="old" class="${lib.prefs.sort === "old" ? "on" : ""}">Oldest</button>
       <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}"><span class="bx" aria-hidden="true"></span>Hide played</button>
     </div>
-    <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes${s.episode_count ? ` · ${s.episode_count.toLocaleString()}` : ''}</h2>${s.archive_note ? `<p class="cntline">${esc(s.archive_note)}</p>` : ''}${pendingArchive ? '<p class="cntline" role="status">Loading older episodes…</p>' : archiveErrors.has(id) ? '<p class="cntline">Older episodes are unavailable right now.</p><button type="button" class="gbtn" data-archive-retry="1">Retry</button>' : ''}<div class="eplist">` +
+    <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes${s.episode_count ? ` <span class="cnt">(${s.episode_count.toLocaleString()})</span>` : ''}</h2>${s.archive_note ? `<p class="cntline">${esc(s.archive_note)}</p>` : ''}${pendingArchive ? '<p class="cntline" role="status">Loading older episodes…</p>' : archiveErrors.has(id) ? '<p class="cntline">Older episodes are unavailable right now.</p><button type="button" class="gbtn" data-archive-retry="1">Retry</button>' : ''}<div class="eplist">` +
     vis.map(e=>epRow(s,e,{markNew:true,fullDate:true})).join("") + `</div>` +
     (eps.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="show">Show more (${eps.length - vis.length} more)</button></div>` : "") +
     (eps.length || pendingArchive ? "" : `<p class="empty">${showQ.trim() ? "No episodes match this search." : "Nothing to show here with these settings."}</p>`);
