@@ -354,7 +354,8 @@ main>.greet:first-child{margin-top:10px}
 .fp-ctl .fp-side{width:56px; min-height:48px; height:48px; border-radius:24px; background:none; color:var(--ondeep); font-size:15px; font-weight:700}
 .fp-ctl .fp-side.sleep-on{background:var(--accent); color:#fff}
 .fp-ctl .fp-side svg{width:25px; height:25px}
-.fp-acts{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; width:100%; max-width:430px; margin:auto auto 0; padding:26px 2px calc(20px + env(safe-area-inset-bottom))}
+#fpShare{background:none;border:none;color:var(--ondeep);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;padding:0}
+.fp-acts{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; width:100%; max-width:430px; margin:auto auto 0; padding:26px 2px calc(20px + env(safe-area-inset-bottom))}
 .fp-acts button{padding:0; min-height:0; gap:8px; justify-content:flex-start}
 .fp-acts button svg{width:44px; height:44px; padding:10px; box-sizing:border-box}
 .fp-acts button small{font-size:11px; font-weight:600; color:var(--ondeep); opacity:.7; line-height:1.2}
@@ -733,7 +734,7 @@ nav.tabs button{position:relative}
   <div class="fp-top" id="fpDrag"><span class="fp-grab" aria-hidden="true"></span>
     <button id="fpClose" type="button" aria-label="Minimize player"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>
     <div class="fp-label">Now Playing</div>
-    <div class="fp-topsp"></div>
+    <button id="fpShare" type="button" aria-label="Share episode" title="Share episode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5V13m0-9.5L8.6 6.9M12 3.5l3.4 3.4"/><path d="M5.5 12.5v7h13v-7"/></svg></button>
   </div>
   <div class="fp-artwrap"><img id="fpImg" alt=""></div>
   <div class="fp-t" id="fpTitle" dir="auto"></div>
@@ -764,7 +765,6 @@ nav.tabs button{position:relative}
     <button id="fpSave" type="button" aria-label="Favorite episode"><span class="fp-iconwell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg></span><small id="fpSaveLbl">Favorite</small></button>
     <button id="fpQueue" type="button" aria-label="Up next queue"><span class="fp-iconwell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 11.5h9M4 16.5h9"/><path d="M16.5 13.8v5.4l4.7-2.7z" fill="currentColor" stroke="none"/></svg></span><small>Up Next</small></button>
     <button id="fpBookmark" type="button" aria-label="Bookmark this moment"><span class="fp-iconwell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10V20l-5-3.6L7 20z"/></svg></span><small>Bookmark</small></button>
-    <button id="fpShare" type="button" aria-label="Share episode"><span class="fp-iconwell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5V13m0-9.5L8.6 6.9M12 3.5l3.4 3.4"/><path d="M5.5 12.5v7h13v-7"/></svg></span><small>Share</small></button>
   </div>
 </div>
 <div id="qv" class="hidden">
