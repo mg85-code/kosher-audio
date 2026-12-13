@@ -385,7 +385,7 @@ nav.tabs button{font-size:12.5px; font-weight:600}
 .jbtile .s{font-size:12.5px}
 .cntline{font-size:14px}
 footer{font-size:13px}
-.fblink{font-size:14px; font-weight:600}
+.fblink{font-size:14px; font-weight:600; padding:12px 16px; min-height:44px; cursor:pointer}
 #fpSpeedSlot #speedSheet{border-bottom:none; border-top:1px solid rgba(255,255,255,.22); margin:12px 0 0; padding:10px 0 2px}
 #sleepSheet{border-top:1px solid rgba(255,255,255,.22); margin-top:12px; padding:12px 0 2px}
 #sleepSheet .ss-t{text-align:center; font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--accent2)}
@@ -2828,7 +2828,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<div id="kaOwnerHits"></div></div>';
       if (shows.length) {
         h += '<div class="owncard"><p class="ownh">Most played</p>';
-        var rowHtml = function (x) { return '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views · ' + (x.followers || 0) + ' followers</span></div>'; };
+        var pl = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
+        var rowHtml = function (x) { return '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + pl(x.plays,'play') + ' · ' + pl(x.views,'view') + ' · ' + pl(x.followers||0,'follower') + '</span></div>'; };
         h += shows.slice(0, 10).map(rowHtml).join('');
         if (shows.length > 10) {
           h += '<div id="kaOwnerMore" style="display:none">' + shows.slice(10).map(rowHtml).join('') + '</div>' +
@@ -2839,7 +2840,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (shows.length) h += '</div>';
       h += '<div class="owncard"><p class="ownh">Most followed</p>';
       h += byFollowers.length ? byFollowers.slice(0, 10).map(function (x) {
-        return '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + x.followers + ' followers</span></div>';
+        return '<div class="ownrow"><span>' + escH(titles[x.id] || x.id) + '</span><span>' + x.followers + (x.followers===1?' follower':' followers') + '</span></div>';
       }).join('') : '<p class="acctnote">No followers counted yet. Counting starts now, each new follow adds one.</p>';
       var accounts = [];
       if (res[4]) res[4].forEach(function (d) { var v = d.data(); accounts.push({ name: v.name || "", email: v.email || "", updated: v.updated || 0 }); });
@@ -2922,7 +2923,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         }).sort(function (a, b) { return b.plays - a.plays || b.views - a.views; }).slice(0, 20);
         hits.innerHTML = found.length ? found.map(function (x) {
           var isF = (window.KA_featured || []).indexOf(x.id) !== -1;
-          return '<div class="ownrow"><span>' + escH(titles[x.id]) + '</span><span>' + x.plays + ' plays · ' + x.views + ' views · ' + x.followers + ' followers</span></div>' +
+          return '<div class="ownrow"><span>' + escH(titles[x.id]) + '</span><span>' + x.plays + (x.plays===1?' play':' plays') + ' · ' + x.views + (x.views===1?' view':' views') + ' · ' + x.followers + (x.followers===1?' follower':' followers') + '</span></div>' +
             '<div class="acctrow" style="margin:0 0 8px"><button type="button" class="gbtn" data-feature="' + escH(x.id) + '" data-on="' + (isF ? "0" : "1") + '">' + (isF ? "Remove from Featured" : "Feature on Home") + '</button></div>';
         }).join('') : '<p class="acctnote">No show with that name.</p>';
         hits.querySelectorAll("[data-feature]").forEach(function (b) {
