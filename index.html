@@ -1541,12 +1541,11 @@ function renderShow(id, keepScroll){
     eps = rankedCatalogMatches(eps, e=>score([e,"title",0,true],[e,"description",8,false]));
   }
   const vis = eps.slice(0, showShown);
-  if(window.KA_showFollowers) window.KA_showFollowers(id).then(function(n){ var el = document.getElementById("folCount"); if(el && n > 0) el.textContent = "Followed by " + n; }).catch(function(){});
   main.innerHTML = `<div class="showtop"><button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="showmenu-wrap"><button type="button" class="showdots" data-showmenu="1" aria-label="Show options"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="showmenu hidden" id="showMenu"><button type="button" data-claimshow="${s.id}">Is this your podcast? Claim it</button><button type="button" class="rep" data-reportshow="${s.id}">Report show</button></div></div></div>
     <div class="showhead"><img src="${esc((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
     <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
     <div class="cat">${esc(s.category)}</div></div>
-    <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button><div class="cntline" id="folCount"></div></div></div>
+    <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div>
     <p class="showdesc clamp" data-descmore="1">${esc(cleanText((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].description) || s.description))}</p>
     <div class="ctlrow">
       <button type="button" data-sort="new" class="${lib.prefs.sort === "old" ? "" : "on"}">Newest</button>
