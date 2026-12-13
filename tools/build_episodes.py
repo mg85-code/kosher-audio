@@ -97,6 +97,10 @@ def parse_feed(data, show, limit=MAX_EPISODES):
                 date = parsedate_to_datetime(pd).date().isoformat()
             except Exception:
                 date = ""
+        # Source-specific cutoff: some publishers' older audio is gone
+        # (Daily Sicha pre-5786 files 404); never archive dead entries.
+        if show.get("min_date") and date and date < show["min_date"]:
+            continue
         ep_img = image
         n = it.find(IT + "image")
         if n is not None and n.get("href"):
