@@ -1385,7 +1385,7 @@ function renderLibrary(){
   h += sec("Bookmarks" + (bms.length ? " <span class=\"cnt\">(" + bms.length + ")</span>" : ""),
     bms.length ? `<div class="eplist">` + bms.map(bmRow).join("") + `</div>`
     : `<p class="empty">While an episode plays, tap Bookmark in the full player to save a moment here.</p>`);
-  h += sec("Recently Played",
+  h += sec("Recently Played" + (rec.length ? " <span class=\"cnt\">(" + rec.length + ")</span>" : ""),
     rec.length ? `<div class="eplist">` + rec.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Episodes you play will appear here.</p>`);
   main.innerHTML = h;
   const nb = document.getElementById("plNewBtn");
