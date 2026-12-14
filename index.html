@@ -2502,7 +2502,7 @@ main.addEventListener("touchstart", e=>{
   if(menuOpen || openShowId || openPlaylistId || query) return;
   if($("#fp").classList.contains("show") || $("#epSheet").classList.contains("show")) return;
   if(!$("#qv").classList.contains("hidden")) return;
-  if(e.target.closest("input,textarea,select")) return;
+  if(e.target.closest("input,textarea,select,.chips,[data-noswipe]")) return;
   const t = e.touches[0];
   tabSwipe = {x:t.clientX, y:t.clientY, at:Date.now(), dx:0, locked:false};
 }, {passive:true});
