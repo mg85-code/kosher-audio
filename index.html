@@ -72,7 +72,7 @@ header.top{background:var(--bg); color:var(--ink);
 #player .ctl .main svg{width:20px; height:20px; display:block}
 .fp-ctl .main svg{width:32px; height:32px; display:block}
 .searchrow{margin-top:10px}
-.searchrow input{width:100%; padding:12px 18px; min-height:48px; border-radius:999px; border:1.5px solid var(--line); font-size:15px;
+.searchrow input{width:100%; padding:12px 18px 12px 42px; min-height:50px; border-radius:999px; border:1.5px solid var(--line); font-size:15px; box-shadow:0 2px 12px rgba(0,0,0,.05); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:16px center; background-size:18px;
   font-family:inherit; background:var(--card); color:var(--ink); outline:none}
 .searchrow input:focus{border-color:var(--accent)}
 .sections{display:flex; gap:8px; margin-top:12px; justify-content:center}
@@ -141,7 +141,7 @@ main>h2.sec:first-child{margin-top:14px}
 .bigbtn.following{background:var(--card); color:var(--head); border:1.5px solid var(--head)}
 a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-decoration:none}
 .apkcard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 16px; text-align:center}
-.libsettings{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 16px;margin:0 0 14px;background:var(--card);color:var(--head);border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-weight:bold;text-align:left;cursor:pointer}
+.libsettings{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:13px 16px;margin:0 0 12px;background:var(--card);color:var(--head);border:1px solid var(--line);border-radius:16px;font-size:16px;font-weight:700;text-align:left;cursor:pointer;box-shadow:0 3px 14px rgba(0,0,0,.04)}
 .libsettings svg{flex:none;color:var(--accent)}
 .libsettings .chev{margin-left:auto;color:var(--muted);font-weight:normal}
 #repSheet textarea, #claimSheet textarea, #sponsorSheet textarea{width:100%;box-sizing:border-box;min-height:96px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0}
@@ -166,7 +166,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .prodstat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
 .prodstat b{display:block;font-size:22px;color:var(--head)}
 .prodstat span{font-size:12px;color:var(--muted)}
-.sponsorline{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 20px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.sponsorline{text-align:center;background:linear-gradient(180deg,var(--card),rgba(230,57,70,.04));border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 22px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
 .sponsorline .sl{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);font-weight:700}
 .sponsorline .st{font-size:16px;font-weight:700;color:var(--head);margin-top:3px;line-height:1.4}
 .sponsorline .sd{font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.4}
@@ -277,7 +277,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 body.fb-open{overflow:hidden}
 .fblink{background:none; border:none; color:var(--head); font-size:12.5px; text-decoration:underline; padding:2px 0; font-family:inherit}
 @keyframes kapop{ from{ transform:translateY(10px) scale(.98); opacity:0 } to{ transform:none; opacity:1 } }
-.greet{font-size:24px; font-weight:800; color:var(--head); margin:18px 0 16px; letter-spacing:-.2px}
+.greet{font-size:27px; font-weight:900; color:var(--head); margin:20px 0 14px; letter-spacing:-.5px}
 .hometag{font-size:13.5px; color:var(--muted); text-align:center; margin:12px 0 0}
 .jbgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0 4px}
 .jbtile{position:relative; display:flex; align-items:center; gap:10px; min-width:0; background:var(--card);
@@ -623,6 +623,28 @@ nav.tabs button{position:relative}
 }
 @media(prefers-reduced-motion:reduce){#splash,#fp.show{transition:none;animation:none}}
 .setsaveall{width:100%; margin-top:14px}
+
+/* smooth polish v168 */
+button,.showcard,.libsettings,.chips button{transition:transform .12s ease}
+button:active,.showcard:active{transform:scale(.97)}
+.showcard img,.eplist img{animation:kafade .35s ease both}
+@keyframes kafade{from{opacity:0}to{opacity:1}}
+html{scroll-behavior:smooth}
+.libsec .libbody{animation:kafade .25s ease both}
+nav.tabs button svg{transition:transform .18s ease}
+nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
+@media(prefers-reduced-motion:reduce){button,.showcard{transition:none}.showcard img{animation:none}html{scroll-behavior:auto}}
+
+.dashsec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+.dashsec>summary{padding:16px;font-weight:800;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.dashsec>summary::-webkit-details-marker{display:none}
+.dashsec>summary::after{content:"›";color:var(--muted);font-size:20px}
+.dashsec[open]>summary::after{transform:rotate(90deg)}
+.dashsec .owncard{border:none;margin:0;border-radius:0}
+.needs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.needs button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;font:inherit;cursor:pointer}
+.needs b{display:block;font-size:26px;color:var(--accent)}
+.needs span{color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -1194,6 +1216,7 @@ function updateNewBadge(){
 }
 function render(){
   updateNewBadge();
+  var sr=document.querySelector(".searchrow"); if(sr) sr.style.display=(tab==="library"||tab==="dashboard"||menuOpen)?"none":"";
   if(menuOpen){ main.removeAttribute("aria-busy"); renderMenu(); return; }
   if(openPlaylistId){ renderPlaylist(openPlaylistId); return; }
   if(openShowId){ renderShow(openShowId); return; }
@@ -1385,8 +1408,8 @@ function renderLibrary(){
     "Recently Played":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>'};
   const sec = (title, body, open) => { const key = Object.keys(LICONS).find(k=>title.startsWith(k)) || "";
     return `<details class="libsec"${open?" open":""}><summary><span class="lic">${LICONS[key]||""}</span><span>${title}</span><span class="lchev" aria-hidden="true">\u203a</span></summary><div class="libbody">${body}</div></details>`; };
-  let h = `<button type="button" class="libsettings" data-libsettings="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings<span class="chev" aria-hidden="true">\u203a</span></button>`;
-  if(!window.KA_signedIn) h += `<button type="button" class="libsettings" data-signinrow="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in to sync<span class="chev" aria-hidden="true">\u203a</span></button>`;
+  let h = `<div class="greet" style="margin-top:10px">Library</div><button type="button" class="libsettings" data-libsettings="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings<span class="chev" aria-hidden="true">\u203a</span></button>`;
+  if(!window.KA_signedIn) h += `<details class="libsec setacc" style="margin:0 0 12px"><summary><span class="sico"></span><span class="stxt"><b>Sign in</b></span></summary><div class="libbody"><div id="kaAcctSlot2"><p class="empty">Loading account...</p></div></div></details><button type="button" class="libsettings" data-signinrow="1" style="display:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in<span class="chev" aria-hidden="true">\u203a</span></button>`;
   h += sec("Following" + (fol.length ? " <span class=\"cnt\">(" + fol.length + ")</span>" : ""),
     (fol.length ? `<div class="grid">` + fol.map(s=>showCard(s)).join("") + `</div>` : `<p class="empty">Podcasts you follow will live here.</p>`));
   h += sec("Favorites" + (sav.length ? " <span class=\"cnt\">(" + sav.length + ")</span>" : ""),
@@ -2355,7 +2378,7 @@ window.__kaPlayerTest = {
 document.addEventListener("click", e=>{
   if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
-  if(e.target.closest("[data-signinrow]")){ menuOpen = true; openSet = "acct"; openShowId = null; openPlaylistId = null; query = ""; window.scrollTo(0,0); render(); return; }
+  if(e.target.closest("[data-signinrow]")){ menuOpen = true; openSet = "acct"; openShowId = null; openPlaylistId = null; query = ""; render(); setTimeout(()=>{ var a=document.querySelector('[data-set="acct"]'); if(a) a.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
   if(e.target.closest("[data-libsettings]")){ menuOpen = true; openSet = ""; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-setback]")){ menuOpen = false; tab = "library"; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-gonew]")){ switchTab("new", 0); return; }
@@ -2485,8 +2508,8 @@ function switchTab(name, dir){
   render(); restoreListScroll(tabScroll[tab]);
   if(switched && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     main.getAnimations().forEach(a=>a.cancel());
-    const from = dir ? 'translateX(' + (dir>0?42:-42) + 'px)' : 'translateY(5px)';
-    main.animate([{opacity:.45,transform:from},{opacity:1,transform:'translate(0,0)'}],{duration:260,easing:'cubic-bezier(.22,.9,.28,1)'});
+    const from = dir ? 'translateX(' + (dir>0?Math.min(innerWidth*0.55,320):-Math.min(innerWidth*0.55,320)) + 'px)' : 'translateY(5px)';
+    main.animate([{transform:from},{transform:'translate(0,0)'}],{duration:320,easing:'cubic-bezier(.22,.9,.28,1)'});
   }
 }
 $("#tabs").addEventListener("click", e=>{
@@ -2515,22 +2538,25 @@ main.addEventListener("touchmove", e=>{
     tabSwipe.dx = dx;
     const order = tabOrder(); const i = order.indexOf(tab);
     const atEdge = (dx > 0 && i === 0) || (dx < 0 && i === order.length - 1);
-    const move = atEdge ? dx * 0.25 : dx * 0.55;
+    const move = atEdge ? dx * 0.3 : dx; main.style.willChange = "transform";
     main.style.transform = "translateX(" + move + "px)";
-    main.style.opacity = String(Math.max(0.55, 1 - Math.abs(move) / 420));
+    
   }
 }, {passive:true});
 function endTabSwipe(e){
   if(!tabSwipe) return;
   const dx = tabSwipe.dx, dt = Date.now() - tabSwipe.at, locked = tabSwipe.locked;
   tabSwipe = null;
-  main.style.transition = "transform .22s cubic-bezier(.22,.9,.28,1), opacity .22s";
-  main.style.transform = ""; main.style.opacity = "";
-  setTimeout(()=>{ main.style.transition = ""; }, 240);
-  if(!locked || dt > 900 || Math.abs(dx) < 52) return;
   const order = tabOrder(); const i = order.indexOf(tab);
   const next = i + (dx < 0 ? 1 : -1);
-  if(next < 0 || next >= order.length) return;
+  const flick = Math.abs(dx) > 28 && dt < 260;
+  if(!locked || dt > 1200 || (Math.abs(dx) < 64 && !flick) || next < 0 || next >= order.length){
+    main.style.transition = "transform .28s cubic-bezier(.22,.9,.28,1)";
+    main.style.transform = ""; main.style.opacity = "";
+    setTimeout(()=>{ main.style.transition = ""; }, 240);
+    return;
+  }
+  main.style.transition = ""; main.style.transform = ""; main.style.opacity = "";
   switchTab(order[next], dx < 0 ? 1 : -1);
 }
 main.addEventListener("touchend", endTabSwipe, {passive:true});
@@ -2577,7 +2603,7 @@ function sendSponsor(){
       kaToast("Thank you! Opening secure payment.");
       window.open(links[spAmount] + "?prefilled_email=" + encodeURIComponent(email), "_blank");
     });
-  }).catch(function(){ kaToast("Could not send. Please try again."); });
+  }).catch(function(err){ kaToast(err && err.message === "cooldown" ? "Please wait a minute before sending another sponsor request." : "Could not send. Please try again."); });
 }
 let searchTimer = null;
 $("#search").addEventListener("input", e=>{
@@ -2946,7 +2972,9 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       F.getDocs(F.collection(db, "kosherHidden")).catch(function () { return null; }),
       F.getDocs(F.collection(db, "kosherUsers")).catch(function () { return null; }),
       F.getDocs(F.collection(db, "kosherFeedback")).catch(function () { return null; }),
-      F.getDocs(F.collection(db, "kosherDaily")).catch(function () { return null; })
+      F.getDocs(F.collection(db, "kosherDaily")).catch(function () { return null; }),
+      F.getDocs(F.collection(db, "kosherClaims")).catch(function () { return null; }),
+      F.getDocs(F.collection(db, "kosherSponsorRequests")).catch(function () { return null; })
     ]).then(function (res) {
       var el = document.getElementById("kaOwner"); if (!el) return;
       var counts = res[0] && res[0].exists() ? res[0].data() : {};
@@ -2957,12 +2985,17 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var views = shows.reduce(function (t, x) { return t + x.views; }, 0);
       var newReports = 0;
       if (res[2]) res[2].forEach(function (d) { if (d.data().status === "new") newReports++; });
+      var newClaims = 0;
+      if (res[7]) res[7].forEach(function (d) { if (d.data().status === "new") newClaims++; });
+      var newSponsor = 0;
+      if (res[8]) res[8].forEach(function (d) { if (d.data().status === "new") newSponsor++; });
+      var feedbackCount = res[5] ? res[5].size : 0;
       var hidden = res[3] ? res[3].size : 0;
       var cat = window.KA_catalog || {};
       var titles = cat.titles || {};
       var num = function (n, label) { return '<div class="ownnum"><b>' + Number(n || 0).toLocaleString() + '</b><span>' + label + '</span></div>'; };
       var statRow = function (label, n) { return '<div class="ownrow"><span>' + label + '</span><span><b>' + Number(n || 0).toLocaleString() + '</b></span></div>'; };
-      var h = '<div class="ownhero">' + num(plays, "plays") + num(counts.visits, "visits") + num(counts.accounts, "accounts") + '</div>' +
+      var h = '<p class="ownh">Needs you</p><div class="needs"><button type="button" data-dashjump="kaReports"><b>' + newReports + '</b><span>Reports</span></button><button type="button" data-dashjump="kaSponsorReqs"><b>' + newSponsor + '</b><span>Sponsor requests</span></button><button type="button" data-dashjump="kaClaims"><b>' + newClaims + '</b><span>Producer claims</span></button><button type="button" data-dashjump="kaFeedbackCard"><b>' + feedbackCount + '</b><span>Feedback</span></button></div>' + '<div class="ownhero">' + num(plays, "plays") + num(counts.visits, "visits") + num(counts.accounts, "accounts") + '</div>' +
         '<div class="owncard"><p class="ownh">Catalog</p>' +
         statRow("Shows", cat.shows) + statRow("Episodes", cat.episodes) +
         statRow("Show views", views) + statRow("New reports", newReports) +
@@ -2970,19 +3003,24 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var daily = {};
       if (res[6]) res[6].forEach(function (d) { daily[d.id] = d.data(); });
       var todayKey = new Date().toISOString().slice(0, 10);
-      var weekPlays = 0, weekVisits = 0;
-      for (var di = 0; di < 7; di++) {
-        var dk = new Date(Date.now() - di * 864e5).toISOString().slice(0, 10);
-        if (daily[dk]) { weekPlays += daily[dk].plays || 0; weekVisits += daily[dk].visits || 0; }
-      }
+      var sumDays = function(n){ var p=0,v=0; for(var di=0;di<n;di++){ var dk=new Date(Date.now()-di*864e5).toISOString().slice(0,10); if(daily[dk]){p+=daily[dk].plays||0;v+=daily[dk].visits||0;} } return [p,v]; };
+      var w7=sumDays(7), d30=sumDays(30), yr=sumDays(365);
       h += '<div class="owncard"><p class="ownh">Growth</p>' +
         statRow("Plays today", daily[todayKey] ? daily[todayKey].plays : 0) +
         statRow("Visits today", daily[todayKey] ? daily[todayKey].visits : 0) +
-        statRow("Plays last 7 days", weekPlays) +
-        statRow("Visits last 7 days", weekVisits) + '</div>';
+        statRow("Plays last 7 days", w7[0]) + statRow("Visits last 7 days", w7[1]) +
+        statRow("Plays last 30 days", d30[0]) + statRow("Visits last 30 days", d30[1]) +
+        statRow("Plays last year", yr[0]) + statRow("Visits last year", yr[1]) +
+        statRow("Plays all time", plays) + statRow("Visits all time", counts.visits) + '</div>';
       h += '<div class="owncard"><p class="ownh">Check any show</p>' +
         '<input id="kaOwnerSearch" type="search" placeholder="Type a show name" aria-label="Search shows by name" style="margin-bottom:8px">' +
         '<div id="kaOwnerHits"></div></div>';
+      var featIds = window.KA_featured || [];
+      h += '<div class="owncard"><p class="ownh">Featured on Home <span class="cnt">(' + featIds.length + ')</span></p>';
+      h += featIds.length ? featIds.map(function (id) {
+        return '<div class="ownrow"><span>' + escH(titles[id] || id) + '</span><button type="button" class="gbtn" style="background:#e63946;color:#fff;border-color:#e63946" data-featremove="' + escH(id) + '">Turn off</button></div>';
+      }).join('') : '<p class="acctnote">Nothing featured. Use Check any show above to feature one.</p>';
+      h += '</div>';
       if (shows.length) {
         h += '<div class="owncard"><p class="ownh">Most played</p>';
         var pl = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
@@ -3009,7 +3047,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var feedback = [];
       if (res[5]) res[5].forEach(function (d) { var v = d.data(); v.id = d.id; feedback.push(v); });
       feedback.sort(function (a, b) { return String(b.created && b.created.toDate ? b.created.toDate() : "").localeCompare(String(a.created && a.created.toDate ? a.created.toDate() : "")); });
-      h += '</div><div class="owncard"><p class="ownh">Feedback <span class="cnt">(' + feedback.length + ')</span></p>';
+      h += '</div><div class="owncard" id="kaFeedbackCard"><p class="ownh">Feedback <span class="cnt">(' + feedback.length + ')</span></p>';
       h += feedback.length ? feedback.slice(0, 50).map(function (f) {
         var when = f.created && f.created.toDate ? f.created.toDate().toLocaleDateString() : "";
         var isNewFb = f.created && f.created.toDate && (Date.now() - f.created.toDate().getTime() < 48*3600*1000);
@@ -3029,6 +3067,22 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       h += '</div><button type="button" class="gbtn" id="kaOwnerExport" style="margin-top:14px;width:100%">Export data (CSV)</button>';
       h += '<p class="acctnote" style="margin-top:10px">Visits counts every app load.</p>';
       el.innerHTML = h;
+      el.querySelectorAll('.owncard').forEach(function(c){
+        var t=c.querySelector('.ownh'); if(!t) return;
+        var d=document.createElement('details'); d.className='dashsec'; if(t.textContent.indexOf('Check any show')!==-1 && (window.KA_featured||[]).length) d.open=true;
+        var s=document.createElement('summary'); s.textContent=t.textContent; t.remove();
+        c.parentNode.insertBefore(d,c); d.appendChild(s); d.appendChild(c);
+      });
+      el.querySelectorAll('[data-dashjump]').forEach(function(b){ b.addEventListener('click',function(){ var x=document.getElementById(b.dataset.dashjump); if(x){ var d=x.closest('details'); if(d) d.open=true; x.scrollIntoView({behavior:'smooth'}); } }); });
+      el.querySelectorAll("[data-featremove]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          b.disabled = true;
+          window.KA_setFeatured(b.dataset.featremove, false).then(function () {
+            window.KA_featured = (window.KA_featured || []).filter(function (id) { return id !== b.dataset.featremove; });
+            paintOwner();
+          }).catch(function () { b.disabled = false; });
+        });
+      });
       el.querySelectorAll("[data-fbdel]").forEach(function (b) {
         b.addEventListener("click", function () {
           b.disabled = true;
@@ -3162,14 +3216,14 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         hits.innerHTML = found.length ? found.map(function (x) {
           var isF = (window.KA_featured || []).indexOf(x.id) !== -1;
           return '<div class="ownrow"><span>' + escH(titles[x.id]) + '</span><span>' + x.plays + (x.plays===1?' play':' plays') + ' · ' + x.views + (x.views===1?' view':' views') + ' · ' + x.followers + (x.followers===1?' follower':' followers') + '</span></div>' +
-            '<div class="acctrow" style="margin:0 0 8px"><button type="button" class="gbtn" data-feature="' + escH(x.id) + '" data-on="' + (isF ? "0" : "1") + '">' + (isF ? "Remove from Featured" : "Feature on Home") + '</button></div>';
+            '<div class="acctrow" style="margin:0 0 8px"><button type="button" class="gbtn" ' + (isF ? 'style="background:#e63946;color:#fff;border-color:#e63946" ' : '') + 'data-feature="' + escH(x.id) + '" data-on="' + (isF ? "0" : "1") + '">' + (isF ? "Remove from Featured" : "Feature on Home") + '</button></div>';
         }).join('') : '<p class="acctnote">No show with that name.</p>';
         hits.querySelectorAll("[data-feature]").forEach(function (b) {
           b.addEventListener("click", function () {
             b.disabled = true;
             window.KA_setFeatured(b.dataset.feature, b.dataset.on === "1").then(function () {
-              if (b.dataset.on === "1") { window.KA_featured = window.KA_featured || []; window.KA_featured.push(b.dataset.feature); b.textContent = "Remove from Featured"; b.dataset.on = "0"; }
-              else { window.KA_featured = (window.KA_featured || []).filter(function (id) { return id !== b.dataset.feature; }); b.textContent = "Feature on Home"; b.dataset.on = "1"; }
+              if (b.dataset.on === "1") { window.KA_featured = window.KA_featured || []; window.KA_featured.push(b.dataset.feature); b.textContent = "Remove from Featured"; b.dataset.on = "0"; b.style.background="#e63946"; b.style.color="#fff"; b.style.borderColor="#e63946"; var dd=b.closest("details"); if(dd) dd.open=true; }
+              else { window.KA_featured = (window.KA_featured || []).filter(function (id) { return id !== b.dataset.feature; }); b.textContent = "Feature on Home"; b.dataset.on = "1"; b.style.background=""; b.style.color=""; b.style.borderColor=""; }
               b.disabled = false;
             }).catch(function () { b.disabled = false; });
           });
@@ -3206,7 +3260,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         h += '<p class="ownh" style="margin-top:16px">Hidden <span class="cnt">(' + data.hidden.length + ')</span></p>';
         data.hidden.forEach(function (x) {
           h += '<div class="acctcard"><p class="acctwho">' + escH(x.type === "show" ? "Show" : "Episode") + ': <b>' + escH(x.title || x.id) + '</b></p>' +
-            '<div class="acctrow"><button type="button" class="gbtn" data-repact="unhide" data-repid="' + escH(x.id) + '">Unhide</button></div></div>';
+            '<div class="acctrow"><button type="button" class="gbtn" data-repact="unhide" data-repid="' + escH(x.id) + '">Unhide</button><button type="button" class="gbtn" data-repact="remove" data-repid="' + escH(x.id) + '" style="background:#e5232f;color:#fff;border-color:#e5232f">Remove forever</button></div></div>';
         });
       }
       slot2.innerHTML = h + '</div><div id="kaClaims"></div>';
@@ -3235,7 +3289,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       }).catch(function () {});
       slot2.querySelectorAll("[data-repact]").forEach(function (b) {
         b.addEventListener("click", function () {
-          var act = b.dataset.repact, id = b.dataset.repid;
+          var act = b.dataset.repact, id = b.dataset.repid; if(act==="remove" && !confirm("Remove forever? Nobody will see it again.")) return;
           var report = data.reports.find(function (r) { return r.id === id; }) || { id: id, targetId: id };
           b.disabled = true;
           window.KA_reportAction(act, report).then(function () { paintReports(); })
@@ -3248,7 +3302,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     });
   }
   function paintAcct() {
-    var slot = document.getElementById("kaAcctSlot");
+    var slot = document.getElementById("kaAcctSlot") || document.getElementById("kaAcctSlot2");
     if (!slot) { paintedFor = null; return; }
     var u = window.KASYNC.user;
     var key = u ? u.uid : "out";
@@ -3262,6 +3316,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<input id="kaProfileName" type="text" maxlength="40" autocomplete="off" placeholder="Leave blank to use your account name" value="' + escH(window.KA_profileName || "") + '">' +
         '<div class="acctrow"><button type="button" class="gbtn" id="kaSaveName">Save name</button>' +
         '<button type="button" class="gbtn" id="kaSignOut">Sign out</button></div>' +
+        '<div class="acctrow"><button type="button" class="gbtn" id="kaDeleteAcct" style="color:#c0392b">Delete my account</button></div>' +
         '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div>" +
         "" + "</div>";
       var dt = document.getElementById("dashTab"); if (dt) dt.style.display = u.uid === ADMIN_UID ? "" : "none";
@@ -3320,6 +3375,18 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         });
       });
       document.getElementById("kaSignOut").addEventListener("click", function () { if (FB) FB.A.signOut(FB.auth); });
+      var delBtn = document.getElementById("kaDeleteAcct");
+      if (delBtn) delBtn.addEventListener("click", function () {
+        if (!confirm("Delete your account and all your Jewdio data? This cannot be undone.")) return;
+        if (!confirm("Are you sure? Your follows, saved episodes and playlists will be gone.")) return;
+        var uid = u.uid;
+        Promise.all([
+          FB.F.deleteDoc(FB.F.doc(FB.db, "kosherUsers", uid)).catch(function(){}),
+          FB.F.deleteDoc(FB.F.doc(FB.db, "kosherProfiles", uid)).catch(function(){})
+        ]).then(function(){ return FB.A.deleteUser(FB.auth.currentUser); })
+        .then(function(){ msg("Account deleted."); })
+        .catch(function(e){ msg("For security, sign out, sign in again, then delete."); });
+      });
       document.getElementById("kaSaveName").addEventListener("click", function () {
         if (needFb()) return;
         var n = document.getElementById("kaProfileName").value.trim().slice(0, 40);
@@ -3552,11 +3619,12 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         });
       };
       window.KA_sponsorRequest = function (req) {
+        try { var lastSp = +localStorage.getItem("kaSpAt") || 0; if (Date.now() - lastSp < 60000) return Promise.reject(new Error("cooldown")); } catch (e) {}
         return F.addDoc(F.collection(db, "kosherSponsorRequests"), {
           kind: req.kind, amount: req.amount, date: req.date,
           text: String(req.text).slice(0, 80), dedication: String(req.dedication || "").slice(0, 120), name: String(req.name || "").slice(0, 80),
           email: String(req.email).slice(0, 120), status: "new", created: F.serverTimestamp()
-        });
+        }).then(function (r) { try { localStorage.setItem("kaSpAt", String(Date.now())); } catch (e) {} return r; });
       };
       window.KA_saveShowEdit = function (showId, description, image) {
         var sid = String(showId).replace(/\//g, "_").slice(0, 160);
@@ -3655,7 +3723,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         };
         if (flagged) docData.flagged = true;
         if (audio && audio.length <= 750000) docData.audio = audio;
-        return F.addDoc(F.collection(db, "kosherFeedback"), docData).catch(function () {});
+        try{var last=+localStorage.getItem("kaFbAt")||0; if(Date.now()-last<60000) return Promise.resolve(); localStorage.setItem("kaFbAt",String(Date.now()));}catch(e){} return F.addDoc(F.collection(db, "kosherFeedback"), docData).catch(function () {});
       };
       window.KA_reportAction = function (action, report) {
         var ref = F.doc(db, "kosherReports", report.id);
@@ -3666,6 +3734,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           }).then(function () { return F.updateDoc(ref, { status: "hidden" }); });
         }
         if (action === "unhide") return F.deleteDoc(F.doc(db, "kosherHidden", report.targetId));
+        if (action === "remove") return F.setDoc(F.doc(db, "kosherHidden", report.targetId), { type: report.type || "episode", title: report.targetTitle || report.title || "", removed: true, hiddenAt: F.serverTimestamp() });
         return Promise.resolve();
       };
       A.getRedirectResult(auth).catch(function (e) { msg(cleanErr(e)); });
