@@ -663,7 +663,7 @@ nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
 html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 .ep{content-visibility:auto;contain-intrinsic-size:auto 72px}
 .showcard img{transform:translateZ(0)}
-.dlapp{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 4px;padding:14px 22px;border-radius:999px;background:var(--deep);color:var(--ondeep);font-weight:700;text-decoration:none;max-width:320px;text-align:center} </style>
+.dlapp{display:block;margin:20px auto 4px;padding:16px 20px;border-radius:18px;background:linear-gradient(135deg,#16161a,#2a2a33);color:#fff;font-weight:700;font-size:16px;text-decoration:none;max-width:320px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18)} .dlapp small{display:block;font-weight:500;font-size:12.5px;opacity:.75;margin-top:3px} </style>
 </head>
 <body>
 <div id="splash" aria-label="Jewdio">
@@ -1325,7 +1325,7 @@ function renderHome(){
       pop.map(s=>showCard(s)).join("") + `</div>`;
   }
   h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
-  if(!/iP(hone|ad|od)/.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches) h += `<a class="dlapp" href="https://kosher-audio.web.app/dl/jewdio.apk">↓ Download the app</a>`;
+  if(!/iP(hone|ad|od)/.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches) h += `<a class="dlapp" href="https://kosher-audio.web.app/dl/jewdio.apk">Download the app<small>Free for Android</small></a>`;
   main.innerHTML = h;
 }
 let browseShown = 18;
@@ -2525,7 +2525,7 @@ document.addEventListener("click", e=>{
   updateSetSaveAll();
 });
 function tabOrder(){ const b = document.getElementById("dashTab"); return (b && b.style.display !== "none") ? ["home","browse","new","dashboard","library"] : ["home","browse","new","library"]; }
-let tabCache={}, inSwitch=false;
+let tabCache={}, inSwitch=false; window.clearTabCache=function(){tabCache={};};
 function switchTab(name, dir, fromX){
   if(!tabOrder().includes(name)) return;
   clearTimeout(searchTimer);
@@ -3156,7 +3156,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var ded = document.getElementById("kaSponsorDed").value.trim();
         var sdate = document.getElementById("kaSponsorDate").value;
         sponsorBtn.disabled = true;
-        window.KA_setSponsor(text, sdate, ded).then(function () { sponsorBtn.disabled = false; msg(text ? "Sponsor line saved for " + sdate + "." : "Sponsor line cleared for " + sdate + "."); })
+        sponsorBtn.textContent="Saving..."; window.KA_setSponsor(text, sdate, ded).then(function () { sponsorBtn.disabled = false; sponsorBtn.textContent="Saved \u2713"; setTimeout(function(){sponsorBtn.textContent="Save sponsor line";},2500); var todayK=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10); if(sdate===todayK){ window.KA_sponsor=text; window.KA_sponsorDed=ded; } if(window.clearTabCache) window.clearTabCache(); if(window.kaToast) kaToast(text ? "Sponsor line saved." : "Sponsor line cleared."); })
           .catch(function () { sponsorBtn.disabled = false; msg("Could not save. Please try again."); });
       });
       if (window.KA_sponsorBooked) window.KA_sponsorBooked().then(function (booked) {
