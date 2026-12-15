@@ -3344,7 +3344,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<details style="margin-top:14px"><summary style="color:var(--muted);font-size:13px;cursor:pointer">More</summary><button type="button" id="kaDeleteAcct" style="background:none;border:none;color:var(--muted);font-size:13px;padding:10px 0;cursor:pointer">Delete my account</button></details>' +
         '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div>" +
         "" + "</div>";
-      var dt = document.getElementById("dashTab"); if (dt) dt.style.display = u.uid === ADMIN_UID ? "" : "none";
+      var dt = document.getElementById("dashTab"); if (dt) dt.style.display = (u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com") ? "" : "none";
       if (u.uid === ADMIN_UID && window.KA_refreshBadge) window.KA_refreshBadge();
       if (u.uid === ADMIN_UID && !window.__kaBadgeTimer) {
         window.__kaBadgeTimer = setInterval(function () { if (window.KA_refreshBadge) window.KA_refreshBadge(); }, 30000);
