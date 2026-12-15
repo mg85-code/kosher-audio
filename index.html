@@ -2562,7 +2562,8 @@ main.addEventListener("touchmove", e=>{
   }
 }, {passive:true});
 function endTabSwipe(e){
-  if(!tabSwipe) return;
+  if(!tabSwipe){ main.style.transform=""; return; }
+  if(tabSwipe.raf) cancelAnimationFrame(tabSwipe.raf);
   const dx = tabSwipe.dx, dt = Date.now() - tabSwipe.at, locked = tabSwipe.locked;
   tabSwipe = null;
   const order = tabOrder(); const i = order.indexOf(tab);
@@ -2570,8 +2571,8 @@ function endTabSwipe(e){
   const flick = Math.abs(dx) > 28 && dt < 260;
   if(!locked || dt > 1200 || (Math.abs(dx) < 64 && !flick) || next < 0 || next >= order.length){
     main.style.transition = "transform .28s cubic-bezier(.22,.9,.28,1)";
-    main.style.transform = ""; main.style.opacity = "";
-    setTimeout(()=>{ main.style.transition = ""; }, 240);
+    main.style.transform = "translate3d(0,0,0)"; main.style.opacity = "";
+    setTimeout(()=>{ main.style.transition = ""; main.style.transform=""; main.style.willChange=""; }, 300);
     return;
   }
   const W = main.offsetWidth || innerWidth, rect = main.getBoundingClientRect();
