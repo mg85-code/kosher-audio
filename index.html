@@ -508,7 +508,7 @@ nav.tabs button{position:relative}
 #epSheet .sh-act:active{background:var(--card)}
 #epSheet .sh-act .shi{flex:none; width:22px; height:22px; color:var(--accent)}
 #epSheet .sh-act.rep, #epSheet .sh-act.rep .shi{color:#e5232f}
-#epSheet .sh-act.cancel{justify-content:center; background:var(--card); border:1px solid var(--line); margin-top:10px}
+#epSheet .sh-group{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);padding:14px 16px 2px;text-align:left} #epSheet .sh-act.cancel{justify-content:center; background:var(--card); border:1px solid var(--line); margin-top:10px}
 #repSheet .sh-act.cancel, #claimSheet .sh-act.cancel, #sponsorSheet .sh-act.cancel{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--head);font:inherit;font-weight:700;cursor:pointer}
 /* player controls pass */
 .fp-ctl{justify-content:space-between; margin-top:26px}
@@ -846,13 +846,13 @@ nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
   <div class="sheet">
     <div class="sh-t" id="shTitle"></div>
     <div class="sh-s" id="shShow"></div>
-    <button type="button" class="sh-act" id="shPlayNext"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5v13l9-6.5z"/><path d="M18.5 5.5v13"/></svg><span class="lbl">Play next</span></button>
+    <div class="sh-group">Play</div><button type="button" class="sh-act" id="shPlayNext"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5v13l9-6.5z"/><path d="M18.5 5.5v13"/></svg><span class="lbl">Play next</span></button>
     <button type="button" class="sh-act" id="shQueue"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h13M4 11.5h9M4 16.5h9"/><path d="M18 14v6M15 17h6"/></svg><span class="lbl">Add to queue</span></button>
-    <button type="button" class="sh-act" id="shDownload"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4"/><path d="M5 19.5h14"/></svg><span class="lbl">Download episode</span></button>
+    <div class="sh-group">Save</div><button type="button" class="sh-act" id="shDownload"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4"/><path d="M5 19.5h14"/></svg><span class="lbl">Download episode</span></button>
     <button type="button" class="sh-act" id="shShare"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V14m0-10.5L8.6 6.9M12 3.5l3.4 3.4"/><path d="M5.5 12.5v7h13v-7"/></svg><span class="lbl">Share episode</span></button>
     <button type="button" class="sh-act" id="shSave"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg><span class="lbl">Favorite episode</span></button>
     <button type="button" class="sh-act" id="shPlaylist"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h10M4 11.5h10M4 16.5h6"/><path d="M17 15.5V8l4-1.2v7.2"/><circle cx="15.2" cy="16" r="1.9"/><circle cx="19.2" cy="14" r="1.9"/></svg><span class="lbl">Add to playlist</span></button>
-    <button type="button" class="sh-act" id="shCar"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16 6.5 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 2 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg><span class="lbl">Car mode</span></button>
+    <div class="sh-group">More</div><button type="button" class="sh-act" id="shCar"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16 6.5 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 2 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg><span class="lbl">Car mode</span></button>
     <button type="button" class="sh-act rep" id="shReport"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg><span class="lbl">Report episode</span></button>
     <button type="button" class="sh-act cancel" id="shCancel">Cancel</button>
   </div>
@@ -1149,7 +1149,7 @@ function bmRow(o){
 function showCard(s, badge){
   return `<button class="showcard" data-open="${s.id}">
     ${badge ? `<span class="cbadge">${badge} new</span>` : ""}
-    <img loading="lazy" src="${esc((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
+    <img loading="lazy" decoding="async" src="${esc((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image || "data:image/gif;base64,R0lGODlhAQABAAAAACw=")}" alt="${esc(s.title)}" onerror="imgErr(this)" ${s.image?"":'onload="imgErr(this)"'}>
     <div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div></button>`;
 }
 function fmtLeft(s){
@@ -1224,6 +1224,7 @@ function updateNewBadge(){
   b.classList.toggle("hidden", !n);
 }
 function render(){
+  if(!inSwitch) tabCache={};
   updateNewBadge();
   var sr=document.querySelector(".searchrow"); if(sr) sr.style.display=(tab==="library"||tab==="dashboard"||menuOpen)?"none":"";
   if(menuOpen){ main.removeAttribute("aria-busy"); renderMenu(); return; }
@@ -2216,7 +2217,7 @@ $("#fpDownload").addEventListener("click", ()=>{
 let sheetEpId = null, sheetTrigger = null;
 function syncSheet(){
   if(!sheetEpId) return;
-  $("#shDownload .lbl").textContent = dlMeta[sheetEpId] ? "Downloaded \u00B7 in your Library" : "Download episode";
+  $("#shDownload .lbl").textContent = dlMeta[sheetEpId] ? "\u2713 Downloaded" : "Download episode";
   $("#shSave .lbl").textContent = lib.saved.includes(sheetEpId) ? "Favorited \u00B7 tap to remove" : "Favorite episode";
 }
 function openSheet(id, trigger){
@@ -2513,6 +2514,7 @@ document.addEventListener("click", e=>{
   updateSetSaveAll();
 });
 function tabOrder(){ const b = document.getElementById("dashTab"); return (b && b.style.display !== "none") ? ["home","browse","new","dashboard","library"] : ["home","browse","new","library"]; }
+let tabCache={}, inSwitch=false;
 function switchTab(name, dir, fromX){
   if(!tabOrder().includes(name)) return;
   clearTimeout(searchTimer);
@@ -2520,10 +2522,19 @@ function switchTab(name, dir, fromX){
   else if(showOrigin && !showOrigin.query) tabScroll[showOrigin.tab] = showOrigin.y;
   query = ""; $("#search").value = "";
   const switched = tab !== name;
+  if(switched && ["home","browse","new"].includes(tab) && !openShowId && !query && !menuOpen && main.children.length){
+    const frag=document.createDocumentFragment(); while(main.firstChild) frag.appendChild(main.firstChild); tabCache[tab]=frag;
+  }
   tab = name; openShowId = null; showOrigin = null; openPlaylistId = null; menuOpen = false;
   if(!cur) setHash("");
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x.dataset.tab===name));
-  render(); restoreListScroll(tabScroll[tab]);
+  inSwitch=true;
+  const cacheable=["home","browse","new"];
+  if(switched && cacheable.includes(name) && tabCache[name] && catalogState==="ready"){
+    main.replaceChildren(tabCache[name]); delete tabCache[name];
+    updateNewBadge(); var sr2=document.querySelector(".searchrow"); if(sr2) sr2.style.display="";
+  } else render();
+  inSwitch=false; restoreListScroll(tabScroll[tab]);
   if(switched && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     main.getAnimations().forEach(a=>a.cancel());
     const from = (fromX!==undefined && fromX!==null) ? 'translate3d(' + fromX + 'px,0,0)' : dir ? 'translateX(' + (dir>0?Math.min(innerWidth*0.55,320):-Math.min(innerWidth*0.55,320)) + 'px)' : 'translateY(5px)';
