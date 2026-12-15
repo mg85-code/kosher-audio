@@ -2,9 +2,9 @@
 /* Jewdio service worker: app shell cache + offline downloads.
    Versioned shell cache; the downloads cache (ka-downloads-v1) is owned by
    the page and is never deleted here. */
-const SHELL = "ka-shell-v198";
+const SHELL = "ka-shell-v200";
 const DL = "ka-downloads-v1";
-const CORE = ["./", "./index.html", "./episodes.json", "./manifest.webmanifest", "./icon.svg", "./wordmark-dark.png", "./wordmark-light.png"];
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./wordmark-dark.png", "./wordmark-light.png"];
 
 self.addEventListener("install", function (e) { self.skipWaiting();
   e.waitUntil(
@@ -14,9 +14,19 @@ self.addEventListener("install", function (e) { self.skipWaiting();
 
 self.addEventListener("activate", function (e) {
   e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k.startsWith("ka-shell-") && k !== SHELL; })
-        .map(function (k) { return caches.delete(k); }));
+    caches.keys().then(async function (keys) {
+      const old = keys.filter(function (k) { return k.startsWith("ka-shell-") && k !== SHELL; });
+      try {
+        const catalog = new URL("episodes.json", self.registration.scope).href;
+        const nc = await caches.open(SHELL);
+        if (!(await nc.match(catalog))) {
+          for (const k of old) {
+            const hit = await (await caches.open(k)).match(catalog);
+            if (hit) { await nc.put(catalog, hit); break; }
+          }
+        }
+      } catch (err) {}
+      return Promise.all(old.map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -43,6 +53,15 @@ self.addEventListener("fetch", function (e) {
     e.respondWith((async function () {
       let cache;
       try { cache = await caches.open(SHELL); } catch (err) {}
+      if (data && cache) {
+        const hit = await cache.match(key);
+        if (hit) {
+          fetch(req, {cache: "no-cache"}).then(async function (r) {
+            if (r.ok) { try { await cache.put(key, r.clone()); } catch (err) {} }
+          }).catch(function () {});
+          return hit;
+        }
+      }
       let response;
       try {
         response = await fetch(req, {cache: "no-cache"});

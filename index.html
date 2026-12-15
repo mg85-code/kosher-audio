@@ -1127,7 +1127,7 @@ function dlRow(d){
   const img = d.x ? (d.x.ep.image || d.x.show.image) : "";
   const fb = d.x && d.x.ep.image && d.x.show.image && d.x.ep.image !== d.x.show.image ? ` data-fb="${esc(d.x.show.image)}"` : "";
   return `<div class="ep">
-    <img loading="lazy" src="${esc(img)}" alt="${esc(d.x ? d.x.show.title : 'Episode')}"${fb} onerror="imgErr(this)">
+    <img loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(d.x ? d.x.show.title : 'Episode')}"${fb} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(d.x ? d.x.ep.title : (d.meta.title || "Episode"))}</div>
     <div class="m">${esc(d.x ? d.x.show.title : (d.meta.showTitle || ""))}${d.meta.size ? " \u00B7 " + fmtSize(d.meta.size) : ""} \u00B7 Downloaded</div></div>
     <div class="acts">
@@ -1316,7 +1316,7 @@ function renderHome(){
   h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
   main.innerHTML = h;
 }
-let browseShown = 60;
+let browseShown = 30;
 let browseSort = "popular";
 function renderBrowse(){
   const cats = ["All", ...[...new Set(DATA.shows.map(s=>s.category))].sort((a,b)=>a.localeCompare(b))];
@@ -2469,7 +2469,7 @@ document.addEventListener("click", e=>{
     updateSetSaveAll(); return; }
   const sall = e.target.closest("[data-setsaveall]"); if(sall){
     if(stagedTheme) kaApplyTheme(stagedTheme);
-    if(stagedSection){ section = stagedSection; try{ localStorage.setItem("kaSection", section); }catch(err){} browseShown = 60; }
+    if(stagedSection){ section = stagedSection; try{ localStorage.setItem("kaSection", section); }catch(err){} browseShown = 30; }
     if(stagedOpen){ try{ localStorage.setItem("kaOpenMode", stagedOpen); }catch(err){} }
     stagedTheme = stagedSection = stagedOpen = null;
     kaToast("Saved."); render(); return; }
@@ -2477,7 +2477,7 @@ document.addEventListener("click", e=>{
     e.preventDefault(); const d = sumEl.parentElement, was = d.open;
     document.querySelectorAll(".setacc").forEach(x=>{ x.open = false; });
     d.open = !was; openSet = d.open ? d.dataset.set : ""; return; }
-  const who = e.target.closest("[data-who]"); if(who){ section = who.dataset.who; try{ localStorage.setItem("kaSection", section); }catch(err){} browseShown = 60; render(); return; }
+  const who = e.target.closest("[data-who]"); if(who){ section = who.dataset.who; try{ localStorage.setItem("kaSection", section); }catch(err){} browseShown = 30; render(); return; }
   const play = e.target.closest("[data-play]"); if(play){ playEp(play.dataset.play); return; }
   const save = e.target.closest("[data-save]"); if(save){
     const id = save.dataset.save;
@@ -2502,8 +2502,8 @@ document.addEventListener("click", e=>{
   const sa = e.target.closest("[data-spamt]"); if(sa){ spAmount = +sa.dataset.spamt;
     document.querySelectorAll("[data-spamt]").forEach(b=>b.classList.toggle("on", b===sa)); return; }
   if(e.target.closest("#spSend")){ sendSponsor(); return; }
-  const bs = e.target.closest("[data-bsort]"); if(bs){ browseSort = bs.dataset.bsort; browseShown = 60; render(); return; }
-  const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; browseShown = 60; render(); return; }
+  const bs = e.target.closest("[data-bsort]"); if(bs){ browseSort = bs.dataset.bsort; browseShown = 30; render(); return; }
+  const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; browseShown = 30; render(); return; }
 });
 document.addEventListener("click", e=>{
   const dm = e.target.closest("[data-descmore]"); if(dm){ dm.classList.toggle("open"); return; }
