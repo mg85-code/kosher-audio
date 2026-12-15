@@ -92,7 +92,7 @@ nav.tabs button{position:relative}
   font-size:10px; font-weight:bold; border-radius:999px; min-width:17px; height:17px; line-height:17px;
   padding:0 4px; text-align:center}
 .logo svg{width:24px; height:24px}
-main{padding:8px 16px 120px; touch-action:pan-y; overflow-x:clip}
+main{padding:8px 16px 120px; touch-action:pan-y; overflow-x:clip; -webkit-user-select:none; user-select:none} main img{-webkit-user-drag:none}
 h2.sec{font-size:17px; color:var(--head); margin:28px 0 12px; letter-spacing:.2px}
 main>h2.sec:first-child{margin-top:14px}
 .chips{display:flex; gap:8px; overflow-x:auto; padding:6px 0 10px; scrollbar-width:none}
@@ -2557,7 +2557,7 @@ main.addEventListener("touchmove", e=>{
     const order = tabOrder(); const i = order.indexOf(tab);
     const atEdge = (dx > 0 && i === 0) || (dx < 0 && i === order.length - 1);
     const move = atEdge ? dx * 0.3 : dx; main.style.willChange = "transform";
-    if(!tabSwipe.raf) tabSwipe.raf=requestAnimationFrame(()=>{ if(tabSwipe) tabSwipe.raf=0; main.style.transform="translate3d("+move+"px,0,0)"; });
+    tabSwipe.move=move; if(!tabSwipe.raf) tabSwipe.raf=requestAnimationFrame(()=>{ if(tabSwipe){tabSwipe.raf=0; main.style.transform="translate3d("+tabSwipe.move+"px,0,0)";} });
     
   }
 }, {passive:true});
@@ -2576,7 +2576,7 @@ function endTabSwipe(e){
   }
   const W = main.offsetWidth || innerWidth, rect = main.getBoundingClientRect();
   const clone = main.cloneNode(true); clone.removeAttribute("id");
-  clone.style.cssText = "position:fixed;left:"+rect.left+"px;top:"+rect.top+"px;width:"+W+"px;margin:0;z-index:40;pointer-events:none;background:var(--bg);will-change:transform;transform:translate3d("+dx+"px,0,0)";
+  clone.style.cssText = "position:fixed;left:"+rect.left+"px;top:"+rect.top+"px;width:"+W+"px;height:"+innerHeight+"px;overflow:hidden;contain:layout paint;margin:0;z-index:40;pointer-events:none;background:var(--bg);will-change:transform;transform:translate3d("+dx+"px,0,0)";
   document.body.appendChild(clone);
   main.style.transition = ""; main.style.transform = ""; main.style.opacity = "";
   switchTab(order[next], dx < 0 ? 1 : -1, dx + (dx < 0 ? W : -W));
