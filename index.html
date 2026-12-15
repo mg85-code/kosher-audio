@@ -2537,17 +2537,17 @@ $("#tabs").addEventListener("click", e=>{
 /* Swipe left/right to move between tabs. Vertical scrolling, chip rows,
    inputs, the player, sheets and open shows keep their own gestures. */
 let tabSwipe = null;
-main.addEventListener("touchstart", e=>{
+document.addEventListener("touchstart", e=>{
   tabSwipe = null;
   if(e.touches.length !== 1) return;
   if(menuOpen || openShowId || openPlaylistId || query) return;
   if($("#fp").classList.contains("show") || $("#epSheet").classList.contains("show")) return;
   if(!$("#qv").classList.contains("hidden")) return;
-  if(e.target.closest("input,textarea,select,.chips,[data-noswipe]")) return;
+  if(e.target.closest("input,textarea,select,.chips,[data-noswipe],nav.tabs,header,#player,#fp,#epSheet")) return;
   const t = e.touches[0];
   tabSwipe = {x:t.clientX, y:t.clientY, at:Date.now(), dx:0, locked:false};
 }, {passive:true});
-main.addEventListener("touchmove", e=>{
+document.addEventListener("touchmove", e=>{
   if(!tabSwipe || e.touches.length !== 1) return;
   const t = e.touches[0];
   const dx = t.clientX - tabSwipe.x, dy = t.clientY - tabSwipe.y;
@@ -2585,8 +2585,8 @@ function endTabSwipe(e){
   clone.animate([{transform:"translate3d("+dx+"px,0,0)"},{transform:"translate3d("+endX+"px,0,0)"}],{duration:300,easing:"cubic-bezier(.22,.9,.28,1)"}).onfinish = ()=>clone.remove();
   setTimeout(()=>clone.remove(), 420);
 }
-main.addEventListener("touchend", endTabSwipe, {passive:true});
-main.addEventListener("touchcancel", endTabSwipe, {passive:true});
+document.addEventListener("touchend", endTabSwipe, {passive:true});
+document.addEventListener("touchcancel", endTabSwipe, {passive:true});
 let spKind = "day", spAmount = 36;
 function openSponsor(){
   const sh = document.getElementById("sponsorSheet");
