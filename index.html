@@ -663,7 +663,7 @@ nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
 html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 .ep{content-visibility:auto;contain-intrinsic-size:auto 72px}
 .showcard img{transform:translateZ(0)}
-</style>
+.dlapp{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 4px;padding:14px 22px;border-radius:999px;background:var(--deep);color:var(--ondeep);font-weight:700;text-decoration:none;max-width:320px;text-align:center} </style>
 </head>
 <body>
 <div id="splash" aria-label="Jewdio">
@@ -1325,6 +1325,7 @@ function renderHome(){
       pop.map(s=>showCard(s)).join("") + `</div>`;
   }
   h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
+  if(!/iP(hone|ad|od)/.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches) h += `<a class="dlapp" href="https://kosher-audio.web.app/dl/jewdio.apk">↓ Download the app</a>`;
   main.innerHTML = h;
 }
 let browseShown = 18;
@@ -1398,7 +1399,7 @@ function renderMenu(){
   
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
-  if(!isIOS && !inApp) h += acc("apk","Android App", `<div class="setplain"><div class="apkcard"><p class="acctnote">The full Jewdio app for Android phones. Free, direct from us, no Play Store needed. Your phone may ask to allow the install, that is normal.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>`);
+  if(!isIOS && !inApp) h += acc("apk","Android App", `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Your phone may ask to allow install.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>`);
   h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
   h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button><p class="acctnote" style="margin-top:12px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled>Saved</button>`;
