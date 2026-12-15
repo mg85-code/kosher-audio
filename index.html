@@ -653,7 +653,13 @@ nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
 .acctcard{padding:4px 2px}
 .acctwho{font-size:16px;font-weight:700}
 .acctnote{font-size:13px}
-.acctcard .acctrow .gbtn{border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;min-height:48px}.acctcard{text-align:left}.acctwho{font-size:18px}.whocard{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}.whocard>div{background:var(--bg);border-radius:24px;padding:24px;width:100%;max-width:340px;text-align:center}.whocard .seg{display:grid;gap:10px}.whocard button{padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700}</style>
+.acctcard .acctrow .gbtn{border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;min-height:48px}.acctcard{text-align:left}.acctwho{font-size:18px}.whocard{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}.whocard>div{background:var(--bg);border-radius:24px;padding:24px;width:100%;max-width:340px;text-align:center}.whocard .seg{display:grid;gap:10px}.whocard button{padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700}/* responsive player v204: proportion to screen */
+.fp-ctl .main{width:clamp(60px,19vw,80px)!important;height:clamp(60px,19vw,80px)!important}
+.fp-ctl .fp-skip{width:clamp(48px,15vw,64px)!important;height:clamp(48px,15vw,64px)!important}
+.fp-ctl .fp-skip svg{width:clamp(36px,11.5vw,48px)!important;height:clamp(36px,11.5vw,48px)!important}
+.fp-ctl .fp-side{width:clamp(42px,13vw,54px)!important;height:clamp(42px,13vw,54px)!important}
+@media(max-height:700px){.fp-ctl{padding-bottom:20px!important}.fp-ctl .main{width:62px!important;height:62px!important}}
+</style>
 </head>
 <body>
 <div id="splash" aria-label="Jewdio">
@@ -1613,7 +1619,7 @@ function renderShow(id, keepScroll){
     <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
     <div class="cat">${esc(s.category)}</div></div>
     <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div>
-    <p class="showdesc clamp" data-descmore="1">${esc(cleanText((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].description) || s.description))}</p>
+    <p class="showdesc clamp" data-descmore="1">${esc(cleanText((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].description) || s.description || ("Episodes by " + (s.author||"") + ".")))}</p>
     <div class="ctlrow">
       <button type="button" data-sort="new" class="${lib.prefs.sort === "old" ? "" : "on"}">Newest</button>
       <button type="button" data-sort="old" class="${lib.prefs.sort === "old" ? "on" : ""}">Oldest</button>
