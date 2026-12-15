@@ -663,7 +663,7 @@ nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
 html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 .ep{content-visibility:auto;contain-intrinsic-size:auto 72px}
 .showcard img{transform:translateZ(0)}
-.dlapp{display:flex;align-items:center;gap:12px;margin:20px auto 4px;padding:12px 18px;border-radius:16px;background:#111;color:#fff;text-decoration:none;max-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.16)} .dlapp .dlic{flex:none;width:38px;height:38px;border-radius:50%;background:#ff4757;display:flex;align-items:center;justify-content:center} .dlapp .dlt{text-align:left;line-height:1.25} .dlapp .dlt b{font-size:15.5px} .dlapp .dlt small{display:block;font-size:12px;opacity:.7} </style>
+.dlapp{display:flex;align-items:center;gap:12px;margin:20px auto 4px;padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--head);text-decoration:none;max-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.16)} .dlapp .dlic{flex:none;width:38px;height:38px;border-radius:50%;background:#ff4757;display:flex;align-items:center;justify-content:center} .dlapp .dlt{text-align:left;line-height:1.25} .dlapp .dlt b{font-size:15.5px} .dlapp .dlt small{display:block;font-size:12px;opacity:.7} </style>
 </head>
 <body>
 <div id="splash" aria-label="Jewdio">
@@ -1337,9 +1337,8 @@ function renderBrowse(){
   if(browseSort==="newest") shows = [...shows].sort((a,b)=>((b.episodes&&b.episodes[0]&&b.episodes[0].date)||"").localeCompare((a.episodes&&a.episodes[0]&&a.episodes[0].date)||""));
   const vis = shows.slice(0, browseShown);
   const catCount = c => DATA.shows.filter(s=> inSection(s) && (c==="All" || s.category===c)).length;
-  main.innerHTML = `<div class="chips">` + cats.map(c=>
-    `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)} <span class="cnt">(${catCount(c).toLocaleString()})</span></button>`).join("") + `</div>` +
-    `<div class="seg segthin" style="margin:2px 0 12px"><button type="button" data-bsort="popular" class="${browseSort==="popular"?"on":""}">Popular</button><button type="button" data-bsort="az" class="${browseSort==="az"?"on":""}">A-Z</button><button type="button" data-bsort="newest" class="${browseSort==="newest"?"on":""}">Newest episode</button></div>` +
+  main.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><div class="chips" style="flex:1;min-width:0">` + cats.map(c=>
+    `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)} <span class="cnt">(${catCount(c).toLocaleString()})</span></button>`).join("") + `</div><select id="browseSortSel" aria-label="Sort" style="flex:none;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--head);font:inherit;font-size:14px"><option value="popular"${browseSort==="popular"?" selected":""}>Popular</option><option value="az"${browseSort==="az"?" selected":""}>A-Z</option><option value="newest"${browseSort==="newest"?" selected":""}>Newest</option></select></div>` +
     `<div class="grid">` + vis.map(s=>showCard(s)).join("") + `</div>` +
     (shows.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="browse">Show more (${shows.length - vis.length} more)</button></div>` : "") +
     (shows.length? "" : `<p class="empty">No shows in this category yet.</p>`);
@@ -2404,6 +2403,7 @@ window.__kaPlayerTest = {
 };
 
 /* ---------- events ---------- */
+document.addEventListener("change", e=>{ if(e.target.id==="browseSortSel"){ browseSort=e.target.value; browseShown=18; render(); } });
 document.addEventListener("click", e=>{
   if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
