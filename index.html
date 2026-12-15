@@ -92,12 +92,12 @@ nav.tabs button{position:relative}
   font-size:10px; font-weight:bold; border-radius:999px; min-width:17px; height:17px; line-height:17px;
   padding:0 4px; text-align:center}
 .logo svg{width:24px; height:24px}
-main{padding:8px 16px 120px}
+main{padding:8px 16px 120px; touch-action:pan-y; overflow-x:clip}
 h2.sec{font-size:17px; color:var(--head); margin:28px 0 12px; letter-spacing:.2px}
 main>h2.sec:first-child{margin-top:14px}
 .chips{display:flex; gap:8px; overflow-x:auto; padding:6px 0 10px; scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{white-space:nowrap; padding:10px 16px; min-height:44px; border-radius:999px; border:1px solid var(--line);
+.chips button{white-space:nowrap; padding:6px 12px; min-height:34px; font-size:13.5px; border-radius:999px; border:1px solid var(--line);
   background:var(--card); color:var(--head); font-size:14px}
 .chips button.on{background:var(--deep); color:var(--ondeep)}
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:18px 14px}
@@ -348,7 +348,7 @@ body.fp-open{overflow:hidden}
 .set-hero{margin:10px 0 14px;padding:14px 16px 16px;background:#fff1f2;border:1px solid #f7dce0;color:var(--head);border-radius:14px}
 :root[data-theme="dark"] .set-hero{background:#291e21;border-color:#433039}
 .set-hero .kicker{font-size:13px;font-weight:600;margin:0 0 5px}
-.set-hero :is(.kicker,.set-greet-name){color:#cb3445;color:color-mix(in srgb, var(--accent) 76%, #16161a)}
+.set-hero :is(.kicker,.set-greet-name){color:var(--accent)}
 :root[data-theme="dark"] .set-hero :is(.kicker,.set-greet-name){color:var(--accent)}
 .set-hero h1{font-size:21px;font-weight:600;line-height:1.2;margin:0;overflow-wrap:anywhere}
 .set-hero .tagline{font-size:14px;margin:6px 0 0;color:var(--head);opacity:.78}
@@ -645,7 +645,15 @@ nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
 .needs button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;font:inherit;cursor:pointer}
 .needs b{display:block;font-size:26px;color:var(--accent)}
 .needs span{color:var(--muted);font-size:13px}
-</style>
+
+.whocard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 18px}
+.whocard b{display:block;font-size:17px;color:var(--head);margin:0 0 4px}
+.whocard p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.offlinebar{margin:0 16px 12px;padding:11px 14px;border-radius:12px;background:var(--card);border:1px solid var(--accent);color:var(--head);font-size:14px;font-weight:600;text-align:center}
+.acctcard{padding:4px 2px}
+.acctwho{font-size:16px;font-weight:700}
+.acctnote{font-size:13px}
+.acctcard .acctrow .gbtn{border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;min-height:48px}.acctcard{text-align:left}.acctwho{font-size:18px}.whocard{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}.whocard>div{background:var(--bg);border-radius:24px;padding:24px;width:100%;max-width:340px;text-align:center}.whocard .seg{display:grid;gap:10px}.whocard button{padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700}</style>
 </head>
 <body>
 <div id="splash" aria-label="Jewdio">
@@ -749,6 +757,7 @@ nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
   </div>
   <div class="searchrow"><input id="search" type="search" placeholder="Search shows, speakers, episodes…" aria-label="Search"></div>
 </header>
+<div id="offlineBar" class="offlinebar" hidden>You are offline. Downloaded episodes still play.</div>
 <main id="main" aria-busy="true"><div class="catalog-wait" role="status"><span class="sr-only">Loading podcasts</span><div class="skeleton-title" aria-hidden="true"></div><div class="grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></main>
 <footer>Jewdio is free. New episodes are added every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button></footer>
 
@@ -1273,6 +1282,8 @@ function renderHome(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const nfy = homeNewFromShows();
   let h = `<div class="greet">${greeting()}</div>`;
+  let whoSet = true; try{ whoSet = !!localStorage.getItem("kaSection"); }catch(e){}
+  if(!whoSet) h += `<div class="whocard"><div><b>Who is listening?</b><p>We will show the right podcasts. Change anytime in Settings.</p><div class="seg"><button type="button" data-who="men">Men</button><button type="button" data-who="women">Women</button><button type="button" data-who="both">Everyone</button></div></div></div>`;
   if(window.KA_sponsor) h += `<div class="sponsorline"><div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
   const feat = (window.KA_featured || []).map(showById).filter(s=>s && inSection(s));
   if(feat.length) h += `<h2 class="sec">Featured</h2><div class="grid">` + feat.slice(0,8).map(s=>showCard(s)).join("") + `</div>`;
@@ -1295,7 +1306,6 @@ function renderHome(){
     if(sugg.length) h += `<h2 class="sec">Because You Follow</h2><div class="grid">` + sugg.map(s=>showCard(s)).join("") + `</div>`;
   }
   if(!cont.length && !nfy.length && !fol.length){
-    h += `<p class="empty">Follow podcasts to fill this page.</p>`;
     const byCat = {};
     DATA.shows.filter(inSection).forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
     const pop = [], catKeys = Object.keys(byCat);
@@ -1374,7 +1384,7 @@ function renderMenu(){
   const scShow = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
   h += acc("home","Home screen", `<p class="sethint">A shortcut at the top of Home to the newest episode of one podcast. Off unless you choose it.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`);
   h += acc("dl","Downloads", `<p class="sethint">Only if you turn this on: when Jewdio opens, download the newest episode of each show you follow, so it plays offline. Off unless you choose it.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
-  h += acc("acct","Account", `<div class="setplain"><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></div>`);
+  
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
   if(!isIOS && !inApp) h += acc("apk","Android App", `<div class="setplain"><div class="apkcard"><p class="acctnote">The full Jewdio app for Android phones. Free, direct from us, no Play Store needed. Your phone may ask to allow the install, that is normal.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>`);
@@ -1409,10 +1419,10 @@ function renderLibrary(){
   const sec = (title, body, open) => { const key = Object.keys(LICONS).find(k=>title.startsWith(k)) || "";
     return `<details class="libsec"${open?" open":""}><summary><span class="lic">${LICONS[key]||""}</span><span>${title}</span><span class="lchev" aria-hidden="true">\u203a</span></summary><div class="libbody">${body}</div></details>`; };
   let h = `<div class="greet" style="margin-top:10px">Library</div><button type="button" class="libsettings" data-libsettings="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings<span class="chev" aria-hidden="true">\u203a</span></button>`;
-  if(!window.KA_signedIn) h += `<details class="libsec setacc" style="margin:0 0 12px"><summary><span class="sico"></span><span class="stxt"><b>Sign in</b></span></summary><div class="libbody"><div id="kaAcctSlot2"><p class="empty">Loading account...</p></div></div></details><button type="button" class="libsettings" data-signinrow="1" style="display:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in<span class="chev" aria-hidden="true">\u203a</span></button>`;
-  h += sec("Following" + (fol.length ? " <span class=\"cnt\">(" + fol.length + ")</span>" : ""),
+  h += `<details class="libsec setacc" style="margin:0 0 12px"><summary><span class="sico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg></span><span class="stxt"><b>${window.KA_signedIn ? "Account" : "Sign in"}</b><small>Sync your follows and place</small></span></summary><div class="libbody"><div id="kaAcctSlot2"><p class="empty">Loading account...</p></div></div></details><button type="button" class="libsettings" data-signinrow="1" style="display:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in<span class="chev" aria-hidden="true">\u203a</span></button>`;
+  if(fol.length) h += sec("Following" + (fol.length ? " <span class=\"cnt\">(" + fol.length + ")</span>" : ""),
     (fol.length ? `<div class="grid">` + fol.map(s=>showCard(s)).join("") + `</div>` : `<p class="empty">Podcasts you follow will live here.</p>`));
-  h += sec("Favorites" + (sav.length ? " <span class=\"cnt\">(" + sav.length + ")</span>" : ""),
+  if(sav.length) h += sec("Favorites" + (sav.length ? " <span class=\"cnt\">(" + sav.length + ")</span>" : ""),
     sav.length ? `<div class="eplist">` + sav.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Tap the star on any episode and it will always be here.</p>`);
   const pls = lib.playlists;
   h += sec("Playlists" + (pls.length ? " <span class=\"cnt\">(" + pls.length + ")</span>" : ""),
@@ -1550,7 +1560,10 @@ function renderSearch(){
     (showsAll.length > shows.length ? `<div class="morewrap"><button class="bigbtn" data-more="searchshows">More results (${showsAll.length - shows.length} more)</button></div>` : "");
   if(eps.length) h += `<h2 class="sec">Recent Episodes</h2><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep)).join("") + `</div>` +
     (epsAll.length > eps.length ? `<div class="morewrap"><button class="bigbtn" data-more="searcheps">More results (${epsAll.length - eps.length} more)</button></div>` : "");
-  main.innerHTML = h || `<p class="empty">Nothing found for "${esc(query)}".</p>`;
+  if(!showsAll.length && !epsAll.length)
+    h += `<p class="empty">Nothing found for "${esc(query)}". Try one of these:</p><div class="chips" style="justify-content:center">` +
+      ["Chassidus","Halacha","Parsha","Daf Yomi","Stories"].map(x=>`<button type="button" data-hist="${x}">${x}</button>`).join("") + `</div>`;
+  main.innerHTML = h;
 }
 let showShown = 20, showQ = "";
 const countedViews = new Set();
@@ -1876,6 +1889,10 @@ function kaToast(msgText, actLabel, actFn){
   toastTO = setTimeout(()=> t.classList.add("hidden"), 4500);
 }
 window.kaToast = kaToast;
+function syncOffline(){ const b = document.getElementById("offlineBar"); if(b) b.hidden = navigator.onLine; }
+window.addEventListener("online", syncOffline);
+window.addEventListener("offline", syncOffline);
+syncOffline();
 
 /* ---------- remove from Continue Listening / Jump Back In ---------- */
 function removeFromRecent(id){
@@ -2383,7 +2400,7 @@ document.addEventListener("click", e=>{
   if(e.target.closest("[data-setback]")){ menuOpen = false; tab = "library"; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-gonew]")){ switchTab("new", 0); return; }
   if(e.target.closest("[data-shareapp]")){
-    const shareText = "Jewdio, the only free Frum podcasts app: 2,100+ frum podcasts and 500,000+ episodes of shiurim, Chassidus, halacha and more. https://kosher-audio.web.app";
+    const shareText = "Jewdio: 2,100+ free frum podcasts, no ads. https://kosher-audio.web.app";
     if(navigator.share){ navigator.share({title:"Jewdio", text:shareText}).catch(()=>{}); }
     else if(navigator.clipboard){ navigator.clipboard.writeText(shareText).then(()=>kaToast("Copied. Paste it anywhere to share Jewdio.")); }
     return; }
@@ -2460,6 +2477,7 @@ document.addEventListener("click", e=>{
     e.preventDefault(); const d = sumEl.parentElement, was = d.open;
     document.querySelectorAll(".setacc").forEach(x=>{ x.open = false; });
     d.open = !was; openSet = d.open ? d.dataset.set : ""; return; }
+  const who = e.target.closest("[data-who]"); if(who){ section = who.dataset.who; try{ localStorage.setItem("kaSection", section); }catch(err){} browseShown = 60; render(); return; }
   const play = e.target.closest("[data-play]"); if(play){ playEp(play.dataset.play); return; }
   const save = e.target.closest("[data-save]"); if(save){
     const id = save.dataset.save;
@@ -2495,7 +2513,7 @@ document.addEventListener("click", e=>{
   updateSetSaveAll();
 });
 function tabOrder(){ const b = document.getElementById("dashTab"); return (b && b.style.display !== "none") ? ["home","browse","new","dashboard","library"] : ["home","browse","new","library"]; }
-function switchTab(name, dir){
+function switchTab(name, dir, fromX){
   if(!tabOrder().includes(name)) return;
   clearTimeout(searchTimer);
   if(!query && !openShowId && !openPlaylistId && !menuOpen) tabScroll[tab] = window.scrollY;
@@ -2508,8 +2526,8 @@ function switchTab(name, dir){
   render(); restoreListScroll(tabScroll[tab]);
   if(switched && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     main.getAnimations().forEach(a=>a.cancel());
-    const from = dir ? 'translateX(' + (dir>0?Math.min(innerWidth*0.55,320):-Math.min(innerWidth*0.55,320)) + 'px)' : 'translateY(5px)';
-    main.animate([{transform:from},{transform:'translate(0,0)'}],{duration:320,easing:'cubic-bezier(.22,.9,.28,1)'});
+    const from = (fromX!==undefined && fromX!==null) ? 'translate3d(' + fromX + 'px,0,0)' : dir ? 'translateX(' + (dir>0?Math.min(innerWidth*0.55,320):-Math.min(innerWidth*0.55,320)) + 'px)' : 'translateY(5px)';
+    main.animate([{transform:from},{transform:'translate(0,0)'}],{duration:(fromX!==undefined&&fromX!==null)?300:320,easing:'cubic-bezier(.22,.9,.28,1)'});
   }
 }
 $("#tabs").addEventListener("click", e=>{
@@ -2533,13 +2551,13 @@ main.addEventListener("touchmove", e=>{
   if(!tabSwipe || e.touches.length !== 1) return;
   const t = e.touches[0];
   const dx = t.clientX - tabSwipe.x, dy = t.clientY - tabSwipe.y;
-  if(!tabSwipe.locked && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.4) tabSwipe.locked = true;
+  if(!tabSwipe.locked && Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { tabSwipe = null; return; } if(!tabSwipe.locked && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.9) tabSwipe.locked = true;
   if(tabSwipe.locked){
     tabSwipe.dx = dx;
     const order = tabOrder(); const i = order.indexOf(tab);
     const atEdge = (dx > 0 && i === 0) || (dx < 0 && i === order.length - 1);
     const move = atEdge ? dx * 0.3 : dx; main.style.willChange = "transform";
-    main.style.transform = "translateX(" + move + "px)";
+    if(!tabSwipe.raf) tabSwipe.raf=requestAnimationFrame(()=>{ if(tabSwipe) tabSwipe.raf=0; main.style.transform="translate3d("+move+"px,0,0)"; });
     
   }
 }, {passive:true});
@@ -2556,8 +2574,15 @@ function endTabSwipe(e){
     setTimeout(()=>{ main.style.transition = ""; }, 240);
     return;
   }
+  const W = main.offsetWidth || innerWidth, rect = main.getBoundingClientRect();
+  const clone = main.cloneNode(true); clone.removeAttribute("id");
+  clone.style.cssText = "position:fixed;left:"+rect.left+"px;top:"+rect.top+"px;width:"+W+"px;margin:0;z-index:40;pointer-events:none;background:var(--bg);will-change:transform;transform:translate3d("+dx+"px,0,0)";
+  document.body.appendChild(clone);
   main.style.transition = ""; main.style.transform = ""; main.style.opacity = "";
-  switchTab(order[next], dx < 0 ? 1 : -1);
+  switchTab(order[next], dx < 0 ? 1 : -1, dx + (dx < 0 ? W : -W));
+  const endX = dx < 0 ? -W : W;
+  clone.animate([{transform:"translate3d("+dx+"px,0,0)"},{transform:"translate3d("+endX+"px,0,0)"}],{duration:300,easing:"cubic-bezier(.22,.9,.28,1)"}).onfinish = ()=>clone.remove();
+  setTimeout(()=>clone.remove(), 420);
 }
 main.addEventListener("touchend", endTabSwipe, {passive:true});
 main.addEventListener("touchcancel", endTabSwipe, {passive:true});
@@ -3301,22 +3326,22 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (slot3) slot3.innerHTML = '<p class="acctnote">Reports could not load.</p>';
     });
   }
-  function paintAcct() {
-    var slot = document.getElementById("kaAcctSlot") || document.getElementById("kaAcctSlot2");
+  function paintAcct() { if(document.activeElement && ["kaEmail","kaPass","kaName"].includes(document.activeElement.id)) return;
+    var slot = document.getElementById("kaAcctSlot2") || document.getElementById("kaAcctSlot");
     if (!slot) { paintedFor = null; return; }
     var u = window.KASYNC.user;
     var key = u ? u.uid : "out";
-    if (paintedFor === key && slot.querySelector(".acctcard")) return;
-    paintedFor = key;
+    if (paintedFor === key + slot.id && slot.querySelector(".acctcard")) return;
+    paintedFor = key + slot.id;
     if (u) {
       slot.innerHTML = '<div class="acctcard"><p class="acctwho">Signed in as <b>' +
         escH(u.displayName ? u.displayName + " · " : "") + escH(u.email || "") + '</b></p>' +
-        '<p class="acctnote">Your followed shows, saved episodes and listening place sync to your account on every device.</p>' +
+        
         '<label class="acctnote" for="kaProfileName">Your name in Jewdio</label>' +
         '<input id="kaProfileName" type="text" maxlength="40" autocomplete="off" placeholder="Leave blank to use your account name" value="' + escH(window.KA_profileName || "") + '">' +
         '<div class="acctrow"><button type="button" class="gbtn" id="kaSaveName">Save name</button>' +
         '<button type="button" class="gbtn" id="kaSignOut">Sign out</button></div>' +
-        '<div class="acctrow"><button type="button" class="gbtn" id="kaDeleteAcct" style="color:#c0392b">Delete my account</button></div>' +
+        '<details style="margin-top:14px"><summary style="color:var(--muted);font-size:13px;cursor:pointer">More</summary><button type="button" id="kaDeleteAcct" style="background:none;border:none;color:var(--muted);font-size:13px;padding:10px 0;cursor:pointer">Delete my account</button></details>' +
         '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div>" +
         "" + "</div>";
       var dt = document.getElementById("dashTab"); if (dt) dt.style.display = u.uid === ADMIN_UID ? "" : "none";
@@ -3742,7 +3767,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         window.KASYNC.user = u;
         window.KA_signedIn = !!u;
         var dtb = document.getElementById("dashTab");
-        if (dtb) dtb.style.display = u && u.uid === ADMIN_UID ? "" : "none";
+        if (dtb) dtb.style.display = u && (u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com") ? "" : "none";
         if (u && u.uid === ADMIN_UID) {
           setTimeout(function () { if (window.KA_refreshBadge) window.KA_refreshBadge(); }, 800);
           if (!window.__kaBadgeTimer) {

@@ -2,11 +2,11 @@
 /* Jewdio service worker: app shell cache + offline downloads.
    Versioned shell cache; the downloads cache (ka-downloads-v1) is owned by
    the page and is never deleted here. */
-const SHELL = "ka-shell-v178";
+const SHELL = "ka-shell-v195";
 const DL = "ka-downloads-v1";
 const CORE = ["./", "./index.html", "./episodes.json", "./manifest.webmanifest", "./icon.svg", "./wordmark-dark.png", "./wordmark-light.png"];
 
-self.addEventListener("install", function (e) {
+self.addEventListener("install", function (e) { self.skipWaiting();
   e.waitUntil(
     caches.open(SHELL).then(function (c) { return c.addAll(CORE.map(function (path) { return new Request(path, {cache: "reload"}); })); })
   );
