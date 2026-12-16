@@ -1326,8 +1326,11 @@ function homeNewFromShows(){
   return out;
 }
 function unreadCount(s){ return s.episodes.filter(e=>isNew(e) && !(section==="men" && epForWomen(e,s))).length; }
+function isDafShow(s){ return /\bdaf\b|daf yomi|\bamud\b|dirshu|\u05d3\u05e3/i.test((s && s.title) || ""); }
 function homeRow(title, shows, cat){
   if(!shows.length) return "";
+  const other = shows.filter(x=>!isDafShow(x)), daf = shows.filter(isDafShow).slice(0,2);
+  shows = other.slice(0,3).concat(daf.slice(0,1), other.slice(3,7), daf.slice(1), other.slice(7));
   return `<div class="hrowh"><h2 class="sec">${esc(title)}</h2>${cat ? `<button type="button" class="seeall" data-gocat="${esc(cat)}">See all</button>` : ""}</div><div class="hrow" data-noswipe>` + shows.slice(0,12).map(s=>showCard(s)).join("") + `</div>`;
 }
 function renderHome(){
@@ -1337,10 +1340,9 @@ function renderHome(){
   const nfy = homeNewFromShows();
   const shows = DATA.shows.filter(inSection);
   let h = `<div class="greet">${greeting()}</div>`;
-  if(!fol.length) h += `<p class="hsub">${shows.length.toLocaleString()} frum podcasts and shiurim. Free, every day.</p>`;
   if(window.KA_sponsor) h += `<div class="sponsorline"><div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
   const byCat = {}; shows.forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
-  const topics = [["Daf Yomi",""],["Parsha","Parsha"],["Halacha","Halacha"],["Chassidus","Chassidus"],["Stories","Stories"],["Kids","Kids"],["Jewish Life","Jewish Life"],["Shiurim","Shiurim"]]
+  const topics = [["Parsha","Parsha"],["Halacha","Halacha"],["Chassidus","Chassidus"],["Stories","Stories"],["Kids","Kids"],["Jewish Life","Jewish Life"],["Shiurim","Shiurim"],["Daf Yomi",""]]
     .filter(([,c])=>!c || (byCat[c] && byCat[c].length));
   h += `<div class="chips qcats" data-noswipe>` + topics.map(([label,c])=> c ? `<button type="button" data-gocat="${esc(c)}">${esc(label)}</button>` : `<button type="button" data-hist="${esc(label)}">${esc(label)}</button>`).join("") + `</div>`;
   const feat = (window.KA_featured || []).map(showById).filter(s=>s && inSection(s));
@@ -1361,8 +1363,17 @@ function renderHome(){
     fol.map(s=>showCard(s, unreadCount(s))).join("") + `</div>`; }
   if(!fol.length){
     const todayS = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-    const seenS = {}, fresh = [];
-    for(const x of allEpisodes()){ if(x.ep.date && x.ep.date > todayS) continue; if(seenS[x.show.id]) continue; seenS[x.show.id] = 1; fresh.push(x); if(fresh.length >= 3) break; }
+    const seenS = {}, pool = [];
+    for(const x of allEpisodes()){ if(x.ep.date && x.ep.date > todayS) continue; if(seenS[x.show.id]) continue; seenS[x.show.id] = 1; pool.push(x); if(pool.length >= 300) break; }
+    const fresh = [], usedCat = {}; let dafN = 0;
+    for(const pass of [0,1]) for(const x of pool){
+      if(fresh.length >= 4) break;
+      if(fresh.includes(x)) continue;
+      const d = isDafShow(x.show);
+      if(d && dafN >= 1) continue;
+      if(pass === 0 && usedCat[x.show.category]) continue;
+      fresh.push(x); usedCat[x.show.category] = 1; if(d) dafN++;
+    }
     if(fresh.length) h += `<div class="hrowh"><h2 class="sec">New Today</h2><button type="button" class="seeall" data-gonew="1">See all</button></div><div class="eplist">` +
       fresh.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`;
   } else {
