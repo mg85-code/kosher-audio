@@ -25,8 +25,9 @@ if Path('catalog-totals.json').exists():
     if totals != {'episodes':count,'shows':n}:
         sys.exit('ABORT: catalog total mismatch')
 PY
-cp index.html sw.js manifest.webmanifest icon.svg og-card.jpg wordmark-dark.png wordmark-light.png episodes.json public/
-for f in index.html sw.js episodes.json; do [ -s "$f" ] || { echo "ABORT: $f is empty or missing"; exit 1; }; done
+cp index.html sw.js manifest.webmanifest icon.svg og-card.jpg wordmark-dark.png wordmark-light.png privacy.html episodes.json public/
+mkdir -p public/.well-known && cp .well-known/assetlinks.json public/.well-known/
+for f in index.html sw.js episodes.json privacy.html .well-known/assetlinks.json dl/jewdio.apk; do [ -s "$f" ] || { echo "ABORT: $f is empty or missing"; exit 1; }; done
 grep -q 'ka-shell-v' sw.js || { echo "ABORT: sw.js has no shell version"; exit 1; }
 node --check sw.js || { echo "ABORT: sw.js invalid"; exit 1; }
 rm -rf public/icons public/dl

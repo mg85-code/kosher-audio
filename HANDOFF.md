@@ -32,3 +32,9 @@ Free tier only. No paid services. Never put message contents or sender details i
 - Step hint on empty home, close buttons and Esc on sheets, Back on owner view, "All episodes" back link from a show, auto-run on paste, Android-only "Get the Android app" pill (hidden in the app), centered sheets on desktop.
 - Spotify show links (open.spotify.com/show/...) now list the show's episodes (Worker finds the feed; browser does the Apple lookup if the Worker is rate limited).
 - NOTE: this repo root also holds a separate podcast-platform project (index.html, catalog.json, tools/). The downloader site is only `public/` and `worker/`.
+
+## Jewdio (site root) - Dec 16 sync
+- The site root (https://kosher-audio.web.app/) is Jewdio, the podcast app. The downloader lives at /downloader/.
+- Source of truth for Jewdio is the repo root (index.html, sw.js, episodes.json, dl/jewdio.apk). tools/deploy_site.sh copies them into public/ and deploys.
+- GitHub had fallen 40 versions behind the live site (v214 vs v254). Commit to GitHub before every deploy so this does not happen again.
+- deploy_site.sh now also ships privacy.html and .well-known/assetlinks.json (needed so the Android app opens full screen).

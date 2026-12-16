@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preload" href="episodes.json" as="fetch" crossorigin>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jewdio: Frum Podcasts and Shiurim</title>
@@ -663,7 +665,11 @@ nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
 html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 .ep{content-visibility:auto;contain-intrinsic-size:auto 72px}
 .showcard img{transform:translateZ(0)}
-.dlapp{display:flex;align-items:center;gap:12px;margin:20px auto 4px;padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--head);text-decoration:none;max-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.16)} .dlapp .dlic{flex:none;width:38px;height:38px;border-radius:50%;background:#ff4757;display:flex;align-items:center;justify-content:center} .dlapp .dlt{text-align:left;line-height:1.25} .dlapp .dlt b{font-size:15.5px} .dlapp .dlt small{display:block;font-size:12px;opacity:.7} </style>
+.dlapp{display:flex;align-items:center;gap:12px;margin:20px auto 4px;padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--head);text-decoration:none;max-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.16)} .dlapp .dlic{flex:none;width:38px;height:38px;border-radius:50%;background:#ff4757;display:flex;align-items:center;justify-content:center} .dlapp .dlt{text-align:left;line-height:1.25} .dlapp .dlt b{font-size:15.5px} .dlapp .dlt small{display:block;font-size:12px;opacity:.7} .showbar{position:sticky;bottom:76px;z-index:30;display:flex;gap:10px;justify-content:center;margin:18px auto 0;padding:10px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.10);max-width:380px} .showbar button{flex:1;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--head);font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px} .showbar .playlatest{background:var(--accent);border-color:var(--accent);color:#fff} .popsearch h3{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:18px 2px 6px} .popsearch button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 2px;background:none;border:none;border-bottom:1px solid var(--line);color:var(--head);font:inherit;font-size:15.5px;text-align:left} .popsearch .ic{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(255,71,87,.10);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700} footer{padding-bottom:150px} .fchat{z-index:130!important} .fp-acts{margin-top:auto!important}
+.setsaveall{position:sticky;bottom:86px;z-index:40;box-shadow:0 8px 28px rgba(0,0,0,.16)}
+.brand{display:flex;align-items:center;justify-content:space-between} .topgear{background:none;border:none;color:var(--head);padding:8px;cursor:pointer}
+#player{position:fixed} #pClose{position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center;align-self:center;padding:0} #pClose svg{width:11px;height:11px} :root{color-scheme:light} [data-theme="dark"]{color-scheme:dark}
+#player .ctl #pClose{position:absolute;top:6px;right:8px;width:22px;height:22px;min-width:22px;min-height:22px;padding:0;border-radius:50%;border:none;background:transparent;color:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;z-index:2} #player .ctl .main{min-width:44px;flex:none;display:flex;align-items:center;justify-content:center;padding:0} #player .ctl .main svg{margin:0 auto}</style>
 </head>
 <body>
 <div id="splash" aria-label="Jewdio">
@@ -763,9 +769,9 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 </script>
 <header class="top">
   <div class="brand">
-    <h1 class="wm" aria-label="Jewdio"><img class="wm-d" src="wordmark-dark.png" alt="Jewdio" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></h1>
+    <h1 class="wm" aria-label="Jewdio"><img class="wm-d" src="wordmark-dark.png" alt="Jewdio" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></h1><button type="button" class="topgear" data-libsettings="1" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
-  <div class="searchrow"><input id="search" type="search" placeholder="Search shows, speakers, episodes…" aria-label="Search"></div>
+  <div class="searchrow"><input id="search" type="search" placeholder="Search podcasts, speakers, episodes…" aria-label="Search"></div>
 </header>
 <div id="offlineBar" class="offlinebar" hidden>You are offline. Downloaded episodes still play.</div>
 <main id="main" aria-busy="true"><div class="catalog-wait" role="status"><span class="sr-only">Loading podcasts</span><div class="skeleton-title" aria-hidden="true"></div><div class="grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></main>
@@ -841,7 +847,7 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
   </div>
   <div class="qv-body" id="qvBody"></div>
 </div>
-<div id="toast" class="hidden"><span id="toastMsg"></span><button id="toastAct" type="button" class="hidden">Undo</button></div>
+<button id="miniFloat" type="button" aria-label="Open player" style="display:none;position:fixed;left:16px;bottom:92px;z-index:55;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.25);align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button><div id="toast" class="hidden"><span id="toastMsg"></span><button id="toastAct" type="button" class="hidden">Undo</button></div>
 <div class="fchat" id="fchat" role="dialog" aria-label="Feedback">
   <div class="fch"><div><b>Feedback</b><small>Goes straight to the developer</small></div><button type="button" class="fcx" id="fx" aria-label="Close feedback">✕</button></div>
   <div class="fmsgs" id="chat"><div class="bub bot">Hi! Tell me what you think of Jewdio, or what you wish it had. Tap the mic to leave a voice note.</div></div>
@@ -1019,7 +1025,7 @@ window.imgErr = function(img){
   img.onerror = null;
   var nm = (img.getAttribute("alt") || "K"), hh = 0; for(var k=0;k<nm.length;k++) hh = (hh*31 + nm.charCodeAt(k)) >>> 0;
   var TILEC = ["#3d5a80","#6a4c93","#2a7f62","#b5532f","#8a5a44","#a23b5a","#4a6741","#34607d"][hh % 8];
-  var L = ((img.getAttribute("alt") || "K").trim().charAt(0) || "K").toUpperCase();
+  var L = (Array.from((img.getAttribute("alt") || "K").trim())[0] || "K").toUpperCase().replace(/[&<>"]/g, "K");
   img.src = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='" + TILEC + "'/><text x='50' y='69' font-size='54' font-family='Arial,Helvetica,sans-serif' font-weight='bold' fill='#ffffff' text-anchor='middle'>" + L + "</text></svg>");
 };
 function cleanText(s){
@@ -1033,7 +1039,7 @@ function cleanText(s){
     .replace(/\s+([.,!?;:])/g, "$1")
     .trim();
 }
-function inSection(show){ if(window.KA_hidden && window.KA_hidden.shows.has(show.id)) return false; return section==="both" ? true : (show.audience===section || show.audience==="both"); }
+function inSection(show){ if(window.KA_hidden && window.KA_hidden.shows.has(show.id)) return false; const aud=(typeof KA_WOMEN_SHOWS!=="undefined" && KA_WOMEN_SHOWS[show.id]) ? "women" : show.audience; return section==="both" ? true : (aud===section || aud==="both"); }
 function showById(id){ return DATA.shows.find(s=>s.id===id); }
 const recentIndex = new Map(), archiveIndex = new Map(), archiveLists = new Map(), archiveRequests = new Map(), archiveErrors = new Set();
 function epById(id){
@@ -1044,9 +1050,17 @@ function epById(id){
   return show && /^https?:\/\//i.test(meta.audio || '') ? {show, ep:{id, title:meta.title || 'Episode', audio:meta.audio, image:meta.image || show.image, description:'', duration:meta.duration || 0, date:meta.date || ''}} : null;
 }
 function episodeShowId(id){ const i = typeof id === 'string' ? id.lastIndexOf(':') : -1; return i>0 ? id.slice(0,i) : ''; }
-function allShowEpisodes(show){ const eps = archiveLists.get(show.id) || show.episodes; return window.KA_hidden && window.KA_hidden.eps.size ? eps.filter(e=>!window.KA_hidden.eps.has(e.id)) : eps; }
+/* Women-guest episodes tagged in catalog women_episodes (preserved by build_episodes into episodes.json); seed below keeps live app correct until next catalog refresh. Hidden in Men. */
+const KA_WOMEN_EPS={"https-rss-libsyn-com-shows-251822-destinations-1":["6602617396","5507211338","4137895528","3871946625","4855232978","6466991315","2849707645","226729991","3579252150","5460056504","5700622197","7246510397","8188196540","8465940596","8471684523","2015811931","493488147","8144995728","2317219171","3472131064","5734079563","3970122960","3988452124","7538927388","5017313453","5246547157","8477534056","7602124886","223140778","6196751973","2563059671","4108330626","9792046697","9527113556","1501599895","892724291","9028670592","6015881314","5817314153","8082411679","7245884619","2677556498","9216042697","8706883117","7888880671","4024286823","6851625703","3326551043","2392080749","8038064222","9917304028","296913573","9486474679","1260640167","2260944758","7657219798","5017752137","5683265038","7780010129","8232700559","4836810237","3448890175","1142746976","5696842924","1263462921","660004146","9533812272","3203818260","1171640200","653994866","8294313466","8379794846","8482798761","5493846982","4079567492","607716114","4033196170","9178465518","343751552","4770563382","5075406944","5805256114","3756954285","9700727894","5643621501","7377773231","3150741165","321794420","133544600","9975424329","9031030863","5901710159","8690649190","3249475632","4116880368","715726682"],"https-feeds-simplecast-com-deq6nxqt":["1072588282","145983563","9632047552","4366398754","3621081151","8413367224","6751061059","8428955680","265044827","4597224570","5345440049","7675446461","8984283856","4752682975","8912324357","48045997","4302814912","4429320500","2550077444","8170887317","1742324027","5883188538","8759468444","7548795851","6157984824","2869525211","3180885768","3788382579","4010814174","9960047297"],"https-anchor-fm-s-ff33dd08-podcast-rss":["3840195568","6670846487","7980947498","64666232","8350905955","5719763420","9806413824","409256932","3427235244","6043381726","7072713347","5896204257","8641331025","374770374","1064961393","4154169700","1984112503","8797738328","3378756336","4261833380","3949395580","9458806696","6307743746","2975507500","7100694717","4565491132","4111057403","7823776382","8494101322","3576589052","6099879458","2081548154","7052597486","6384458455","5647361726","9314842254","4646815317","3910785163","7830550820","1330340113","6237767531","599596628","4588332696","7515658233","8271964562","645230710","991214980","2308608292","8517873258","5866866806","8860287040","8412495049","7012219841","9570983499","7295029661","9217090975","6229356965","298660477","1873824764","2971352883","1032921815","9839517706","1645139242"],"inside-artscroll-podcast":["3967304238","6506383870","5960712042","4348735547"],"clappy-and-frank-show":["4670150207"],"jewish-people-ideas-conversations-with-jewish-th":["5711769860","8526944014","666972519"],"meaningful-conversations-with-rabbi-simon-jacobs":["3226260327","2026748104"],"veiled-reference-mishpacha":["8686062455","1495472258","7018558873","936975310","1872610399","1088951439","3519320557","7045785180","4357199892","4952017780","6988065277","2581682852","6150775844","1417158808","2658977568","2465020735","7467053550","7609336340","4376735001"],"totally-unexpected-chavie-bruk":["766248083","353977739","7860557519","4691237879","4886679434","2876781808","1005115285","4045606259","9628424157","408757953","965081321","8648546712","9093497894","3621801580","9307618797","7301767750","5771881388","7329187318","9560068509","8341522688","447177475","5080368445","1264748076","7721905353","1424525358","4141026842","4466287940","4712334465","1311891445","1959467","2884182821","7016289606","7852839340","4248007051","4329670446","6108232366","8500505274","725728943","4982712356","2541926660","4702658180","2160585821","4800050076","7932614122","8548302670","621125786","2412284459","6051377871","4970928522","4878732270","6063992814","4276649977","1894632026","9049384758","2861572151","4904395882","4554019778","1589052012","4717152005","5610775083","7548034882"]};
+const KA_WOMEN_SHOWS={"veiled-reference-mishpacha":1,"totally-unexpected-chavie-bruk":1};
+function epForWomen(e,show){ if(!e) return false; const sid=show?show.id:String(e.id||"").split(":")[0]; if(KA_WOMEN_SHOWS[sid]) return true; const suf=String(e.id||"").split(":").pop(); if(show&&show.women_episodes&&show.women_episodes.includes(e.id)) return true; const seed=KA_WOMEN_EPS[sid]; return !!(seed&&seed.includes(suf)); }
+function visibleEp(show, ep){ return !!show && !!ep && inSection(show) && !(section==="men" && epForWomen(ep, show)); }
+function visibleEpId(id){ const x = epById(id); if(x) return visibleEp(x.show, x.ep);
+  const s = showById(episodeShowId(id)); return s ? visibleEp(s, {id}) : !(section==="men" && epForWomen({id}, null)); }
+function latestEpOf(show){ return allShowEpisodes(show).reduce((best,e)=> (!best || (e.date||"") > (best.date||"")) ? e : best, null); }
+function allShowEpisodes(show){ if(!inSection(show)) return []; let eps = archiveLists.get(show.id) || show.episodes; if(section==="men") eps = eps.filter(e=>!epForWomen(e,show)); return window.KA_hidden && window.KA_hidden.eps.size ? eps.filter(e=>!window.KA_hidden.eps.has(e.id)) : eps; }
 function hasArchive(show){ return show && show.episode_count > show.episodes.length; }
-function catalogText(s){ return String(s || '').replace(/\s*[\u2014\u2015]\s*/g, ', '); }
+function catalogText(s){ s=String(s||''); return (s.indexOf('\u2014')<0 && s.indexOf('\u2015')<0) ? s : s.replace(/\s*[\u2014\u2015]\s*/g, ', '); }
 function loadArchive(id){
   const show = showById(id);
   if(!hasArchive(show) || archiveLists.has(id)) return Promise.resolve(true);
@@ -1073,7 +1087,7 @@ function loadEpisodeArchives(ids){
   if(!shows.length) return null;
   return Promise.all(Array.from({length:Math.min(4,shows.length)}, async()=>{while(shows.length) await loadArchive(shows.shift());}));
 }
-function isNew(ep){ return lib.prevVisit && ep.date && (new Date(ep.date+"T23:59:59").getTime() > lib.prevVisit); }
+function isNew(ep){ if(!lib.prevVisit || !ep.date) return false; var todayK=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10); return ep.date<=todayK && (new Date(ep.date+"T23:59:59").getTime() > lib.prevVisit); }
 
 /* ---------- downloads (offline, this device only) ---------- */
 const DL_CACHE = "ka-downloads-v1";
@@ -1107,7 +1121,7 @@ function downloadEp(id){
       .then(r=> caches.open(DL_CACHE).then(c=> c.put(x.ep.audio, r)))
       .then(()=> 0))
     .then(done)
-    .catch(()=>{ kaToast("This show does not allow downloads."); return false; });
+    .catch(()=>{ kaToast("This podcast does not allow downloads."); return false; });
 }
 function deleteDownload(id){
   const m = dlMeta[id];
@@ -1198,7 +1212,7 @@ function epRow(show, ep, opts={}){
       <button class="iconbtn play" data-play="${ep.id}" title="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
     </div></div>`;
 }
-function allEpisodes(){ const out=[]; for(const s of DATA.shows) if(inSection(s)) for(const e of s.episodes) out.push({show:s, ep:e});
+function allEpisodes(){ const out=[]; for(const s of DATA.shows) if(inSection(s)) for(const e of s.episodes) if(!(section==="men" && epForWomen(e,s))) out.push({show:s, ep:e});
   out.sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")); return out; }
 
 function setHash(h){
@@ -1207,12 +1221,12 @@ function setHash(h){
 function applyHash(){
   const m = String(location.hash || "").match(/^#\/(show|ep)\/([A-Za-z0-9\-_:.]+)(?:\/t\/(\d+))?/);
   if(!m) return;
-  if(m[1] === "show"){ if(showById(m[2])) openShowId = m[2]; }
+  if(m[1] === "show"){ const s0 = showById(m[2]); if(s0 && inSection(s0)) openShowId = m[2]; }
   else {
-    const s = showById(episodeShowId(m[2])); if(s) openShowId=s.id;
+    const s = showById(episodeShowId(m[2])); if(s && inSection(s)) openShowId=s.id;
     const ready = epById(m[2]) ? Promise.resolve(true) : loadArchive(s?.id);
     ready.then(()=>{
-      const x = epById(m[2]); if(!x || openShowId !== x.show.id) return;
+      const x = epById(m[2]); if(!x || openShowId !== x.show.id || !visibleEp(x.show, x.ep)) return;
       const t = m[3] ? parseInt(m[3],10) : 0;
       kaToast((t ? 'Shared from ' + fmtT(t) + ': ' : 'Shared: ') + x.ep.title, 'Play', ()=>{if(t) pendingSeek={id:x.ep.id,t}; playEp(x.ep.id);});
     });
@@ -1220,10 +1234,11 @@ function applyHash(){
 }
 function newForYouCount(){
   if(!lib.follows.length) return 0;
+  let seenAt = 0; try{ seenAt = +localStorage.getItem("kaBadgeSeen") || 0; }catch(e){}
   let n = 0;
   for(const s of DATA.shows){
     if(!lib.follows.includes(s.id) || !inSection(s)) continue;
-    for(const e of s.episodes) if(isNew(e)) n++;
+    for(const e of s.episodes) if(isNew(e) && new Date(e.date+"T23:59:59").getTime() > seenAt && !(section==="men" && epForWomen(e,s))) n++;
   }
   return n;
 }
@@ -1233,7 +1248,7 @@ function updateNewBadge(){
   b.textContent = n > 99 ? "99+" : String(n);
   b.classList.toggle("hidden", !n);
 }
-function render(){
+function render(){ document.querySelectorAll("[data-tab]").forEach(function(b){ b.classList.toggle("on", b.dataset.tab===tab && !menuOpen); }); var tg=document.querySelector(".topgear"); if(tg) tg.style.display = (tab==="home" && !menuOpen && !openShowId && !query) ? "" : "none";
   if(!inSwitch) tabCache={};
   updateNewBadge();
   var sr=document.querySelector(".searchrow"); if(sr) sr.style.display=(tab==="library"||tab==="dashboard"||menuOpen)?"none":"";
@@ -1259,16 +1274,6 @@ function greeting(){
   if(h >= 12 && h < 18) return "Good afternoon";
   return "Good evening";
 }
-function jumpBackIn(){
-  const seen = {}, out = [];
-  for(const id of lib.recent){
-    const x = epById(id);
-    if(!x || !inSection(x.show) || seen[x.show.id]) continue;
-    seen[x.show.id] = 1; out.push(x);
-    if(out.length >= 6) break;
-  }
-  return out;
-}
 function jbTile(x){
   const pos = lib.progress[x.ep.id], dur = epDur(x.ep, pos);
   const pct = pos && dur ? Math.min(100, Math.max(2, Math.round(pos.t / dur * 100))) : 0;
@@ -1287,22 +1292,22 @@ function homeNewFromShows(){
   }
   return out;
 }
-function unreadCount(s){ return s.episodes.filter(isNew).length; }
+function unreadCount(s){ return s.episodes.filter(e=>isNew(e) && !(section==="men" && epForWomen(e,s))).length; }
 function renderHome(){
-  const cont = lib.recent.map(id=>epById(id)).filter(x=>x && inSection(x.show) && isInProgress(x.ep.id)).slice(0,4);
+  const hydrateHome = loadEpisodeArchives(lib.recent); if(hydrateHome) hydrateHome.then(()=>{ if(tab==="home" && !openShowId && !query && !menuOpen) renderHome(); });
+  const cont = lib.recent.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep) && isInProgress(x.ep.id)).slice(0,4);
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const nfy = homeNewFromShows();
   let h = `<div class="greet">${greeting()}</div>`;
-  let whoSet = true; try{ whoSet = !!localStorage.getItem("kaSection"); }catch(e){}
-  if(!whoSet) h += `<div class="whocard"><div><b>Who is listening?</b><p>We will show the right podcasts. Change anytime in Settings.</p><div class="seg"><button type="button" data-who="men">Men</button><button type="button" data-who="women">Women</button><button type="button" data-who="both">Everyone</button></div></div></div>`;
   if(window.KA_sponsor) h += `<div class="sponsorline"><div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
   const feat = (window.KA_featured || []).map(showById).filter(s=>s && inSection(s));
   if(feat.length) h += `<h2 class="sec">Featured</h2><div class="grid">` + feat.slice(0,8).map(s=>showCard(s)).join("") + `</div>`;
   const newCount = newForYouCount();
   if(newCount) h += `<button type="button" class="newline" data-gonew="1">${newCount} new episode${newCount===1?"":"s"} from podcasts you follow</button>`;
   const shortcut = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
-  if(shortcut && shortcut.episodes.length && inSection(shortcut)){
-    const ep = shortcut.episodes[0];
+  const shortcutEp = shortcut && inSection(shortcut) ? latestEpOf(shortcut) : null;
+  if(shortcutEp){
+    const ep = shortcutEp;
     h += `<button type="button" class="newline" data-play="${ep.id}">${esc(shortcut.title)} · ${esc(ep.title)}</button>`;
   }
   if(cont.length){ h += `<h2 class="sec">Continue Listening</h2><div class="jbgrid">` +
@@ -1320,7 +1325,7 @@ function renderHome(){
     const byCat = {};
     DATA.shows.filter(inSection).forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
     const pop = [], catKeys = Object.keys(byCat);
-    for(let i=0; pop.length<8 && i<8; i++) for(const c of catKeys){ if(byCat[c][i] && pop.length<8) pop.push(byCat[c][i]); }
+    for(let i=0; pop.length<6 && i<6; i++) for(const c of catKeys){ if(byCat[c][i] && pop.length<6) pop.push(byCat[c][i]); }
     h += `<h2 class="sec">Popular Podcasts</h2><div class="grid">` +
       pop.map(s=>showCard(s)).join("") + `</div>`;
   }
@@ -1331,17 +1336,17 @@ function renderHome(){
 let browseShown = 18;
 let browseSort = "popular";
 function renderBrowse(){
-  const cats = ["All", ...[...new Set(DATA.shows.map(s=>s.category))].sort((a,b)=>a.localeCompare(b))];
+  const cats = ["All", ...[...new Set(DATA.shows.filter(inSection).map(s=>s.category))].sort((a,b)=>a.localeCompare(b))];
   let shows = DATA.shows.filter(s=> inSection(s) && (category==="All" || s.category===category));
-  if(browseSort==="az") shows = [...shows].sort((a,b)=>a.title.localeCompare(b.title));
-  if(browseSort==="newest") shows = [...shows].sort((a,b)=>((b.episodes&&b.episodes[0]&&b.episodes[0].date)||"").localeCompare((a.episodes&&a.episodes[0]&&a.episodes[0].date)||""));
+  if(browseSort==="az") shows = [...shows].sort((a,b)=>a.title.replace(/^[^\p{L}\p{N}]+/u,"").localeCompare(b.title.replace(/^[^\p{L}\p{N}]+/u,"")));
+  if(browseSort==="newest") shows = [...shows].sort((a,b)=>((latestEpOf(b)||{}).date||"").localeCompare((latestEpOf(a)||{}).date||""));
   const vis = shows.slice(0, browseShown);
   const catCount = c => DATA.shows.filter(s=> inSection(s) && (c==="All" || s.category===c)).length;
-  main.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><div class="chips" style="flex:1;min-width:0">` + cats.map(c=>
-    `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)} <span class="cnt">(${catCount(c).toLocaleString()})</span></button>`).join("") + `</div><select id="browseSortSel" aria-label="Sort" style="flex:none;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--head);font:inherit;font-size:14px"><option value="popular"${browseSort==="popular"?" selected":""}>Popular</option><option value="az"${browseSort==="az"?" selected":""}>A-Z</option><option value="newest"${browseSort==="newest"?" selected":""}>Newest</option></select></div>` +
+  main.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><div class="chips" style="flex:1;min-width:0;padding:6px 0">` + cats.map(c=>
+    `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)} <span class="cnt">(${catCount(c).toLocaleString()})</span></button>`).join("") + `</div><div id="sortBtn" role="button" aria-label="Sort" style="cursor:pointer;position:relative;flex:none;display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;background:#ffe9eb;color:#c81e2b;font-size:13.5px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Sort<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg><span id="sortMenu" style="display:none;position:absolute;top:40px;right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:6px;z-index:50;min-width:150px"><button type="button" data-sortopt="popular" style="display:flex;justify-content:space-between;width:100%;padding:10px 12px;background:none;border:none;color:var(--head);font:inherit;font-size:14px;text-align:left">Popular<span data-sortcheck="popular"></span></button><button type="button" data-sortopt="az" style="display:flex;justify-content:space-between;width:100%;padding:10px 12px;background:none;border:none;color:var(--head);font:inherit;font-size:14px;text-align:left">A-Z<span data-sortcheck="az"></span></button><button type="button" data-sortopt="newest" style="display:flex;justify-content:space-between;width:100%;padding:10px 12px;background:none;border:none;color:var(--head);font:inherit;font-size:14px;text-align:left">Newest<span data-sortcheck="newest"></span></button></span></div></div>` +
     `<div class="grid">` + vis.map(s=>showCard(s)).join("") + `</div>` +
     (shows.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="browse">Show more (${shows.length - vis.length} more)</button></div>` : "") +
-    (shows.length? "" : `<p class="empty">No shows in this category yet.</p>`);
+    (shows.length? "" : `<p class="empty">No podcasts in this category yet.</p>`);
 }
 function renderNew(){
   const news = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && isNew(x.ep));
@@ -1376,7 +1381,7 @@ function updateSetSaveAll(){
   const b = document.getElementById("setSaveAll"); if(!b) return;
   let om = "daily"; try{ om = localStorage.getItem("kaOpenMode") || "daily"; }catch(e){}
   const dirty = (stagedTheme && stagedTheme !== kaStoredTheme()) || (stagedSection && stagedSection !== section) || (stagedOpen && stagedOpen !== om);
-  b.disabled = !dirty; b.textContent = dirty ? "Save" : "Saved";
+  b.disabled = !dirty; b.style.display = dirty ? "" : "none"; b.textContent = "Save";
 }
 function renderMenu(){
   const t = stagedTheme || kaStoredTheme();
@@ -1386,7 +1391,7 @@ function renderMenu(){
   const sopt = (v,l)=> `<button type="button" class="${(stagedSection||section)===v?"on":""}" data-secpick="${v}">${l}</button>`;
   const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "home": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2.5 4.5 13.5H11L9.5 21.5 19 10h-6.5z\"/></svg>", "Shortcut on Home"], "dl": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v10m0 0-4-4m4 4 4-4\"/><path d=\"M5 19.5h14\"/></svg>", "Offline listening"], "sup": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7z\"/></svg>", "Sponsor a day"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
   const acc = (id, title, body)=> `<details class="libsec setacc" data-set="${id}"${openSet===id?" open":""}><summary><span class="sico">${(ICONS[id]||["",""])[0]}</span><span class="stxt"><b>${title}</b><small>${(ICONS[id]||["",""])[1]}</small></span></summary><div class="libbody">${body}</div></details>`;
-  let h = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Library</button>`;
+  let h = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${window.__setOrigin==="home"?"Home":"Library"}</button>`;
   h += `<section class="set-hero" aria-labelledby="setGreet"><p class="kicker">Settings</p><h1 id="setGreet">${greeting()}</h1><p class="tagline">The only free Frum podcasts app.</p></section>`;
 
   h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`);
@@ -1394,14 +1399,14 @@ function renderMenu(){
   h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg col" id="openSeg">` + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
   const scShow = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
   h += acc("home","Home screen", `<p class="sethint">A shortcut at the top of Home to the newest episode of one podcast. Off unless you choose it.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`);
-  h += acc("dl","Downloads", `<p class="sethint">Only if you turn this on: when Jewdio opens, download the newest episode of each show you follow, so it plays offline. Off unless you choose it.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
+  h += acc("dl","Downloads", `<p class="sethint">Only if you turn this on: when Jewdio opens, download the newest episode of each podcast you follow, so it plays offline. Off unless you choose it.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
   
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
   if(!isIOS && !inApp) h += acc("apk","Android App", `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Your phone may ask to allow install.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>`);
   h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
   h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button><p class="acctnote" style="margin-top:12px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
-  h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled>Saved</button>`;
+  h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled style="display:none">Save</button>`;
   main.innerHTML = h;
   const scIn = document.getElementById("shortcutSearch");
   if(scIn) scIn.addEventListener("input", function(){
@@ -1419,8 +1424,8 @@ function renderMenu(){
 }
 function renderLibrary(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
-  const sav = lib.saved.map(id=>epById(id)).filter(x=>x && inSection(x.show));
-  const rec = lib.recent.map(id=>epById(id)).filter(x=>x && inSection(x.show)).slice(0,12);
+  const sav = lib.saved.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep));
+  const rec = lib.recent.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep)).slice(0,12);
   const LICONS = {"Following":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v3M12 18v3M5 8v8M19 8v8M8.5 5.5v13M15.5 5.5v13"/></svg>',
     "Favorites":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg>',
     "Playlists":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6.5h16M4 11.5h9M4 16.5h9"/><path d="M16.5 13.8v5.4l4.7-2.7z" fill="currentColor" stroke="none"/></svg>',
@@ -1437,7 +1442,7 @@ function renderLibrary(){
     sav.length ? `<div class="eplist">` + sav.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Tap the star on any episode and it will always be here.</p>`);
   const pls = lib.playlists;
   h += sec("Playlists" + (pls.length ? " <span class=\"cnt\">(" + pls.length + ")</span>" : ""),
-    (pls.length ? pls.map(p=>`<div class="plrow" data-plopen="${p.id}" role="button" tabindex="0"><span class="pln">${esc(p.name)}</span><span class="plc">${p.eps.length} episode${p.eps.length===1?"":"s"}</span><button type="button" class="pldel" data-pldel="${p.id}" title="Delete playlist" aria-label="Delete playlist">\u2715</button></div>`).join("")
+    (pls.length ? pls.map(p=>`<div class="plrow" data-plopen="${p.id}" role="button" tabindex="0"><span class="pln">${esc(p.name)}</span><span class="plc">${p.eps.filter(id=>visibleEpId(id)).length} episode${p.eps.filter(id=>visibleEpId(id)).length===1?"":"s"}</span><button type="button" class="pldel" data-pldel="${p.id}" title="Delete playlist" aria-label="Delete playlist">\u2715</button></div>`).join("")
       : `<p class="empty">Make your own playlists. Open any episode's \u22EF menu and tap Add to playlist.</p>`) +
     `<div class="plnewrow"><input id="plNewName" type="text" placeholder="New playlist name" maxlength="40" aria-label="New playlist name"><button type="button" class="gbtn" id="plNewBtn">Create</button></div>`);
   const hydrate = loadEpisodeArchives([...lib.saved,...lib.recent,...(lib.bookmarks || []).map(b=>b.id)]);
@@ -1447,7 +1452,7 @@ function renderLibrary(){
     renderLibrary();
     main.querySelectorAll('.libsec').forEach((d,i)=>{if(open[i]!==undefined) d.open=open[i];});
   });
-  const dls = Object.keys(dlMeta).map(id=>({id, meta: dlMeta[id], x: epById(id)})).sort((a,b)=> (b.meta.at || 0) - (a.meta.at || 0));
+  const dls = Object.keys(dlMeta).filter(id=>visibleEpId(id)).map(id=>({id, meta: dlMeta[id], x: epById(id)})).sort((a,b)=> (b.meta.at || 0) - (a.meta.at || 0));
   let dlb;
   if(dls.length){
     const tot = dls.reduce((a,d)=> a + (d.meta.size || 0), 0);
@@ -1457,7 +1462,7 @@ function renderLibrary(){
     dlb = `<p class="empty">Downloaded episodes play offline. Tap the \u22EF button on any episode to download it.</p>`;
   }
   h += sec("Downloads" + (dls.length ? " <span class=\"cnt\">(" + dls.length + ")</span>" : ""), dlb);
-  const bms = (lib.bookmarks || []).map((b,i)=>({b, i, x: epById(b.id)})).filter(o=> o.x);
+  const bms = (lib.bookmarks || []).map((b,i)=>({b, i, x: epById(b.id)})).filter(o=> o.x && visibleEp(o.x.show, o.x.ep));
   h += sec("Bookmarks" + (bms.length ? " <span class=\"cnt\">(" + bms.length + ")</span>" : ""),
     bms.length ? `<div class="eplist">` + bms.map(bmRow).join("") + `</div>`
     : `<p class="empty">While an episode plays, tap Bookmark in the full player to save a moment here.</p>`);
@@ -1475,7 +1480,7 @@ function renderPlaylist(id){
   if(!p){ openPlaylistId = null; render(); return; }
   const hydrate = loadEpisodeArchives(p.eps);
   if(hydrate) hydrate.then(()=>{if(openPlaylistId === id && !menuOpen) renderPlaylist(id);});
-  const eps = p.eps.map(e=>epById(e)).filter(x=>x && inSection(x.show));
+  const eps = p.eps.map(e=>epById(e)).filter(x=>x && visibleEp(x.show, x.ep));
   let h = `<button type="button" class="backbtn" data-plback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="greet">${esc(p.name)}</div>`;
   h += eps.length ? `<div class="eplist">` + eps.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`
     : `<p class="empty">Nothing here yet. Open an episode's \u22EF menu and tap Add to playlist.</p>`;
@@ -1605,7 +1610,7 @@ function renderEpisodeMutation(){
   restoreListScroll(y);
 }
 function renderShow(id, keepScroll){
-  const s = showById(id); if(!s){ openShowId=null; render(); return; }
+  const s = showById(id); if(!s || !inSection(s)){ openShowId=null; render(); return; }
   if(!countedViews.has(id)){ countedViews.add(id); if(window.__kaCountView){ try{ window.__kaCountView(id); }catch(e){} } }
   const following = lib.follows.includes(s.id);
   const pendingArchive = hasArchive(s) && !archiveLists.has(id) && !archiveErrors.has(id);
@@ -1618,6 +1623,8 @@ function renderShow(id, keepScroll){
     eps = rankedCatalogMatches(eps, e=>score([e,"title",0,true],[e,"description",8,false]));
   }
   const vis = eps.slice(0, showShown);
+  const latestEp = latestEpOf(s);
+  const epCount = s.episode_count ? Math.max(0, s.episode_count - (section==="men" && s.women_episodes ? s.women_episodes.length : 0)) : 0;
   main.innerHTML = `<div class="showtop"><button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="showmenu-wrap"><button type="button" class="showdots" data-showmenu="1" aria-label="Show options"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="showmenu hidden" id="showMenu"><button type="button" data-claimshow="${s.id}">Is this your podcast? Claim it</button><button type="button" class="rep" data-reportshow="${s.id}">Report show</button></div></div></div>
     <div class="showhead"><img src="${esc((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
     <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
@@ -1629,10 +1636,11 @@ function renderShow(id, keepScroll){
       <button type="button" data-sort="old" class="${lib.prefs.sort === "old" ? "on" : ""}">Oldest</button>
       <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}"><span class="bx" aria-hidden="true"></span>Hide played</button>
     </div>
-    <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes${s.episode_count ? ` <span class="cnt">(${s.episode_count.toLocaleString()})</span>` : ''}</h2>${s.archive_note ? `<p class="cntline">${esc(s.archive_note)}</p>` : ''}${pendingArchive ? '<p class="cntline" role="status">Loading older episodes…</p>' : archiveErrors.has(id) ? '<p class="cntline">Older episodes are unavailable right now.</p><button type="button" class="gbtn" data-archive-retry="1">Retry</button>' : ''}<div class="eplist">` +
+    <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes${epCount ? ` <span class="cnt">(${epCount.toLocaleString()})</span>` : ''}</h2>${s.archive_note ? `<p class="cntline">${esc(s.archive_note)}</p>` : ''}${pendingArchive ? '<p class="cntline" role="status">Loading older episodes…</p>' : archiveErrors.has(id) ? '<p class="cntline">Older episodes are unavailable right now.</p><button type="button" class="gbtn" data-archive-retry="1">Retry</button>' : ''}<div class="eplist">` +
     vis.map(e=>epRow(s,e,{markNew:true,fullDate:true})).join("") + `</div>` +
     (eps.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="show">Show more (${eps.length - vis.length} more)</button></div>` : "") +
-    (eps.length || pendingArchive ? "" : `<p class="empty">${showQ.trim() ? "No episodes match this search." : "Nothing to show here with these settings."}</p>`);
+    (eps.length || pendingArchive ? "" : `<p class="empty">${showQ.trim() ? "No episodes match this search." : "Nothing to show here with these settings."}</p>`) +
+    `<div class="showbar"><button type="button" data-follow="${s.id}">${following?"Following":"Follow"}</button>${latestEp?`<button type="button" class="playlatest" data-play="${latestEp.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play latest</button>`:""}</div>`;
   if(!keepScroll) window.scrollTo(0,0);
   const ss = document.getElementById("showSearch");
   if(ss) ss.addEventListener("input", function(){ showQ = ss.value; const pos = ss.selectionStart; renderShow(id, true); const n = document.getElementById("showSearch"); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } });
@@ -1734,7 +1742,8 @@ audio.addEventListener("playing", ()=>{
 });
 function playEp(id, auto){
   const x = epById(id); if(!x) return;
-  if(cur && cur.ep.id === id){ togglePlay(); return; }
+  if(!visibleEp(x.show, x.ep)){ kaToast(section==="men" ? "That episode is hidden in Men." : "That episode is not in this section."); return; }
+  if(cur && cur.ep.id === id){ $("#player").classList.remove("hidden"); document.body.classList.add("has-player"); var mf=document.getElementById("miniFloat"); if(mf) mf.style.display="none"; togglePlay(); return; }
   if(window.__kaCountPlay){ try{ window.__kaCountPlay(x.show.id); }catch(e){} }
   cur = x;
   const showSpeed = lib.speedByShow && lib.speedByShow[x.show.id];
@@ -1753,7 +1762,7 @@ function playEp(id, auto){
     }).catch(()=>{ playFailed(myLoad); });
     armWatchdog(myLoad);
   });
-  $("#player").classList.remove("hidden");
+  $("#player").classList.remove("hidden"); var mf2=document.getElementById("miniFloat"); if(mf2) mf2.style.display="none";
   const pImgEl = $("#pImg");
   if(x.ep.image && x.show.image && x.ep.image !== x.show.image) pImgEl.setAttribute("data-fb", x.show.image);
   else pImgEl.removeAttribute("data-fb");
@@ -1770,7 +1779,7 @@ function playEp(id, auto){
       artwork:[{src:x.ep.image||x.show.image, sizes:"512x512"}]});
   }catch(e){} }
 }
-function togglePlay(){ if(!cur) return; if(audio.paused){ if(audio.error){ try{ audio.load(); }catch(e){} } audio.play().catch(()=>{ playFailed(loadSeq, true); }); } else { audio.pause(); } }
+function togglePlay(){ if(!cur) return; $("#player").classList.remove("hidden"); document.body.classList.add("has-player"); var mf=document.getElementById("miniFloat"); if(mf) mf.style.display="none"; if(audio.paused){ if(audio.error){ try{ audio.load(); }catch(e){} } audio.play().catch(()=>{ playFailed(loadSeq, true); }); } else { audio.pause(); } }
 /* ---------- car mode (long-press play, or More menu) ---------- */
 let carOpen = false;
 function syncCar(){
@@ -1833,8 +1842,9 @@ audio.addEventListener("pause", syncCar);
   btn.addEventListener("contextmenu", e=>e.preventDefault());
 });
 ["loadedmetadata","playing","play","ratechange"].forEach(evn=>audio.addEventListener(evn, ()=>{ if(Math.abs(audio.playbackRate - curSpeed) > 0.001){ audio.defaultPlaybackRate = curSpeed; audio.playbackRate = curSpeed; } }));
-audio.addEventListener("play", ()=>{ $("#pPlay").innerHTML = KA_PAUSE; $("#fpPlay").innerHTML = KA_PAUSE; });
-audio.addEventListener("pause", ()=>{ $("#pPlay").innerHTML = KA_PLAY; $("#fpPlay").innerHTML = KA_PLAY; saveProgress(); });
+function syncPlayIcons(){ document.querySelectorAll("[data-play]").forEach(function(b){ var ic=b.querySelector("svg"); if(!ic) return; var playing = cur && b.dataset.play===cur.ep.id && !audio.paused; ic.innerHTML = playing ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>' : '<path d="M8 5.5v13l11-6.5z"/>'; }); }
+audio.addEventListener("play", ()=>{ $("#pPlay").innerHTML = KA_PAUSE; $("#fpPlay").innerHTML = KA_PAUSE; syncPlayIcons(); });
+audio.addEventListener("pause", ()=>{ $("#pPlay").innerHTML = KA_PLAY; $("#fpPlay").innerHTML = KA_PLAY; saveProgress(); syncPlayIcons(); });
 audio.addEventListener("timeupdate", ()=>{
   if(!cur || !audio.duration) return;
   $("#pSeek").value = Math.floor(audio.currentTime / audio.duration * 1000);
@@ -1870,6 +1880,11 @@ function saveProgress(finished){
   store.set(lib);
 }
 $("#pPlay").addEventListener("click", togglePlay);
+var _px=0,_py=0,_pdrag=false; $("#player").addEventListener("touchstart",function(e){_px=e.touches[0].clientX;_py=e.touches[0].clientY;_pdrag=true; $("#player").style.transition="none";},{passive:true});
+$("#player").addEventListener("touchmove",function(e){ if(!_pdrag) return; var dx=e.touches[0].clientX-_px, dy=Math.abs(e.touches[0].clientY-_py); if(Math.abs(dx)>12 && dy<60) $("#player").style.transform="translateX("+dx+"px)"; },{passive:true});
+$("#player").addEventListener("touchend",function(e){ _pdrag=false; var dx=e.changedTouches[0].clientX-_px, dy=Math.abs(e.changedTouches[0].clientY-_py); var pl=$("#player"); pl.style.transition="transform .28s ease"; if(Math.abs(dx)>70 && dy<60){ pl.style.transform="translateX("+(dx>0?innerWidth:-innerWidth)+"px)"; setTimeout(function(){ pl.classList.add("hidden"); pl.style.transform=""; document.body.classList.remove("has-player"); var mf=document.getElementById("miniFloat"); if(mf) mf.style.display="flex"; },280); } else { pl.style.transform=""; } },{passive:true});
+document.getElementById("miniFloat").addEventListener("click", function(){ this.style.display="none"; $("#player").classList.remove("hidden"); document.body.classList.add("has-player"); });
+
 $("#pBack").addEventListener("click", ()=>{ audio.currentTime = Math.max(0, audio.currentTime - 15); });
 $("#pFwd").addEventListener("click", ()=>{ audio.currentTime = Math.min(audio.duration||0, audio.currentTime + 30); });
 $("#pSeek").addEventListener("input", e=>{ if(audio.duration) audio.currentTime = audio.duration * e.target.value / 1000; });
@@ -1939,12 +1954,14 @@ document.addEventListener("contextmenu", e=>{
 
 /* ---------- Up Next queue ---------- */
 function queueNextEp(){
-  while(lib.queue.length){
-    const id = lib.queue[0];
-    if(cur && cur.ep.id === id){ lib.queue.shift(); store.set(lib); continue; }
+  for(let i = 0; i < lib.queue.length; i++){
+    const id = lib.queue[i];
+    if(cur && cur.ep.id === id){ lib.queue.splice(i, 1); store.set(lib); i--; continue; }
     const x = epById(id);
-    lib.queue.shift(); store.set(lib);
-    if(x) return x.ep;
+    if(!x){ if(showById(episodeShowId(id))) loadArchive(episodeShowId(id)); else { lib.queue.splice(i, 1); store.set(lib); i--; } continue; }
+    if(!visibleEp(x.show, x.ep)) continue; // hidden in this section: keep queued, do not play
+    lib.queue.splice(i, 1); store.set(lib);
+    return x.ep;
   }
   if(!cur) return null;
   const eps = allShowEpisodes(cur.show);
@@ -1974,7 +1991,7 @@ function renderQueue(){
     <div class="b"><div class="t">${esc(cur.ep.title)}</div><div class="m">${esc(cur.show.title)}</div></div></div></div>`;
   const hydrate = loadEpisodeArchives(lib.queue);
   if(hydrate) hydrate.then(()=>{if(!$('#qv').classList.contains('hidden')) renderQueue();});
-  const uq = lib.queue.map(id=>epById(id)).filter(x=>x && (!cur || x.ep.id !== cur.ep.id));
+  const uq = lib.queue.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep) && (!cur || x.ep.id !== cur.ep.id));
   h += `<h2 class="sec">Your Queue</h2>`;
   h += uq.length ? `<div class="eplist">` + uq.map(x=>`<div class="ep qvrow" data-play="${x.ep.id}">
       <img loading="lazy" src="${esc(x.ep.image||x.show.image)}" alt="${esc(x.show.title)}" ${x.ep.image && x.show.image && x.ep.image!==x.show.image ? `data-fb="${esc(x.show.image)}"` : ""} onerror="imgErr(this)">
@@ -2403,13 +2420,13 @@ window.__kaPlayerTest = {
 };
 
 /* ---------- events ---------- */
-document.addEventListener("change", e=>{ if(e.target.id==="browseSortSel"){ browseSort=e.target.value; browseShown=18; render(); } });
+document.addEventListener("click", e=>{ var sb=e.target.closest("#sortBtn"); var so=e.target.closest("[data-sortopt]"); if(so){ browseSort=so.dataset.sortopt; browseShown=18; render(); return; } if(sb){ var m=document.getElementById("sortMenu"); if(m){ var open=m.style.display!=="none"; m.style.display=open?"none":"block"; m.querySelectorAll("[data-sortcheck]").forEach(function(c){c.textContent=c.dataset.sortcheck===browseSort?"\u2713":"";}); } return; } var m2=document.getElementById("sortMenu"); if(m2) m2.style.display="none"; });
 document.addEventListener("click", e=>{
   if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
   if(e.target.closest("[data-signinrow]")){ menuOpen = true; openSet = "acct"; openShowId = null; openPlaylistId = null; query = ""; render(); setTimeout(()=>{ var a=document.querySelector('[data-set="acct"]'); if(a) a.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
-  if(e.target.closest("[data-libsettings]")){ menuOpen = true; openSet = ""; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
-  if(e.target.closest("[data-setback]")){ menuOpen = false; tab = "library"; window.scrollTo(0,0); render(); return; }
+  if(e.target.closest("[data-libsettings]")){ window.__setOrigin = tab; menuOpen = true; openSet = ""; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
+  if(e.target.closest("[data-setback]")){ menuOpen = false; tab = window.__setOrigin || "library"; stagedTheme=null; stagedSection=null; stagedOpen=null; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-gonew]")){ switchTab("new", 0); return; }
   if(e.target.closest("[data-shareapp]")){
     const shareText = "Jewdio: 2,100+ free frum podcasts, no ads. https://kosher-audio.web.app";
@@ -2430,7 +2447,7 @@ document.addEventListener("click", e=>{
   const plo = e.target.closest("[data-plopen]");
   if(plo && !e.target.closest("[data-pldel]")){ openPlaylistId = plo.dataset.plopen; window.scrollTo(0,0); render(); return; }
   const menu = e.target.closest("[data-menu]"); if(menu){ openSheet(menu.dataset.menu, menu); return; }
-  const dlc = e.target.closest("[data-dlclear]"); if(dlc){ if(confirm("Delete all downloads?")){ Object.keys(dlMeta).forEach(function(k){ deleteDownload(k); }); } return; }
+  const dlc = e.target.closest("[data-dlclear]"); if(dlc){ if(confirm("Delete all downloads?")){ Object.keys(dlMeta).filter(function(k){ return visibleEpId(k); }).forEach(function(k){ deleteDownload(k); }); } return; }
   const dld = e.target.closest("[data-dldel]"); if(dld){ deleteDownload(dld.dataset.dldel); return; }
   const bmp = e.target.closest("[data-bmplay]"); if(bmp){
     const b = (lib.bookmarks || [])[parseInt(bmp.dataset.bmplay, 10)];
@@ -2473,7 +2490,7 @@ document.addEventListener("click", e=>{
     lib.prefs.autoDownload = adl.dataset.autodl === "on";
     store.set(lib);
     document.querySelectorAll("#autoDlSeg button").forEach(x=>x.classList.toggle("on", x===adl));
-    kaToast(lib.prefs.autoDownload ? "Auto-download on. Newest episode of each followed show will download when Jewdio opens." : "Auto-download off.");
+    kaToast(lib.prefs.autoDownload ? "Auto-download on. Newest episode of each followed podcast will download when Jewdio opens." : "Auto-download off.");
     return; }
   const opick = e.target.closest("[data-open-pick]"); if(opick){
     stagedOpen = opick.dataset.openPick;
@@ -2481,7 +2498,8 @@ document.addEventListener("click", e=>{
     updateSetSaveAll(); return; }
   const sall = e.target.closest("[data-setsaveall]"); if(sall){
     if(stagedTheme) kaApplyTheme(stagedTheme);
-    if(stagedSection){ section = stagedSection; try{ localStorage.setItem("kaSection", section); }catch(err){} browseShown = 18; }
+    if(stagedSection){ section = stagedSection; try{ localStorage.setItem("kaSection", section); }catch(err){} browseShown = 18;
+      if(cur && !visibleEp(cur.show, cur.ep)){ try{audio.pause();}catch(e){} cur = null; $("#player").classList.add("hidden"); document.body.classList.remove("has-player"); $("#fp").classList.remove("show"); setHash(""); } }
     if(stagedOpen){ try{ localStorage.setItem("kaOpenMode", stagedOpen); }catch(err){} }
     stagedTheme = stagedSection = stagedOpen = null;
     kaToast("Saved."); render(); return; }
@@ -2489,7 +2507,6 @@ document.addEventListener("click", e=>{
     e.preventDefault(); const d = sumEl.parentElement, was = d.open;
     document.querySelectorAll(".setacc").forEach(x=>{ x.open = false; });
     d.open = !was; openSet = d.open ? d.dataset.set : ""; return; }
-  const who = e.target.closest("[data-who]"); if(who){ section = who.dataset.who; try{ localStorage.setItem("kaSection", section); }catch(err){} browseShown = 18; render(); return; }
   const play = e.target.closest("[data-play]"); if(play){ playEp(play.dataset.play); return; }
   const save = e.target.closest("[data-save]"); if(save){
     const id = save.dataset.save;
@@ -2515,7 +2532,7 @@ document.addEventListener("click", e=>{
     document.querySelectorAll("[data-spamt]").forEach(b=>b.classList.toggle("on", b===sa)); return; }
   if(e.target.closest("#spSend")){ sendSponsor(); return; }
   const bs = e.target.closest("[data-bsort]"); if(bs){ browseSort = bs.dataset.bsort; browseShown = 18; render(); return; }
-  const cat = e.target.closest("[data-cat]"); if(cat){ category = cat.dataset.cat; browseShown = 18; render(); return; }
+  const cat = e.target.closest("[data-cat]"); if(cat){ var chipsEl=cat.closest(".chips"); window.__chipsScroll=chipsEl?chipsEl.scrollLeft:0; category = cat.dataset.cat; browseShown = 18; render(); var nc=main.querySelector(".chips"); if(nc) nc.scrollLeft=window.__chipsScroll||0; return; }
 });
 document.addEventListener("click", e=>{
   const dm = e.target.closest("[data-descmore]"); if(dm){ dm.classList.toggle("open"); return; }
@@ -2536,7 +2553,7 @@ function switchTab(name, dir, fromX){
   if(switched && ["home","browse","new"].includes(tab) && !openShowId && !query && !menuOpen && main.children.length){
     const frag=document.createDocumentFragment(); while(main.firstChild) frag.appendChild(main.firstChild); tabCache[tab]=frag;
   }
-  tab = name; openShowId = null; showOrigin = null; openPlaylistId = null; menuOpen = false;
+  if(name==="new"){ try{localStorage.setItem("kaBadgeSeen", String(Date.now()));}catch(e){} } tab = name; openShowId = null; showOrigin = null; openPlaylistId = null; menuOpen = false;
   if(!cur) setHash("");
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x.dataset.tab===name));
   inSwitch=true;
@@ -2544,8 +2561,9 @@ function switchTab(name, dir, fromX){
   if(switched && cacheable.includes(name) && tabCache[name] && catalogState==="ready"){
     main.replaceChildren(tabCache[name]); delete tabCache[name];
     updateNewBadge(); var sr2=document.querySelector(".searchrow"); if(sr2) sr2.style.display="";
+    var tg2=document.querySelector(".topgear"); if(tg2) tg2.style.display = (name==="home") ? "" : "none";
   } else render();
-  inSwitch=false; restoreListScroll(tabScroll[tab]);
+  inSwitch=false; restoreListScroll(tabScroll[tab]||0); window.scrollTo(0,tabScroll[tab]||0);
   if(switched && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     main.getAnimations().forEach(a=>a.cancel());
     const from = (fromX!==undefined && fromX!==null) ? 'translate3d(' + fromX + 'px,0,0)' : dir ? 'translateX(' + (dir>0?Math.min(innerWidth*0.55,320):-Math.min(innerWidth*0.55,320)) + 'px)' : 'translateY(5px)';
@@ -2565,7 +2583,7 @@ document.addEventListener("touchstart", e=>{
   if(menuOpen || openShowId || openPlaylistId || query) return;
   if($("#fp").classList.contains("show") || $("#epSheet").classList.contains("show")) return;
   if(!$("#qv").classList.contains("hidden")) return;
-  if(e.target.closest("input,textarea,select,.chips,[data-noswipe],nav.tabs,header,#player,#fp,#epSheet")) return;
+  if(e.target.closest("input,textarea,select,.chips,[data-noswipe],nav.tabs,header,#player,#fp,#epSheet,#shareSheet,#plSheet,#repSheet,#claimSheet,#sponsorSheet,#carMode,.sheet.show")) return;
   const t = e.touches[0];
   tabSwipe = {x:t.clientX, y:t.clientY, at:Date.now(), dx:0, locked:false};
 }, {passive:true});
@@ -2608,13 +2626,13 @@ function endTabSwipe(e){
   setTimeout(()=>clone.remove(), 420);
 }
 document.addEventListener("touchend", endTabSwipe, {passive:true});
-document.addEventListener("touchcancel", endTabSwipe, {passive:true});
+document.addEventListener("touchcancel", ()=>{ if(tabSwipe && tabSwipe.raf) cancelAnimationFrame(tabSwipe.raf); tabSwipe = null; main.style.transition=""; main.style.transform=""; main.style.willChange=""; }, {passive:true});
 let spKind = "day", spAmount = 36;
 function openSponsor(){
   const sh = document.getElementById("sponsorSheet");
   const d = document.getElementById("spDate");
   const today = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-  d.min = today; if(!d.value) d.value = today;
+  d.min = today; if(!d.value || d.value < today) d.value = today;
   sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
   checkSponsorAvail();
 }
@@ -2641,23 +2659,28 @@ function sendSponsor(){
   const name = document.getElementById("spName").value.trim();
   const email = document.getElementById("spEmail").value.trim();
   if(!date || !text || !email){ kaToast("Please fill the date, dedication and email."); return; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ kaToast("Please check the email address."); return; }
+  var todayS2=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  if(date<todayS2){ kaToast("Please pick today or a future date."); return; }
+  var spBtn=document.getElementById("spSend"); if(spBtn){ if(spBtn.disabled) return; spBtn.disabled=true; }
   if(!window.KA_checkSponsor){ kaToast("Please try again in a moment."); return; }
   window.KA_checkSponsor(date, spKind).then(function(r){
-    if(r !== "available"){ kaToast(r === "shabbos" ? "No sponsorship on Shabbos." : "That day is already sponsored."); return; }
+    if(r !== "available"){ var spB4=document.getElementById("spSend"); if(spB4) spB4.disabled=false; kaToast(r === "shabbos" ? "No sponsorship on Shabbos." : "That day is already sponsored."); return; }
     const ded = document.getElementById("spDed").value.trim();
     return window.KA_sponsorRequest({kind:spKind, amount:spAmount, date:date, text:text, dedication:ded, name:name, email:email}).then(function(){
-      closeSponsor();
+      closeSponsor(); var spB2=document.getElementById("spSend"); if(spB2) spB2.disabled=false;
       var links = {36:"https://buy.stripe.com/8x26oH8qU3HFa8R3X1bbG04",72:"https://buy.stripe.com/6oU28r22w6TRbcV8dhbbG05",180:"https://buy.stripe.com/4gMfZhcHagurgxfbptbbG06"};
       kaToast("Thank you! Opening secure payment.");
       window.open(links[spAmount] + "?prefilled_email=" + encodeURIComponent(email), "_blank");
     });
-  }).catch(function(err){ kaToast(err && err.message === "cooldown" ? "Please wait a minute before sending another sponsor request." : "Could not send. Please try again."); });
+  }).catch(function(err){ var spB3=document.getElementById("spSend"); if(spB3) spB3.disabled=false; kaToast(err && err.message === "cooldown" ? "Please wait a minute before sending another sponsor request." : "Could not send. Please try again."); });
 }
 let searchTimer = null;
+$("#search").addEventListener("focus", e=>{ if(!e.target.value.trim() && catalogState==="ready"){ main.innerHTML = `<div class="popsearch"><h3>Popular</h3>` + ["Daf Yomi","Parsha","Halacha","Stories","Kids stories"].map(x=>`<button type="button" data-hist="${x}"><span class="ic">\u2197</span>${x}</button>`).join("") + `</div>`; } });
+$("#search").addEventListener("keydown", e=>{ if(e.key==="Enter"){ var q=e.target.value.trim(); if(q.length>2){ try{ var hs=JSON.parse(localStorage.getItem("kaSearchHist")||"[]"); hs=[q,...hs.filter(x=>x.toLowerCase()!==q.toLowerCase() && q.toLowerCase().indexOf(x.toLowerCase())!==0)].slice(0,6); localStorage.setItem("kaSearchHist",JSON.stringify(hs)); }catch(err){} } e.target.blur(); } });
 $("#search").addEventListener("input", e=>{
   clearTimeout(searchTimer);
   searchTimer = setTimeout(()=>{ query = e.target.value.trim();
-    if(query.length > 2){ try{ var hs = JSON.parse(localStorage.getItem("kaSearchHist")||"[]"); hs = [query, ...hs.filter(x=>x.toLowerCase()!==query.toLowerCase())].slice(0,6); localStorage.setItem("kaSearchHist", JSON.stringify(hs)); }catch(err){} }
     openShowId = null; showOrigin = null; openPlaylistId = null; menuOpen = false; setHash(cur ? "#/ep/" + cur.ep.id : ""); render(); }, 180);
 });
 
@@ -2680,14 +2703,15 @@ async function loadCatalog(){
     if(!response.ok) throw Error("catalog");
     const d = await response.json();
     if(!Array.isArray(d.shows) || !d.shows.length) throw Error("catalog");
-    DATA = {...d, shows:d.shows.map(s=>({...s,title:catalogText(s.title),author:catalogText(s.author),description:catalogText(s.description),episodes:s.episodes.map(e=>({...e,title:catalogText(e.title),description:catalogText(e.description)}))}))};
+    DATA=d; for(const s of d.shows){ s.title=catalogText(s.title); s.author=catalogText(s.author); s.description=catalogText(s.description); for(const e of s.episodes){ e.title=catalogText(e.title); e.description=catalogText(e.description); } }
     window.KA_catalog = { shows: DATA.shows.length, episodes: DATA.shows.reduce((t,s)=>t+(s.episode_count||s.episodes.length),0), titles: Object.fromEntries(DATA.shows.map(s=>[s.id,s.title])) };
     for(const show of DATA.shows) for(const ep of show.episodes) recentIndex.set(ep.id,{show,ep});
     catalogState = "ready";
-    applyHash(); render();
+    applyHash(); render(); if(!window.__kaHashBound){ window.__kaHashBound=true; addEventListener("hashchange", ()=>{ if(catalogState==="ready"){ applyHash(); render(); } }); }
     if(lib.prefs.autoDownload && lib.follows.length){
-      const todo = lib.follows.map(showById).filter(s=>s && s.episodes.length && !dlMeta[s.episodes[0].id])
-        .slice(0,5).map(s=>s.episodes[0].id);
+      const todo = lib.follows.map(showById).filter(s=>s && inSection(s))
+        .map(s=>latestEpOf(s)).filter(ep=>ep && !dlMeta[ep.id])
+        .slice(0,5).map(ep=>ep.id);
       (async ()=>{ for(const id of todo){ try{ await downloadEp(id); }catch(e){} } })();
     }
   }catch(e){
@@ -2770,7 +2794,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     var dc = { text: String(text).slice(0, 1000), app: "kosher-audio", page: (location.pathname + location.hash).slice(0, 120) };
     var u = window.KASYNC && window.KASYNC.user, nm = u && (u.displayName || u.email || "");
     nm = String(nm || "").trim().slice(0, 40);
-    if (nm) dc.name = nm;
+    if (nm) dc.name = nm; if (u && u.email) dc.email = u.email; if (u && u.uid) dc.uid = u.uid;
     if (audio) dc.audio = audio;
     if (FLAG_RE.test(text)) dc.flagged = true;
     return dc;
@@ -2992,7 +3016,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   window.KA_paintOwner = paintOwner;
   window.KA_refreshBadge = function () {
     var badge = document.getElementById("dashBadge");
-    if (!badge || !window.KASYNC.user || window.KASYNC.user.uid !== ADMIN_UID) return;
+    if (!badge || !window.KASYNC.user || !(window.KASYNC.user.uid === ADMIN_UID || (window.KASYNC.user.email||"").toLowerCase()==="mendelgoldstein85@gmail.com")) return;
     var cols = ["kosherReports", "kosherClaims", "kosherSponsorRequests"];
     Promise.all(cols.map(function (c) {
       return FB.F.getDocs(FB.F.collection(FB.db, c)).then(function (snap) {
@@ -3001,7 +3025,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         return n;
       }).catch(function () { return 0; });
     }).concat([
-      FB.F.getDocs(FB.F.collection(FB.db, "kosherFeedback")).then(function (snap) { return snap.size; }).catch(function () { return 0; })
+      FB.F.getDocs(FB.F.collection(FB.db, "kosherFeedback")).then(function (snap) { var seen=[]; try{seen=JSON.parse(localStorage.getItem("kaFeedbackSeenIds")||"[]");}catch(e){} var n=0; snap.forEach(function(d){ if(seen.indexOf(d.id)===-1) n++; }); return n; }).catch(function () { return 0; })
     ])).then(function (counts) {
       var total = counts.reduce(function (a, b) { return a + b; }, 0);
       badge.textContent = total;
@@ -3024,7 +3048,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       F.getDocs(F.collection(db, "kosherClaims")).catch(function () { return null; }),
       F.getDocs(F.collection(db, "kosherSponsorRequests")).catch(function () { return null; })
     ]).then(function (res) {
-      var el = document.getElementById("kaOwner"); if (!el) return;
+      var el = document.getElementById("kaOwner"); if (!el) return; var openSecs={}; el.querySelectorAll("details.dashsec").forEach(function(d){ var s=d.querySelector("summary"); if(s&&d.open) openSecs[s.textContent.replace(/\s*\(\d+\)\s*$/,"")]=1; }); var scrollY0=window.scrollY;
       var counts = res[0] && res[0].exists() ? res[0].data() : {};
       var shows = [];
       if (res[1]) res[1].forEach(function (d) { var v = d.data(); shows.push({ id: d.id, plays: v.plays || 0, views: v.views || 0, followers: v.followers || 0 }); });
@@ -3037,7 +3061,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (res[7]) res[7].forEach(function (d) { if (d.data().status === "new") newClaims++; });
       var newSponsor = 0;
       if (res[8]) res[8].forEach(function (d) { if (d.data().status === "new") newSponsor++; });
-      var feedbackCount = res[5] ? res[5].size : 0;
+      var feedbackCount = 0; if(res[5]){ var seenFb=[]; try{seenFb=JSON.parse(localStorage.getItem("kaFeedbackSeenIds")||"[]");}catch(e){} var allFbIds=[]; res[5].forEach(function(d){ allFbIds.push(d.id); if(seenFb.indexOf(d.id)===-1) feedbackCount++; }); try{localStorage.setItem("kaFeedbackSeenIds", JSON.stringify(allFbIds));}catch(e){} }
       var hidden = res[3] ? res[3].size : 0;
       var cat = window.KA_catalog || {};
       var titles = cat.titles || {};
@@ -3105,7 +3129,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           '<div class="acctrow"><button type="button" class="gbtn" data-fbdel="' + escH(f.id) + '">Delete</button></div></div>';
       }).join('') : '<p class="acctnote">No feedback yet.</p>';
       var todayD = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-      h += '</div><div class="owncard"><p class="ownh">Sponsor line</p>' +
+      h += '</div><div class="owncard"><p class="ownh">Sponsor line' + (newSponsor ? ' <span class="cnt">(' + newSponsor + ' new)</span>' : '') + '</p>' +
         '<input type="date" id="kaSponsorDate" value="' + todayD + '" min="' + todayD + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-bottom:8px">' +
         '<input id="kaSponsorText" maxlength="80" placeholder="Sponsored by, e.g. the Cohen family" value="' + escH(window.KA_sponsor || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit">' +
         '<input id="kaSponsorDed" maxlength="120" placeholder="In honor / memory of… (optional)" value="' + escH(window.KA_sponsorDed || "") + '" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:8px">' +
@@ -3117,7 +3141,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       el.innerHTML = h;
       el.querySelectorAll('.owncard').forEach(function(c){
         var t=c.querySelector('.ownh'); if(!t) return;
-        var d=document.createElement('details'); d.className='dashsec'; if(t.textContent.indexOf('Check any show')!==-1 && (window.KA_featured||[]).length) d.open=true;
+        var d=document.createElement('details'); d.className='dashsec'; if(openSecs[t.textContent.replace(/\s*\(\d+\)\s*$/,"")] || (t.textContent.indexOf('Check any show')!==-1 && (window.KA_featured||[]).length)) d.open=true;
         var s=document.createElement('summary'); s.textContent=t.textContent; t.remove();
         c.parentNode.insertBefore(d,c); d.appendChild(s); d.appendChild(c);
       });
@@ -3135,7 +3159,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         b.addEventListener("click", function () {
           b.disabled = true;
           FB.F.deleteDoc(FB.F.doc(FB.db, "kosherFeedback", b.dataset.fbdel))
-            .then(function () { paintOwner(); })
+            .then(function () { var card=b.closest(".acctcard"); var wrap=card?card.parentNode:null; if(card) card.remove(); try{var seen=JSON.parse(localStorage.getItem("kaFeedbackSeenIds")||"[]").filter(function(x){return x!==b.dataset.fbdel;}); localStorage.setItem("kaFeedbackSeenIds",JSON.stringify(seen));}catch(e){} if(wrap && !wrap.querySelector("[data-fbdel]")) wrap.insertAdjacentHTML("beforeend",'<p class="acctnote">No feedback yet.</p>'); var sum=document.querySelector("#kaFeedbackCard"); if(sum){var det=sum.closest("details"); var sm=det?det.querySelector("summary"):null; if(sm){var m=sm.textContent.match(/\((\d+)\)/); if(m) sm.textContent=sm.textContent.replace("("+m[1]+")","("+(Math.max(0,+m[1]-1))+")");}} if(window.KA_refreshBadge) window.KA_refreshBadge(); })
             .catch(function () { b.disabled = false; });
         });
       });
@@ -3155,8 +3179,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var text = document.getElementById("kaSponsorText").value.trim();
         var ded = document.getElementById("kaSponsorDed").value.trim();
         var sdate = document.getElementById("kaSponsorDate").value;
+        var todayS=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+        if(!sdate || sdate<todayS){ if(window.kaToast) kaToast("Please pick today or a future date."); return; }
+        if(text && new Date(sdate+"T12:00:00").getDay()===6){ if(window.kaToast) kaToast("No sponsorship on Shabbos."); return; }
         sponsorBtn.disabled = true;
-        sponsorBtn.textContent="Saved \u2713"; window.KA_setSponsor(text, sdate, ded).then(function () { sponsorBtn.disabled = false; sponsorBtn.textContent="Saved \u2713"; setTimeout(function(){sponsorBtn.textContent="Save sponsor line";},2500); var todayK=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10); if(sdate===todayK){ window.KA_sponsor=text; window.KA_sponsorDed=ded; } if(window.clearTabCache) window.clearTabCache(); if(window.kaToast) kaToast(text ? "Sponsor line saved." : "Sponsor line cleared."); })
+        sponsorBtn.textContent="Saving\u2026"; window.KA_setSponsor(text, sdate, ded).then(function () { sponsorBtn.disabled = false; sponsorBtn.textContent="Saved \u2713"; setTimeout(function(){sponsorBtn.textContent="Save sponsor line";},2500); var todayK=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10); if(sdate===todayK){ window.KA_sponsor=text; window.KA_sponsorDed=ded; window.KA_sponsorKind="day"; } sponsorAvailCheck(); if(window.clearTabCache) window.clearTabCache(); if(window.kaToast) kaToast(text ? "Sponsor line saved." : "Sponsor line cleared."); })
           .catch(function (e) { sponsorBtn.disabled = false; sponsorBtn.textContent="Could not save, try again"; if(window.kaToast) kaToast("Could not save sponsor line."); }); setTimeout(function(){ if(sponsorBtn.disabled){ sponsorBtn.disabled=false; sponsorBtn.textContent="Save sponsor line"; } },12000);
       });
       if (window.KA_sponsorBooked) window.KA_sponsorBooked().then(function (booked) {
@@ -3368,8 +3395,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div>" +
         "" + "</div>";
       var dt = document.getElementById("dashTab"); if (dt) dt.style.display = (u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com") ? "" : "none";
-      if (u.uid === ADMIN_UID && window.KA_refreshBadge) window.KA_refreshBadge();
-      if (u.uid === ADMIN_UID && !window.__kaBadgeTimer) {
+      if ((u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com") && window.KA_refreshBadge) window.KA_refreshBadge();
+      if ((u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com") && !window.__kaBadgeTimer) {
         window.__kaBadgeTimer = setInterval(function () { if (window.KA_refreshBadge) window.KA_refreshBadge(); }, 30000);
         document.addEventListener("visibilitychange", function () { if (!document.hidden && window.KA_refreshBadge) window.KA_refreshBadge(); });
       }
@@ -3529,7 +3556,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   }
   paintAcct();
 
-  (async function () {
+  (async function () { await new Promise(function(r){ if(window.requestIdleCallback) requestIdleCallback(r,{timeout:900}); else setTimeout(r,350); });
     try {
       var B = "https://www.gstatic.com/firebasejs/10.12.0/";
       var mods = await Promise.all([
@@ -3791,7 +3818,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         window.KA_signedIn = !!u;
         var dtb = document.getElementById("dashTab");
         if (dtb) dtb.style.display = u && (u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com") ? "" : "none";
-        if (u && u.uid === ADMIN_UID) {
+        if (u && (u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com")) {
           setTimeout(function () { if (window.KA_refreshBadge) window.KA_refreshBadge(); }, 800);
           if (!window.__kaBadgeTimer) {
             window.__kaBadgeTimer = setInterval(function () { if (window.KA_refreshBadge) window.KA_refreshBadge(); }, 30000);

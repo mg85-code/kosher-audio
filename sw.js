@@ -2,7 +2,7 @@
 /* Jewdio service worker: app shell cache + offline downloads.
    Versioned shell cache; the downloads cache (ka-downloads-v1) is owned by
    the page and is never deleted here. */
-const SHELL = "ka-shell-v214";
+const SHELL = "ka-shell-v254";
 const DL = "ka-downloads-v1";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./wordmark-dark.png", "./wordmark-light.png"];
 
@@ -53,7 +53,7 @@ self.addEventListener("fetch", function (e) {
     e.respondWith((async function () {
       let cache;
       try { cache = await caches.open(SHELL); } catch (err) {}
-      if (data && cache) {
+      if (cache) {
         const hit = await cache.match(key);
         if (hit) {
           fetch(req, {cache: "no-cache"}).then(async function (r) {
