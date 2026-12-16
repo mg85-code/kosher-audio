@@ -108,6 +108,18 @@ main>h2.sec:first-child{margin-top:14px}
 .hrow::-webkit-scrollbar{display:none}
 .hrow .showcard{flex:none; width:136px; scroll-snap-align:start}
 .hrow .showcard img{width:136px; height:136px}
+.lrn{padding:4px 0 6px}
+.lrnstats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; text-align:center}
+.lrnstats b{display:block; font-size:20px; color:var(--head)}
+.lrnstats span{font-size:12.5px; color:var(--muted)}
+.lrnweek{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; margin:16px 0 8px; height:96px}
+.lrnday{display:flex; flex-direction:column; align-items:center; gap:5px}
+.lrnday span{font-size:12px; color:var(--muted)}
+.lrnbar{flex:1; width:100%; max-width:26px; background:var(--tile, rgba(127,127,127,.12)); border-radius:7px; display:flex; align-items:flex-end; overflow:hidden}
+.lrnbar i{display:block; width:100%; background:var(--accent); border-radius:7px}
+.lrnday.rest .lrnbar{background:none; border:1.5px dashed var(--line)}
+.lrnnote{font-size:13px; color:var(--muted); margin:8px 0 0}
+.linkbtn{background:none; border:none; padding:0; color:var(--accent); font:inherit; font-weight:600; cursor:pointer}
 .bcount{display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:14px; margin:0 0 10px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{white-space:nowrap; padding:6px 12px; min-height:34px; font-size:13.5px; border-radius:999px; border:1px solid var(--line);
@@ -1476,11 +1488,67 @@ function renderMenu(){
   updateSettingsGreeting();
   updateSetSaveAll();
 }
+/* ---------- My Learning: listening time, kept on this device only ---------- */
+const KA_STATS_KEY = "kaListenStats";
+function statsLoad(){ try{ const o = JSON.parse(localStorage.getItem(KA_STATS_KEY) || "{}"); return (o && typeof o === "object" && o.days) ? o : {days:{}}; }catch(e){ return {days:{}}; } }
+function statsSave(o){ try{ const keys = Object.keys(o.days).sort(); while(keys.length > 400) delete o.days[keys.shift()]; localStorage.setItem(KA_STATS_KEY, JSON.stringify(o)); }catch(e){} }
+function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+// Shabbos and Yom Tov (diaspora days included) never break a streak.
+const hebFmt = (()=>{ try{ return new Intl.DateTimeFormat("en-u-ca-hebrew",{month:"long",day:"numeric"}); }catch(e){ return null; } })();
+function isRestDay(d){
+  if(d.getDay() === 6) return true;
+  if(!hebFmt) return false;
+  try{ const p = hebFmt.formatToParts(d), m = (p.find(x=>x.type==="month")||{}).value || "", n = +((p.find(x=>x.type==="day")||{}).value || 0);
+    if(/^Tish/.test(m)) return [1,2,10,15,16,22,23].includes(n);
+    if(/^Nisan/.test(m)) return [15,16,21,22].includes(n);
+    if(/^Sivan/.test(m)) return [6,7].includes(n);
+  }catch(e){}
+  return false;
+}
+let statsTick = 0;
+setInterval(()=>{
+  const now = Date.now(), last = statsTick; statsTick = now;
+  if(!last || typeof audio === "undefined" || audio.paused || audio.readyState < 3 || !cur) return;
+  const sec = Math.min(30, (now - last) / 1000); if(sec <= 0) return;
+  const o = statsLoad(), k = dayKey(); o.days[k] = Math.round(((o.days[k] || 0) + sec) * 10) / 10;
+  if(cur.show && cur.show.id){ o.shows = o.shows || {}; o.shows[cur.show.id] = Math.round((o.shows[cur.show.id] || 0) + sec); }
+  statsSave(o);
+}, 10000);
+function fmtDur(sec){ const m = Math.round(sec / 60); if(m < 60) return m + " min"; const h = Math.floor(m / 60), r = m % 60; return h + "h" + (r ? " " + r + "m" : ""); }
+function learningStats(){
+  const o = statsLoad(), day = k => o.days[k] || 0, MIN = 300; // a day counts from 5 minutes
+  const today = new Date(); today.setHours(12,0,0,0);
+  let streak = 0; const d = new Date(today);
+  if(day(dayKey(d)) < MIN) d.setDate(d.getDate() - 1); // today isn't over yet
+  for(let i=0; i<800; i++){
+    if(day(dayKey(d)) >= MIN) streak++;
+    else if(!isRestDay(d)) break;
+    d.setDate(d.getDate() - 1);
+  }
+  const week = []; const ws = new Date(today); ws.setDate(ws.getDate() - ws.getDay()); // Sunday
+  for(let i=0;i<7;i++){ const x = new Date(ws); x.setDate(ws.getDate()+i); week.push({d:x, s:day(dayKey(x)), rest:isRestDay(x), future:x > today}); }
+  const weekTotal = week.reduce((a,x)=>a+x.s,0);
+  const mk = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0");
+  const month = Object.keys(o.days).filter(k=>k.startsWith(mk)).reduce((a,k)=>a+o.days[k],0);
+  const all = Object.values(o.days).reduce((a,v)=>a+v,0);
+  const topId = Object.keys(o.shows || {}).sort((a,b)=>o.shows[b]-o.shows[a]).find(id=>{ const s = showById(id); return s && inSection(s); });
+  return {streak, week, weekTotal, month, all, top: topId ? showById(topId) : null};
+}
+function learningBody(st){
+  const max = Math.max(1, ...st.week.map(x=>x.s));
+  const names = ["S","M","T","W","T","F","\u05e9"];
+  return `<div class="lrn">
+    <div class="lrnstats"><div><b>${fmtDur(st.weekTotal)}</b><span>this week</span></div><div><b>${st.streak}</b><span>day streak</span></div><div><b>${fmtDur(st.month)}</b><span>this month</span></div></div>
+    <div class="lrnweek" aria-label="This week">${st.week.map((x,i)=>`<div class="lrnday${x.rest?" rest":""}"><div class="lrnbar"><i style="height:${x.s ? Math.max(6, Math.round(x.s / max * 100)) : 0}%"></i></div><span>${names[i]}</span></div>`).join("")}</div>
+    ${st.top ? `<p class="lrnnote">Most listened: <button type="button" class="linkbtn" data-open="${st.top.id}">${esc(st.top.title)}</button></p>` : ""}
+    <p class="lrnnote">${fmtDur(st.all)} in total. Shabbos and Yom Tov never break your streak. Kept on this device only.</p></div>`;
+}
 function renderLibrary(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const sav = lib.saved.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep));
   const rec = lib.recent.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep)).slice(0,12);
   const LICONS = {"Following":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v3M12 18v3M5 8v8M19 8v8M8.5 5.5v13M15.5 5.5v13"/></svg>',
+    "My Learning":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20v-9M20 20V4"/></svg>',
     "Favorites":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg>',
     "Playlists":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6.5h16M4 11.5h9M4 16.5h9"/><path d="M16.5 13.8v5.4l4.7-2.7z" fill="currentColor" stroke="none"/></svg>',
     "Downloads":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v9.5m0 0-4-4m4 4 4-4"/><path d="M5 19.5h14"/></svg>',
@@ -1490,6 +1558,8 @@ function renderLibrary(){
     return `<details class="libsec"${open?" open":""}><summary><span class="lic">${LICONS[key]||""}</span><span>${title}</span><span class="lchev" aria-hidden="true">\u203a</span></summary><div class="libbody">${body}</div></details>`; };
   let h = `<div class="greet" style="margin-top:10px">Library</div><button type="button" class="libsettings" data-libsettings="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings<span class="chev" aria-hidden="true">\u203a</span></button>`;
   h += `<details class="libsec setacc" style="margin:0 0 12px"><summary><span class="sico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg></span><span class="stxt"><b>${window.KA_signedIn ? "Account" : "Sign in"}</b><small>Sync your follows and place</small></span></summary><div class="libbody"><div id="kaAcctSlot2"><p class="empty">Loading account...</p></div></div></details><button type="button" class="libsettings" data-signinrow="1" style="display:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in<span class="chev" aria-hidden="true">\u203a</span></button>`;
+  const lst = learningStats();
+  if(lst.all >= 60) h += sec("My Learning <span class=\"cnt\">(" + fmtDur(lst.weekTotal) + " this week)</span>", learningBody(lst));
   if(fol.length) h += sec("Following" + (fol.length ? " <span class=\"cnt\">(" + fol.length + ")</span>" : ""),
     (fol.length ? `<div class="grid">` + fol.map(s=>showCard(s)).join("") + `</div>` : `<p class="empty">Podcasts you follow will live here.</p>`));
   if(sav.length) h += sec("Favorites" + (sav.length ? " <span class=\"cnt\">(" + sav.length + ")</span>" : ""),
