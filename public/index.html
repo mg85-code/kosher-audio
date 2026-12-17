@@ -1104,6 +1104,36 @@ function cleanText(s){
     .trim();
 }
 function inSection(show){ if(window.KA_hidden && window.KA_hidden.shows.has(show.id)) return false; if(kidsMode() && show.category !== "Kids") return false; const aud=(typeof KA_WOMEN_SHOWS!=="undefined" && KA_WOMEN_SHOWS[show.id]) ? "women" : show.audience; return section==="both" ? true : (aud===section || aud==="both"); }
+/* ---------- New-episode alerts (opt-in, signed-in, never on Shabbos or Yom Tov) ---------- */
+const KA_VAPID = ""; // Web Push public key from Firebase (Learning Tracker > Cloud Messaging). Empty = alerts hidden.
+function deviceId(){ try{ let d = localStorage.getItem("kaDeviceId"); if(!d){ d = Math.random().toString(36).slice(2,12) + Date.now().toString(36); localStorage.setItem("kaDeviceId", d); } return d; }catch(e){ return "web"; } }
+function pushSupported(){ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+function pushOnHere(){ const t = (lib.prefs.pushTokens || {})[deviceId()]; return !!t && typeof Notification !== "undefined" && Notification.permission === "granted"; }
+function alertsBody(){
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if(!pushSupported()) return `<p class="sethint">${ios && !standalone ? "On iPhone, first add Jewdio to your Home Screen (tap Share, then Add to Home Screen), open it from there, and turn alerts on." : "This browser can't receive alerts."}</p>`;
+  if(!window.KA_signedIn) return `<p class="sethint">Sign in first, so Jewdio knows which podcasts you follow. Then turn alerts on here.</p><button type="button" class="gbtn" data-signinrow="1">Sign in</button>`;
+  if(pushOnHere()) return `<p class="sethint">Alerts are on for this device. One alert a day at most, only for podcasts you follow, and never on Shabbos or Yom Tov.</p><button type="button" class="gbtn" data-pushoff="1">Turn off alerts</button>`;
+  return `<p class="sethint">Get one alert a day when podcasts you follow have new episodes. Never on Shabbos or Yom Tov. Off unless you turn it on.</p><button type="button" class="bigbtn" data-pushon="1">Turn on alerts</button>`;
+}
+async function pushTurnOn(){
+  try{
+    if(!window.KA_pushToken) throw new Error("not ready");
+    const perm = await Notification.requestPermission();
+    if(perm !== "granted"){ kaToast("Alerts are blocked. Allow notifications for Jewdio in your phone settings."); return; }
+    const reg = await navigator.serviceWorker.ready;
+    const token = await window.KA_pushToken(KA_VAPID, reg, false);
+    if(!token) throw new Error("no token");
+    lib.prefs.pushTokens = Object.assign({}, lib.prefs.pushTokens || {}, {[deviceId()]: token});
+    store.set(lib); kaToast("Alerts are on."); render();
+  }catch(e){ kaToast("Could not turn on alerts here. Please try again."); }
+}
+async function pushTurnOff(){
+  const t = Object.assign({}, lib.prefs.pushTokens || {}); delete t[deviceId()];
+  lib.prefs.pushTokens = t; store.set(lib);
+  try{ if(window.KA_pushToken) await window.KA_pushToken(KA_VAPID, await navigator.serviceWorker.ready, true); }catch(e){}
+  kaToast("Alerts are off."); render();
+}
 function kidsMode(){ try{ return !!localStorage.getItem("kaKidsPin"); }catch(e){ return false; } }
 function showById(id){ return DATA.shows.find(s=>s.id===id); }
 const recentIndex = new Map(), archiveIndex = new Map(), archiveLists = new Map(), archiveRequests = new Map(), archiveErrors = new Set();
@@ -1286,6 +1316,7 @@ function setHash(h){
   try{ history.replaceState(null, "", h ? h : location.pathname + location.search); }catch(e){}
 }
 function applyHash(){
+  if(String(location.hash || "") === "#/new"){ tab = "new"; openShowId = null; try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){} return; }
   const m = String(location.hash || "").match(/^#\/(show|ep)\/([A-Za-z0-9\-_:.]+)(?:\/t\/(\d+))?/);
   if(!m) return;
   if(m[1] === "show"){ const s0 = showById(m[2]); if(s0 && inSection(s0)) openShowId = m[2]; }
@@ -1554,7 +1585,7 @@ function renderMenu(){
   const oopt = (v,l)=> `<button type="button" class="${om===v?"on":""}" data-open-pick="${v}">${l}</button>`;
   const opt = (v,l)=> `<button type="button" class="${t===v?"on":""}" data-theme-pick="${v}">${l}</button>`;
   const sopt = (v,l)=> `<button type="button" class="${(stagedSection||section)===v?"on":""}" data-secpick="${v}">${l}</button>`;
-  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "home": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2.5 4.5 13.5H11L9.5 21.5 19 10h-6.5z\"/></svg>", "Shortcut on Home"], "kids": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M6 21v-3.5a6 6 0 0 1 12 0V21\"/></svg>", "Only Kids podcasts, with a PIN"], "dl": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v10m0 0-4-4m4 4 4-4\"/><path d=\"M5 19.5h14\"/></svg>", "Offline listening"], "sup": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7z\"/></svg>", "Sponsor a day"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
+  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "home": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2.5 4.5 13.5H11L9.5 21.5 19 10h-6.5z\"/></svg>", "Shortcut on Home"], "alerts": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>", "Off unless you turn them on"], "kids": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M6 21v-3.5a6 6 0 0 1 12 0V21\"/></svg>", "Only Kids podcasts, with a PIN"], "dl": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v10m0 0-4-4m4 4 4-4\"/><path d=\"M5 19.5h14\"/></svg>", "Offline listening"], "sup": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7z\"/></svg>", "Sponsor a day"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
   const acc = (id, title, body)=> `<details class="libsec setacc" data-set="${id}"${(openSet===id || ["who","look","open"].includes(id))?" open":""}><summary><span class="sico">${(ICONS[id]||["",""])[0]}</span><span class="stxt"><b>${title}</b><small>${(ICONS[id]||["",""])[1]}</small></span></summary><div class="libbody">${body}</div></details>`;
   if(kidsMode()){
     main.innerHTML = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -1570,6 +1601,7 @@ function renderMenu(){
   h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg col" id="openSeg">` + oopt("first","Landing the first time only") + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
   const scShow = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
   h += acc("home","Home screen", `<p class="sethint">A shortcut at the top of Home to the newest episode of one podcast. Off unless you choose it.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`);
+  if(KA_VAPID) h += acc("alerts","New-episode alerts", alertsBody());
   h += acc("kids","Kids mode", `<p class="sethint">Shows only the Kids podcasts, for a child's phone or tablet. Set a parent PIN to turn it off later.</p><div class="kidsbox"><input id="kidsPinOn" type="password" inputmode="numeric" maxlength="8" placeholder="Choose a 4-digit PIN" aria-label="Choose a parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidson="1">Turn on Kids mode</button></div>`);
   h += acc("dl","Downloads", `<p class="sethint">Only if you turn this on: when Jewdio opens, download the newest episode of each podcast you follow, so it plays offline. Off unless you choose it.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
   
@@ -2700,6 +2732,8 @@ document.addEventListener("click", e=>{
   const lt = e.target.closest("[data-learn]"); if(lt){ const k = lt.dataset.learn, sid = learnPicks()[k], s = sid && showById(sid);
     const ep = s && inSection(s) ? latestEpOf(s) : null; if(ep){ playEp(ep.id); return; } openLearnPick(k); return; }
   if(e.target.closest("[data-learnedit]")){ const ks = LEARN.filter(c=>learnShows(c).length).map(c=>c.k); const k = ks.find(x=>learnPicks()[x]) || ks[0]; if(k) openLearnPick(k); return; }
+  if(e.target.closest("[data-pushon]")){ pushTurnOn(); return; }
+  if(e.target.closest("[data-pushoff]")){ pushTurnOff(); return; }
   if(e.target.closest("[data-kidson]")){ const v = (document.getElementById("kidsPinOn")||{}).value || "";
     if(!/^\d{4,8}$/.test(v)){ kaToast("Choose a PIN of 4 to 8 numbers."); return; }
     try{ localStorage.setItem("kaKidsPin", v); }catch(err){ kaToast("Could not turn it on in this browser."); return; }
@@ -3870,6 +3904,14 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var A = mods[1], F = mods[2];
       var auth = A.getAuth(app), db = F.getFirestore(app);
       FB = { A: A, F: F, auth: auth, db: db };
+      // New-episode alerts: get or remove this device's push token (Firebase Cloud Messaging, free).
+      window.KA_pushToken = async function (vapidKey, reg, remove) {
+        var M = await import(B + "firebase-messaging.js");
+        if (!(await M.isSupported())) throw new Error("unsupported");
+        var messaging = M.getMessaging(app);
+        if (remove) { try { await M.deleteToken(messaging); } catch (e) {} return ""; }
+        return M.getToken(messaging, { vapidKey: vapidKey, serviceWorkerRegistration: reg });
+      };
       countsRef = F.doc(db, "kosherStats", "counts");
       // Count this visit in the public dashboard counters. Silent on failure.
       F.updateDoc(countsRef, { visits: F.increment(1), updated: F.serverTimestamp() }).catch(function () {});
