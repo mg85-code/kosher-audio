@@ -1,0 +1,50 @@
+# Publishes Jewdio to https://kosher-audio.web.app whenever main changes,
+# so the live site always matches GitHub. Uses tools/deploy_site.sh, which
+# refuses a broken build. It publishes app changes only and keeps the live
+# catalog as it is (catalog updates are handled by the daily update).
+# Needs one repository secret: FIREBASE_SERVICE_ACCOUNT (the service account JSON).
+name: Deploy Jewdio
+
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'sw.js', 'manifest.webmanifest', 'privacy.html', 'icon.svg', 'icons/**', 'dl/**', '.well-known/**', 'tools/deploy_site.sh', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-jewdio
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools@13
+
+      - name: Write credentials
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then echo "Missing FIREBASE_SERVICE_ACCOUNT secret"; exit 1; fi
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+
+      - name: Deploy
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+          FIREBASE_BIN: firebase
+          KEEP_LIVE_CATALOG: "1"   # app changes only; the live catalog is kept as it is
+        run: bash tools/deploy_site.sh
+
+      - name: Remove credentials
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"
