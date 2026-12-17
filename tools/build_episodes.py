@@ -207,6 +207,36 @@ def save_archive(show, fresh, before, backfill=()):
     return len(older)
 
 
+def reconcile(shows):
+    """Make each show's count match what is actually stored.
+
+    Archive shards and episodes.json can be committed in separate batches; if
+    a shard comes from another run, counts drift and the shelf can repeat in
+    the archive. This removes shelf episodes and duplicates from each shard,
+    sets episode_count to shelf + archive, and returns the number of fixes."""
+    fixed = 0
+    for show in shows:
+        path = ARCHIVE / (show["id"] + ".json")
+        stored = load_json(path, [])
+        shelf_ids = {ep["id"] for ep in show["episodes"]}
+        seen, older = set(), []
+        for ep in stored:
+            if ep["id"] in shelf_ids or ep["id"] in seen:
+                continue
+            seen.add(ep["id"])
+            older.append(ep)
+        count = len(show["episodes"]) + len(older)
+        if older != stored:
+            write_json(path, older)
+        if older != stored or show.get("episode_count") != count:
+            fixed += 1
+        show["episode_count"] = count
+        dated = [ep["date"] for ep in show["episodes"] + older if ep.get("date")]
+        if dated:
+            show["first_episode"] = min(dated)
+    return fixed
+
+
 def main():
     import argparse
     from concurrent.futures import ThreadPoolExecutor
@@ -260,10 +290,13 @@ def main():
     now_keys = {p["id"] for p in shows_out}
     if previous_keys - now_keys:
         raise SystemExit(f"Refusing to remove {len(previous_keys - now_keys)} shows from the episode catalog")
+    fixed = reconcile(shows_out)
+    if fixed:
+        print(f"Reconciled {fixed} shows with their archive shards")
     # Backfill doesn't imply a successful fresh crawl or move the daily marker.
     generated = previous.get("generated") if args.backfill_dir else datetime.now(timezone.utc).isoformat(timespec="seconds")
     payload = {"generated": generated, "shows": shows_out, "failed": failed}
-    write_json(OUT, payload, indent=1)
+    write_json(OUT, payload)  # compact: smaller download for the app
     total_eps = sum(s["episode_count"] for s in shows_out)
     write_json(TOTALS, {"episodes": total_eps, "shows": len(shows_out)})
     print(f"Wrote {OUT}: {len(shows_out)} shows, {total_eps} episodes ({archived} archived), {len(failed)} failed")
