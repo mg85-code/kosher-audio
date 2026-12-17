@@ -115,9 +115,36 @@ main>h2.sec:first-child{margin-top:14px}
 .lrntile .lrnp{position:absolute; right:10px; bottom:10px; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center}
 .eptile .t{font-size:14px; -webkit-line-clamp:3; display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden}
 #lrnPick{max-height:52dvh; overflow:auto}
-#lrnSheet .sh-act.on{border-color:var(--accent); color:var(--accent)}
-#lrnSheet #lrnPick .sh-act{display:block!important; text-align:left!important; line-height:1.3; padding:12px 16px!important; height:auto!important; min-height:52px}
+#lrnSheet .sh-act.on, #siySheet .sh-act.on{border-color:var(--accent); color:var(--accent)}
+#lrnSheet #lrnPick .sh-act, #siySheet #lrnPick .sh-act{display:block!important; text-align:left!important; line-height:1.3; padding:12px 16px!important; height:auto!important; min-height:52px}
 #lrnPick .sh-act small{display:block; font-size:12.5px; margin-top:2px}
+.siyl{display:block; font-size:13.5px; font-weight:600; color:var(--head); margin:12px 0 6px}
+#siySheet input{width:100%; box-sizing:border-box; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); color:var(--head); font:inherit; font-size:16px}
+.sycard{border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin:0 0 10px; background:var(--card)}
+.sycard.fin{opacity:.75}
+.syhead{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+.syt{font-weight:800; font-size:16px; color:var(--head)} .sys{font-size:13px; color:var(--muted); margin-top:2px}
+.syx{background:none; border:none; color:var(--muted); font-size:22px; line-height:1; width:36px; height:36px; margin:-8px -10px 0 0; cursor:pointer}
+.sybar{height:8px; border-radius:8px; background:rgba(127,127,127,.15); margin:12px 0 6px; overflow:hidden} .sybar i{display:block; height:100%; background:var(--accent); border-radius:8px}
+.syn{display:flex; justify-content:space-between; font-size:13px; color:var(--muted)} .syn b{color:var(--head)}
+.cele{position:fixed; inset:0; z-index:300; background:linear-gradient(180deg,#ff4757,#c81e5b); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px; overflow:hidden}
+.cele h1{font-size:34px; margin:12px 0 6px; color:#fff} .cele p{font-size:16px; margin:4px 0; opacity:.95} .cele .cbig{font-size:19px; font-weight:700} .cele .csub{opacity:.8; margin-top:10px}
+.cele .celeicon{font-size:60px}
+.cele .btns{display:grid; gap:10px; width:100%; max-width:300px; margin-top:26px; position:relative}
+.cele .btns button{border:none; border-radius:999px; padding:15px; font:inherit; font-weight:700; font-size:16px; cursor:pointer}
+.cele .b1{background:#fff; color:#c81e5b} .cele .b2{background:rgba(255,255,255,.18); color:#fff} .cele .b3{background:none; color:#fff; opacity:.85; font-weight:600}
+.cele .conf{position:absolute; width:10px; height:16px; border-radius:3px; opacity:.9}
+@media (prefers-reduced-motion: no-preference){ .cele .conf{animation:confall 2.6s ease-out both} @keyframes confall{from{transform:translateY(-60px) rotate(0)} } }
+.mixcard{border:1px solid var(--line); border-radius:16px; background:var(--card); margin:0 0 6px; overflow:hidden}
+.mixcard summary{list-style:none; display:flex; align-items:center; gap:12px; padding:14px 14px 14px 16px; cursor:pointer}
+.mixcard summary::-webkit-details-marker{display:none}
+.mixtxt{display:flex; flex-direction:column; gap:2px; flex:1; min-width:0} .mixtxt b{color:var(--head); font-size:16px} .mixtxt span{color:var(--muted); font-size:13px}
+.mixsee{color:var(--accent); font-weight:600; font-size:14px}
+.mixplay{width:46px; height:46px; border-radius:50%; border:none; background:var(--accent); color:#fff; display:grid; place-items:center; flex:none; cursor:pointer}
+.mixcard .eplist{padding:0 12px 4px; border-top:1px solid var(--line)}
+.mixpick{display:grid; gap:2px; max-height:260px; overflow:auto}
+.mixpick label{display:flex; gap:10px; align-items:center; padding:9px 2px; font-size:15px; color:var(--head); border-bottom:1px solid var(--line)}
+.mixpick input{width:20px; height:20px; accent-color:var(--accent); flex:none}
 .kidsbox{display:grid; gap:10px; margin-top:10px}
 .kidsbox input{width:100%; box-sizing:border-box; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); color:var(--head); font:inherit; font-size:16px}
 .lrn{padding:4px 0 6px}
@@ -533,17 +560,17 @@ nav.tabs button{position:relative}
 .ctlrow button[data-hideplayed].on .bx{background:var(--accent); border-color:var(--accent); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); background-size:100%}
 .followrow .bigbtn[data-follow]{background:var(--accent); color:#fff; border:none; border-radius:12px; font-weight:800; font-size:17px; min-height:52px; min-width:62%; padding:0 36px}
 .followrow .bigbtn.following[data-follow]{background:none; color:var(--accent); border:2px solid var(--accent)}
-#epSheet, #plSheet, #lrnSheet, #shareSheet, #repSheet, #claimSheet{position:fixed; inset:0; z-index:95; display:none}
+#epSheet, #plSheet, #lrnSheet, #siySheet, #shareSheet, #repSheet, #claimSheet{position:fixed; inset:0; z-index:95; display:none}
 #sponsorSheet{position:fixed; inset:0; z-index:130; display:none}
-#epSheet.show, #plSheet.show, #lrnSheet.show, #shareSheet.show, #repSheet.show, #claimSheet.show, #sponsorSheet.show{display:block}
-#epSheet .scrim, #plSheet .scrim, #lrnSheet .scrim, #shareSheet .scrim, #repSheet .scrim, #claimSheet .scrim, #sponsorSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
-#epSheet .sheet, #plSheet .sheet, #lrnSheet .sheet, #shareSheet .sheet, #repSheet .sheet, #claimSheet .sheet, #sponsorSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg); max-height:88dvh; overflow-y:auto; box-sizing:border-box;
+#epSheet.show, #plSheet.show, #lrnSheet.show, #siySheet.show, #shareSheet.show, #repSheet.show, #claimSheet.show, #sponsorSheet.show{display:block}
+#epSheet .scrim, #plSheet .scrim, #lrnSheet .scrim, #siySheet .scrim, #shareSheet .scrim, #repSheet .scrim, #claimSheet .scrim, #sponsorSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
+#epSheet .sheet, #plSheet .sheet, #lrnSheet .sheet, #siySheet .sheet, #shareSheet .sheet, #repSheet .sheet, #claimSheet .sheet, #sponsorSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg); max-height:88dvh; overflow-y:auto; box-sizing:border-box;
   border-radius:18px 18px 0 0; padding:16px 18px calc(16px + env(safe-area-inset-bottom));
   max-width:860px; margin:0 auto; animation:fpup .22s ease-out}
-#epSheet .sh-t, #plSheet .sh-t, #lrnSheet .sh-t, #shareSheet .sh-t{font-weight:bold; font-size:15.5px; color:var(--head); line-height:1.3;
+#epSheet .sh-t, #plSheet .sh-t, #lrnSheet .sh-t, #siySheet .sh-t, #shareSheet .sh-t{font-weight:bold; font-size:15.5px; color:var(--head); line-height:1.3;
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-#epSheet .sh-s, #plSheet .sh-s, #lrnSheet .sh-s, #shareSheet .sh-s{font-size:12.5px; color:var(--muted); margin:3px 0 6px}
-#epSheet .sh-act, #plSheet .sh-act, #lrnSheet .sh-act, #shareSheet .sh-act{display:flex; align-items:center; width:100%; background:var(--card);
+#epSheet .sh-s, #plSheet .sh-s, #lrnSheet .sh-s, #siySheet .sh-s, #shareSheet .sh-s{font-size:12.5px; color:var(--muted); margin:3px 0 6px}
+#epSheet .sh-act, #plSheet .sh-act, #lrnSheet .sh-act, #siySheet .sh-act, #shareSheet .sh-act{display:flex; align-items:center; width:100%; background:var(--card);
   border:1px solid var(--line); border-radius:12px; padding:14px 16px; min-height:52px;
   font-size:15px; color:var(--head); margin-top:8px; text-align:center; justify-content:center; font-family:inherit}
 #epSheet .sh-act{justify-content:flex-start; text-align:left; gap:16px; padding:0 16px; background:none; border:0; border-radius:12px; margin-top:2px; min-height:52px}
@@ -989,6 +1016,20 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
     <button type="button" class="sh-act" id="shrCancel">Cancel</button>
   </div>
 </div>
+<div id="siySheet" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="scrim" data-siyclose2="1"></div>
+  <div class="sheet">
+    <div class="sh-t">Start a siyum</div>
+    <div class="sh-s" id="siyShow"></div>
+    <label class="siyl" for="siyName">What are you finishing?</label>
+    <input id="siyName" type="text" maxlength="60" placeholder="Masechta Arachin, Sefer Tehillim, a course..." autocomplete="off">
+    <label class="siyl" for="siyTotal">How many shiurim?</label>
+    <input id="siyTotal" type="number" inputmode="numeric" min="1" max="5000" placeholder="34">
+    <p class="sh-s" style="margin-top:8px">Each episode of this podcast you finish counts as one.</p>
+    <button type="button" class="bigbtn" data-siygo="1" style="width:100%;margin-top:6px">Start</button>
+    <button type="button" class="sh-act" data-siyclose2="1">Cancel</button>
+  </div>
+</div>
 <div id="lrnSheet" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="scrim" data-lrnclose="1"></div>
   <div class="sheet">
@@ -1104,6 +1145,141 @@ function cleanText(s){
     .trim();
 }
 function inSection(show){ if(window.KA_hidden && window.KA_hidden.shows.has(show.id)) return false; if(kidsMode() && show.category !== "Kids") return false; const aud=(typeof KA_WOMEN_SHOWS!=="undefined" && KA_WOMEN_SHOWS[show.id]) ? "women" : show.audience; return section==="both" ? true : (aud===section || aud==="both"); }
+/* ---------- Siyum tracker ---------- */
+// Bavli masechtos in Daf Yomi order with their last daf (Daf Yomi starts at daf 2).
+const MASECHTOS = [["Berachot",64],["Shabbat",157],["Eruvin",105],["Pesachim",121],["Shekalim",22],["Yoma",88],["Sukkah",56],["Beitzah",40],["Rosh Hashana",35],["Taanit",31],["Megillah",32],["Moed Katan",29],["Chagigah",27],["Yevamot",122],["Ketubot",112],["Nedarim",91],["Nazir",66],["Sotah",49],["Gittin",90],["Kiddushin",82],["Bava Kamma",119],["Bava Metzia",119],["Bava Batra",176],["Sanhedrin",113],["Makkot",24],["Shevuot",49],["Avodah Zarah",76],["Horayot",14],["Zevachim",120],["Menachot",110],["Chullin",142],["Bechorot",61],["Arachin",34],["Temurah",34],["Keritot",28],["Meilah",37],["Niddah",73]];
+function siyumGuess(show){
+  // For a Daf Yomi podcast, suggest the rest of today's masechta.
+  if(!isDafShow(show)) return {name:"", total:""};
+  const hc = hebcalToday(), it = hc && hc.items && hc.items.dafyomi;
+  const m = it && String(it.t).match(/^(.+?)\s+(\d+)$/); if(!m) return {name:"", total:""};
+  const row = MASECHTOS.find(x=>x[0].toLowerCase() === m[1].toLowerCase()); if(!row) return {name:"Masechta " + m[1], total:""};
+  return {name:"Masechta " + row[0], total: Math.max(1, row[1] - parseInt(m[2],10) + 1)};
+}
+function siyumNext(name){
+  const i = MASECHTOS.findIndex(x=>"Masechta " + x[0] === name);
+  return i >= 0 && i < MASECHTOS.length - 1 ? {name:"Masechta " + MASECHTOS[i+1][0], total: MASECHTOS[i+1][1] - 1} : null;
+}
+function siyumCount(epId){
+  const list = lib.siyumim || []; let done = null;
+  for(const y of list){
+    if(y.fin || !String(epId).startsWith(y.show + ":") || (y.done || []).includes(epId)) continue;
+    y.done = (y.done || []).concat(epId);
+    if(y.done.length >= y.total){ y.fin = dayKey(); done = y; }
+  }
+  if(done) setTimeout(()=>showSiyumDone(done), 400);
+}
+function openSiyumStart(showId, preset){
+  const s = showById(showId); if(!s) return;
+  const g = preset || siyumGuess(s);
+  $("#siyShow").textContent = s.title; $("#siyName").value = g.name || ""; $("#siyTotal").value = g.total || "";
+  const sh = $("#siySheet"); sh.dataset.show = showId; sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
+  setTimeout(()=>{ try{ (g.name ? $("#siyTotal") : $("#siyName")).focus(); }catch(e){} }, 150);
+}
+function confirmRemoveSiyum(y){ return y.fin || !(y.done||[]).length || window.confirm("Remove " + y.name + "? Your progress will be lost."); }
+function closeSiyumStart(){ const sh = $("#siySheet"); sh.classList.remove("show"); sh.setAttribute("aria-hidden","true"); }
+function startSiyum(){
+  const sh = $("#siySheet"), name = $("#siyName").value.trim().slice(0,60), total = parseInt($("#siyTotal").value, 10);
+  if(!name){ kaToast("Write what you are finishing, like Masechta Arachin."); return; }
+  if(!(total >= 1 && total <= 5000)){ kaToast("Write how many shiurim there are."); return; }
+  lib.siyumim = (lib.siyumim || []).concat({id: Date.now().toString(36), show: sh.dataset.show, name, total, start: dayKey(), done: [], fin: null});
+  store.set(lib); closeSiyumStart(); kaToast("Siyum started. Each episode you finish counts."); render();
+}
+function showSiyumDone(y){
+  const s = showById(y.show), hrs = Math.round((y.done || []).reduce((a,id)=>{ const x = epById(id); return a + ((x && x.ep.duration) || 0); },0) / 3600);
+  const cols = ["#ffd166","#ffffff","#06d6a0","#ffe5ec","#ffb703"]; let conf = "";
+  for(let i=0;i<36;i++) conf += `<i class="conf" style="left:${(i*37)%100}%;top:${(i*53)%45}%;background:${cols[i%5]};transform:rotate(${i*29}deg)"></i>`;
+  const nx = siyumNext(y.name);
+  const el = document.createElement("div"); el.className = "cele"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Siyum");
+  el.innerHTML = `${conf}<div class="celeicon" aria-hidden="true">\u{1F389}</div><h1>Mazel tov!</h1><p class="cbig">You finished ${esc(y.name)}</p><p>${y.total} shiurim${hrs ? ` \u00B7 ${hrs} hours of learning` : ""}</p>${s ? `<p class="csub">With ${esc(s.title)} \u00B7 Started ${esc(fmtDate(y.start))}</p>` : ""}
+    <div class="btns"><button type="button" class="b1" data-siyshare="1">Share my siyum</button>${nx ? `<button type="button" class="b2" data-siynext="1">Start the next one: ${esc(nx.name.replace("Masechta ",""))}</button>` : ""}<button type="button" class="b3" data-siyclose="1">Close</button></div>`;
+  el.addEventListener("click", ev=>{
+    if(ev.target.closest("[data-siyclose]")){ el.remove(); return; }
+    if(ev.target.closest("[data-siyshare]")){
+      const t = `I just finished ${y.name}${s ? " with " + s.title : ""} on Jewdio. Mazel tov!`;
+      if(navigator.share) navigator.share({text: t, url: "https://kosher-audio.web.app/"}).catch(()=>{});
+      else if(navigator.clipboard) navigator.clipboard.writeText(t + " https://kosher-audio.web.app/").then(()=>kaToast("Copied. Paste it to share."), ()=>{});
+      return;
+    }
+    if(ev.target.closest("[data-siynext]")){ el.remove(); openSiyumStart(y.show, nx); }
+  });
+  document.body.appendChild(el);
+}
+function siyumSection(){
+  const list = (lib.siyumim || []).filter(y=>{ const s = showById(y.show); return s && inSection(s); });
+  if(!list.length) return "";
+  const act = list.filter(y=>!y.fin), fin = list.filter(y=>y.fin);
+  const card = y=>{ const s = showById(y.show), n = Math.min((y.done||[]).length, y.total), pct = Math.round(n / y.total * 100);
+    return `<div class="sycard${y.fin ? " fin" : ""}"><div class="syhead"><div><div class="syt">${esc(y.name)}</div><div class="sys">${esc(s.title)}</div></div><button type="button" class="syx" data-siyremove="${y.id}" aria-label="Remove ${esc(y.name)}">\u00D7</button></div>
+      <div class="sybar"><i style="width:${pct}%"></i></div><div class="syn"><span><b>${n}</b> of ${y.total}</span><span>${y.fin ? "Finished " + esc(fmtDate(y.fin)) + " \u2713" : (y.total - n) + " to go"}</span></div></div>`; };
+  return `<div class="libbody0">` + act.map(card).join("") + fin.map(card).join("") + `<p class="sethint">To start one, open a podcast, tap \u22EF and choose Start a siyum.</p></div>`;
+}
+function fmtDate(k){ try{ const d = new Date(k + "T12:00:00"); return d.toLocaleDateString("en-US",{month:"short", day:"numeric"}); }catch(e){ return k; } }
+
+/* ---------- Daily Mix (opt-in in Settings) ---------- */
+function mixShows(){
+  const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
+  const pick = lib.prefs.mix && Array.isArray(lib.prefs.mix.shows) ? lib.prefs.mix.shows : null;
+  return pick ? fol.filter(s=>pick.includes(s.id)) : fol;
+}
+function buildMix(){
+  const since = new Date(); since.setDate(since.getDate() - 14); const sinceK = dayKey(since), todayK = dayKey();
+  const per = mixShows().map(s=>(s.episodes || []).filter(e=>e.date && e.date >= sinceK && e.date <= todayK && !lib.played[e.id] && visibleEp(s, e)).slice(0,3).map(ep=>({show:s, ep})))
+    .filter(a=>a.length).sort((a,b)=>String(b[0].ep.date).localeCompare(String(a[0].ep.date)));
+  const out = []; let secs = 0;
+  for(let round=0; round<3; round++) for(const a of per){
+    const x = a[round]; if(!x) continue;
+    if(out.length >= 8 || (out.length >= 3 && secs >= 75*60)) break;
+    out.push(x); secs += x.ep.duration || 0;
+  }
+  return {items: out, secs};
+}
+function mixCard(){
+  if(!(lib.prefs.mix && lib.prefs.mix.on) || kidsMode()) return "";
+  const m = buildMix();
+  if(!m.items.length) return `<div class="hrowh"><h2 class="sec">Your Daily Mix</h2></div><p class="sethint" style="margin:0 0 6px">Nothing new from your mix podcasts right now. Check back later.</p>`;
+  return `<div class="hrowh"><h2 class="sec">Your Daily Mix</h2></div><details class="mixcard"><summary><span class="mixtxt"><b>${m.items.length} new episode${m.items.length===1?"":"s"}</b><span>${fmtDur(m.secs)} \u00B7 from ${new Set(m.items.map(x=>x.show.id)).size} podcast${new Set(m.items.map(x=>x.show.id)).size===1?"":"s"} you chose</span></span><span class="mixsee">List</span><button type="button" class="mixplay" data-mixplay="1" aria-label="Play your Daily Mix"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></summary><div class="eplist">` + m.items.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div></details>`;
+}
+function mixBody(){
+  const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
+  const on = !!(lib.prefs.mix && lib.prefs.mix.on);
+  const pick = lib.prefs.mix && Array.isArray(lib.prefs.mix.shows) ? lib.prefs.mix.shows : null;
+  let h = `<p class="sethint">A short playlist on Home, made fresh each day from new episodes of the podcasts you pick. Off unless you turn it on.</p>`;
+  if(!fol.length) return h + `<p class="sethint">Follow a few podcasts first, then come back here.</p>`;
+  h += `<div class="seg"><button type="button" class="${on?"":"on"}" data-mixset="off">Off</button><button type="button" class="${on?"on":""}" data-mixset="on">On</button></div>`;
+  if(on) h += `<p class="sethint" style="margin-top:12px">Podcasts in your mix:</p><div class="mixpick">` + fol.map(s=>`<label><input type="checkbox" data-mixshow="${s.id}"${!pick || pick.includes(s.id) ? " checked" : ""}><span>${esc(s.title)}</span></label>`).join("") + `</div>`;
+  return h;
+}
+/* ---------- New-episode alerts (opt-in, signed-in, never on Shabbos or Yom Tov) ---------- */
+const KA_VAPID = "BJrkztdS9Dqm8RJvHJ6y-0RmqOVBds45zQhG25ypVmK_BNGM-MPFNq98D1K-Th8AD48mEgwPSJjOPJ7IFpgZ6UE"; // Web Push public key from Firebase (Learning Tracker > Cloud Messaging). Empty = alerts hidden.
+function deviceId(){ try{ let d = localStorage.getItem("kaDeviceId"); if(!d){ d = Math.random().toString(36).slice(2,12) + Date.now().toString(36); localStorage.setItem("kaDeviceId", d); } return d; }catch(e){ return "web"; } }
+function pushSupported(){ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+function pushOnHere(){ const t = (lib.prefs.pushTokens || {})[deviceId()]; return !!t && typeof Notification !== "undefined" && Notification.permission === "granted"; }
+function alertsBody(){
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if(!pushSupported()) return `<p class="sethint">${ios && !standalone ? "On iPhone, first add Jewdio to your Home Screen (tap Share, then Add to Home Screen), open it from there, and turn alerts on." : "This browser can't receive alerts."}</p>`;
+  if(!window.KA_signedIn) return `<p class="sethint">Sign in first, so Jewdio knows which podcasts you follow. Then turn alerts on here.</p><button type="button" class="gbtn" data-signinrow="1">Sign in</button>`;
+  if(pushOnHere()) return `<p class="sethint">Alerts are on for this device. One alert a day at most, only for podcasts you follow, and never on Shabbos or Yom Tov.</p><button type="button" class="gbtn" data-pushoff="1">Turn off alerts</button>`;
+  return `<p class="sethint">Get one alert a day when podcasts you follow have new episodes. Never on Shabbos or Yom Tov. Off unless you turn it on.</p><button type="button" class="bigbtn" data-pushon="1">Turn on alerts</button>`;
+}
+async function pushTurnOn(){
+  try{
+    if(!window.KA_pushToken) throw new Error("not ready");
+    const perm = await Notification.requestPermission();
+    if(perm !== "granted"){ kaToast("Alerts are blocked. Allow notifications for Jewdio in your phone settings."); return; }
+    const reg = await navigator.serviceWorker.ready;
+    const token = await window.KA_pushToken(KA_VAPID, reg, false);
+    if(!token) throw new Error("no token");
+    lib.prefs.pushTokens = Object.assign({}, lib.prefs.pushTokens || {}, {[deviceId()]: token});
+    store.set(lib); kaToast("Alerts are on."); render();
+  }catch(e){ kaToast("Could not turn on alerts here. Please try again."); }
+}
+async function pushTurnOff(){
+  const t = Object.assign({}, lib.prefs.pushTokens || {}); delete t[deviceId()];
+  lib.prefs.pushTokens = t; store.set(lib);
+  try{ if(window.KA_pushToken) await window.KA_pushToken(KA_VAPID, await navigator.serviceWorker.ready, true); }catch(e){}
+  kaToast("Alerts are off."); render();
+}
 function kidsMode(){ try{ return !!localStorage.getItem("kaKidsPin"); }catch(e){ return false; } }
 function showById(id){ return DATA.shows.find(s=>s.id===id); }
 const recentIndex = new Map(), archiveIndex = new Map(), archiveLists = new Map(), archiveRequests = new Map(), archiveErrors = new Set();
@@ -1286,6 +1462,7 @@ function setHash(h){
   try{ history.replaceState(null, "", h ? h : location.pathname + location.search); }catch(e){}
 }
 function applyHash(){
+  if(String(location.hash || "") === "#/new"){ tab = "new"; openShowId = null; try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){} return; }
   const m = String(location.hash || "").match(/^#\/(show|ep)\/([A-Za-z0-9\-_:.]+)(?:\/t\/(\d+))?/);
   if(!m) return;
   if(m[1] === "show"){ const s0 = showById(m[2]); if(s0 && inSection(s0)) openShowId = m[2]; }
@@ -1467,6 +1644,7 @@ function renderHome(){
   }
   if(cont.length){ h += `<div class="hrowh"><h2 class="sec">Continue Listening</h2></div><div class="eplist">` +
     cont.map(x=>epRow(x.show,x.ep,{nodesc:true,removable:true})).join("") + `</div>`; }
+  h += mixCard();
   if(nfy.length){ h += `<div class="hrowh"><h2 class="sec">New From Your Podcasts</h2><button type="button" class="seeall" data-gonew="1">See all</button></div><div class="eplist">` +
     nfy.slice(0,5).map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`; }
   if(fol.length){ h += `<div class="hrowh"><h2 class="sec">Your Podcasts</h2></div><div class="hrow" data-noswipe>` +
@@ -1554,7 +1732,7 @@ function renderMenu(){
   const oopt = (v,l)=> `<button type="button" class="${om===v?"on":""}" data-open-pick="${v}">${l}</button>`;
   const opt = (v,l)=> `<button type="button" class="${t===v?"on":""}" data-theme-pick="${v}">${l}</button>`;
   const sopt = (v,l)=> `<button type="button" class="${(stagedSection||section)===v?"on":""}" data-secpick="${v}">${l}</button>`;
-  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "home": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2.5 4.5 13.5H11L9.5 21.5 19 10h-6.5z\"/></svg>", "Shortcut on Home"], "kids": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M6 21v-3.5a6 6 0 0 1 12 0V21\"/></svg>", "Only Kids podcasts, with a PIN"], "dl": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v10m0 0-4-4m4 4 4-4\"/><path d=\"M5 19.5h14\"/></svg>", "Offline listening"], "sup": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7z\"/></svg>", "Sponsor a day"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
+  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "home": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2.5 4.5 13.5H11L9.5 21.5 19 10h-6.5z\"/></svg>", "Shortcut on Home"], "alerts": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>", "Off unless you turn them on"], "mix": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h11M4 12h11M4 17h7\"/><path d=\"M17 14.5v5l4-2.5z\" fill=\"currentColor\"/></svg>", "A playlist of new episodes, if you want one"], "kids": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M6 21v-3.5a6 6 0 0 1 12 0V21\"/></svg>", "Only Kids podcasts, with a PIN"], "dl": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v10m0 0-4-4m4 4 4-4\"/><path d=\"M5 19.5h14\"/></svg>", "Offline listening"], "sup": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7z\"/></svg>", "Sponsor a day"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
   const acc = (id, title, body)=> `<details class="libsec setacc" data-set="${id}"${(openSet===id || ["who","look","open"].includes(id))?" open":""}><summary><span class="sico">${(ICONS[id]||["",""])[0]}</span><span class="stxt"><b>${title}</b><small>${(ICONS[id]||["",""])[1]}</small></span></summary><div class="libbody">${body}</div></details>`;
   if(kidsMode()){
     main.innerHTML = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -1570,6 +1748,8 @@ function renderMenu(){
   h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg col" id="openSeg">` + oopt("first","Landing the first time only") + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
   const scShow = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
   h += acc("home","Home screen", `<p class="sethint">A shortcut at the top of Home to the newest episode of one podcast. Off unless you choose it.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`);
+  h += acc("mix","Daily Mix", mixBody());
+  if(KA_VAPID) h += acc("alerts","New-episode alerts", alertsBody());
   h += acc("kids","Kids mode", `<p class="sethint">Shows only the Kids podcasts, for a child's phone or tablet. Set a parent PIN to turn it off later.</p><div class="kidsbox"><input id="kidsPinOn" type="password" inputmode="numeric" maxlength="8" placeholder="Choose a 4-digit PIN" aria-label="Choose a parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidson="1">Turn on Kids mode</button></div>`);
   h += acc("dl","Downloads", `<p class="sethint">Only if you turn this on: when Jewdio opens, download the newest episode of each podcast you follow, so it plays offline. Off unless you choose it.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
   
@@ -1654,6 +1834,7 @@ function renderLibrary(){
   const sav = lib.saved.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep));
   const rec = lib.recent.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep)).slice(0,12);
   const LICONS = {"Following":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v3M12 18v3M5 8v8M19 8v8M8.5 5.5v13M15.5 5.5v13"/></svg>',
+    "My Siyumim":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5c2.5-1 5-1 8 .8 3-1.8 5.5-1.8 8-.8V19c-2.5-1-5-1-8 .8-3-1.8-5.5-1.8-8-.8z"/><path d="M12 6.3v13.5"/></svg>',
     "My Learning":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20v-9M20 20V4"/></svg>',
     "Favorites":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg>',
     "Playlists":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6.5h16M4 11.5h9M4 16.5h9"/><path d="M16.5 13.8v5.4l4.7-2.7z" fill="currentColor" stroke="none"/></svg>',
@@ -1664,6 +1845,8 @@ function renderLibrary(){
     return `<details class="libsec"${open?" open":""}><summary><span class="lic">${LICONS[key]||""}</span><span>${title}</span><span class="lchev" aria-hidden="true">\u203a</span></summary><div class="libbody">${body}</div></details>`; };
   let h = `<div class="greet" style="margin-top:10px">Library</div><button type="button" class="libsettings" data-libsettings="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings<span class="chev" aria-hidden="true">\u203a</span></button>`;
   h += `<details class="libsec setacc" style="margin:0 0 12px"><summary><span class="sico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg></span><span class="stxt"><b>${window.KA_signedIn ? "Account" : "Sign in"}</b><small>Sync your follows and place</small></span></summary><div class="libbody"><div id="kaAcctSlot2"><p class="empty">Loading account...</p></div></div></details><button type="button" class="libsettings" data-signinrow="1" style="display:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in<span class="chev" aria-hidden="true">\u203a</span></button>`;
+  const sy = siyumSection();
+  if(sy) h += sec("My Siyumim <span class=\"cnt\">(" + (lib.siyumim||[]).filter(y=>!y.fin).length + " going)</span>", sy, true);
   const lst = learningStats();
   if(lst.all >= 60) h += sec("My Learning <span class=\"cnt\">(" + fmtDur(lst.weekTotal) + " this week)</span>", learningBody(lst));
   if(fol.length) h += sec("Following" + (fol.length ? " <span class=\"cnt\">(" + fol.length + ")</span>" : ""),
@@ -1877,7 +2060,7 @@ function renderShow(id, keepScroll){
   const vis = eps.slice(0, showShown);
   const latestEp = latestEpOf(s);
   const epCount = s.episode_count ? Math.max(0, s.episode_count - (section==="men" && s.women_episodes ? s.women_episodes.length : 0)) : 0;
-  main.innerHTML = `<div class="showtop"><button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="showmenu-wrap"><button type="button" class="showdots" data-showmenu="1" aria-label="Show options"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="showmenu hidden" id="showMenu"><button type="button" data-claimshow="${s.id}">Is this your podcast? Claim it</button><button type="button" class="rep" data-reportshow="${s.id}">Report show</button></div></div></div>
+  main.innerHTML = `<div class="showtop"><button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="showmenu-wrap"><button type="button" class="showdots" data-showmenu="1" aria-label="Show options"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="showmenu hidden" id="showMenu"><button type="button" data-siyumstart="${s.id}">Start a siyum</button><button type="button" data-claimshow="${s.id}">Is this your podcast? Claim it</button><button type="button" class="rep" data-reportshow="${s.id}">Report show</button></div></div></div>
     <div class="showhead">${(()=>{ const src=(window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image; return `<img src="${esc(thumb(src,360))}" data-fb="${esc(src||"")}" alt="${esc(s.title)}" onerror="imgErr(this)">`; })()}
     <div><div class="t">${esc(s.title)}</div>${authorLine(s)}
     <div class="cat">${esc(s.category)}</div></div>
@@ -1900,7 +2083,7 @@ function renderShow(id, keepScroll){
 /* ---------- hooks for the account/sync script ---------- */
 window.KA_getState = function(){
   return { follows: lib.follows, saved: lib.saved, recent: lib.recent, progress: lib.progress, played: lib.played,
-    bookmarks: lib.bookmarks, queue: lib.queue, prefs: lib.prefs,
+    bookmarks: lib.bookmarks, queue: lib.queue, prefs: lib.prefs, siyumim: lib.siyumim || [],
     speed: (typeof curSpeed === "number") ? curSpeed : 1 };
 };
 window.KA_setState = function(st){
@@ -1916,7 +2099,11 @@ window.KA_setState = function(st){
   if(st.prefs && typeof st.prefs === "object"){
     if(st.prefs.sort === "old" || st.prefs.sort === "new") lib.prefs.sort = st.prefs.sort;
     lib.prefs.hidePlayed = !!st.prefs.hidePlayed;
+    if(st.prefs.learn && typeof st.prefs.learn === "object") lib.prefs.learn = st.prefs.learn;
+    if(st.prefs.mix && typeof st.prefs.mix === "object") lib.prefs.mix = st.prefs.mix;
+    if(st.prefs.pushTokens && typeof st.prefs.pushTokens === "object") lib.prefs.pushTokens = Object.assign({}, st.prefs.pushTokens, lib.prefs.pushTokens || {});
   }
+  if(Array.isArray(st.siyumim)) lib.siyumim = st.siyumim;
   if(typeof st.speed === "number" && st.speed >= 0.5 && st.speed <= 3) lib.speed = st.speed;
   store.set(lib);
   window.__kaApplying = false;
@@ -2122,7 +2309,9 @@ if("mediaSession" in navigator){ try{
 setInterval(saveProgress, 5000);
 function markPlayed(id){
   if(!id) return;
+  const was = !!lib.played[id];
   lib.played[id] = true;
+  if(!was) siyumCount(id);
   delete lib.progress[id];
 }
 function saveProgress(finished){
@@ -2620,6 +2809,17 @@ $("#plSheet").addEventListener("click", e=>{
   }
 });
 $("#epSheet").addEventListener("click", e=>{ if(e.target.closest("[data-sheetclose]")) closeSheet(); });
+document.addEventListener("change", e=>{
+  const cb = e.target.closest && e.target.closest("[data-mixshow]"); if(!cb) return;
+  const fol = lib.follows.map(showById).filter(s=>s && inSection(s)).map(s=>s.id);
+  const cur0 = lib.prefs.mix && Array.isArray(lib.prefs.mix.shows) ? lib.prefs.mix.shows.filter(id=>fol.includes(id)) : fol.slice();
+  const next = cb.checked ? Array.from(new Set(cur0.concat(cb.dataset.mixshow))) : cur0.filter(id=>id!==cb.dataset.mixshow);
+  lib.prefs.mix = Object.assign({}, lib.prefs.mix || {}, {shows: next}); store.set(lib); tabCache = {};
+});
+$("#siySheet").addEventListener("click", e=>{
+  if(e.target.closest("[data-siyclose2]")){ closeSiyumStart(); return; }
+  if(e.target.closest("[data-siygo]")) startSiyum();
+});
 $("#lrnSheet").addEventListener("click", e=>{
   if(e.target.closest("[data-lrnclose]")){ closeLearnPick(); return; }
   const b = e.target.closest("[data-learnpick]"); if(!b) return;
@@ -2647,7 +2847,9 @@ document.addEventListener("keydown", e=>{
     return;
   }
   if(e.key !== "Escape") return;
-  if($("#lrnSheet").classList.contains("show")) closeLearnPick();
+  if($("#siySheet").classList.contains("show")) closeSiyumStart();
+  else if(document.querySelector(".cele")) document.querySelector(".cele").remove();
+  else if($("#lrnSheet").classList.contains("show")) closeLearnPick();
   else if($("#sponsorSheet").classList.contains("show")) closeSponsor();
   else if($("#repSheet").classList.contains("show")) closeReport();
   else if($("#claimSheet").classList.contains("show")) closeClaim();
@@ -2700,6 +2902,14 @@ document.addEventListener("click", e=>{
   const lt = e.target.closest("[data-learn]"); if(lt){ const k = lt.dataset.learn, sid = learnPicks()[k], s = sid && showById(sid);
     const ep = s && inSection(s) ? latestEpOf(s) : null; if(ep){ playEp(ep.id); return; } openLearnPick(k); return; }
   if(e.target.closest("[data-learnedit]")){ const ks = LEARN.filter(c=>learnShows(c).length).map(c=>c.k); const k = ks.find(x=>learnPicks()[x]) || ks[0]; if(k) openLearnPick(k); return; }
+  const ss = e.target.closest("[data-siyumstart]"); if(ss){ const m = document.getElementById("showMenu"); if(m) m.classList.add("hidden"); openSiyumStart(ss.dataset.siyumstart); return; }
+  const sr = e.target.closest("[data-siyremove]"); if(sr){ const y = (lib.siyumim||[]).find(x=>x.id===sr.dataset.siyremove);
+    if(y && confirmRemoveSiyum(y)){ lib.siyumim = lib.siyumim.filter(x=>x.id!==y.id); store.set(lib); render(); kaToast("Removed."); } return; }
+  if(e.target.closest("[data-mixplay]")){ e.preventDefault(); const m = buildMix(); if(m.items.length){ const ids = m.items.map(x=>x.ep.id);
+    lib.queue = ids.slice(1).concat(lib.queue.filter(q=>!ids.includes(q))); store.set(lib); playEp(ids[0]); kaToast("Playing your Daily Mix."); } return; }
+  const ms = e.target.closest("[data-mixset]"); if(ms){ lib.prefs.mix = Object.assign({}, lib.prefs.mix || {}, {on: ms.dataset.mixset === "on"}); store.set(lib); tabCache = {}; render(); return; }
+  if(e.target.closest("[data-pushon]")){ pushTurnOn(); return; }
+  if(e.target.closest("[data-pushoff]")){ pushTurnOff(); return; }
   if(e.target.closest("[data-kidson]")){ const v = (document.getElementById("kidsPinOn")||{}).value || "";
     if(!/^\d{4,8}$/.test(v)){ kaToast("Choose a PIN of 4 to 8 numbers."); return; }
     try{ localStorage.setItem("kaKidsPin", v); }catch(err){ kaToast("Could not turn it on in this browser."); return; }
@@ -2866,7 +3076,7 @@ document.addEventListener("touchstart", e=>{
   if(menuOpen || openShowId || openPlaylistId || query) return;
   if($("#fp").classList.contains("show") || $("#epSheet").classList.contains("show")) return;
   if(!$("#qv").classList.contains("hidden")) return;
-  if(e.target.closest("input,textarea,select,.chips,[data-noswipe],nav.tabs,header,#player,#fp,#epSheet,#shareSheet,#plSheet,#repSheet,#claimSheet,#sponsorSheet,#lrnSheet,#carMode,.sheet.show")) return;
+  if(e.target.closest("input,textarea,select,.chips,[data-noswipe],nav.tabs,header,#player,#fp,#epSheet,#shareSheet,#plSheet,#repSheet,#claimSheet,#sponsorSheet,#lrnSheet,#siySheet,.cele,.mixcard,#carMode,.sheet.show")) return;
   const t = e.touches[0];
   tabSwipe = {x:t.clientX, y:t.clientY, at:Date.now(), dx:0, locked:false};
 }, {passive:true});
@@ -3870,6 +4080,14 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var A = mods[1], F = mods[2];
       var auth = A.getAuth(app), db = F.getFirestore(app);
       FB = { A: A, F: F, auth: auth, db: db };
+      // New-episode alerts: get or remove this device's push token (Firebase Cloud Messaging, free).
+      window.KA_pushToken = async function (vapidKey, reg, remove) {
+        var M = await import(B + "firebase-messaging.js");
+        if (!(await M.isSupported())) throw new Error("unsupported");
+        var messaging = M.getMessaging(app);
+        if (remove) { try { await M.deleteToken(messaging); } catch (e) {} return ""; }
+        return M.getToken(messaging, { vapidKey: vapidKey, serviceWorkerRegistration: reg });
+      };
       countsRef = F.doc(db, "kosherStats", "counts");
       // Count this visit in the public dashboard counters. Silent on failure.
       F.updateDoc(countsRef, { visits: F.increment(1), updated: F.serverTimestamp() }).catch(function () {});

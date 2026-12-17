@@ -1,0 +1,44 @@
+# Opt-in new-episode alerts for Jewdio. Sunday to Thursday, about 5pm New York
+# time, after the daily episode update. Skips Shabbos, Yom Tov and erev Yom Tov.
+# Needs the repository secret FIREBASE_SA_LEARNING (service account of the
+# Learning Tracker Firebase project, where Jewdio accounts live).
+name: Jewdio alerts
+
+on:
+  schedule:
+    - cron: "0 22 * * 0-4"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Count only, send nothing"
+        type: boolean
+        default: true
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            episodes.json
+            tools
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install
+        run: npm install --no-save firebase-admin@12
+
+      - name: Send
+        env:
+          SA: ${{ secrets.FIREBASE_SA_LEARNING }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+        run: |
+          if [ -z "$SA" ]; then echo "Alerts are not set up yet (no FIREBASE_SA_LEARNING secret)."; exit 0; fi
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" node tools/send_alerts.mjs
+          rm -f "$RUNNER_TEMP/sa.json"

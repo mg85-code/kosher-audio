@@ -2,7 +2,7 @@
 /* Jewdio service worker: app shell cache + offline downloads.
    Versioned shell cache; the downloads cache (ka-downloads-v1) is owned by
    the page and is never deleted here. */
-const SHELL = "ka-shell-v256";
+const SHELL = "ka-shell-v258";
 const DL = "ka-downloads-v1";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./wordmark-dark.png", "./wordmark-light.png"];
 
@@ -97,4 +97,27 @@ self.addEventListener("fetch", function (e) {
         })
     );
   }
+});
+
+// New-episode alerts (sent by tools/send_alerts.mjs through Firebase Cloud Messaging).
+self.addEventListener("push", function (e) {
+  let j = {};
+  try { j = e.data ? e.data.json() : {}; } catch (err) {}
+  const d = j.data || j.notification || {};
+  const title = String(d.title || "Jewdio").slice(0, 80);
+  e.waitUntil(self.registration.showNotification(title, {
+    body: String(d.body || "New episodes from podcasts you follow").slice(0, 200),
+    icon: "icons/icon-192.png", badge: "icons/icon-maskable-192.png",
+    tag: "jewdio-new", renotify: false,
+    data: { url: d.url || "./#/new" }
+  }));
+});
+
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || "./#/new", self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+    for (const c of list) { if (c.url.startsWith(self.registration.scope) && "focus" in c) { c.navigate(url).catch(function () {}); return c.focus(); } }
+    return self.clients.openWindow(url);
+  }));
 });
