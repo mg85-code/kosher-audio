@@ -1,0 +1,400 @@
+D/StrictMode( 1480): 	at android.os.Parcel.readExceptionCode(Parcel.java:3187)
+D/StrictMode( 1480): 	at android.os.Parcel.readException(Parcel.java:3148)
+D/StrictMode( 1480): 	at android.os.Parcel.readExceptionCode(Parcel.java:3187)
+D/StrictMode( 1480): 	at android.os.Parcel.readException(Parcel.java:3148)
+E/SystemServiceRegistry(  973): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/MediaProvider( 1433): Exception encountered while reading xattr:user.intdbsessionid0 from path:/data/media/0.
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+I/IntentFilterIntentOp( 1371): Verifying IntentFilter. verificationId:3 scheme:"https" hosts:"kosher-audio.web.app" package:"app.jewdio.twa". [CONTEXT service_id=244 ]
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+I/ActivityTaskManager(  549): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+I/ActivityManager(  549): Start proc 2042:app.jewdio.twa/u0a209 for next-top-activity {app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+I/SdkSandboxManager(  549): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10209, mPackageName='app.jewdio.twa, mAppProcessToken='null'}
+I/app.jewdio.twa( 2042): Using CollectorTypeCMC GC.
+W/app.jewdio.twa( 2042): Unexpected CPU variant for x86: x86_64.
+W/app.jewdio.twa( 2042): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+E/app.jewdio.twa( 2042): Not starting debugger since process cannot load the jdwp agent.
+D/nativeloader( 2042): Configuring clns-7 for other apk /data/app/~~DZce1CezNqc2sKBqWLX12Q==/app.jewdio.twa-TfJQ_kj35CQcSIJFARjUzw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~DZce1CezNqc2sKBqWLX12Q==/app.jewdio.twa-TfJQ_kj35CQcSIJFARjUzw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.jewdio.twa
+I/AppsFilter(  549): interaction: PackageSetting{6e0270a com.android.microdroid.empty_payload/10199} -> PackageSetting{511db7b app.jewdio.twa/10209} BLOCKED
+I/AppsFilter(  549): interaction: PackageSetting{6e0270a com.android.microdroid.empty_payload/10199} -> PackageSetting{511db7b app.jewdio.twa/10209} BLOCKED
+I/TopTaskTracker( 1151): onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity }
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+D/ShortcutService(  549): adding package: app.jewdio.twa userId0
+D/ShortcutService(  549): handlePackageAdded: app.jewdio.twa user=0
+D/ShortcutService(  549): rescanPackageIfNeeded 0@app.jewdio.twa, forceRescan=true , isNewApp=true
+D/ShortcutService(  549): Package app.jewdio.twa has 0 manifest shortcut(s), and 0 share target(s)
+D/ShortcutService(  549): rescanPackageIfNeeded 0@app.jewdio.twa, forceRescan=false , isNewApp=false
+D/ShortcutService(  549): Package app.jewdio.twa has 0 manifest shortcut(s), and 0 share target(s)
+D/ShortcutService(  549): Package app.jewdio.twa updated, version -1 -> 3
+D/ShortcutService(  549): Package app.jewdio.twa: publishing manifest shortcuts
+D/ShortcutService(  549): app.jewdio.twa: last reset=0, now=1797562707807, last=1797562699762: resetting
+D/CoreBackPreview(  549): Window{8bc7595 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d598376, mPriority=0, mIsAnimationCallback=false}
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/ModernMediaScanner( 1433): Failed to visit /system/media: java.nio.file.NoSuchFileException: /system/media
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/TRG.HotwordConsumer( 1480): java.lang.IllegalArgumentException
+W/InteractionJankMonitor( 2042): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=app.jewdio.twa
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+I/AppWidgetServiceImpl(  549): Updating package stopped masked state for uid 10209 package app.jewdio.twa isStopped false
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/ModernMediaScanner( 1433): Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/SingleHostAsyncVerifier( 1371): Error performing check:  [CONTEXT service_id=244 ]
+E/RIL     (  494): Error 0 transmitting APDU: 0
+W/AsyncOperation( 1168): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+V/SplashScreenExceptionList(  549): SplashScreen checking exception for package com.android.chrome (target sdk:34) -> false
+I/SafetyLabelChangedBroadcastReceiver(  902): received broadcast packageName: app.jewdio.twa, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+D/CarrierSvcBindHelper( 1051): onPackageAdded: app.jewdio.twa
+D/ImsResolver( 1051): maybeAddedImsService, packageName: app.jewdio.twa
+D/CarrierSvcBindHelper( 1051): onPackageModified: app.jewdio.twa
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+D/ImsResolver( 1051): maybeAddedImsService, packageName: app.jewdio.twa
+W/A       ( 1640): (REDACTED) Exception while fetching versionCode for package[%s].
+W/A       ( 1640): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+W/A       ( 1640): (REDACTED) Exception while fetching versionCode for package[%s].
+W/A       ( 1640): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+D/CoreBackPreview(  549): Window{8bc7595 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback null
+E/RIL     (  494): Error 0 transmitting APDU: 0
+W/InputManager-JNI(  549): Input channel object '8bc7595 app.jewdio.twa/app.jewdio.twa.LauncherActivity (client)' was disposed without first being removed with the input manager!
+E/SystemServiceRegistry(  973): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+I/AiAiAdaptiveAudio( 1470): AdaptiveAudio config updated, new config=AdaptiveAudioConfig{shouldEnableAdaptiveAudio=false, shouldBypassQprCheck=false, shouldLimitCalibration=true, shouldShowDebugNotification=false, userSettingDefaultValue=false, crashOnError=true, shouldShowPromoNotification=false, useSilenceDetectorStateBugFix=false}
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/WPCategoryProvider( 2314): android.content.pm.PackageManager$NameNotFoundException: com.google.pixel.livewallpaper
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+E/PhenotypeFlagCommitter( 2085): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+I/GmsActivityDetector( 1168): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/geofencer_ad_state: open failed: ENOENT (No such file or directory)
+I/GmsActivityDetector( 1168): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+D/ShortcutService(  549): Saving package item app.jewdio.twa to /data/system_ce/0/shortcut_service/packages/app.jewdio.twa.xml
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiFed ( 1470): java.lang.IllegalArgumentException: Unsupported response code3
+W/cr_VariationsSeedFetch( 2085): UnknownHostException unknown host when fetching variations seed.
+D/ShortcutService(  549): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+I/Launcher.IconCache( 1151): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+D/ShortcutService(  549): changing package: app.jewdio.twa userId0
+D/ShortcutService(  549): handlePackageChanged: app.jewdio.twa user=0
+D/ShortcutService(  549): rescanPackageIfNeeded 0@app.jewdio.twa, forceRescan=true , isNewApp=false
+D/ShortcutService(  549): Package app.jewdio.twa has 0 manifest shortcut(s), and 0 share target(s)
+D/ShortcutService(  549): Package app.jewdio.twa updated, version 3 -> 3
+D/ShortcutService(  549): Package app.jewdio.twa: publishing manifest shortcuts
+D/ShortcutService(  549): Getting shortcuts for launcher= com.google.android.apps.nexuslauncheruser=0 pkg=app.jewdio.twa
+D/ShortcutService(  549): Getting shortcuts for launcher= com.android.systemuiuser=0 pkg=app.jewdio.twa
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/FontLog ( 1168): java.util.concurrent.ExecutionException: bpcw: Failed to process request
+W/FontLog ( 1168): Caused by: m.mg: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+W/FontLog ( 1168): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):4)
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/PackageManager( 1470): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+E/DeviceChannelFetcher( 1640): java.util.NoSuchElementException: No value present
+E/GmsCoreLogger( 1168): java.util.concurrent.ExecutionException: java.util.concurrent.TimeoutException
+E/GmsCoreLogger( 1168): Caused by: java.util.concurrent.TimeoutException
+W/SingleHostAsyncVerifier( 1371): Error performing check:  [CONTEXT service_id=244 ]
+W/s.nexuslauncher( 1151): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~DZce1CezNqc2sKBqWLX12Q==/app.jewdio.twa-TfJQ_kj35CQcSIJFARjUzw==/base.apk' with 1 weak references
+D/ShortcutService(  549): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+D/ShortcutService(  549): Getting shortcuts for launcher= com.google.android.apps.nexuslauncheruser=0 pkg=app.jewdio.twa
+D/ShortcutService(  549): Getting shortcuts for launcher= com.android.systemuiuser=0 pkg=app.jewdio.twa
+D/ProfileInstaller( 2042): Installing profile for app.jewdio.twa
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+I/netd    (  356): networkAddInterface(100, wlan0) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+E/WifiStaIfaceAidlImpl(  549): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/ConnectivityService(  549): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    (  356): networkAddRouteParcel(100, RouteInfoParcel{destination: fe80::/64, ifName: wlan0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.04ms>
+E/WifiStaIfaceAidlImpl(  549): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+I/VoiceDataManager( 2347): Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+W/AsyncOperation( 1168): OperationException[Status{statusCode=No config packages for log source, or config package not registered, resolution=null}]
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+I/netd    (  356): networkAddRouteParcel(100, RouteInfoParcel{destination: fec0::/64, ifName: wlan0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+I/netd    (  356): networkAddRouteParcel(100, RouteInfoParcel{destination: ::/0, ifName: wlan0, nextHop: fe80::2, mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.03ms>
+I/netd    (  356): networkAddRouteParcel(100, RouteInfoParcel{destination: 10.0.2.0/24, ifName: wlan0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+E/ConnectivityService(  549): Exception in addRoute for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    (  356): networkAddRouteParcel(100, RouteInfoParcel{destination: 0.0.0.0/0, ifName: wlan0, nextHop: 10.0.2.2, mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+E/ConnectivityService(  549): Exception in addRoute for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/WifiService(  549): Permission violation - getConfiguredNetworks not allowed for uid=10140, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10140 has no location permission
+E/WifiStaIfaceAidlImpl(  549): setRoamingMode failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/netd    (  356): Error adding route ::/0 -> fe80::2 wlan0 to table 1016: File exists
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+E/WifiStaIfaceAidlImpl(  549): stopRssiMonitoring failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+D/ShortcutService(  549): Saving package item app.jewdio.twa to /data/system_ce/0/shortcut_service/packages/app.jewdio.twa.xml
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+E/PackageManager(  549): java.util.concurrent.TimeoutException: [Optimistic Bind] Didn't bind to resolver in time!
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+I/AppsFilter(  549): interaction: PackageSetting{6e0270a com.android.microdroid.empty_payload/10199} -> PackageSetting{a57aba6 app.jewdio.twa/10209} BLOCKED
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/BestClock(  549): java.time.DateTimeException: Missing network time fix
+W/ogle.android.as( 1470): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~DZce1CezNqc2sKBqWLX12Q==/app.jewdio.twa-TfJQ_kj35CQcSIJFARjUzw==/base.apk' with 1 weak references
+D/SessionCommitReceiver( 1151): Removing PromiseIcon for package: app.jewdio.twa, install reason: 0, alreadyAddedPromiseIcon: false
+D/PackageUpdatedTask( 1151): Package updated: mOp=ADD packages=[app.jewdio.twa]
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/ChimeraSrvcProxy( 1168): Failed to read the buffer size file. Using default NullBinder reply size. java.io.FileNotFoundException: /data/user_de/0/com.google.android.gms/files/binder_buffer_size.txt: open failed: ENOENT (No such file or directory)
+D/ShortcutService(  549): changing package: app.jewdio.twa userId0
+D/ShortcutService(  549): handlePackageChanged: app.jewdio.twa user=0
+D/ShortcutService(  549): rescanPackageIfNeeded 0@app.jewdio.twa, forceRescan=true , isNewApp=false
+D/ShortcutService(  549): Package app.jewdio.twa has 0 manifest shortcut(s), and 0 share target(s)
+D/ShortcutService(  549): Package app.jewdio.twa updated, version 3 -> 3
+D/ShortcutService(  549): Package app.jewdio.twa: publishing manifest shortcuts
+I/ChimeraSrvcProxy( 1168): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+E/etxo    ( 1168): RuntimeException while executing runnable etyd{aasn@ce43ea8} with executor MoreExecutors.directExecutor()
+E/etxo    ( 1168): java.lang.NullPointerException: Attempt to get length of null array
+D/ShortcutService(  549): Saving package item app.jewdio.twa to /data/system_ce/0/shortcut_service/packages/app.jewdio.twa.xml
+E/A       ( 1640): onError
+E/constellation( 1371): java.io.IOException: AUTHENTICATION_FAILED
+I/ChimeraSrvcProxy( 1168): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+D/PackageUpdatedTask( 1151): Package updated: mOp=UPDATE packages=[app.jewdio.twa]
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+I/AiAiEcho( 1470): AppFetcherImpl onPackageChanged app.jewdio.twa.
+I/AiAiEcho( 1470): AppIndexer Package:[app.jewdio.twa] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1470): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is updated.].
+E/A       ( 1640): com.google.android.libraries.geller.portable.GellerException: Code: INVALID_ARGUMENT, Message: Account name is null.
+I/ChimeraSrvcProxy( 1168): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/SingleHostAsyncVerifier( 1371): Error performing check:  [CONTEXT service_id=244 ]
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/ShortcutService(  549): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+D/ShortcutService(  549): Getting shortcuts for launcher= com.google.android.apps.nexuslauncheruser=0 pkg=app.jewdio.twa
+D/ShortcutService(  549): Getting shortcuts for launcher= com.android.systemuiuser=0 pkg=app.jewdio.twa
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/CarrierSvcBindHelper( 1051): onPackageModified: app.jewdio.twa
+D/ImsResolver( 1051): maybeAddedImsService, packageName: app.jewdio.twa
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/AsyncOperation( 1168): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+D/ShortcutService(  549): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+E/SystemServiceRegistry(  973): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1051): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+I/ChimeraSrvcProxy( 1168): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/s.nexuslauncher( 1151): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~DZce1CezNqc2sKBqWLX12Q==/app.jewdio.twa-TfJQ_kj35CQcSIJFARjUzw==/base.apk' with 1 weak references
+E/VS.BluetoothShim( 1480): Error locating SCO method
+E/VS.BluetoothShim( 1480): java.lang.NoSuchMethodException: android.bluetooth.BluetoothHeadset.startScoUsingVirtualVoiceCall [class android.bluetooth.BluetoothDevice]
+W/Telephony( 1051): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/gle.android.gms( 1371): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~DZce1CezNqc2sKBqWLX12Q==/app.jewdio.twa-TfJQ_kj35CQcSIJFARjUzw==/base.apk' with 1 weak references
+E/gclu    ( 1371): java.lang.RuntimeException: ManagedChannel allocation site
+E/gclu    ( 1371): java.lang.RuntimeException: ManagedChannel allocation site
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/FileUtils(  549): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+I/Blockstore( 1371): [DataStoreImpl] Clearing Blockstore Data for package app.jewdio.twa [CONTEXT service_id=258 ]
+I/WM-WorkerWrapper( 2120): androidx.work.impl.WorkerStoppedException
+W/Conscrypt( 1168): Could not set socket write timeout: java.net.SocketException: Socket closed
+I/IntentFilterIntentOp( 1371): Verifying IntentFilter. verificationId:7 scheme:"https" hosts:"kosher-audio.web.app" package:"app.jewdio.twa". [CONTEXT service_id=244 ]
+W/Conscrypt( 1168): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/PhenotypeFlagCommitter( 1371): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/PackageUpdatedTask( 1151): Package updated: mOp=UPDATE packages=[app.jewdio.twa]
+W/Conscrypt( 1371): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/gle.android.gms( 1371): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~DZce1CezNqc2sKBqWLX12Q==/app.jewdio.twa-TfJQ_kj35CQcSIJFARjUzw==/base.apk' with 1 weak references
+D/ShortcutService(  549): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+D/ShortcutService(  549): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+E/SystemServiceRegistry( 1075): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/AsyncOperation( 1168): OperationException[Status{statusCode=Empty (package not registered?) or malformed snapshot token for null: , resolution=null}]
+W/AsyncOperation( 1168): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/BaseSearchIndex( 1075): Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@ec6fd43, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+W/BaseSearchIndex( 1075): Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@ec6fd43, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+W/BaseSearchIndex( 1075): Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@ec6fd43, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+E/HardwareInfoFeatureProviderImpl( 1075): java.lang.NumberFormatException: For input string: "E"
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/Conscrypt( 1168): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/HardwareInfoFeatureProviderImpl( 1075): java.lang.NumberFormatException: For input string: "E"
+W/Conscrypt( 1168): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/A       ( 1640): java.lang.IllegalStateException: No account found.
+W/ndroid.settings( 1075): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~DZce1CezNqc2sKBqWLX12Q==/app.jewdio.twa-TfJQ_kj35CQcSIJFARjUzw==/base.apk' with 1 weak references
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/BaseSearchIndex( 1075): Error initializing controller in fragment: com.android.settings.network.NetworkDashboardFragment$1@bcfbe74, e: java.lang.IllegalArgumentException: Lifecycle must be set
+W/BaseSearchIndex( 1075): Error initializing controller in fragment: com.android.settings.network.NetworkDashboardFragment$1@bcfbe74, e: java.lang.IllegalArgumentException: Lifecycle must be set
+E/Settings( 1075): Error while retrieving application info for package com.google.android.apps.accessibility.magnifier
+E/Settings( 1075): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.accessibility.magnifier
+E/Settings( 1075): Error while retrieving application info for package com.google.android.apps.tips
+E/Settings( 1075): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tips
+W/NetworkScheduler( 1168): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+E/A       ( 1640): onError
+W/AsyncOperation( 1168): OperationException[Status{statusCode=Stale snapshot for com.google.android.googlequicksearchbox(change count changed - expected 2  but was 1), resolution=null}]
+W/AsyncOperation( 1168): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+E/ApplicationPropertiesBu( 1640): (REDACTED) Error when converting version: %s
+E/ApplicationPropertiesBu( 1640): java.lang.NumberFormatException: For input string: "messages"
+E/HardwareInfoFeatureProviderImpl( 1075): java.lang.NumberFormatException: For input string: "E"
+W/A       ( 1640): (REDACTED) Exception while fetching versionCode for package[%s].
+W/A       ( 1640): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+W/A       ( 1640): (REDACTED) Exception while fetching versionCode for package[%s].
+W/A       ( 1640): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+W/ndroid.settings( 1075): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~DZce1CezNqc2sKBqWLX12Q==/app.jewdio.twa-TfJQ_kj35CQcSIJFARjUzw==/base.apk' with 1 weak references
+W/BaseSearchIndex( 1075): Error initializing controller in fragment: com.android.settings.network.NetworkDashboardFragment$1@bcfbe74, e: java.lang.IllegalArgumentException: Lifecycle must be set
+I/ChimeraSrvcProxy( 1168): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/AsyncOperation( 1168): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/s.nexuslauncher( 1151): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~DZce1CezNqc2sKBqWLX12Q==/app.jewdio.twa-TfJQ_kj35CQcSIJFARjUzw==/base.apk' with 1 weak references
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/gle.android.gms( 1371): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~DZce1CezNqc2sKBqWLX12Q==/app.jewdio.twa-TfJQ_kj35CQcSIJFARjUzw==/base.apk' with 1 weak references
+E/IndexablesProvider( 3466): java.lang.IllegalStateException: We should initialize FormFactorUtils before getting instance.
+W/GnpSdk  ( 3401): java.lang.NullPointerException: Attempt to invoke interface method 'java.lang.Object eeaz.b()' on a null object reference
+W/Safetyhub.EmergencySearchIndexablesProvider( 3416): Error getting setting item searchables
+W/Safetyhub.EmergencySearchIndexablesProvider( 3416): java.util.concurrent.ExecutionException: java.lang.IllegalStateException: No account, cannot provide search indexables
+W/Safetyhub.EmergencySearchIndexablesProvider( 3416): Caused by: java.lang.IllegalStateException: No account, cannot provide search indexables
+W/Safetyhub.EmergencySearchIndexablesProvider( 3416): Error getting setting item searchables
+W/Safetyhub.EmergencySearchIndexablesProvider( 3416): java.util.concurrent.ExecutionException: java.lang.IllegalStateException: No account, cannot provide search indexables
+W/Safetyhub.EmergencySearchIndexablesProvider( 3416): Caused by: java.lang.IllegalStateException: No account, cannot provide search indexables
+W/app.jewdio.twa( 2042): Cleared Reference was only reachable from finalizer (only reported once)
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+I/BugleRcs( 3401): android.content.pm.PackageManager$NameNotFoundException: com.google.android.ims
+W/PackageManager( 1151): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+I/ChimeraSrvcProxy( 1168): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
