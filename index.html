@@ -1302,6 +1302,11 @@ async function pushTurnOff(){
   try{ if(window.KA_pushToken) await window.KA_pushToken(KA_VAPID, await navigator.serviceWorker.ready, true); }catch(e){}
   kaToast("Alerts are off."); render();
 }
+/* Android app download. Paused while a fixed app is built (the current one crashes on open). */
+const KA_APK_READY = false;
+let kaInstallPrompt = null;
+addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); kaInstallPrompt = e; });
+function installHint(){ return `<p class="acctnote">To put Jewdio on your phone like an app: in Chrome, tap \u22EE at the top, then <b>Add to Home screen</b> (or <b>Install app</b>).</p>` + (kaInstallPrompt ? `<button type="button" class="bigbtn" data-pwainstall="1">Install Jewdio</button>` : ""); }
 function kidsMode(){ try{ return !!localStorage.getItem("kaKidsPin"); }catch(e){ return false; } }
 function showById(id){ return DATA.shows.find(s=>s.id===id); }
 const recentIndex = new Map(), archiveIndex = new Map(), archiveLists = new Map(), archiveRequests = new Map(), archiveErrors = new Set();
@@ -1695,7 +1700,7 @@ function renderHome(){
   const order = Object.keys(byCat).sort((a,b)=>byCat[b].length - byCat[a].length).slice(0,6);
   for(const c of order) h += homeRow(c, byCat[c], c);
   h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
-  if(/Android/i.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches && !document.referrer.startsWith("android-app://")) h += `<a class="dlapp" href="https://kosher-audio.web.app/dl/jewdio.apk"><span class="dlic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span><span class="dlt"><b>Download the app</b><small>Free for Android</small></span></a>`;
+  if(KA_APK_READY && /Android/i.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches && !document.referrer.startsWith("android-app://")) h += `<a class="dlapp" href="https://kosher-audio.web.app/dl/jewdio.apk"><span class="dlic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span><span class="dlt"><b>Download the app</b><small>Free for Android</small></span></a>`;
   main.innerHTML = h;
 }
 let browseShown = 18;
@@ -1785,7 +1790,7 @@ function renderMenu(){
   
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
-  if(/Android/i.test(navigator.userAgent) && !inApp) h += acc("apk","Android App", `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Your phone may ask to allow install.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>`);
+  if(/Android/i.test(navigator.userAgent) && !inApp) h += acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Your phone may ask to allow install.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`);
   h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
   h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button><p class="acctnote" style="margin-top:12px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled style="display:none">Save</button>`;
@@ -2987,6 +2992,7 @@ document.addEventListener("click", e=>{
   const ms = e.target.closest("[data-mixset]"); if(ms){ lib.prefs.mix = Object.assign({}, lib.prefs.mix || {}, {on: ms.dataset.mixset === "on"}); store.set(lib); tabCache = {}; render(); return; }
   if(e.target.closest("[data-pushon]")){ pushTurnOn(); return; }
   if(e.target.closest("[data-pushoff]")){ pushTurnOff(); return; }
+  if(e.target.closest("[data-pwainstall]")){ if(kaInstallPrompt){ kaInstallPrompt.prompt(); kaInstallPrompt.userChoice.finally(()=>{ kaInstallPrompt = null; render(); }); } return; }
   if(e.target.closest("[data-kidson]")){ const v = (document.getElementById("kidsPinOn")||{}).value || "";
     if(!/^\d{4,8}$/.test(v)){ kaToast("Choose a PIN of 4 to 8 numbers."); return; }
     try{ localStorage.setItem("kaKidsPin", v); }catch(err){ kaToast("Could not turn it on in this browser."); return; }
