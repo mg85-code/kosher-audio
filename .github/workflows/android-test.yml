@@ -1,0 +1,63 @@
+# Installs dl/jewdio.apk on Android emulators, opens it, and saves the crash
+# log and a screenshot to the apk-test-results branch.
+name: Android app test
+
+on:
+  push:
+    branches: [apk-test]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34, 35]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dl
+          sparse-checkout-cone-mode: false
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run app on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            mkdir -p out
+            adb install -r dl/jewdio.apk > out/install.txt 2>&1 || true
+            adb logcat -c || true
+            adb shell am start -W -n app.jewdio.twa/.LauncherActivity > out/start.txt 2>&1 || true
+            sleep 25
+            adb exec-out screencap -p > out/screen.png || true
+            adb logcat -d -v brief > out/logcat-all.txt || true
+            adb logcat -d -b crash > out/crash.txt || true
+            adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" > out/top.txt 2>&1 || true
+            adb shell pm list packages | grep -i -E "chrome|webview" > out/browsers.txt || true
+
+      - name: Save results
+        if: always()
+        run: |
+          grep -E "AndroidRuntime|FATAL|jewdio|Exception|Error" out/logcat-all.txt | head -400 > out/logcat-key.txt || true
+          mkdir -p /tmp/res/api-${{ matrix.api }} && cp -r out/* /tmp/res/api-${{ matrix.api }}/ || true
+          cd /tmp/res
+          git init -q && git config user.name "apk-test" && git config user.email "apk-test@users.noreply.github.com"
+          git checkout -q -b r
+          git add -A && git commit -q -m "API ${{ matrix.api }} results"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:apk-test-results-${{ matrix.api }}
