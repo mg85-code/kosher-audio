@@ -1,0 +1,400 @@
+I/SdkSandboxManager(  521): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='app.jewdio.twa, mAppProcessToken='null'}
+I/VoiceDataManager( 2483): Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+I/VoiceDataManager( 2483): Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+W/SnapshotHandler( 1677): java.io.FileNotFoundException: /data/user/0/com.google.android.googlequicksearchbox/files/phenotype/shared/com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox.pb: open failed: ENOENT (No such file or directory)
+W/SnapshotHandler( 1677): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/IntentFilterIntentOp( 1436): Verifying IntentFilter. verificationId:2 scheme:"https" hosts:"kosher-audio.web.app" package:"app.jewdio.twa". [CONTEXT service_id=244 ]
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1040): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+I/SafetyLabelChangedBroadcastReceiver(  825): received broadcast packageName: app.jewdio.twa, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+I/ActivityTaskManager(  521): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+V/WindowManagerShell(  824): Transition requested: android.os.BinderProxy@9979af3 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=30181 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1b533b0} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a06d229 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+I/ActivityManager(  521): Start proc 2905:app.jewdio.twa/u0a192 for next-top-activity {app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+I/app.jewdio.twa( 2905): Using CollectorTypeCC GC.
+W/app.jewdio.twa( 2905): Unexpected CPU variant for x86: x86_64.
+W/app.jewdio.twa( 2905): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/app.jewdio.twa( 2905): Not starting debugger since process cannot load the jdwp agent.
+E/WifiStaIfaceAidlImpl(  521): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1040): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+E/WifiStaIfaceAidlImpl(  521): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+D/nativeloader( 2905): Configuring clns-6 for other apk /data/app/~~6R0RCNrFiIudrlmg7poz1g==/app.jewdio.twa-mENjpLIfbHOQEcrKoCPRvw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~6R0RCNrFiIudrlmg7poz1g==/app.jewdio.twa-mENjpLIfbHOQEcrKoCPRvw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.jewdio.twa
+V/GraphicsEnvironment( 2905): ANGLE GameManagerService for app.jewdio.twa: false
+V/GraphicsEnvironment( 2905): app.jewdio.twa is not listed in per-application setting
+W/WPCategoryProvider( 2702): android.content.pm.PackageManager$NameNotFoundException: com.google.pixel.livewallpaper
+I/netd    (  335): networkAddInterface(100, wlan0) -> ServiceSpecificException(64, "Machine is not on the network") <0.03ms>
+W/ConnectivityService(  521): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    (  335): networkAddRouteParcel(100, RouteInfoParcel{destination: fe80::/64, ifName: wlan0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.01ms>
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+E/WifiStaIfaceAidlImpl(  521): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1040): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+D/CarrierSvcBindHelper( 1040): onPackageAdded: app.jewdio.twa
+D/ImsResolver( 1040): maybeAddedImsService, packageName: app.jewdio.twa
+E/OneSearchSuggestProvider( 1076): io.grpc.StatusRuntimeException: UNKNOWN
+D/CoreBackPreview(  521): Window{3501227 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fb00579, mPriority=0, mIsAnimationCallback=false}
+I/netd    (  335): networkAddRouteParcel(100, RouteInfoParcel{destination: 10.0.2.0/24, ifName: wlan0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.04ms>
+E/ConnectivityService(  521): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    (  335): networkAddRouteParcel(100, RouteInfoParcel{destination: 0.0.0.0/0, ifName: wlan0, nextHop: 10.0.2.2, mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.01ms>
+E/ConnectivityService(  521): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+W/AiAiAutofill( 1596): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+W/AiAiFed ( 1596): java.lang.IllegalArgumentException: Unsupported response code3
+I/ActivityTaskManager(  521): Displayed app.jewdio.twa/.LauncherActivity for user 0: +1s257ms
+V/WindowManager(  521): Sent Transition #6 createdAt=12-18 02:58:17.047 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=30181 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{345046d Task{733c143 #8 type=standard A=10192:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{50a48a2 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521):     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{345046d Task{733c143 #8 type=standard A=10192:app.jewdio.twa}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=8)/@0xddabb51 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+D/CarrierSvcBindHelper( 1040): onPackageModified: app.jewdio.twa
+D/ImsResolver( 1040): maybeAddedImsService, packageName: app.jewdio.twa
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+I/ImeTracker(  521): app.jewdio.twa:91db1002: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  521): app.jewdio.twa:91db1002: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1517): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.jewdio.twa fieldId=0 fieldName=null extras=null}, false)
+E/WifiStaIfaceAidlImpl(  521): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+E/WifiStaIfaceAidlImpl(  521): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+W/SingleHostAsyncVerifier( 1436): Error performing check:  [CONTEXT service_id=244 ]
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+E/WifiStaIfaceAidlImpl(  521): setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+E/WifiStaIfaceAidlImpl(  521): stopRssiMonitoring failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+E/PhenotypeFlagCommitter( 2741): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+V/WindowManagerShell(  824): Transition requested: android.os.BinderProxy@e9c7663 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=2 lastActiveTime=32198 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@842c260} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{1e63319 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1040): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/AiAiAutofill( 1596): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1040): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/AiAiFed ( 1596): java.lang.IllegalArgumentException: Unsupported response code3
+W/AiAiAutofill( 1596): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+W/BestClock(  521): java.time.DateTimeException: Missing network time fix
+V/SplashScreenExceptionList(  521): SplashScreen checking exception for package com.android.chrome (target sdk:34) -> false
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+E/netd    (  335): Error adding route ::/0 -> fe80::2 wlan0 to table 1016: File exists
+E/CCTFlatFileLogStore( 1386): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/ChimeraSrvcProxy( 1386): Failed to read the buffer size file. Using default NullBinder reply size. java.io.FileNotFoundException: /data/user_de/0/com.google.android.gms/files/binder_buffer_size.txt: open failed: ENOENT (No such file or directory)
+W/ConfigFileUtils( 1436): Failed to read asset ChimeraModuleSetList.pb: java.io.FileNotFoundException: ChimeraModuleSetList.pb
+I/ChimeraSrvcProxy( 1386): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/AiAiAutofill( 1596): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+E/SystemServiceRegistry(  992): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+I/ChimeraSrvcProxy( 1386): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/AiAiAutofill( 1596): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+W/AsyncOperation( 1386): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+V/WindowManager(  521): Sent Transition #7 createdAt=12-18 02:58:19.117 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=2 lastActiveTime=32198 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{345046d Task{733c143 #8 type=standard A=10192:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2f8fb31 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521):     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9721216 Task{a4fe8de #9 type=standard A=10150:com.android.chrome}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0x1e0abb sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{345046d Task{733c143 #8 type=standard A=10192:app.jewdio.twa}}} m=CLOSE f=TRANSLUCENT leash=Surface(name=Task=8)/@0xddabb51 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{a189797 Task{5d8d5a #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf5e5660 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+W/AsyncOperation( 1386): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+D/CoreBackPreview(  521): Window{3501227 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback null
+W/InputManager-JNI(  521): Input channel object '3501227 app.jewdio.twa/app.jewdio.twa.LauncherActivity (client)' was disposed without first being removed with the input manager!
+I/ChimeraSrvcProxy( 1386): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1040): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1040): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/ProviderInstaller( 1731): Failed to report request stats: java.lang.NoSuchMethodException: com.google.android.gms.common.security.ProviderInstallerImpl.reportRequestStats2 [class android.content.Context, long, long]
+W/A       ( 1727): Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+W/A       ( 1727): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+W/A       ( 1727): Exception while fetching versionCode for package[com.google.android.apps.tv.launcherx].
+W/A       ( 1727): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+I/netd    (  335): networkAddInterface(101, eth0) -> ServiceSpecificException(64, "Machine is not on the network") <0.03ms>
+W/ConnectivityService(  521): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    (  335): networkAddRouteParcel(101, RouteInfoParcel{destination: 10.0.2.0/24, ifName: eth0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.01ms>
+E/ConnectivityService(  521): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    (  335): networkAddRouteParcel(101, RouteInfoParcel{destination: 0.0.0.0/0, ifName: eth0, nextHop: 10.0.2.2, mtu: 1500}) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+E/ConnectivityService(  521): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+W/AsyncOperation( 1386): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/AsyncOperation( 1386): OperationException[Status{statusCode=No config packages for log source, or config package not registered, resolution=null}]
+W/AsyncOperation( 1386): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+E/PhenotypeFlagCommitter( 2494): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/AsyncOperation( 1386): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1040): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+I/AiAiEcho( 1596): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is added.].
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/SP.AiAi ( 1596): Error downloading: manifests:webref-2-en-us-19071200
+E/SystemServiceRegistry(  992): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1040): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+E/SystemServiceRegistry(  992): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+I/AiAiEcho( 1596): AppFetcherImpl onPackageChanged app.jewdio.twa.
+I/AiAiEcho( 1596): AppIndexer Package:[app.jewdio.twa] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1596): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is updated.].
+D/ProfileInstaller( 2905): Installing profile for app.jewdio.twa
+W/SP.AiAi ( 1596): Error downloading: manifests:webref-2-en-us-19071200
+W/Telephony( 1040): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Conscrypt( 1386): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1386): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/TaskWorkerFactory( 1723): java.lang.NoSuchMethodException: com.android.devicelockcontroller.provision.worker.DeviceCheckInWorker.<init> [class android.content.Context, class androidx.work.WorkerParameters, interface com.google.common.util.concurrent.ListeningExecutorService]
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/PackageManager(  521): java.util.concurrent.TimeoutException: [Optimistic Bind] Didn't bind to resolver in time!
+D/CarrierSvcBindHelper( 1040): onPackageModified: app.jewdio.twa
+D/ImsResolver( 1040): maybeAddedImsService, packageName: app.jewdio.twa
+W/ModernMediaScanner( 1598): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+E/GmsCoreLogger( 1386): java.util.concurrent.ExecutionException: java.util.concurrent.TimeoutException
+E/GmsCoreLogger( 1386): Caused by: java.util.concurrent.TimeoutException
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+I/IntentFilterIntentOp( 1436): Verifying IntentFilter. verificationId:5 scheme:"https" hosts:"kosher-audio.web.app" package:"app.jewdio.twa". [CONTEXT service_id=244 ]
+E/enyj    ( 1436): java.lang.RuntimeException: ManagedChannel allocation site
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/SystemServiceRegistry( 1041): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/HardwareInfoFeatureProviderImpl( 1041): java.lang.NumberFormatException: For input string: "E"
+W/FileUtils(  521): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+D/StrictMode( 1731): 	at android.os.Parcel.readExceptionCode(Parcel.java:3002)
+D/StrictMode( 1731): 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
+D/StrictMode( 1731): 	at android.os.Parcel.readExceptionCode(Parcel.java:3002)
+D/StrictMode( 1731): 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
+D/StrictMode( 1731): 	at android.os.Parcel.readExceptionCode(Parcel.java:3002)
+D/StrictMode( 1731): 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/CorpusConfigHelper( 1727): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1727): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/SnapshotHandler( 1727): java.io.FileNotFoundException: /data/user/0/com.google.android.googlequicksearchbox/files/phenotype/shared/com.google.android.libraries.notifications#com.google.android.googlequicksearchbox.pb: open failed: ENOENT (No such file or directory)
+W/SnapshotHandler( 1727): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/SnapshotHandler( 1727): java.io.FileNotFoundException: /data/user/0/com.google.android.googlequicksearchbox/files/phenotype/shared/com.google.android.libraries.notifications.platform#com.google.android.googlequicksearchbox.pb: open failed: ENOENT (No such file or directory)
+W/SnapshotHandler( 1727): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/Conscrypt( 1386): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1386): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/PhoneInterfaceManager( 1040): isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+E/PhoneInterfaceManager( 1040): isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+W/BaseSearchIndex( 1041): Error initial controller
+W/BaseSearchIndex( 1041): Error initial controller
+E/VS.BluetoothShim( 1677): Error locating SCO method
+E/VS.BluetoothShim( 1677): java.lang.NoSuchMethodException: android.bluetooth.BluetoothHeadset.startScoUsingVirtualVoiceCall [class android.bluetooth.BluetoothDevice]
+I/AiAiEcho( 1596): AppFetcherImpl onPackageChanged app.jewdio.twa.
+I/AiAiEcho( 1596): AppIndexer Package:[app.jewdio.twa] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1596): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is updated.].
+E/IndexablesProvider( 4233): java.lang.IllegalStateException: We should initialize FormFactorUtils before getting instance.
+E/PhenotypeFlagCommitter( 3945): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/BugleRcs( 4206): android.content.pm.PackageManager$NameNotFoundException: com.google.android.ims
+E/dlpn    ( 1386): RuntimeException while executing runnable dlqc{qze@b68cf44} with executor MoreExecutors.directExecutor()
+E/dlpn    ( 1386): java.lang.NullPointerException: Attempt to get length of null array
+E/constellation( 1436): java.io.IOException: AUTHENTICATION_FAILED
+W/RingtonePlayer(  824): java.io.IOException: setDataSource failed.: status=0x80000000
+E/cr_CronetUrlRequestContext( 1727): Exception in upload method
+E/cr_CronetUrlRequestContext( 1727): com.google.android.apps.gsa.shared.r.d: Error code: 262182
+E/A       ( 1727): onError
+W/GCM-GMS ( 1436): Failed to get registration: java.io.IOException: AUTHENTICATION_FAILED
+I/NearbyDiscovery( 1386): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/GCM-GMS ( 1436): Failed to get direct boot token: java.io.IOException: AUTHENTICATION_FAILED
+E/enyj    ( 1386): java.lang.RuntimeException: ManagedChannel allocation site
+I/BlockstoreStorage( 1436): Clearing Blockstore Data for package app.jewdio.twa [CONTEXT service_id=258 ]
+W/Conscrypt( 1386): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1386): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/bwel    ( 1386): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/Conscrypt( 1386): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1386): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/ModernMediaScanner( 1598): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/ModernMediaScanner( 1598): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/ModernMediaScanner( 1598): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/MediaProvider( 1598): java.io.IOException: Failed to update quota type for /storage/emulated/0/Android
+W/MediaProvider( 1598): java.io.IOException: Failed to update quota type for /storage/emulated/0/Android/media
+W/AsyncOperation( 1386): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/AsyncOperation( 1386): OperationException[Status{statusCode=Stale snapshot for com.google.apps.dynamite.device#com.google.android.gm(change count changed - expected 1  but was 0), resolution=null}]
+W/AsyncOperation( 1386): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.communications.conference.device#com.google.android.gm(change count changed - expected 1  but was 0), resolution=null}]
+W/AsyncOperation( 1386): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.gm(change count changed - expected 1  but was 0), resolution=null}]
+W/CorpusConfigHelper( 1727): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1727): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/SemanticLocation( 1386): java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 96141 nanoseconds delay) for dlnx@9a834fb[status=PENDING, info=[function=[bzrs@68ecf71]]]
+E/RecoverySnapshotStorage(  521): Error reading snapshot for 10131 from disk
+E/RecoverySnapshotStorage(  521): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10131.xml: open failed: ENOENT (No such file or directory)
+E/RecoverySnapshotStorage(  521): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1386): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/default_model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1386): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1386): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1386): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/RecoverySnapshotStorage(  521): Error reading snapshot for 10131 from disk
+E/RecoverySnapshotStorage(  521): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10131.xml: open failed: ENOENT (No such file or directory)
+E/RecoverySnapshotStorage(  521): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/keystore2(  158):     3: Error::Rc(r#SYSTEM_ERROR)
+W/RecoverableKeyStoreGms( 1436): [WrappingKeyManager] InternalRecoveryServiceException during wrapping key generation [CONTEXT service_id=172 ]
+W/RecoverableKeyStoreGms( 1436): android.security.keystore.recovery.InternalRecoveryServiceException: Failed to import secret key.
+W/RecoverableKeyStoreGms( 1436): 	at android.security.keystore.recovery.RecoveryController.wrapUnexpectedServiceSpecificException(RecoveryController.java:783)
+W/RecoverableKeyStoreGms( 1436): Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/NetworkScheduler( 1386): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+I/SemanticLocation( 1386): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1386): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/Conscrypt( 1386): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1386): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/RecoverySnapshotStorage(  521): Error reading snapshot for 10131 from disk
+E/RecoverySnapshotStorage(  521): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10131.xml: open failed: ENOENT (No such file or directory)
+E/RecoverySnapshotStorage(  521): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/keystore2(  158):     3: Error::Rc(r#SYSTEM_ERROR)
+W/RecoverableKeyStoreGms( 1436): [WrappingKeyManager] InternalRecoveryServiceException during wrapping key generation [CONTEXT service_id=172 ]
+W/RecoverableKeyStoreGms( 1436): android.security.keystore.recovery.InternalRecoveryServiceException: Failed to import secret key.
+W/RecoverableKeyStoreGms( 1436): 	at android.security.keystore.recovery.RecoveryController.wrapUnexpectedServiceSpecificException(RecoveryController.java:783)
+W/RecoverableKeyStoreGms( 1436): Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.readException(Parcel.java:2966)
+E/SystemServiceRegistry( 1041): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/SliceDataConverter( 1041): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.accessibility.VibrationMainSwitchPreferenceController
+W/SliceDataConverter( 1041): Caused by: java.lang.reflect.InvocationTargetException
+W/SliceDataConverter( 1041): Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1041_1,5,main] that has not called Looper.prepare()
+E/HardwareInfoFeatureProviderImpl( 1041): java.lang.NumberFormatException: For input string: "E"
+W/SliceDataConverter( 1041): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.network.telephony.CallsDefaultSubscriptionController
+W/SliceDataConverter( 1041): Caused by: java.lang.NoSuchMethodException: com.android.settings.network.telephony.CallsDefaultSubscriptionController.<init> [class android.content.Context, class java.lang.String]
+W/SliceDataConverter( 1041): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1041): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1041): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1041): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+W/SliceDataConverter( 1041): Caused by: java.lang.ClassNotFoundException: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+W/SliceDataConverter( 1041): Caused by: java.lang.ClassNotFoundException: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+W/SliceDataConverter( 1041): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.network.telephony.CallsDefaultSubscriptionController
+W/SliceDataConverter( 1041): Caused by: java.lang.NoSuchMethodException: com.android.settings.network.telephony.CallsDefaultSubscriptionController.<init> [class android.content.Context, class java.lang.String]
+W/SliceDataConverter( 1041): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.network.NetworkProviderSimsCategoryController
+W/SliceDataConverter( 1041): Caused by: java.lang.NoSuchMethodException: com.android.settings.network.NetworkProviderSimsCategoryController.<init> [class android.content.Context, class java.lang.String]
+E/Vision  ( 1436): Couldn't read checkbot setting: android.provider.Settings$SettingNotFoundException: multi_cb
+W/SliceDataConverter( 1041): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.fuelgauge.batteryusage.BatteryChartPreferenceController
+W/SliceDataConverter( 1041): Caused by: java.lang.NoSuchMethodException: com.android.settings.fuelgauge.batteryusage.BatteryChartPreferenceController.<init> [class android.content.Context, class java.lang.String]
+W/AsyncOperation( 1386): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox(change count changed - expected 2  but was 1), resolution=null}]
+W/AsyncOperation( 1386): OperationException[Status{statusCode=Stale snapshot for com.google.android.googlequicksearchbox(change count changed - expected 2  but was 1), resolution=null}]
+W/AsyncOperation( 1386): OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.dtdi#com.google.android.gms(change count changed - expected 1  but was 0), resolution=null}]
+W/SliceDataConverter( 1041): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.credentials.CredentialManagerPreferenceController
+W/SliceDataConverter( 1041): Caused by: java.lang.reflect.InvocationTargetException
+W/SliceDataConverter( 1041): Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1041_1,5,main] that has not called Looper.prepare()
+W/SliceDataConverter( 1041): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1041): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1041): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+E/enyj    ( 1436): java.lang.RuntimeException: ManagedChannel allocation site
+E/enyj    ( 1436): java.lang.RuntimeException: ManagedChannel allocation site
+E/enyj    ( 1436): java.lang.RuntimeException: ManagedChannel allocation site
+W/PeoplePU( 1436): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+W/PeoplePU( 1436): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+W/PeoplePU( 1436): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/PeoplePU( 1436): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/PeoplePU( 1436): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/PeoplePU( 1436): android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+W/CorpusConfigHelper( 1727): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1727): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/RcsClientLib( 4206): Error while stopping RCS engine.
+W/RcsClientLib( 4206): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 4206): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+W/RcsClientLib( 4206): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RcsClientLib( 4206): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RcsClientLib( 4206): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/RcsClientLib( 4206): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+W/AsyncOperation( 1386): OperationException[Status{statusCode=Stale snapshot for com.google.android.apps.messaging.auto#com.google.android.apps.messaging(change count changed - expected 2  but was 1), resolution=null}]
+W/AsyncOperation( 1386): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.performance.primes#com.google.android.apps.messaging(change count changed - expected 1  but was 0), resolution=null}]
+E/BugleRcsEngine( 4760): [2] JibeService.onDestroy: JibeService: onDestroy() unregister factory exception: java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@f599572
+W/CorpusConfigHelper( 1727): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1727): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+I/SemanticLocation( 1386): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1386): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1386): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1386): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/CorpusConfigHelper( 1727): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1727): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1436): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/RecoverySnapshotStorage(  521): Error reading snapshot for 10131 from disk
+E/RecoverySnapshotStorage(  521): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10131.xml: open failed: ENOENT (No such file or directory)
+E/RecoverySnapshotStorage(  521): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/keystore2(  158):     3: Error::Rc(r#SYSTEM_ERROR)
+W/RecoverableKeyStoreGms( 1436): [WrappingKeyManager] InternalRecoveryServiceException during wrapping key generation [CONTEXT service_id=172 ]
+W/RecoverableKeyStoreGms( 1436): android.security.keystore.recovery.InternalRecoveryServiceException: Failed to import secret key.
+W/RecoverableKeyStoreGms( 1436): 	at android.security.keystore.recovery.RecoveryController.wrapUnexpectedServiceSpecificException(RecoveryController.java:783)
+W/RecoverableKeyStoreGms( 1436): Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RecoverableKeyStoreGms( 1436): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/NetworkScheduler( 1386): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+E/AppOps  (  521): java.lang.SecurityException: Specified package "android" under uid 10178 but it is not
+E/AppOps  (  521): java.lang.SecurityException: Specified package "android" under uid 10178 but it is not
+E/AppOps  (  521): java.lang.SecurityException: Specified package "android" under uid 10178 but it is not
+E/AppOps  (  521): java.lang.SecurityException: Specified package "android" under uid 10178 but it is not
+E/HardwareInfoFeatureProviderImpl( 1041): java.lang.NumberFormatException: For input string: "E"
+E/SystemServiceRegistry( 1041): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/BaseSearchIndex( 1041): Error initial controller
+E/HardwareInfoFeatureProviderImpl( 1041): java.lang.NumberFormatException: For input string: "E"
+W/BaseSearchIndex( 1041): Error initial controller
+W/CorpusConfigHelper( 1727): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1727): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+E/PhoneInterfaceManager( 1040): isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+E/PhoneInterfaceManager( 1040): isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+W/BaseSearchIndex( 1041): Error initial controller
+W/CorpusConfigHelper( 1727): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1727): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/BaseSearchIndex( 1041): Error initial controller
+E/AmbientMusicServiceMana( 1596): oxe: java.lang.reflect.InvocationTargetException
+E/AmbientMusicServiceMana( 1596): Caused by: java.lang.reflect.InvocationTargetException
+E/AmbientMusicServiceMana( 1596): Caused by: java.lang.IllegalStateException: No underlying SoundTriggerModule available
+W/RcsClientLib( 4206): Error while stopping RCS engine.
+W/RcsClientLib( 4206): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 4206): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+W/RcsClientLib( 4206): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RcsClientLib( 4206): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RcsClientLib( 4206): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/RcsClientLib( 4206): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+E/JavaBinder( 1041): *** Uncaught remote exception! Exceptions are not yet supported across processes. Client PID 3977 UID 10118.
+E/JavaBinder( 1041): android.database.StaleDataException: Attempted to access a cursor after it has been closed.
+W/CorpusConfigHelper( 1727): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1727): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/WifiService(  521): Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
+E/BugleRcsEngine( 4760): [2] JibeService.onDestroy: JibeService: onDestroy() unregister factory exception: java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@f599572
+W/RcsClientLib( 4206): Error while stopping RCS engine.
+W/RcsClientLib( 4206): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 4206): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+W/RcsClientLib( 4206): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RcsClientLib( 4206): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RcsClientLib( 4206): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/RcsClientLib( 4206): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+W/CorpusConfigHelper( 1727): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1727): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+D/SettingsSliceProvider( 1041): java.lang.IllegalStateException: Invalid Slices key from path: wifi_calling
+E/BugleRcsEngine( 4760): [2] JibeService.onDestroy: JibeService: onDestroy() unregister factory exception: java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@f599572
+W/CorpusConfigHelper( 1727): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 1727): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+W/RcsClientLib( 4206): Error while stopping RCS engine.
+W/RcsClientLib( 4206): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 4206): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+W/RcsClientLib( 4206): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RcsClientLib( 4206): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RcsClientLib( 4206): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/RcsClientLib( 4206): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+E/ctbc    ( 4206): RuntimeException while executing runnable ctdz{cnpz@a7fbbba} with executor MoreExecutors.directExecutor()
+E/ctbc    ( 4206): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cayk.b' on a null object reference in method 'void ccdw.b(java.lang.Object)'
+E/ctbc    ( 4206): RuntimeException while executing runnable ctdz{cnpz@8e1f9c8} with executor MoreExecutors.directExecutor()
+E/ctbc    ( 4206): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cayk.b' on a null object reference in method 'void ccdw.b(java.lang.Object)'
+E/ctbc    ( 4206): RuntimeException while executing runnable ctdz{cnpz@95dd986} with executor MoreExecutors.directExecutor()
+E/ctbc    ( 4206): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cayk.b' on a null object reference in method 'void ccdw.b(java.lang.Object)'
+E/ctbc    ( 4206): RuntimeException while executing runnable ctdz{cnpz@300ea74} with executor MoreExecutors.directExecutor()
+E/ctbc    ( 4206): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cayk.b' on a null object reference in method 'void ccdw.b(java.lang.Object)'
+E/ctbc    ( 4206): RuntimeException while executing runnable ctdz{cnpz@1ae0812} with executor MoreExecutors.directExecutor()
+E/ctbc    ( 4206): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cayk.b' on a null object reference in method 'void ccdw.b(java.lang.Object)'
+E/ctbc    ( 4206): RuntimeException while executing runnable ctdz{cnpz@47c39e0} with executor MoreExecutors.directExecutor()
+E/ctbc    ( 4206): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cayk.b' on a null object reference in method 'void ccdw.b(java.lang.Object)'
+E/ctbc    ( 4206): RuntimeException while executing runnable ctdz{cnpz@560935e} with executor MoreExecutors.directExecutor()
+E/ctbc    ( 4206): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cayk.b' on a null object reference in method 'void ccdw.b(java.lang.Object)'
+E/ctbc    ( 4206): RuntimeException while executing runnable ctdz{cnpz@1695609} with executor MoreExecutors.directExecutor()
