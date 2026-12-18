@@ -3296,7 +3296,17 @@ function checkSponsorAvail(){
   }).catch(function(){ out.textContent = ""; });
 }
 document.getElementById("spDate").addEventListener("change", checkSponsorAvail);
-document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#fchat [data-sponsoropen]")){ var fc=document.getElementById("fchat"); if(fc) fc.classList.remove("show"); openSponsor(); } });
+document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#fchat [data-sponsoropen]")){ var fc=document.getElementById("fchat"); if(fc) fc.classList.remove("show"); document.body.classList.remove("fb-open"); openSponsor(); } })
+/* Safety net: never leave the page stuck unscrollable after a window closes. */
+function kaFixScrollLock(){
+  const b = document.body, sh = id=>{ const el = document.getElementById(id); return !!(el && el.classList.contains("show")); };
+  if(b.classList.contains("fb-open") && !sh("fchat")) b.classList.remove("fb-open");
+  if(b.classList.contains("fp-open") && !sh("fp") && !sh("carMode")) b.classList.remove("fp-open");
+  if(!b.classList.contains("fp-open") && (sh("fp") || sh("carMode"))) b.classList.add("fp-open");
+}
+document.addEventListener("click", ()=>setTimeout(kaFixScrollLock, 350), true);
+addEventListener("popstate", ()=>setTimeout(kaFixScrollLock, 350));
+document.addEventListener("keydown", e=>{ if(e.key === "Escape") setTimeout(kaFixScrollLock, 350); });;
 function sendSponsor(){
   const date = document.getElementById("spDate").value;
   const text = document.getElementById("spText").value.trim();
@@ -3550,11 +3560,15 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         if (tooBig && !text) text = "[A voice note was too long to send]";
         ft.value = ""; ft.style.height = "auto"; fbBlob = null; recUI();
         addBub("me", (text ? esc(text) : "\uD83C\uDFA4 Voice note") + (audio ? '<audio controls src="' + audio + '"></audio>' : ""));
-        return fbInit().then(function (x) {
-          return (x.auth.currentUser ? Promise.resolve() : x.U.signInAnonymously(x.auth)).then(function () {
-            if (window.KA_sendFeedback) window.KA_sendFeedback(text || "[Voice note]", FLAG_RE.test(text || ""), audio);
-            return fbRest(x, text, audio);
-          }).then(function () {
+        return fbInit().then(function (x) { return x; }, function () { return null; }).then(function (x) {
+          /* Two copies: the owner dashboard (kosherFeedback) and the shared inbox.
+             It counts as sent if either one gets through. */
+          var main1 = window.KA_sendFeedback ? Promise.resolve().then(function () { return window.KA_sendFeedback(text || "[Voice note]", FLAG_RE.test(text || ""), audio); }) : Promise.reject(new Error("no account code"));
+          var inbox = !x ? Promise.reject(new Error("inbox offline")) : (x.auth.currentUser ? Promise.resolve() : x.U.signInAnonymously(x.auth)).then(function () { return fbRest(x, text, audio); });
+          var settle = function (p) { return p.then(function () { return true; }, function (e) { try { console.warn("feedback copy failed", e && e.message); } catch (er) {} return false; }); };
+          return Promise.all([settle(main1), settle(inbox)]).then(function (ok) {
+            if (!ok[0] && !ok[1]) throw new Error("feedback not sent");
+            if (!ok[1]) return;
             try {
               x.auth.currentUser.getIdToken().then(function (tok) {
                 var base = "projects/" + CFG.projectId + "/databases/(default)/documents";
@@ -4469,7 +4483,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         };
         if (flagged) docData.flagged = true;
         if (audio && audio.length <= 750000) docData.audio = audio;
-        try{var last=+localStorage.getItem("kaFbAt")||0; if(Date.now()-last<60000) return Promise.resolve(); localStorage.setItem("kaFbAt",String(Date.now()));}catch(e){} return F.addDoc(F.collection(db, "kosherFeedback"), docData).catch(function () {});
+        try{var last=+localStorage.getItem("kaFbAt")||0; if(Date.now()-last<8000) return Promise.resolve("skip"); localStorage.setItem("kaFbAt",String(Date.now()));}catch(e){}
+        return F.addDoc(F.collection(db, "kosherFeedback"), docData);
       };
       window.KA_reportAction = function (action, report) {
         var ref = F.doc(db, "kosherReports", report.id);
