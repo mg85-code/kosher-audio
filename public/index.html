@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://wsrv.nl" crossorigin>
+<link rel="dns-prefetch" href="https://www.hebcal.com">
 <link rel="preload" href="episodes.json" as="fetch" crossorigin>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -159,6 +161,26 @@ main>h2.sec:first-child{margin-top:14px}
 .lrnday.rest .lrnbar{background:none; border:1.5px dashed var(--line)}
 .lrnnote{font-size:13px; color:var(--muted); margin:8px 0 0}
 .linkbtn{background:none; border:none; padding:0; color:var(--accent); font:inherit; font-weight:600; cursor:pointer}
+.showcard img, .ep img, .showhead img, .lrntile img{opacity:0; transition:opacity .28s ease}
+.showcard img.ld, .ep img.ld, .showhead img.ld, .lrntile img.ld{opacity:1}
+main.kafx{animation:kaview .2s ease-out both}
+@keyframes kaview{from{opacity:.35; transform:translateY(5px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){ .showcard img, .ep img, .showhead img{transition:none} main.kafx{animation:none} }
+details.epmore>summary{list-style:none; cursor:pointer; color:var(--accent); font-weight:600; font-size:14px; padding:2px 0 12px 76px}
+details.epmore>summary::-webkit-details-marker{display:none}
+details.epmore[open]>summary{padding-bottom:4px}
+@media (min-width:1000px){
+  body{max-width:none!important; margin:0!important; padding-left:236px!important}
+  body>header, body>main, body>.top, #main{max-width:1040px; margin-left:auto!important; margin-right:auto!important}
+  nav.tabs{top:0; bottom:0; left:0; right:auto; width:236px; max-width:none; margin:0; flex-direction:column; justify-content:flex-start; gap:4px;
+    padding:96px 14px 20px; border-top:none; border-right:1px solid var(--line); background:var(--bg)}
+  nav.tabs button{flex:none; flex-direction:row; justify-content:flex-start; gap:14px; min-height:46px; padding:10px 14px; border-radius:12px; font-size:15px}
+  nav.tabs button.on{background:var(--tile, rgba(127,127,127,.08))}
+  nav.tabs button.on svg{transform:none}
+  #player{left:calc(236px + 24px); right:24px; bottom:20px; max-width:980px}
+  .hrow .showcard{width:168px} .hrow .showcard img{width:168px; height:168px}
+  .lrnrow .lrntile{width:170px}
+}
 .bcount{display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:14px; margin:0 0 10px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{white-space:nowrap; padding:6px 12px; min-height:34px; font-size:13.5px; border-radius:999px; border:1px solid var(--line);
@@ -1191,7 +1213,7 @@ function showSiyumDone(y){
   for(let i=0;i<36;i++) conf += `<i class="conf" style="left:${(i*37)%100}%;top:${(i*53)%45}%;background:${cols[i%5]};transform:rotate(${i*29}deg)"></i>`;
   const nx = siyumNext(y.name);
   const el = document.createElement("div"); el.className = "cele"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Siyum");
-  el.innerHTML = `${conf}<div class="celeicon" aria-hidden="true">\u{1F389}</div><h1>Mazel tov!</h1><p class="cbig">You finished ${esc(y.name)}</p><p>${y.total} shiurim${hrs ? ` \u00B7 ${hrs} hours of learning` : ""}</p>${s ? `<p class="csub">With ${esc(s.title)} \u00B7 Started ${esc(fmtDate(y.start))}</p>` : ""}
+  el.innerHTML = `${conf}<div class="celeicon" aria-hidden="true">\u{1F389}</div><h1>Mazel tov!</h1><p class="cbig">You finished ${esc(y.name)}</p><p>${y.total} shiurim${hrs ? ` \u00B7 ${hrs} hours of learning` : ""}</p>${s ? `<p class="csub">With ${esc(s.title)} \u00B7 Started ${esc(fmtShortDate(y.start))}</p>` : ""}
     <div class="btns"><button type="button" class="b1" data-siyshare="1">Share my siyum</button>${nx ? `<button type="button" class="b2" data-siynext="1">Start the next one: ${esc(nx.name.replace("Masechta ",""))}</button>` : ""}<button type="button" class="b3" data-siyclose="1">Close</button></div>`;
   el.addEventListener("click", ev=>{
     if(ev.target.closest("[data-siyclose]")){ el.remove(); return; }
@@ -1211,10 +1233,10 @@ function siyumSection(){
   const act = list.filter(y=>!y.fin), fin = list.filter(y=>y.fin);
   const card = y=>{ const s = showById(y.show), n = Math.min((y.done||[]).length, y.total), pct = Math.round(n / y.total * 100);
     return `<div class="sycard${y.fin ? " fin" : ""}"><div class="syhead"><div><div class="syt">${esc(y.name)}</div><div class="sys">${esc(s.title)}</div></div><button type="button" class="syx" data-siyremove="${y.id}" aria-label="Remove ${esc(y.name)}">\u00D7</button></div>
-      <div class="sybar"><i style="width:${pct}%"></i></div><div class="syn"><span><b>${n}</b> of ${y.total}</span><span>${y.fin ? "Finished " + esc(fmtDate(y.fin)) + " \u2713" : (y.total - n) + " to go"}</span></div></div>`; };
+      <div class="sybar"><i style="width:${pct}%"></i></div><div class="syn"><span><b>${n}</b> of ${y.total}</span><span>${y.fin ? "Finished " + esc(fmtShortDate(y.fin)) + " \u2713" : (y.total - n) + " to go"}</span></div></div>`; };
   return `<div class="libbody0">` + act.map(card).join("") + fin.map(card).join("") + `<p class="sethint">To start one, open a podcast, tap \u22EF and choose Start a siyum.</p></div>`;
 }
-function fmtDate(k){ try{ const d = new Date(k + "T12:00:00"); return d.toLocaleDateString("en-US",{month:"short", day:"numeric"}); }catch(e){ return k; } }
+function fmtShortDate(k){ try{ const d = new Date(k + "T12:00:00"); return d.toLocaleDateString("en-US",{month:"short", day:"numeric"}); }catch(e){ return k; } }
 
 /* ---------- Daily Mix (opt-in in Settings) ---------- */
 function mixShows(){
@@ -1459,10 +1481,10 @@ function allEpisodes(){ const out=[]; for(const s of DATA.shows) if(inSection(s)
   out.sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")); return out; }
 
 function setHash(h){
-  try{ history.replaceState(null, "", h ? h : location.pathname + location.search); }catch(e){}
+  try{ history.replaceState(history.state, "", h ? h : location.pathname + location.search); }catch(e){}
 }
 function applyHash(){
-  if(String(location.hash || "") === "#/new"){ tab = "new"; openShowId = null; try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){} return; }
+  if(String(location.hash || "") === "#/new"){ tab = "new"; openShowId = null; try{ history.replaceState(history.state, "", location.pathname + location.search); }catch(e){} return; }
   const m = String(location.hash || "").match(/^#\/(show|ep)\/([A-Za-z0-9\-_:.]+)(?:\/t\/(\d+))?/);
   if(!m) return;
   if(m[1] === "show"){ const s0 = showById(m[2]); if(s0 && inSection(s0)) openShowId = m[2]; }
@@ -1691,6 +1713,14 @@ function renderBrowse(){
     (shows.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="browse">Show more (${shows.length - vis.length} more)</button></div>` : "") +
     (shows.length? "" : `<p class="empty">No podcasts in this category yet.</p>`);
 }
+function groupedRows(list, opts){
+  // One row per podcast; the rest of that podcast's episodes fold under "+N more".
+  const order = [], by = new Map();
+  for(const x of list){ if(!by.has(x.show.id)){ by.set(x.show.id, []); order.push(x.show.id); } by.get(x.show.id).push(x); }
+  return order.map(id=>{ const xs = by.get(id);
+    return epRow(xs[0].show, xs[0].ep, opts) + (xs.length > 1 ? `<details class="epmore"><summary>+ ${xs.length-1} more from ${esc(xs[0].show.title)}</summary>` + xs.slice(1).map(x=>epRow(x.show, x.ep, opts)).join("") + `</details>` : "");
+  }).join("");
+}
 function renderNew(){
   const news = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && isNew(x.ep));
   const todayS0 = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -1698,9 +1728,9 @@ function renderNew(){
   const todayS = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   for(const x of allEpisodes()){ if(x.ep.date && x.ep.date > todayS) continue; if(seenS[x.show.id]) continue; seenS[x.show.id] = 1; latest.push(x); if(latest.length >= 15) break; }
   let h = `<h2 class="sec">New From Podcasts You Follow</h2>`;
-  h += news.length ? `<div class="eplist">` + news.map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`
+  h += news.length ? `<div class="eplist">` + groupedRows(news, {markNew:true,nodesc:true}) + `</div>`
     : (lib.follows.length ? (()=>{ const rec = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && !(x.ep.date && x.ep.date > todayS0)).sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")).slice(0,6);
-        return `<p class="empty">You're all caught up. Here are the latest from podcasts you follow.</p>` + (rec.length ? `<div class="eplist">` + rec.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>` : ""); })()
+        return `<p class="empty">You're all caught up. Here are the latest from podcasts you follow.</p>` + (rec.length ? `<div class="eplist">` + groupedRows(rec, {nodesc:true}) + `</div>` : ""); })()
       : `<p class="empty">Follow some podcasts and their newest episodes will appear here.</p>`);
   h += `<h2 class="sec">Just Added</h2><div class="eplist">` + latest.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`;
   main.innerHTML = h;
@@ -1965,6 +1995,52 @@ function createCatalogSearch(query){
     return best.reduce((sum,n)=>sum+n,0)-bonus;
   };
 }
+let SIDX = null; const termMemo = new Map();
+function searchIndex(){
+  let n = 0; for(const sh of DATA.shows) n += sh.episodes.length;
+  const sig = DATA.shows.length + ":" + n;
+  if(SIDX && SIDX.sig === sig) return SIDX;
+  termMemo.clear();
+  const map = new Map();
+  const add = (w, kind, obj)=>{ let e = map.get(w); if(!e) map.set(w, e = {s:[], e:[], st:[]}); const a = e[kind]; if(a[a.length-1] !== obj) a.push(obj); };
+  for(const sh of DATA.shows){
+    for(const k of ["title","author","category"]) for(const w of searchField(sh,k).words) add(w, "s", sh);
+    for(const w of searchField(sh,"title").words) add(w, "st", sh);
+    for(const ep of sh.episodes) for(const k of ["title","description"]) for(const w of searchField(ep,k).words) add(w, "e", ep);
+  }
+  const words = Array.from(map.keys()).sort(), byLen = new Map();
+  for(const w of words){ const L = w.length; if(!byLen.has(L)) byLen.set(L, []); byLen.get(L).push(w); }
+  return SIDX = {sig, map, words, byLen};
+}
+function termWords(term){
+  // Every indexed word the scorer could accept for this term: exact, prefix (3+ letters) or one typo.
+  if(termMemo.has(term)) return termMemo.get(term);
+  const I = searchIndex(), out = [];
+  if(I.map.has(term)) out.push(term);
+  if(term.length >= 3){
+    let lo = 0, hi = I.words.length;
+    while(lo < hi){ const m = (lo + hi) >> 1; if(I.words[m] < term) lo = m + 1; else hi = m; }
+    for(let i = lo; i < I.words.length && I.words[i].startsWith(term); i++) if(I.words[i] !== term) out.push(I.words[i]);
+  }
+  if(term.length >= 4 && term.length <= 40 && !/\p{N}/u.test(term))
+    for(const L of [term.length-1, term.length, term.length+1]) for(const w of (I.byLen.get(L) || []))
+      if(w !== term && Math.max(term.length, w.length) >= 5 && !/\p{N}/u.test(w) && oneSearchEdit(term, w)) out.push(w);
+  termMemo.set(term, out); if(termMemo.size > 400) termMemo.delete(termMemo.keys().next().value);
+  return out;
+}
+function searchCandidates(q){
+  const terms = Array.from(new Set(searchWords(q)));
+  if(!terms.length || terms.length > 16) return null;
+  const I = searchIndex(); let best = null;
+  for(const t of terms){
+    const c = {s:new Set(), e:new Set(), st:new Set()};
+    for(const w of termWords(t)){ const e = I.map.get(w); for(const x of e.s) c.s.add(x); for(const x of e.e) c.e.add(x); for(const x of e.st) c.st.add(x); }
+    const size = c.s.size + c.e.size + c.st.size * 5;
+    if(!best || size < best.size) best = Object.assign(c, {size});
+    if(best.size === 0) break;
+  }
+  return best;
+}
 function rankedCatalogMatches(items, score){
   const matches = [];
   for(const item of items){
@@ -1979,13 +2055,14 @@ function renderSearch(){
   const runQ = q=>{
     const score = createCatalogSearch(q);
     const rank = (items, f)=>{ const out=[]; for(const it of items){ const r=f(it); if(r!==null) out.push({it,r}); } out.sort((x,y)=>x.r-y.r); return out; };
-    const sh = rank(DATA.shows.filter(inSection), s=>score([s,"title",0,true],[s,"author",4,true],[s,"category",8,false]));
-    const ep = rank(allEpisodes(), ({ep,show})=>score([ep,"title",0,true],[show,"title",4,true],[ep,"description",8,false]));
+    const cand = searchCandidates(q);
+    const sh = rank(DATA.shows.filter(x=>inSection(x) && (!cand || cand.s.has(x))), s=>score([s,"title",0,true],[s,"author",4,true],[s,"category",8,false]));
+    const ep = rank(allEpisodes().filter(x=>!cand || cand.e.has(x.ep) || cand.st.has(x.show)), ({ep,show})=>score([ep,"title",0,true],[show,"title",4,true],[ep,"description",8,false]));
     return {shows:sh.map(x=>x.it), eps:ep.map(x=>x.it), bestShow: sh.length ? sh[0].r : Infinity, bestEp: ep.length ? ep[0].r : Infinity};
   };
   let res = runQ(query), fallbackNote = "", epsFirst = false;
   const qWords = searchWords(query);
-  if(!res.shows.length && !res.eps.length && qWords.length > 1 && qWords.length <= 8){
+  if(!res.shows.length && !res.eps.length && qWords.length > 1 && qWords.length <= 6){
     // Nothing matches every word: leave words out (one, then two) and keep the closest version.
     let best = null;
     const tryWords = ws=>{ const r = runQ(ws.join(" ")); const b = Math.min(r.bestShow, r.bestEp);
@@ -2231,7 +2308,7 @@ function syncCar(){
   if(audio.duration){
     $("#carBarFill").style.width = (audio.currentTime / audio.duration * 100) + "%";
     $("#carPos").textContent = fmtT(audio.currentTime);
-    $("#carLeft").textContent = "-" + fmtT(Math.max(0, audio.duration - audio.currentTime));
+    $("#carLeft").textContent = isFinite(audio.duration) && audio.duration > 0 ? "-" + fmtT(Math.max(0, audio.duration - audio.currentTime)) : "--:--";
   }
 }
 let carWakeLock = null;
@@ -2510,7 +2587,7 @@ function syncFPSeek(){
   const s = $("#fpSeek");
   if(document.activeElement !== s) s.value = Math.floor(audio.currentTime / audio.duration * 1000);
   $("#fpCur").textContent = fmtT(audio.currentTime);
-  $("#fpRem").textContent = "-" + fmtT(Math.max(0, audio.duration - audio.currentTime));
+  $("#fpRem").textContent = isFinite(audio.duration) && audio.duration > 0 ? "-" + fmtT(Math.max(0, audio.duration - audio.currentTime)) : "--:--";
 }
 function syncFP(){
   if(!cur) return;
@@ -3035,6 +3112,74 @@ document.addEventListener("click", e=>{
 });
 function tabOrder(){ const b = document.getElementById("dashTab"); return (b && b.style.display !== "none") ? ["home","browse","new","dashboard","library"] : ["home","browse","new","library"]; }
 let tabCache={}, inSwitch=false; window.clearTabCache=function(){tabCache={};};
+/* ---------- Back button: close the top layer instead of leaving Jewdio ---------- */
+let kaIgnorePop = false;
+function kaOpenLayer(){
+  if(document.querySelector(".cele")) return "cele";
+  for(const id of ["siySheet","lrnSheet","sponsorSheet","repSheet","claimSheet","plSheet","shareSheet","epSheet"]){ const el = document.getElementById(id); if(el && el.classList.contains("show")) return id; }
+  const qv = document.getElementById("qv"); if(qv && !qv.classList.contains("hidden")) return "qv";
+  const fp = document.getElementById("fp"); if(fp && fp.classList.contains("show")) return "fp";
+  const car = document.getElementById("carMode"); if(car && !car.classList.contains("hidden") && car.offsetParent !== null) return "car";
+  if(menuOpen) return "menu";
+  if(openPlaylistId) return "playlist";
+  if(openShowId) return "show";
+  if(query) return "search";
+  if(tab !== "home") return "tab";
+  return "";
+}
+function kaSyncBack(){
+  if(kaIgnorePop) return; // a Back step is already being removed
+  const open = !!kaOpenLayer(), guarded = !!(history.state && history.state.kaGuard);
+  try{
+    if(open && !guarded){
+      // The step underneath is plain Home, so going back never reopens the page.
+      const here = location.href;
+      history.replaceState(null, "", location.pathname + location.search);
+      history.pushState({kaGuard:1}, "", here);
+    }
+    else if(!open && guarded){ kaIgnorePop = true; history.back(); }
+  }catch(e){}
+}
+function kaCloseTop(){
+  const L = kaOpenLayer();
+  if(L === "cele") document.querySelector(".cele").remove();
+  else if(L === "siySheet") closeSiyumStart();
+  else if(L === "lrnSheet") closeLearnPick();
+  else if(L === "sponsorSheet") closeSponsor();
+  else if(L === "repSheet") closeReport();
+  else if(L === "claimSheet") closeClaim();
+  else if(L === "plSheet") closePlSheet();
+  else if(L === "shareSheet") closeShare();
+  else if(L === "epSheet") closeSheet();
+  else if(L === "qv") closeQueue();
+  else if(L === "fp") closeFP();
+  else if(L === "car") closeCar();
+  else if(L === "menu"){ menuOpen = false; render(); window.scrollTo(0,0); }
+  else if(L === "playlist"){ openPlaylistId = null; render(); }
+  else if(L === "show") backFromShow();
+  else if(L === "search"){ query = ""; const si = document.getElementById("search"); if(si){ si.value = ""; si.blur(); } render(); }
+  else if(L === "tab") switchTab("home", -1);
+}
+// Pictures fade in once loaded; failed ones still show their letter tile.
+document.addEventListener("load", e=>{ const t = e.target; if(t && t.tagName === "IMG") t.classList.add("ld"); }, true);
+document.addEventListener("error", e=>{ const t = e.target; if(t && t.tagName === "IMG") setTimeout(()=>t.classList.add("ld"), 600); }, true);
+function kaMarkLoaded(){ document.querySelectorAll("main img:not(.ld)").forEach(i=>{ if(i.complete && i.naturalWidth) i.classList.add("ld"); }); }
+function kaViewFx(){ const m = document.getElementById("main"); if(!m) return; m.classList.remove("kafx"); void m.offsetWidth; m.classList.add("kafx"); }
+// Keep one Back step in history while anything is open.
+["render","openFP","closeFP","openSheet","closeSheet","openQueue","closeQueue","openSponsor","closeSponsor","openReport","closeReport",
+ "openClaim","closeClaim","openPlSheet","closePlSheet","closeShare","openLearnPick","closeLearnPick","openSiyumStart","closeSiyumStart",
+ "showSiyumDone","openCar","closeCar","switchTab","enterShow","backFromShow"].forEach(name=>{
+  const fn = window[name]; if(typeof fn !== "function" || fn.__kaBack) return;
+  const fx = ["switchTab","enterShow","backFromShow"].includes(name);
+  const w = function(){ const r = fn.apply(this, arguments); try{ kaSyncBack(); kaMarkLoaded(); if(fx) kaViewFx(); }catch(e){} return r; };
+  w.__kaBack = true; window[name] = w;
+});
+document.addEventListener("click", ()=>{ setTimeout(kaSyncBack, 0); }, true);
+addEventListener("popstate", ()=>{
+  if(kaIgnorePop){ kaIgnorePop = false; return; }
+  kaCloseTop();
+  setTimeout(kaSyncBack, 0);
+});
 function switchTab(name, dir, fromX){
   if(!tabOrder().includes(name)) return;
   clearTimeout(searchTimer);
@@ -3206,7 +3351,7 @@ async function loadCatalog(){
     window.KA_catalog = { shows: DATA.shows.length, episodes: DATA.shows.reduce((t,s)=>t+(s.episode_count||s.episodes.length),0), titles: Object.fromEntries(DATA.shows.map(s=>[s.id,s.title])) };
     for(const show of DATA.shows) for(const ep of show.episodes) recentIndex.set(ep.id,{show,ep});
     catalogState = "ready";
-    applyHash(); render(); if(!window.__kaHashBound){ window.__kaHashBound=true; addEventListener("hashchange", ()=>{ if(catalogState==="ready"){ applyHash(); render(); } }); }
+    applyHash(); render(); (window.requestIdleCallback || setTimeout)(()=>{ try{ searchIndex(); }catch(e){} }, {timeout:4000}); if(!window.__kaHashBound){ window.__kaHashBound=true; addEventListener("hashchange", ()=>{ if(catalogState==="ready"){ applyHash(); render(); } }); }
     if(lib.prefs.autoDownload && lib.follows.length){
       const todo = lib.follows.map(showById).filter(s=>s && inSection(s))
         .map(s=>latestEpOf(s)).filter(ep=>ep && !dlMeta[ep.id])
