@@ -41,6 +41,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             mkdir -p out
+            curl -sSL -o live.apk "https://kosher-audio.web.app/dl/jewdio.apk?t=$(date +%s)" && cp live.apk dl/jewdio.apk; sha1sum dl/jewdio.apk > out/apk-sha1.txt; ls -l dl/jewdio.apk >> out/apk-sha1.txt; curl -s https://kosher-audio.web.app/.well-known/assetlinks.json > out/assetlinks.json || true
             adb install -r dl/jewdio.apk > out/install.txt 2>&1 || true
             adb logcat -c || true
             adb shell am start -W -n app.jewdio.twa/.LauncherActivity > out/start.txt 2>&1 || true
