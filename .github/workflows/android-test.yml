@@ -55,11 +55,15 @@ jobs:
             sleep 1; adb exec-out screencap -p > out/1-splash.png || true
             sleep 7; adb exec-out screencap -p > out/2-after8s.png || true
             sleep 12; adb exec-out screencap -p > out/3-after20s.png || true
+            adb shell wm size > out/size.txt; W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); X=$(( ${W%x*} / 2 )); HH=${W#*x}
+            adb shell input swipe $X $(( HH * 8 / 10 )) $X $(( HH * 2 / 10 )) 300; sleep 4
+            adb exec-out screencap -p > out/3b-opened.png || true
             python3 tools/ui_tap.py '^Skip$' > out/steps.txt 2>&1 || true
             sleep 3; adb exec-out screencap -p > out/4-home.png || true
             python3 tools/ui_tap.py '^Settings$' >> out/steps.txt 2>&1 || true
             sleep 3; adb exec-out screencap -p > out/5-settings.png || true
             python3 tools/ui_tap.py '^Sign in' >> out/steps.txt 2>&1 || true
+            sleep 2; python3 tools/ui_tap.py '^Sign in$' >> out/steps.txt 2>&1 || true
             sleep 3; adb exec-out screencap -p > out/6-account.png || true
             python3 tools/ui_tap.py 'Continue with Google' >> out/steps.txt 2>&1 || true
             sleep 10; adb exec-out screencap -p > out/7-google.png || true
