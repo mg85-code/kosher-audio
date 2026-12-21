@@ -1,0 +1,82 @@
+# Full check of the Jewdio Android app on emulators: update from the live
+# version, open speed, splash, first screen, and the Google sign-in page.
+name: Android app test
+
+on:
+  push:
+    branches: [apk-test]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34, 35]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            dl
+            tools
+          sparse-checkout-cone-mode: false
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run app on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            mkdir -p out
+            curl -sSL -o live.apk "https://kosher-audio.web.app/dl/jewdio.apk?t=$(date +%s)"; sha1sum live.apk > out/live-sha1.txt
+            adb install live.apk > out/install-old.txt 2>&1 || true
+            adb install -r dl/jewdio-v4.apk > out/install-update.txt 2>&1 || true
+            adb shell dumpsys package app.jewdio.twa | grep -E "versionCode|versionName" > out/version.txt || true
+            adb root || true; sleep 3
+            adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line' || true
+            adb shell am set-debug-app --persistent com.android.chrome || true
+            adb shell am force-stop com.android.chrome || true
+            adb logcat -c || true
+            adb shell am start -W -n app.jewdio.twa/.LauncherActivity > out/start-cold.txt 2>&1 || true
+            sleep 1; adb exec-out screencap -p > out/1-splash.png || true
+            sleep 7; adb exec-out screencap -p > out/2-after8s.png || true
+            sleep 12; adb exec-out screencap -p > out/3-after20s.png || true
+            python3 tools/ui_tap.py '^Skip$' > out/steps.txt 2>&1 || true
+            sleep 3; adb exec-out screencap -p > out/4-home.png || true
+            python3 tools/ui_tap.py '^Settings$' >> out/steps.txt 2>&1 || true
+            sleep 3; adb exec-out screencap -p > out/5-settings.png || true
+            python3 tools/ui_tap.py '^Sign in' >> out/steps.txt 2>&1 || true
+            sleep 3; adb exec-out screencap -p > out/6-account.png || true
+            python3 tools/ui_tap.py 'Continue with Google' >> out/steps.txt 2>&1 || true
+            sleep 10; adb exec-out screencap -p > out/7-google.png || true
+            adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" > out/top.txt 2>&1 || true
+            adb shell am force-stop app.jewdio.twa; adb shell am force-stop com.android.chrome; sleep 2
+            adb shell am start -W -n app.jewdio.twa/.LauncherActivity > out/start-second.txt 2>&1 || true
+            sleep 10; adb exec-out screencap -p > out/8-reopen.png || true
+            adb logcat -d -v brief > out/logcat-all.txt || true
+            adb logcat -d -b crash > out/crash.txt || true
+
+      - name: Save results
+        if: always()
+        run: |
+          grep -E "AndroidRuntime|FATAL|jewdio|Exception|TrustedWebActivity|Digital Asset|verif" out/logcat-all.txt | head -400 > out/logcat-key.txt || true
+          mkdir -p /tmp/res/api-${{ matrix.api }} && cp -r out/* /tmp/res/api-${{ matrix.api }}/ || true
+          cd /tmp/res
+          git init -q && git config user.name "apk-test" && git config user.email "apk-test@users.noreply.github.com"
+          git checkout -q -b r
+          git add -A && git commit -q -m "API ${{ matrix.api }} results"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:apk-test-results-${{ matrix.api }}
