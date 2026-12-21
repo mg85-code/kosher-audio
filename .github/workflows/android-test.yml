@@ -42,7 +42,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             mkdir -p out
-            curl -sSL -o live.apk "https://kosher-audio.web.app/dl/jewdio.apk?t=$(date +%s)"; sha1sum live.apk > out/live-sha1.txt
+            sleep 1; curl -sSL -o live.apk "https://kosher-audio.web.app/dl/jewdio.apk?t=$(date +%s)"; sha1sum live.apk > out/live-sha1.txt
             adb install live.apk > out/install-old.txt 2>&1 || true
             adb install -r dl/jewdio-v4.apk > out/install-update.txt 2>&1 || true
             adb shell dumpsys package app.jewdio.twa | grep -E "versionCode|versionName" > out/version.txt || true
@@ -57,8 +57,9 @@ jobs:
             sleep 12; adb exec-out screencap -p > out/3-after20s.png || true
             adb shell wm size > out/size.txt; W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); X=$(( ${W%x*} / 2 )); HH=${W#*x}
             adb shell input swipe $X $(( HH * 8 / 10 )) $X $(( HH * 2 / 10 )) 300; sleep 4
+            python3 tools/ui_tap.py 'Swipe up to open|Open Jewdio' > out/steps.txt 2>&1 || true; sleep 4
             adb exec-out screencap -p > out/3b-opened.png || true
-            python3 tools/ui_tap.py '^Skip$' > out/steps.txt 2>&1 || true
+            python3 tools/ui_tap.py '^Skip$' >> out/steps.txt 2>&1 || true
             sleep 3; adb exec-out screencap -p > out/4-home.png || true
             python3 tools/ui_tap.py '^Settings$' >> out/steps.txt 2>&1 || true
             sleep 3; adb exec-out screencap -p > out/5-settings.png || true
