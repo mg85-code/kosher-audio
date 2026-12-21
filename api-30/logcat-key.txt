@@ -1,0 +1,400 @@
+W/GrowthKit( 4950): java.lang.NullPointerException: Unable to get GrowthKit Component from host app: com.google.android.calendar
+W/Notifications( 4950): java.lang.IllegalStateException: Unable to get ChimeComponent from host app. Did you mean for your application to extend GeneratedComponentManager or HasComponent or to use jcga.libraries.notifications.injection.Chime#set(ChimeComponent)?
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+W/BroadcastQueue(  497): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:app.jewdio.twa flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+W/ConnectionTracker( 4881): Exception thrown while unbinding
+W/ConnectionTracker( 4881): java.lang.IllegalArgumentException: Service not registered: lm@56a5458
+W/YouTubeMusic( 5144): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5144): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTube ( 4556): abwi: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+W/YouTube ( 4556): Caused by: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+I/ActivityTaskManager(  497): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} from uid 0
+I/ActivityManager(  497): Start proc 5431:app.jewdio.twa/u0a167 for pre-top-activity {app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+W/app.jewdio.twa( 5431): Unexpected CPU variant for X86 using defaults: x86_64
+D/ArtManagerInternalImpl(  497): /data/misc/iorapd/app.jewdio.twa/4/app.jewdio.twa.LauncherActivity/compiled_traces/compiled_trace.pb doesn't exist
+I/ActivityTaskManager(  497): Displayed app.jewdio.twa/.LauncherActivity: +401ms
+W/YouTubeMusic( 5144): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5144): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+E/cr_ResourceBundle( 5457): Error while loading asset assets/stored-locales/en-US.pak: java.io.FileNotFoundException: assets/stored-locales/en-US.pak
+E/cr_ResourceBundle( 5457): java.io.FileNotFoundException: assets/stored-locales/en-US.pak
+E/TypefaceCompatApi26Impl( 5457): Unable to collect necessary methods for class java.lang.NoSuchMethodException
+E/TypefaceCompatApi26Impl( 5457): java.lang.NoSuchMethodException: android.graphics.FontFamily.<init> []
+E/AsyncOperation( 1161): OperationException[Status{statusCode=No config packages for log source, or config package not registered, resolution=null}]
+I/TWAConnectionPool( 5457): Found app.jewdio.twa.DelegationService to handle request for https://kosher-audio.web.app
+W/ConnectionTracker( 5144): Exception thrown while unbinding
+W/ConnectionTracker( 5144): java.lang.IllegalArgumentException: Service not registered: lbw@a811483
+W/YouTubeMusic( 5144): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5144): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTube ( 4556): abwi: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+W/YouTube ( 4556): Caused by: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+I/iorapd  (  433): Perfetto TraceBuffer saved to file: /data/misc/iorapd/app.jewdio.twa/4/app.jewdio.twa.LauncherActivity/raw_traces/1797890465878639683.perfetto_trace.pb
+D/ProfileInstaller( 5431): Installing profile for app.jewdio.twa
+W/YouTubeMusic( 5144): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5144): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+D/AvrcpMediaPlayerList(  701): Name of package changed: app.jewdio.twa
+I/Fitness ( 1161): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:app.jewdio.twa flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+W/YouTube ( 4556): abwi: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+W/YouTube ( 4556): Caused by: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+W/YouTubeMusic( 5144): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5144): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+D/AndroidRuntime( 5709): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5709): Using default boot image
+I/AndroidRuntime( 5709): Leaving lock profiling enabled
+D/AndroidRuntime( 5709): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 5709): Shutting down VM
+I/AndroidRuntime( 5709): NOTE: attach of thread 'Binder:5709_2' failed
+W/GH.DelegateICarSupplier( 4404): java.lang.IllegalArgumentException: Service not registered: bdx@a5d1b1a
+D/AndroidRuntime( 5725): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5725): Using default boot image
+I/AndroidRuntime( 5725): Leaving lock profiling enabled
+D/AndroidRuntime( 5725): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 5725): Shutting down VM
+I/dex2oat32( 5746): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --classpath-dir=/apex/com.android.os.statsd/javalib --class-loader-context=PCL[];PCL[/system/framework/com.android.location.provider.jar:/system/framework/services.jar:/system/framework/ethernet-service.jar:/apex/com.android.permission/javalib/service-permission.jar:/apex/com.android.wifi/javalib/service-wifi.jar:/apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+W/GLSUser ( 1161): java.io.IOException: Invalid scope
+W/Conscrypt( 1161): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1161): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/GLSUser ( 1161): [AppCertManager] IOException while requesting key: 
+W/GLSUser ( 1161): java.io.IOException: Invalid device key response.
+D/AndroidRuntime( 5816): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5816): Using default boot image
+I/AndroidRuntime( 5816): Leaving lock profiling enabled
+D/AndroidRuntime( 5816): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 5816): Shutting down VM
+D/AndroidRuntime( 5834): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5834): Using default boot image
+I/AndroidRuntime( 5834): Leaving lock profiling enabled
+D/AndroidRuntime( 5834): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 5834): Shutting down VM
+E/AwarenessRouterSyncMgr( 5847): Exception while syncing fences
+E/AwarenessRouterSyncMgr( 5847): java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Account associated with identity was null
+E/AwarenessRouterSyncMgr( 5847): Caused by: java.lang.IllegalStateException: Account associated with identity was null
+W/YouTubeMusic( 5847): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5847): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+D/AndroidRuntime( 6008): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6008): Using default boot image
+I/AndroidRuntime( 6008): Leaving lock profiling enabled
+D/AndroidRuntime( 6008): Calling main entry com.android.commands.uiautomator.Launcher
+W/YouTubeMusic( 5847): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5847): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+D/AndroidRuntime( 6008): Shutting down VM
+W/ConnectionTracker( 5847): Exception thrown while unbinding
+W/ConnectionTracker( 5847): java.lang.IllegalArgumentException: Service not registered: lbw@c671de
+W/YouTubeMusic( 5847): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5847): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/Conscrypt( 1161): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/AndroidRuntime( 6035): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6035): Using default boot image
+I/AndroidRuntime( 6035): Leaving lock profiling enabled
+D/AndroidRuntime( 6035): Calling main entry com.android.commands.uiautomator.Launcher
+W/Conscrypt( 1161): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1161): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/AndroidRuntime( 6035): Shutting down VM
+W/Conscrypt( 1161): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/YouTube ( 4556): abwi: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+W/YouTube ( 4556): Caused by: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+D/AndroidRuntime( 6052): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6052): Using default boot image
+I/AndroidRuntime( 6052): Leaving lock profiling enabled
+D/AndroidRuntime( 6052): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6052): Shutting down VM
+W/YouTubeMusic( 5847): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5847): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@d08df8} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@5bd8136} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@e7c91a4} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@6587ac2} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@ac32410} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@3b7810e} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@49e713c} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@8eea01a} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@e7f6528} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@c46a3e6} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@ef9abd4} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@dc91872} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@7548c03} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@1a951b9} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@689e55f} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@a845075} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@91787b} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@5d67ef1} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@7b52157} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1835): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@a43192d} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1835): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+D/StrictMode( 1835): 	at android.os.Parcel.readExceptionCode(Parcel.java:2318)
+D/StrictMode( 1835): 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
+D/AndroidRuntime( 6101): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6101): Using default boot image
+I/AndroidRuntime( 6101): Leaving lock profiling enabled
+D/AndroidRuntime( 6101): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6101): Shutting down VM
+D/AndroidRuntime( 6185): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6185): Using default boot image
+I/AndroidRuntime( 6185): Leaving lock profiling enabled
+D/AndroidRuntime( 6185): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6185): Shutting down VM
+D/AndroidRuntime( 6205): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6205): Using default boot image
+I/AndroidRuntime( 6205): Leaving lock profiling enabled
+D/AndroidRuntime( 6205): Calling main entry com.android.commands.uiautomator.Launcher
+W/YouTubeMusic( 5847): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5847): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+D/AndroidRuntime( 6205): Shutting down VM
+W/CrUtilityMain( 6230): type=1400 audit(0.0:61): avc: denied { setattr } for name="verified_contents.json" dev="dm-5" ino=132090 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c131,c256,c512,c768 tclass=file permissive=0
+W/CrUtilityMain( 6343): type=1400 audit(0.0:77): avc: denied { setattr } for name="verified_contents.json" dev="dm-5" ino=132139 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c131,c256,c512,c768 tclass=file permissive=0
+D/AndroidRuntime( 6393): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6393): Using default boot image
+I/AndroidRuntime( 6393): Leaving lock profiling enabled
+D/AndroidRuntime( 6393): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6393): Shutting down VM
+D/AndroidRuntime( 6411): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6411): Using default boot image
+I/AndroidRuntime( 6411): Leaving lock profiling enabled
+D/AndroidRuntime( 6411): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 6411): Shutting down VM
+D/AndroidRuntime( 6430): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6430): Using default boot image
+I/AndroidRuntime( 6430): Leaving lock profiling enabled
+D/AndroidRuntime( 6430): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6430): Shutting down VM
+D/AndroidRuntime( 6450): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6450): Using default boot image
+I/AndroidRuntime( 6450): Leaving lock profiling enabled
+D/AndroidRuntime( 6450): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6450): Shutting down VM
+D/AndroidRuntime( 6468): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6468): Using default boot image
+I/AndroidRuntime( 6468): Leaving lock profiling enabled
+D/AndroidRuntime( 6468): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6468): Shutting down VM
+D/AndroidRuntime( 6488): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6488): Using default boot image
+I/AndroidRuntime( 6488): Leaving lock profiling enabled
+D/AndroidRuntime( 6488): Calling main entry com.android.commands.uiautomator.Launcher
+W/YouTubeMusic( 5847): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5847): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+D/AndroidRuntime( 6488): Shutting down VM
+D/AndroidRuntime( 6506): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6506): Using default boot image
+I/AndroidRuntime( 6506): Leaving lock profiling enabled
+D/AndroidRuntime( 6506): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6506): Shutting down VM
+D/AndroidRuntime( 6524): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6524): Using default boot image
+I/AndroidRuntime( 6524): Leaving lock profiling enabled
+D/AndroidRuntime( 6524): Calling main entry com.android.commands.uiautomator.Launcher
+W/GLSUser ( 1161): java.io.IOException: Invalid scope
+W/GLSUser ( 1161): [AppCertManager] IOException while requesting key: 
+W/GLSUser ( 1161): java.io.IOException: Invalid device key response.
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@83d59f7
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@6112782
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@6ed7ed0
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@92e39ce
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@6f3b7fc
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@ff824da
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@cc257e8
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@943b4a6
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@8590a94
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@a667532
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@83d59f7
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@6112782
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@6ed7ed0
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@92e39ce
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@6f3b7fc
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@ff824da
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@cc257e8
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@943b4a6
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@8590a94
+W/RcsClientLib( 6542): java.lang.IllegalArgumentException: Service not registered: aeed@a667532
+D/AndroidRuntime( 6524): Shutting down VM
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@4a00103} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@3fe4eb9} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@597aa5f} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@9ac1d75} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@3368d7b} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@42e1bf1} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@8168657} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@2f7862d} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@49330f3} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@f735829} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@925e94f} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@4c04de5} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@a81cb6b} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@72ce361} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@b6fb347} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@773549d} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@86a3ce3} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@db59d99} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@f9c43f} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@8397a55} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@ad0655b} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@9e466d1} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@aa5fc37} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@4779f0d} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+W/OpaSSRequestSender( 1835): Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
+W/BugleDataModel( 6542): java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{c7c3bfe u0a144 TRNB idle procs:1 seq(0,0,0)}
+W/BugleDataModel( 6542): java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{c7c3bfe u0a144 TRNB idle procs:1 seq(0,0,0)}
+D/AndroidRuntime( 6651): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6651): Using default boot image
+I/AndroidRuntime( 6651): Leaving lock profiling enabled
+D/AndroidRuntime( 6651): Calling main entry com.android.commands.uiautomator.Launcher
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@32172fc} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@737d7da} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@d90c2e8} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@4b97a6} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@f232594} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@d898832} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@d70700} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@443f57e} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@b25932c} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@aa5eb8a} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@2eeb618} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@c7f3656} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+D/AndroidRuntime( 6651): Shutting down VM
+D/AndroidRuntime( 6684): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6684): Using default boot image
+I/AndroidRuntime( 6684): Leaving lock profiling enabled
+D/AndroidRuntime( 6684): Calling main entry com.android.commands.uiautomator.Launcher
+W/BugleDataModel( 6542): java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{c7c3bfe u0a144 TRNB idle procs:1 seq(0,0,0)}
+D/AndroidRuntime( 6684): Shutting down VM
+D/AndroidRuntime( 6710): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6710): Using default boot image
+I/AndroidRuntime( 6710): Leaving lock profiling enabled
+D/AndroidRuntime( 6710): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6710): Shutting down VM
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@fdc3bd0} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@acbbece} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@c9144fc} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@e68f9da} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@32bb4e8} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@66cd9a6} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@87b3794} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@17cea32} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@c9e3900} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@10b777e} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@12de52c} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+E/ailw    ( 6542): RuntimeException while executing runnable aioi{aauk@9638d8a} with executor MoreExecutors.directExecutor()
+E/ailw    ( 6542): java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+D/AndroidRuntime( 6731): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6731): Using default boot image
+I/AndroidRuntime( 6731): Leaving lock profiling enabled
+D/AndroidRuntime( 6731): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6731): Shutting down VM
+D/AndroidRuntime( 6749): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6749): Using default boot image
+I/AndroidRuntime( 6749): Leaving lock profiling enabled
+D/AndroidRuntime( 6749): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6749): Shutting down VM
+D/AndroidRuntime( 6767): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6767): Using default boot image
+I/AndroidRuntime( 6767): Leaving lock profiling enabled
+D/AndroidRuntime( 6767): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6767): Shutting down VM
+D/AndroidRuntime( 6791): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6791): Using default boot image
+I/AndroidRuntime( 6791): Leaving lock profiling enabled
+D/AndroidRuntime( 6791): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6791): Shutting down VM
+D/AndroidRuntime( 6809): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6809): Using default boot image
+I/AndroidRuntime( 6809): Leaving lock profiling enabled
+D/AndroidRuntime( 6809): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6809): Shutting down VM
+D/AndroidRuntime( 6827): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6827): Using default boot image
+I/AndroidRuntime( 6827): Leaving lock profiling enabled
+D/AndroidRuntime( 6827): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6827): Shutting down VM
+D/AndroidRuntime( 6847): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6847): Using default boot image
+I/AndroidRuntime( 6847): Leaving lock profiling enabled
+D/AndroidRuntime( 6847): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6847): Shutting down VM
+D/AndroidRuntime( 6865): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6865): Using default boot image
+I/AndroidRuntime( 6865): Leaving lock profiling enabled
+D/AndroidRuntime( 6865): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6865): Shutting down VM
+D/AndroidRuntime( 6885): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6885): Using default boot image
+I/AndroidRuntime( 6885): Leaving lock profiling enabled
+D/AndroidRuntime( 6885): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6885): Shutting down VM
+I/ActivityManager(  497): Force stopping app.jewdio.twa appid=10167 user=0: from pid 6914
+I/ActivityManager(  497): Killing 5431:app.jewdio.twa/u0a167 (adj 100): stop app.jewdio.twa due to from pid 6914

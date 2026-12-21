@@ -1,0 +1,7 @@
+Starting: Intent { cmp=app.jewdio.twa/.LauncherActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.jewdio.twa/.LauncherActivity
+TotalTime: 401
+WaitTime: 410
+Complete
