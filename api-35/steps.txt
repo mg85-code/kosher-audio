@@ -1,0 +1,6 @@
+tapped 'Jewdio Open Jewdio'
+NOT FOUND ^Skip$
+tapped 'Settings'
+NOT FOUND ^Sign in
+NOT FOUND ^Sign in$
+NOT FOUND Continue with Google

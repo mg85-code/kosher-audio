@@ -1,0 +1,400 @@
+W/WifiService(  554): Permission violation - getConfiguredNetworks not allowed for uid=10140, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10140 has no location permission
+V/WindowManagerShell(  906): Transition requested (#9): android.os.BinderProxy@70f3962 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=46192 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8c37af3} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{5a393b0 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 9 }
+I/ActivityTaskManager(  554): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+I/AppsFilter(  554): interaction: PackageSetting{921e086 com.android.microdroid.empty_payload/10205} -> PackageSetting{c457672 app.jewdio.twa/10209} BLOCKED
+I/TopTaskTracker( 1216): onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity }
+I/AppWidgetServiceImpl(  554): Updating package stopped masked state for uid 10209 package app.jewdio.twa isStopped false
+W/AiAiAutofill( 1462): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+I/ActivityManager(  554): Start proc 2784:app.jewdio.twa/u0a209 for next-top-activity {app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+I/app.jewdio.twa( 2784): Using CollectorTypeCMC GC.
+W/app.jewdio.twa( 2784): Unexpected CPU variant for x86: x86_64.
+W/app.jewdio.twa( 2784): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+E/app.jewdio.twa( 2784): Not starting debugger since process cannot load the jdwp agent.
+D/nativeloader( 2784): Configuring clns-7 for other apk /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.jewdio.twa
+I/ModuleSetMgr( 1324): Download of container feature kids_get_parent_verification_intent is disabled.
+W/WellbeingSettingsProvid( 1390): java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 11 milliseconds, 95257 nanoseconds delay) for lep@a0d6ffd[status=PENDING, info=[inputFuture=[leo@a85f4f2[status=PENDING, setFuture=[ldw@d73743[status=PENDING, info=[inputFuture=[lep@f4b21c0[status=PENDING, info=[inputFuture=[lep@1c60ef9[status=PENDING, info=[inputFuture=[lfl@77a6e3e[status=PENDING, info=[futures=[lep@eac049f[status=PENDING, info=[inputFuture=[lep@aa099ec[status=PENDING, info=[inputFuture=[lgj@dcfa1b5[status=PENDING, info=[delegate=[lhp@bab304a[status=PENDING, info=[task=[running=[NOT STARTED YET], propagating=[caw@3d64bbb]]]]]]]], function=[propagating=[cag@af368d8]]]]], function=[propagating=[cme@2a5a431]]]]]]]], function=[propagating=[dhi@7740716]]]]], function=[propagating=[bxu@793e897]]]]], exceptionType=[class java.lang.Throwable], fallback=[propagating=[cau@6a23a84]]]]]]], function=[propagating=[bxu@6ff526d]]]]
+I/IntentFilterIntentOp( 1324): Verifying IntentFilter. verificationId:7 scheme:"https" hosts:"g.co" package:"com.android.wallpaper". [CONTEXT service_id=244 ]
+I/AppLinksUtilsV1( 1324): Legacy cross-profile verification enabled [CONTEXT service_id=244 ]
+D/ShortcutService(  554): rescanPackageIfNeeded 0@app.jewdio.twa, forceRescan=false , isNewApp=false
+D/ShortcutService(  554): Package app.jewdio.twa has 0 manifest shortcut(s), and 0 share target(s)
+D/ShortcutService(  554): Package app.jewdio.twa updated, version -1 -> 4
+D/ShortcutService(  554): Package app.jewdio.twa: publishing manifest shortcuts
+D/ShortcutService(  554): app.jewdio.twa: last reset=0, now=1797890447055, last=1797890426583: resetting
+D/CoreBackPreview(  554): Window{a22d1e4 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@19fe13, mPriority=0, mIsAnimationCallback=false}
+D/ShortcutService(  554): Saving package item app.jewdio.twa to /data/system_ce/0/shortcut_service/packages/app.jewdio.twa.xml
+I/ActivityTaskManager(  554): Displayed app.jewdio.twa/.LauncherActivity for user 0: +933ms
+V/WindowManager(  554): Sent Transition (#9) createdAt=12-21 22:00:46.510 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=46192 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{49d4c2b Task{200ce37 #8 type=standard A=10209:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{870b888 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 9 }
+V/WindowManager(  554):         {WCT{RemoteToken{49d4c2b Task{200ce37 #8 type=standard A=10209:app.jewdio.twa}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=8)/@0x81bcc4b sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 taskParent=-1}
+W/Telephony( 1034): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1034): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+I/Blockstore( 1324): [DataStoreImpl] Clearing Blockstore Data for package app.jewdio.twa [CONTEXT service_id=258 ]
+D/BatterySettingsMigrateChecker( 1036): invoke verifySaverConfiguration()
+D/BatterySettingsMigrateChecker( 1036): invoke verifyOptimizationModes()
+I/ImeTracker(  554): app.jewdio.twa:71f0845b: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+I/ImeTracker(  554): app.jewdio.twa:71f0845b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1342): GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=app.jewdio.twa, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+W/PackageConfigPersister(  554): App-specific configuration not found for packageName: app.jewdio.twa and userId: 0
+E/gclu    ( 1324): java.lang.RuntimeException: ManagedChannel allocation site
+E/gclu    ( 1324): java.lang.RuntimeException: ManagedChannel allocation site
+D/ShortcutService(  554): Getting shortcuts for launcher= com.android.systemuiuser=0 pkg=app.jewdio.twa
+E/gclu    ( 1324): java.lang.RuntimeException: ManagedChannel allocation site
+W/SQLiteLog( 1324): (28) double-quoted string literal: "app.jewdio.twa"
+D/ShortcutService(  554): Getting shortcuts for launcher= com.google.android.apps.nexuslauncheruser=0 pkg=app.jewdio.twa
+V/WindowManagerShell(  906): Transition requested (#10): android.os.BinderProxy@e9ba693 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=2 lastActiveTime=47948 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@db8e6d0} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2edd6c9 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 10 }
+D/ShortcutService(  554): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Telephony( 1034): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1034): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1034): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/AiAiAutofill( 1462): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/AiAiAutofill( 1462): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+V/WindowManagerShell(  906): onTransitionReady (#10) android.os.BinderProxy@e9ba693: {id=10 t=OPEN f=0x0 trk=0 opt={t=CUSTOM enterResId=0 exitResId=0} r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{ebf35b9 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x4d04db9 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1 bc=ffffffff component=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a3e666a u0 app.jewdio.twa/.LauncherActivity)/@0xa75a5fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 bc=ffffffff component=app.jewdio.twa/.LauncherActivity}]}
+V/WindowManagerShell(  906): Transition doesn't have explicit remote, search filters for match for {id=10 t=OPEN f=0x0 trk=0 opt={t=CUSTOM enterResId=0 exitResId=0} r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{ebf35b9 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x4d04db9 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1 bc=ffffffff component=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a3e666a u0 app.jewdio.twa/.LauncherActivity)/@0xa75a5fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 bc=ffffffff component=app.jewdio.twa/.LauncherActivity}]}
+V/WindowManagerShell(  906): start default transition animation, info = {id=10 t=OPEN f=0x0 trk=0 opt={t=CUSTOM enterResId=0 exitResId=0} r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{ebf35b9 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x4d04db9 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1 bc=ffffffff component=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a3e666a u0 app.jewdio.twa/.LauncherActivity)/@0xa75a5fe sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 bc=ffffffff component=app.jewdio.twa/.LauncherActivity}]}
+V/WindowManager(  554): Sent Transition (#10) createdAt=12-21 22:00:48.295 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=2 lastActiveTime=47948 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{49d4c2b Task{200ce37 #8 type=standard A=10209:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{3cd4bd8 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 10 }
+V/WindowManager(  554):         {null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a3e666a u0 app.jewdio.twa/.LauncherActivity)/@0xb4b5445 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 bc=ffffffff component=app.jewdio.twa/.LauncherActivity}
+I/ModuleSetMgr( 1324): Download of container feature kids_get_parent_verification_intent is disabled.
+W/AsyncOperation( 1178): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+E/PhenotypeFlagCommitter( 1324): java.util.concurrent.TimeoutException: Timed out waiting for Task
+I/IntentFilterIntentOp( 1324): Verifying IntentFilter. verificationId:8 scheme:"https" hosts:"kosher-audio.web.app" package:"app.jewdio.twa". [CONTEXT service_id=244 ]
+I/AppLinksUtilsV1( 1324): Legacy cross-profile verification enabled [CONTEXT service_id=244 ]
+D/CoreBackPreview(  554): Window{a22d1e4 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback null
+W/InputManager-JNI(  554): Input channel object 'a22d1e4 app.jewdio.twa/app.jewdio.twa.LauncherActivity (client)' was disposed without first being removed with the input manager!
+W/AsyncOperation( 1178): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+I/AppsFilter(  554): interaction: PackageSetting{921e086 com.android.microdroid.empty_payload/10205} -> PackageSetting{8245891 app.jewdio.twa/10209} BLOCKED
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+I/WM-WorkerWrapper( 2323): androidx.work.impl.WorkerStoppedException
+E/PhenotypeFlagCommitter( 2825): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+I/ChimeraSrvcProxy( 1178): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/cr_TWAClient( 2825): java.util.concurrent.ExecutionException: java.lang.IllegalArgumentException: No service exists for scope
+W/cr_TWAClient( 2825): Caused by: java.lang.IllegalArgumentException: No service exists for scope
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/CarrierSvcBindHelper( 1034): onPackageModified: app.jewdio.twa
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+D/ImsResolver( 1034): maybeAddedImsService, packageName: app.jewdio.twa
+D/ProfileInstaller( 2784): Installing profile for app.jewdio.twa
+E/SystemServiceRegistry(  985): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/WellbeingSettingsProvid( 1390): java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 12 milliseconds, 324666 nanoseconds delay) for lep@57a8ac9[status=PENDING, info=[inputFuture=[leo@bec85ce[status=PENDING, setFuture=[ldw@fcdecef[status=PENDING, info=[inputFuture=[lep@8b8e3fc[status=PENDING, info=[inputFuture=[lep@d180a85[status=PENDING, info=[inputFuture=[lfl@e4f30da[status=PENDING, info=[futures=[lep@b36690b[status=PENDING, info=[inputFuture=[lep@3ae43e8[status=PENDING, info=[inputFuture=[lgj@753ca01[status=PENDING, info=[delegate=[lhp@3ff80a6[status=PENDING, info=[task=[running=[NOT STARTED YET], propagating=[caw@3608ae7]]]]]]]], function=[propagating=[cag@17b694]]]]], function=[propagating=[cme@e32053d]]]]]]]], function=[propagating=[dhi@3130132]]]]], function=[propagating=[bxu@820ee83]]]]], exceptionType=[class java.lang.Throwable], fallback=[propagating=[cau@b03a800]]]]]]], function=[propagating=[bxu@dbeb839]]]]
+I/AiAiEcho( 1462): AppFetcherImpl onPackageChanged app.jewdio.twa.
+D/ShortcutService(  554): changing package: app.jewdio.twa userId0
+D/ShortcutService(  554): handlePackageChanged: app.jewdio.twa user=0
+D/ShortcutService(  554): rescanPackageIfNeeded 0@app.jewdio.twa, forceRescan=true , isNewApp=false
+D/ShortcutService(  554): Package app.jewdio.twa has 0 manifest shortcut(s), and 0 share target(s)
+D/ShortcutService(  554): Package app.jewdio.twa updated, version 4 -> 4
+D/ShortcutService(  554): Package app.jewdio.twa: publishing manifest shortcuts
+I/AiAiEcho( 1462): AppIndexer Package:[app.jewdio.twa] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1462): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is updated.].
+W/Conscrypt( 1178): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1178): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/ShortcutService(  554): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+D/ShortcutService(  554): Saving package item app.jewdio.twa to /data/system_ce/0/shortcut_service/packages/app.jewdio.twa.xml
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/Telephony( 1034): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1034): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1034): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1034): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/Telephony( 1034): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1034): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+W/gle.android.gms( 1324): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk' with 1 weak references
+I/artd    (  702): /data/app/~~oT8RMJJmsg_ku3VaPLgcCw==/com.android.chrome-eFUN67hypOyuLKKccebHwA==/oat/x86_64/Chrome.odex is kOatUpToDate with filter verify
+D/ShortcutService(  554): Getting shortcuts for launcher= com.android.systemuiuser=0 pkg=app.jewdio.twa
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+D/ShortcutService(  554): Getting shortcuts for launcher= com.google.android.apps.nexuslauncheruser=0 pkg=app.jewdio.twa
+D/ShortcutService(  554): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+D/PackageUpdatedTask( 1216): Package updated: mOp=UPDATE packages=[app.jewdio.twa]
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+I/ChimeraSrvcProxy( 1178): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/Telephony( 1034): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Telephony( 1034): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+W/Conscrypt( 1178): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1178): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/s.nexuslauncher( 1216): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk' with 1 weak references
+E/A       ( 1555): com.google.android.libraries.geller.portable.GellerException: Code: INVALID_ARGUMENT, Message: Account name is null.
+W/SemanticLocation( 1178): java.util.concurrent.TimeoutException: Waited 10000 milliseconds (plus 1 milliseconds, 447636 nanoseconds delay) for etvv@64ae356[status=PENDING, info=[function=[ddbg@9ab2fd7]]]
+E/SystemServiceRegistry( 1036): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/gle.android.gms( 1324): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk' with 1 weak references
+D/ShortcutService(  554): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+D/ShortcutService(  554): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+W/SemanticLocation( 1178): [MDD] ModelBundleMetadata: File not found: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/default_model_bundle_metadata.pb: open failed: ENOENT (No such file or directory) [CONTEXT service_id=173 ]
+W/SemanticLocation( 1178): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/default_model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+W/SemanticLocation( 1178): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/SemanticLocation( 1178): [MDD] ModelBundleMetadata: File not found: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory) [CONTEXT service_id=173 ]
+W/SemanticLocation( 1178): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+W/SemanticLocation( 1178): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/GetConfigSnapshotOp( 1178): Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+W/WellbeingSettingsProvid( 1390): java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 610646 nanoseconds delay) for lep@a3981c9[status=PENDING, info=[inputFuture=[leo@a7db0ce[status=PENDING, setFuture=[ldw@c2186fc[status=PENDING, info=[inputFuture=[lep@44f7185[status=PENDING, info=[inputFuture=[lep@c480bda[status=PENDING, info=[inputFuture=[lfl@2e5a80b[status=PENDING, info=[futures=[lep@87e16e8[status=PENDING, info=[inputFuture=[lep@81aa101[status=PENDING, info=[inputFuture=[lgj@82b0ba6[status=PENDING, info=[delegate=[lhp@44b9e7[status=PENDING, info=[task=[running=[NOT STARTED YET], propagating=[caw@d91b994]]]]]]]], function=[propagating=[cag@a0f4c3d]]]]], function=[propagating=[cme@5ec3c32]]]]]]]], function=[propagating=[dhi@990d83]]]]], function=[propagating=[bxu@99adb00]]]]], exceptionType=[class java.lang.Throwable], fallback=[propagating=[cau@7a96f39]]]]]]], function=[propagating=[bxu@21de97e]]]]
+W/.android.chrome( 2825): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk' with 1 weak references
+W/BaseSearchIndex( 1036): Error initializing controller in fragment: com.android.settings.network.NetworkDashboardFragment$1@1b553b7, e: java.lang.IllegalArgumentException: Lifecycle must be set
+W/SemanticLocation( 1178): [MDD] ModelBundleMetadata: File not found: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory) [CONTEXT service_id=173 ]
+W/SemanticLocation( 1178): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+W/SemanticLocation( 1178): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/HeterodyneSyncScheduler( 1178): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+W/BaseSearchIndex( 1036): Error initializing controller in fragment: com.android.settings.network.NetworkDashboardFragment$1@1b553b7, e: java.lang.IllegalArgumentException: Lifecycle must be set
+W/AsyncOperation( 1178): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/ndroid.settings( 1036): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk' with 1 weak references
+W/BaseSearchIndex( 1036): Error initializing controller in fragment: com.android.settings.network.NetworkDashboardFragment$1@1b553b7, e: java.lang.IllegalArgumentException: Lifecycle must be set
+E/HardwareInfoFeatureProviderImpl( 1036): java.lang.NumberFormatException: For input string: "E"
+W/BaseSearchIndex( 1036): Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@c2d3742, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+E/HardwareInfoFeatureProviderImpl( 1036): java.lang.NumberFormatException: For input string: "E"
+I/ModuleSetMgr( 1324): Download of container feature kids_get_parent_verification_intent is disabled.
+W/BaseSearchIndex( 1036): Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@c2d3742, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+W/GetConfigSnapshotOp( 1178): Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.tts [CONTEXT service_id=51 ]
+I/HeterodyneSyncScheduler( 1178): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.tts) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+W/GetConfigSnapshotOp( 1178): Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin [CONTEXT service_id=51 ]
+E/Settings( 1036): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.accessibility.magnifier
+E/Settings( 1036): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tips
+E/HardwareInfoFeatureProviderImpl( 1036): java.lang.NumberFormatException: For input string: "E"
+W/BaseSearchIndex( 1036): Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@c2d3742, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+I/ModuleSetMgr( 1324): Download of container feature kids_get_parent_verification_intent is disabled.
+W/ziparchive( 1390): Unable to open '/data/app/~~iiRNVVXBLRiK7P-25zEdIg==/app.jewdio.twa-GANagCPZArRFLutdyFciiQ==/base.apk': No such file or directory
+E/.apps.wellbeing( 1390): Failed to open APK '/data/app/~~iiRNVVXBLRiK7P-25zEdIg==/app.jewdio.twa-GANagCPZArRFLutdyFciiQ==/base.apk': I/O error
+W/ResourcesManager( 1390): failed to preload asset path '/data/app/~~iiRNVVXBLRiK7P-25zEdIg==/app.jewdio.twa-GANagCPZArRFLutdyFciiQ==/base.apk'
+W/ResourcesManager( 1390): java.io.IOException: Failed to load asset path /data/app/~~iiRNVVXBLRiK7P-25zEdIg==/app.jewdio.twa-GANagCPZArRFLutdyFciiQ==/base.apk
+W/ziparchive( 1390): Unable to open '/data/app/~~iiRNVVXBLRiK7P-25zEdIg==/app.jewdio.twa-GANagCPZArRFLutdyFciiQ==/base.apk': No such file or directory
+E/.apps.wellbeing( 1390): Failed to open APK '/data/app/~~iiRNVVXBLRiK7P-25zEdIg==/app.jewdio.twa-GANagCPZArRFLutdyFciiQ==/base.apk': I/O error
+E/ResourcesManager( 1390): failed to add asset path '/data/app/~~iiRNVVXBLRiK7P-25zEdIg==/app.jewdio.twa-GANagCPZArRFLutdyFciiQ==/base.apk'
+E/ResourcesManager( 1390): java.io.IOException: Failed to load asset path /data/app/~~iiRNVVXBLRiK7P-25zEdIg==/app.jewdio.twa-GANagCPZArRFLutdyFciiQ==/base.apk
+W/PackageManager( 1390): Failure retrieving resources for app.jewdio.twa
+W/FileUtils(  554): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/NetworkScheduler( 1178): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+E/IndexablesProvider( 3452): java.lang.IllegalStateException: We should initialize FormFactorUtils before getting instance.
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/gle.android.gms( 1324): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk' with 1 weak references
+W/GnpSdk  ( 3393): java.lang.NullPointerException: Attempt to invoke interface method 'java.lang.Object eeaz.b()' on a null object reference
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/Safetyhub.EmergencySearchIndexablesProvider( 3409): java.util.concurrent.ExecutionException: java.lang.IllegalStateException: No account, cannot provide search indexables
+W/Safetyhub.EmergencySearchIndexablesProvider( 3409): Caused by: java.lang.IllegalStateException: No account, cannot provide search indexables
+W/Safetyhub.EmergencySearchIndexablesProvider( 3409): java.util.concurrent.ExecutionException: java.lang.IllegalStateException: No account, cannot provide search indexables
+W/Safetyhub.EmergencySearchIndexablesProvider( 3409): Caused by: java.lang.IllegalStateException: No account, cannot provide search indexables
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+E/BlockableFutures( 3393): java.lang.IllegalStateException: Cannot block on non-blocking thread: BG Thread #1
+W/ActivityManager(  554): Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:7
+W/ActivityManager(  554): android.os.DeadObjectException
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/ActivityManager(  554): Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:9
+W/ActivityManager(  554): android.os.DeadObjectException
+I/PhenotypeBackgroundRecv( 1555): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+I/BugleRcs( 3393): android.content.pm.PackageManager$NameNotFoundException: com.google.android.ims
+W/Conscrypt( 1178): Could not set socket write timeout: java.net.SocketException: Socket closed
+I/Phlogger( 3393): Unable to retrieve flag snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging, using defaults.
+W/Conscrypt( 1178): Could not set socket write timeout: java.net.SocketException: Socket closed
+I/HeterodyneSyncScheduler( 1178): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+I/ChimeraSrvcProxy( 1178): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+I/HeterodyneSyncScheduler( 1178): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/app.jewdio.twa( 2784): Cleared Reference was only reachable from finalizer (only reported once)
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/AsyncOperation( 1178): OperationException[Status{statusCode=No config packages for log source, or config package not registered, resolution=null}]
+W/SliceDataConverter( 1036): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1036): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1036): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1036): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1036): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.credentials.CredentialManagerPreferenceController
+W/SliceDataConverter( 1036): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1036): Caused by: java.lang.reflect.InvocationTargetException
+W/SliceDataConverter( 1036): Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1036_1,5,main] that has not called Looper.prepare()
+W/SliceDataConverter( 1036): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.accessibility.VibrationMainSwitchPreferenceController
+W/SliceDataConverter( 1036): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1036): Caused by: java.lang.reflect.InvocationTargetException
+W/SliceDataConverter( 1036): Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1036_1,5,main] that has not called Looper.prepare()
+W/SliceDataConverter( 1036): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.fuelgauge.batteryusage.BatteryChartPreferenceController
+W/SliceDataConverter( 1036): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1036): Caused by: java.lang.NoSuchMethodException: com.android.settings.fuelgauge.batteryusage.BatteryChartPreferenceController.<init> [class android.content.Context, class java.lang.String]
+W/SliceDataConverter( 1036): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.accessibility.VibrationMainSwitchPreferenceController
+W/SliceDataConverter( 1036): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1036): Caused by: java.lang.reflect.InvocationTargetException
+W/SliceDataConverter( 1036): Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1036_1,5,main] that has not called Looper.prepare()
+W/SliceDataConverter( 1036): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+W/SliceDataConverter( 1036): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1036): Caused by: java.lang.ClassNotFoundException: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+W/SliceDataConverter( 1036): Caused by: java.lang.ClassNotFoundException: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+E/HardwareInfoFeatureProviderImpl( 1036): java.lang.NumberFormatException: For input string: "E"
+E/HardwareInfoFeatureProviderImpl( 1036): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1036): java.lang.IllegalStateException: Invalid preference controller: com.google.android.settings.accessibility.AdaptiveVibrationTogglePreferenceController
+W/SliceDataConverter( 1036): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1036): Caused by: java.lang.reflect.InvocationTargetException
+W/SliceDataConverter( 1036): Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1036_1,5,main] that has not called Looper.prepare()
+W/RcsClientLib( 3393): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 3393): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3250)
+W/RcsClientLib( 3393): 	at android.os.Parcel.createException(Parcel.java:3226)
+W/RcsClientLib( 3393): 	at android.os.Parcel.readException(Parcel.java:3209)
+W/RcsClientLib( 3393): 	at android.os.Parcel.readException(Parcel.java:3151)
+W/RcsClientLib( 3393): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:11)
+W/.apps.wellbeing( 1390): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk' with 1 weak references
+I/ModuleSetMgr( 1324): Download of container feature kids_get_parent_verification_intent is disabled.
+I/Phlogger( 3785): Unable to retrieve flag snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging, using defaults.
+I/ModuleSetMgr( 1324): Download of container feature kids_get_parent_verification_intent is disabled.
+W/A       ( 1555): (REDACTED) Exception while fetching versionCode for package[%s].
+W/A       ( 1555): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+W/A       ( 1555): (REDACTED) Exception while fetching versionCode for package[%s].
+W/A       ( 1555): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+E/BugleRcsEngine( 3785): java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@1bd8127
+W/WellbeingSettingsProvid( 1390): java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 1 milliseconds, 425883 nanoseconds delay) for lep@44de30c[status=PENDING, info=[inputFuture=[leo@79f8455[status=PENDING, setFuture=[ldw@7fb6e6a[status=PENDING, info=[inputFuture=[lep@1ae7f5b[status=PENDING, info=[inputFuture=[lep@d7c23f8[status=PENDING, info=[inputFuture=[lfl@aa110d1[status=PENDING, info=[futures=[lep@c5a0736[status=PENDING, info=[inputFuture=[lep@a4bb637[status=PENDING, info=[inputFuture=[lgj@94b87a4[status=PENDING, info=[delegate=[lhp@554e90d[status=PENDING, info=[task=[running=[NOT STARTED YET], propagating=[caw@13760c2]]]]]]]], function=[propagating=[cag@c1b7ed3]]]]], function=[propagating=[cme@28b7a10]]]]]]]], function=[propagating=[dhi@cf40909]]]]], function=[propagating=[bxu@49ec70e]]]]], exceptionType=[class java.lang.Throwable], fallback=[propagating=[cau@b15352f]]]]]]], function=[propagating=[bxu@f96273c]]]]
+W/ogle.android.as( 1462): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk' with 1 weak references
+W/NetworkScheduler( 1178): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+I/ChimeraSrvcProxy( 1178): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/RecoverySnapshotStorage(  554): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10143.xml: open failed: ENOENT (No such file or directory)
+E/RecoverySnapshotStorage(  554): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/GetConfigSnapshotOp( 1178): Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.apps.messaging [CONTEXT service_id=51 ]
+E/RecoverySnapshotStorage(  554): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10143.xml: open failed: ENOENT (No such file or directory)
+E/RecoverySnapshotStorage(  554): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/HeterodyneSyncScheduler( 1178): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.apps.messaging) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+W/GetConfigSnapshotOp( 1178): Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.apps.safetyhub [CONTEXT service_id=51 ]
+I/HeterodyneSyncScheduler( 1178): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.apps.safetyhub) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+W/.apps.wellbeing( 1390): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk' with 1 weak references
+E/gclu    ( 1324): java.lang.RuntimeException: ManagedChannel allocation site
+E/gclu    ( 1324): java.lang.RuntimeException: ManagedChannel allocation site
+E/gclu    ( 1324): java.lang.RuntimeException: ManagedChannel allocation site
+E/DeviceChannelFetcher( 1555): java.util.NoSuchElementException: No value present
+I/ModuleSetMgr( 1324): Download of container feature kids_get_parent_verification_intent is disabled.
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/VS.BluetoothShim( 1461): java.lang.NoSuchMethodException: android.bluetooth.BluetoothHeadset.startScoUsingVirtualVoiceCall [class android.bluetooth.BluetoothDevice]
+E/PhenotypeFlagCommitter( 1324): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/PeoplePU( 1324): android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+W/SemanticLocation( 1178): [MDD] ModelBundleMetadata: File not found: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory) [CONTEXT service_id=173 ]
+W/SemanticLocation( 1178): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+W/SemanticLocation( 1178): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/SemanticLocation( 1178): [MDD] ModelBundleMetadata: File not found: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory) [CONTEXT service_id=173 ]
+W/SemanticLocation( 1178): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+W/SemanticLocation( 1178): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/ChimeraSrvcProxy( 1178): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+E/PhenotypeFlagCommitter( 1324): java.util.concurrent.TimeoutException: Timed out waiting for Task
+E/gclu    ( 1178): java.lang.RuntimeException: ManagedChannel allocation site
+W/GLSUser ( 1178): [AppCertManager] Exception while requesting key: 
+W/GLSUser ( 1178): java.util.concurrent.ExecutionException: bpcw: Parse Proto Exception with response code 400
+W/GLSUser ( 1178): Caused by: bpcw: Parse Proto Exception with response code 400
+W/Conscrypt( 1178): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/AsyncOperation( 1178): OperationException[Status{statusCode=Stale snapshot (committed configuration changed) for com.google.android.partnersetup#com.google.android.partnersetup, resolution=null}]
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1178): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1324): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/AlarmManager( 1178): java.lang.IllegalArgumentException: alarm "NetworkLocationLocator" has short window length
+E/A       ( 1555): java.lang.IllegalStateException: No account found.
+W/RcsClientLib( 3393): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 3393): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3250)
+W/RcsClientLib( 3393): 	at android.os.Parcel.createException(Parcel.java:3226)
+W/RcsClientLib( 3393): 	at android.os.Parcel.readException(Parcel.java:3209)
+W/RcsClientLib( 3393): 	at android.os.Parcel.readException(Parcel.java:3151)
+W/RcsClientLib( 3393): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:11)
+I/PhenotypeBackgroundRecv( 2220): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+E/BugleRcsEngine( 3785): java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@1bd8127
+W/ModernMediaScanner( 1428): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+W/MediaProvider( 1428): java.io.IOException: Failed to update quota type for /storage/emulated/0/Android
+W/MediaProvider( 1428): java.io.IOException: Failed to update quota type for /storage/emulated/0/Android/media
+I/PhenotypeBackgroundRecv( 1390): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing
+W/.apps.wellbeing( 1390): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk' with 1 weak references
+W/PeoplePU( 1324): android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+W/PeoplePU( 1324): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+W/PeoplePU( 1324): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+W/PeoplePU( 1324): 	at android.os.Parcel.createException(Parcel.java:3226)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3209)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3151)
+W/PeoplePU( 1324): Caused by: android.os.RemoteException: Remote stack trace:
+W/PeoplePU( 1324): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+W/PeoplePU( 1324): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+W/PeoplePU( 1324): 	at android.os.Parcel.createException(Parcel.java:3226)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3209)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3151)
+W/PeoplePU( 1324): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+W/PeoplePU( 1324): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+W/PeoplePU( 1324): 	at android.os.Parcel.createException(Parcel.java:3226)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3209)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3151)
+I/PhenotypeBackgroundRecv( 3393): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging
+I/ChimeraSrvcProxy( 1178): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+D/AndroidRuntime( 3974): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 3974): Using default boot image
+I/AndroidRuntime( 3974): Leaving lock profiling enabled
+E/JobServiceContext(  554): android.os.DeadObjectException
+W/BaseSearchIndex( 1036): Error initializing controller in fragment: com.android.settings.network.NetworkDashboardFragment$1@1b553b7, e: java.lang.IllegalArgumentException: Lifecycle must be set
+W/PackageManager( 1216): android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+D/AndroidRuntime( 3974): Calling main entry com.android.commands.uiautomator.Launcher
+E/HardwareInfoFeatureProviderImpl( 1036): java.lang.NumberFormatException: For input string: "E"
+W/BaseSearchIndex( 1036): Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@c2d3742, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+I/PhenotypeBackgroundRecv( 1725): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.partnersetup
+I/PhenotypeBackgroundRecv( 1342): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+D/SettingsSliceProvider( 1036): java.lang.IllegalStateException: Invalid Slices key from path: wifi_calling
+D/AndroidRuntime( 3974): Shutting down VM
+E/MDD     ( 1342): DownloadListener: onFailure: java.util.concurrent.CancellationException: Task was cancelled.
+W/ForegroundDownloadTaskWorker( 1342): java.util.concurrent.CancellationException: Task was cancelled.
+I/WM-WorkerWrapper( 1342): java.util.concurrent.CancellationException: Task was cancelled.
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/model.smfb.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/model.smfb.metadata
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/model.smfb: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/model.smfb
+I/ChimeraSrvcProxy( 1178): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/en.fb.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.fb.metadata
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/en.fb: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.fb
+D/StrictMode( 3393): 	at android.os.Parcel.readExceptionCode(Parcel.java:3187)
+D/StrictMode( 3393): 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:152)
+E/dqod    ( 3393): RuntimeException while executing runnable dqra{dkqj@a871545} with executor MoreExecutors.directExecutor()
+E/dqod    ( 3393): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+E/dqod    ( 3393): RuntimeException while executing runnable dqra{dkqj@7b951cb} with executor MoreExecutors.directExecutor()
+E/dqod    ( 3393): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+E/dqod    ( 3393): RuntimeException while executing runnable dqra{dkqj@288c0c1} with executor MoreExecutors.directExecutor()
+E/dqod    ( 3393): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+E/dqod    ( 3393): RuntimeException while executing runnable dqra{dkqj@6ec7c9f} with executor MoreExecutors.directExecutor()
+E/dqod    ( 3393): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+E/dqod    ( 3393): RuntimeException while executing runnable dqra{dkqj@870d9b5} with executor MoreExecutors.directExecutor()
+E/dqod    ( 3393): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+E/dqod    ( 3393): RuntimeException while executing runnable dqra{dkqj@ba643bb} with executor MoreExecutors.directExecutor()
+E/dqod    ( 3393): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/en.model.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.model.metadata
+W/.apps.wellbeing( 1390): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Cyn0eVD3PexrU8vD9oEy_Q==/app.jewdio.twa-hPNG55F9R2cdungUzSVubQ==/base.apk' with 1 weak references
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/en.model: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.model
+D/AndroidRuntime( 4149): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4149): Using default boot image
+I/AndroidRuntime( 4149): Leaving lock profiling enabled
+I/ChimeraSrvcProxy( 1178): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+D/AndroidRuntime( 4149): Calling main entry com.android.commands.uiautomator.Launcher
+W/GmsPipelineLogger( 1324): java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/08202014-metadata.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/08202014-metadata.txt
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/08202014-pins.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/08202014-pins.txt
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/ifw-empty-metadata.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/ifw-empty-metadata.txt
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/ifw-empty.xml: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/ifw-empty.xml
+D/AndroidRuntime( 4149): Shutting down VM
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt
+W/ModernMediaScanner( 1428): Failed to visit /data/data/com.android.providers.downloads/cache/11042026-sms-denylist.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/11042026-sms-denylist.txt
+E/AmbientMusicServiceMana( 1462): xrv: java.lang.reflect.InvocationTargetException
+E/AmbientMusicServiceMana( 1462): Caused by: java.lang.reflect.InvocationTargetException
+E/AmbientMusicServiceMana( 1462): Caused by: java.lang.IllegalStateException: No underlying SoundTriggerModule available
+I/PhenotypeBackgroundRecv( 1725): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.partnersetup
+I/PhenotypeBackgroundRecv( 1390): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing
+I/ChimeraSrvcProxy( 1178): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+I/PhenotypeBackgroundRecv( 3393): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging
+I/PhenotypeBackgroundRecv( 1342): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+I/PhenotypeBackgroundRecv( 2220): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+W/PeoplePU( 1324): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+W/PeoplePU( 1324): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+W/PeoplePU( 1324): 	at android.os.Parcel.createException(Parcel.java:3226)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3209)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3151)
+W/PeoplePU( 1324): Caused by: android.os.RemoteException: Remote stack trace:
+W/PeoplePU( 1324): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+W/PeoplePU( 1324): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+W/PeoplePU( 1324): 	at android.os.Parcel.createException(Parcel.java:3226)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3209)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3151)
+W/PeoplePU( 1324): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+W/PeoplePU( 1324): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3246)
+W/PeoplePU( 1324): 	at android.os.Parcel.createException(Parcel.java:3226)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3209)
+W/PeoplePU( 1324): 	at android.os.Parcel.readException(Parcel.java:3151)
+E/AiAiCaptions( 1462): android.os.RemoteException: Task was cancelled.
+I/ChimeraSrvcProxy( 1178): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+I/PhenotypeBackgroundRecv( 1555): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+D/AndroidRuntime( 4296): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4296): Using default boot image
+I/AndroidRuntime( 4296): Leaving lock profiling enabled
+D/AndroidRuntime( 4296): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4296): Shutting down VM
+I/ChimeraSrvcProxy( 1178): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+I/PhenotypeBackgroundRecv( 1725): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.partnersetup
+I/PhenotypeBackgroundRecv( 2220): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
