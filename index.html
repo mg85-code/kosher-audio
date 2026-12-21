@@ -110,11 +110,11 @@ main>h2.sec:first-child{margin-top:14px}
 .hrow::-webkit-scrollbar{display:none}
 .hrow .showcard{flex:none; width:136px; scroll-snap-align:start}
 .hrow .showcard img{width:136px; height:136px}
-.lrnrow .lrntile{flex:none; width:150px; min-height:118px; scroll-snap-align:start; position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; padding:13px 14px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--head); font:inherit; cursor:pointer}
+.lrnrow .lrntile{flex:none; width:150px; min-height:0; scroll-snap-align:start; position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; padding:13px 14px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--head); font:inherit; cursor:pointer}
 .lrntile .lrnl{font-size:12.5px; font-weight:700; color:var(--accent)}
-.lrntile .lrnt{font-size:15px; font-weight:700; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; width:100%}
-.lrntile .lrns{font-size:12.5px; color:var(--muted); margin-top:auto; padding-right:30px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-.lrntile .lrnp{position:absolute; right:10px; bottom:10px; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center}
+.lrntile .lrnt{font-size:14.5px; font-weight:700; line-height:1.25; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; width:100%}
+.lrntile .lrns{font-size:12px; color:var(--muted); margin-top:2px; padding-right:28px; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+.lrntile .lrnp{position:absolute; right:9px; bottom:9px; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center}
 .eptile .t{font-size:14px; -webkit-line-clamp:3; display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden}
 #lrnPick{max-height:52dvh; overflow:auto}
 #lrnSheet .sh-act.on, #siySheet .sh-act.on{border-color:var(--accent); color:var(--accent)}
@@ -183,6 +183,29 @@ details.epmore[open]>summary{padding-bottom:4px}
 }
 .bcount{display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:14px; margin:0 0 10px}
 .chips::-webkit-scrollbar{display:none}
+/* First-visit topics picker */
+#intSheet{position:fixed; inset:0; z-index:120; display:none; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.38)}
+#intSheet.show{display:flex}
+#intSheet .intbox{background:var(--bg); width:100%; max-width:520px; max-height:92vh; display:flex; flex-direction:column; border-radius:22px 22px 0 0; padding:18px 20px calc(16px + env(safe-area-inset-bottom,0px)); box-shadow:0 -8px 40px rgba(0,0,0,.18); animation:intUp .26s ease}
+@keyframes intUp{from{transform:translateY(40px); opacity:0}to{transform:none; opacity:1}}
+@media (min-width:700px){ #intSheet{align-items:center} #intSheet .intbox{border-radius:22px; padding-bottom:18px} }
+.inttop{display:flex; justify-content:space-between; align-items:center}
+.inttop b{font-size:13px; color:var(--muted); font-weight:600}
+.intskip{background:none; border:none; color:var(--muted); font:inherit; font-size:15px; font-weight:600; padding:8px 4px; cursor:pointer}
+#intSheet h2{font-size:22px; line-height:1.2; color:var(--head); margin:6px 0 4px}
+#intSheet .inthint{color:var(--muted); font-size:14px; margin:0 0 14px}
+.intgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; overflow-y:auto; padding:2px; margin:0 -2px}
+.intgrid button{display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; padding:11px 13px; min-height:48px; border-radius:14px; border:1.5px solid var(--line); background:var(--card); color:var(--head); font:inherit; font-size:15px; font-weight:600; cursor:pointer}
+.intgrid button .ck{flex:none; width:20px; height:20px; border-radius:50%; border:1.5px solid var(--line); display:grid; place-items:center; color:transparent}
+.intgrid button.on{border-color:var(--head)}
+.intgrid button.on .ck{background:var(--head); border-color:var(--head); color:var(--bg)}
+.intgo{margin-top:14px; width:100%}
+.intgo:disabled{opacity:.45}
+.setchips{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
+.setchips button{padding:8px 13px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--head); font:inherit; font-size:14px; cursor:pointer}
+.setchips button.on{background:rgba(255,71,87,.12); color:var(--accent); font-weight:600; border-color:var(--accent)}
+.setchips button.on::before{content:"\2713"; margin-right:5px}
+.hometopics{display:block; margin:18px auto 4px; background:none; border:none; color:var(--muted); font:inherit; font-size:14px; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
 .chips button{white-space:nowrap; padding:6px 12px; min-height:34px; font-size:13.5px; border-radius:999px; border:1px solid var(--line);
   background:var(--card); color:var(--head); font-size:14px}
 .chips button.on{background:var(--deep); color:var(--ondeep)}
@@ -1038,6 +1061,15 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
     <button type="button" class="sh-act" id="shrCancel">Cancel</button>
   </div>
 </div>
+<div id="intSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="intH">
+  <div class="intbox">
+    <div class="inttop"><b>Welcome to Jewdio</b><button type="button" class="intskip" id="intSkip">Skip</button></div>
+    <h2 id="intH">What do you like to listen to?</h2>
+    <p class="inthint">Pick a few. Home will show these. You can change it anytime in Settings.</p>
+    <div class="intgrid" id="intGrid"></div>
+    <button type="button" class="bigbtn intgo" id="intGo" disabled>Pick at least one</button>
+  </div>
+</div>
 <div id="siySheet" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="scrim" data-siyclose2="1"></div>
   <div class="sheet">
@@ -1595,17 +1627,59 @@ function hebcalToday(){
   }
   return null;
 }
+/* Topics the person picks (first visit, or Settings). Home shows these. */
+const INTERESTS = [
+  {k:"daf", label:"Daf Yomi"}, {k:"parsha", label:"This week's Parsha", cat:"Parsha"},
+  {k:"shiurim", label:"Shiurim", cat:"Shiurim"}, {k:"halacha", label:"Halacha", cat:"Halacha"},
+  {k:"chassidus", label:"Chassidus", cat:"Chassidus"}, {k:"hashkafa", label:"Hashkafa & Musar", cat:"Hashkafa"},
+  {k:"inspiration", label:"Inspiration", cat:"Inspiration"}, {k:"stories", label:"Stories", cat:"Stories"},
+  {k:"life", label:"Jewish Life", cat:"Jewish Life"}, {k:"history", label:"History", cat:"History"},
+  {k:"chinuch", label:"Chinuch & Parenting", cat:"Chinuch"}, {k:"interviews", label:"Interviews", cat:"Interviews"},
+  {k:"kids", label:"Kids", cat:"Kids"}
+];
+function myInterests(){ return Array.isArray(lib.prefs.interests) ? lib.prefs.interests : []; }
+function interestList(){ return INTERESTS.filter(t=> t.k==="daf" ? DATA.shows.some(s=>inSection(s) && isDafShow(s)) : DATA.shows.some(s=>inSection(s) && s.category===t.cat)); }
+let intPick = [];
+const intCk = '<span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+function paintInterests(){
+  $("#intGrid").innerHTML = interestList().map(t=>`<button type="button" data-intk="${t.k}" class="${intPick.includes(t.k)?"on":""}" aria-pressed="${intPick.includes(t.k)}"><span>${esc(t.label)}</span>${intCk}</button>`).join("");
+  const go = $("#intGo"); go.disabled = !intPick.length; go.textContent = intPick.length ? "Continue" : "Pick at least one";
+}
+function openInterests(){
+  intPick = myInterests().slice();
+  paintInterests();
+  const sh = $("#intSheet"); sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
+}
+function closeInterests(){ const sh = $("#intSheet"); sh.classList.remove("show"); sh.setAttribute("aria-hidden","true"); }
+function saveInterests(list){
+  const had = Array.isArray(lib.prefs.interests);
+  lib.prefs.interests = list;
+  // Learning Daf Yomi? Show today's daf on Home (can be changed in Settings).
+  if(list.includes("daf") && !had && lib.prefs.learnOn === undefined){ lib.prefs.learnOn = true; lib.prefs.learnItems = ["daf"]; }
+  store.set(lib); closeInterests(); tabCache.home = null; if(tab === "home" && !menuOpen) render();
+}
+let intAskTimer = 0;
+function maybeAskInterests(){
+  if(Array.isArray(lib.prefs.interests) || kidsMode() || lib.follows.length || lib.recent.length) return;
+  clearTimeout(intAskTimer);
+  intAskTimer = setTimeout(()=>{
+    if(Array.isArray(lib.prefs.interests) || document.getElementById("splash") && getComputedStyle(document.getElementById("splash")).display !== "none") { if(!Array.isArray(lib.prefs.interests)) maybeAskInterests(); return; }
+    if(tab !== "home" || menuOpen || openShowId || query || kaOpenLayer() !== "") return;
+    openInterests();
+  }, 900);
+}
 function learnShows(c){ return DATA.shows.filter(s=> inSection(s) && c.rx.test(s.title) && !(c.not && c.not.test(s.title)) && latestEpOf(s)); }
 function learnPicks(){ return lib.prefs.learn || {}; }
 function learnRow(){
-  if(kidsMode()) return "";
+  if(kidsMode() || !lib.prefs.learnOn) return "";
   const hc = hebcalToday();
-  const tiles = LEARN.map(c=>{
+  const items = Array.isArray(lib.prefs.learnItems) && lib.prefs.learnItems.length ? lib.prefs.learnItems : LEARN.map(c=>c.k);
+  const tiles = LEARN.filter(c=>items.includes(c.k)).map(c=>{
     const shows = learnShows(c); if(!shows.length) return "";
     const it = c.cat && hc && hc.items[c.cat];
     const today = c.text || (it ? (c.heb ? it.h : it.t) : "");
     const pick = learnPicks()[c.k] ? showById(learnPicks()[c.k]) : null;
-    return `<button type="button" class="lrntile" data-learn="${c.k}"><span class="lrnl">${esc(c.label)}</span><span class="lrnt"${c.heb?' dir="rtl"':''}>${esc(today || "Today's shiur")}</span><span class="lrns">${pick && inSection(pick) ? esc(pick.title) : "Choose a shiur"}</span><span class="lrnp" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>`;
+    return `<button type="button" class="lrntile" data-learn="${c.k}"><span class="lrnl">${esc(c.label)}</span><span class="lrnt"${c.heb?' dir="rtl"':''}>${esc(today || "Today's shiur")}</span><span class="lrns">${pick && inSection(pick) ? esc(pick.title) : "Pick a shiur"}</span><span class="lrnp" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>`;
   }).join("");
   if(!tiles) return "";
   return `<div class="hrowh"><h2 class="sec">Today's Learning</h2>${Object.keys(learnPicks()).length ? `<button type="button" class="seeall" data-learnedit="1">Change</button>` : ""}</div><div class="hrow lrnrow" data-noswipe>${tiles}</div>`;
@@ -1655,9 +1729,7 @@ function renderHome(){
   let h = `<div class="greet">${greeting()}</div>`;
   if(window.KA_sponsor) h += `<div class="sponsorline"><div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
   const byCat = {}; shows.forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
-  const topics = [["Parsha","Parsha"],["Halacha","Halacha"],["Chassidus","Chassidus"],["Stories","Stories"],["Kids","Kids"],["Jewish Life","Jewish Life"],["Shiurim","Shiurim"],["Daf Yomi",""]]
-    .filter(([,c])=>!c || (byCat[c] && byCat[c].length));
-  if(!kidsMode()) h += `<div class="chips qcats" data-noswipe>` + topics.map(([label,c])=> c ? `<button type="button" data-gocat="${esc(c)}">${esc(label)}</button>` : `<button type="button" data-hist="${esc(label)}">${esc(label)}</button>`).join("") + `</div>`;
+  const ints = myInterests();
   h += learnRow();
   const feat = (window.KA_featured || []).map(showById).filter(s=>s && inSection(s));
   if(feat.length) h += homeRow("Featured", feat, "");
@@ -1676,32 +1748,29 @@ function renderHome(){
     nfy.slice(0,5).map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`; }
   if(fol.length){ h += `<div class="hrowh"><h2 class="sec">Your Podcasts</h2></div><div class="hrow" data-noswipe>` +
     fol.map(s=>showCard(s, unreadCount(s))).join("") + `</div>`; }
-  if(!fol.length){
-    const todayS = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-    const seenS = {}, pool = [];
-    for(const x of allEpisodes()){ if(x.ep.date && x.ep.date > todayS) continue; if(seenS[x.show.id]) continue; seenS[x.show.id] = 1; pool.push(x); if(pool.length >= 300) break; }
-    const fresh = [], usedCat = {}; let dafN = 0;
-    for(const pass of [0,1]) for(const x of pool){
-      if(fresh.length >= 4) break;
-      if(fresh.includes(x)) continue;
-      const d = isDafShow(x.show);
-      if(d && dafN >= 1) continue;
-      if(pass === 0 && usedCat[x.show.category]) continue;
-      fresh.push(x); usedCat[x.show.category] = 1; if(d) dafN++;
+  if(kidsMode()){
+    for(const c of Object.keys(byCat)) h += homeRow(c, byCat[c], c);
+  } else if(ints.length){
+    // Only the topics this person chose, in the order shown in the picker.
+    for(const t of INTERESTS.filter(t=>ints.includes(t.k))){
+      if(t.k === "daf") h += homeRow("Daf Yomi", shows.filter(isDafShow), "");
+      else if(t.k === "parsha"){ h += parshaRow(); if(byCat.Parsha) h += homeRow("Parsha", byCat.Parsha, "Parsha"); }
+      else if(byCat[t.cat]) h += homeRow(t.label, byCat[t.cat], t.cat);
     }
-    if(fresh.length) h += `<div class="hrowh"><h2 class="sec">New Today</h2><button type="button" class="seeall" data-gonew="1">See all</button></div><div class="eplist">` +
-      fresh.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`;
   } else {
-    const cats = new Set(fol.map(s=>s.category));
-    const sugg = shows.filter(s=> cats.has(s.category) && !lib.follows.includes(s.id));
-    h += homeRow("Because You Follow", sugg, "");
+    if(fol.length){
+      const cats = new Set(fol.map(s=>s.category));
+      h += homeRow("Because You Follow", shows.filter(s=> cats.has(s.category) && !lib.follows.includes(s.id)), "");
+    }
+    h += parshaRow();
+    const order = Object.keys(byCat).sort((a,b)=>byCat[b].length - byCat[a].length).slice(0,3);
+    for(const c of order) h += homeRow(c, byCat[c], c);
   }
-  h += parshaRow();
-  const order = Object.keys(byCat).sort((a,b)=>byCat[b].length - byCat[a].length).slice(0,6);
-  for(const c of order) h += homeRow(c, byCat[c], c);
+  if(!kidsMode()) h += `<button type="button" class="hometopics" data-intopen="1">${ints.length ? "Change your topics" : "Choose your topics"}</button>`;
   h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
   if(KA_APK_READY && /Android/i.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches && !document.referrer.startsWith("android-app://")) h += `<a class="dlapp" href="https://kosher-audio.web.app/dl/jewdio.apk"><span class="dlic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span><span class="dlt"><b>Download the app</b><small>Free for Android</small></span></a>`;
   main.innerHTML = h;
+  maybeAskInterests();
 }
 let browseShown = 18;
 let browseSort = "popular";
@@ -1767,8 +1836,8 @@ function renderMenu(){
   const oopt = (v,l)=> `<button type="button" class="${om===v?"on":""}" data-open-pick="${v}">${l}</button>`;
   const opt = (v,l)=> `<button type="button" class="${t===v?"on":""}" data-theme-pick="${v}">${l}</button>`;
   const sopt = (v,l)=> `<button type="button" class="${(stagedSection||section)===v?"on":""}" data-secpick="${v}">${l}</button>`;
-  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "home": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2.5 4.5 13.5H11L9.5 21.5 19 10h-6.5z\"/></svg>", "Shortcut on Home"], "alerts": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>", "Off unless you turn them on"], "mix": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h11M4 12h11M4 17h7\"/><path d=\"M17 14.5v5l4-2.5z\" fill=\"currentColor\"/></svg>", "A playlist of new episodes, if you want one"], "kids": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M6 21v-3.5a6 6 0 0 1 12 0V21\"/></svg>", "Only Kids podcasts, with a PIN"], "dl": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v10m0 0-4-4m4 4 4-4\"/><path d=\"M5 19.5h14\"/></svg>", "Offline listening"], "sup": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7z\"/></svg>", "Sponsor a day"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
-  const acc = (id, title, body)=> `<details class="libsec setacc" data-set="${id}"${(openSet===id || ["who","look","open"].includes(id))?" open":""}><summary><span class="sico">${(ICONS[id]||["",""])[0]}</span><span class="stxt"><b>${title}</b><small>${(ICONS[id]||["",""])[1]}</small></span></summary><div class="libbody">${body}</div></details>`;
+  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "topics": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h10M4 18h6\"/></svg>", "What Home shows"], "learn": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5\"/></svg>", "Daf, Mishna, Rambam and more"], "home": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2.5 4.5 13.5H11L9.5 21.5 19 10h-6.5z\"/></svg>", "Shortcut on Home"], "alerts": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>", "Off unless you turn them on"], "mix": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h11M4 12h11M4 17h7\"/><path d=\"M17 14.5v5l4-2.5z\" fill=\"currentColor\"/></svg>", "A playlist of new episodes, if you want one"], "kids": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M6 21v-3.5a6 6 0 0 1 12 0V21\"/></svg>", "Only Kids podcasts, with a PIN"], "dl": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v10m0 0-4-4m4 4 4-4\"/><path d=\"M5 19.5h14\"/></svg>", "Offline listening"], "sup": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7z\"/></svg>", "Sponsor a day"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
+  const acc = (id, title, body)=> `<details class="libsec setacc" data-set="${id}"${openSet===id?" open":""}><summary><span class="sico">${(ICONS[id]||["",""])[0]}</span><span class="stxt"><b>${title}</b><small>${(ICONS[id]||["",""])[1]}</small></span></summary><div class="libbody">${body}</div></details>`;
   if(kidsMode()){
     main.innerHTML = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
       <section class="set-hero"><p class="kicker">Settings</p><h1>Kids mode is on</h1><p class="tagline">Only the Kids podcasts show. A parent can turn it off with the PIN.</p></section>
@@ -1782,6 +1851,12 @@ function renderMenu(){
   h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`);
   h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg col" id="openSeg">` + oopt("first","Landing the first time only") + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
   const scShow = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
+  if(!kidsMode()){
+    const ints = myInterests();
+    h += acc("topics","Your topics", `<p class="sethint">Home shows these topics. Pick as many as you like.</p><div class="setchips">` + interestList().map(t=>`<button type="button" data-settopic="${t.k}" class="${ints.includes(t.k)?"on":""}" aria-pressed="${ints.includes(t.k)}">${esc(t.label)}</button>`).join("") + `</div>`);
+    const lOn = !!lib.prefs.learnOn, lItems = Array.isArray(lib.prefs.learnItems) && lib.prefs.learnItems.length ? lib.prefs.learnItems : LEARN.map(c=>c.k);
+    h += acc("learn","Today's Learning", `<p class="sethint">Today's daf, mishna and more, at the top of Home.</p><div class="seg"><button type="button" data-learnon="0" class="${lOn?"":"on"}">Off</button><button type="button" data-learnon="1" class="${lOn?"on":""}">On</button></div>` + (lOn ? `<p class="sethint" style="margin-top:12px">Show:</p><div class="setchips">` + LEARN.map(c=>`<button type="button" data-learnitem="${c.k}" class="${lItems.includes(c.k)?"on":""}" aria-pressed="${lItems.includes(c.k)}">${esc(c.label)}</button>`).join("") + `</div>` : ""));
+  }
   h += acc("home","Home screen", `<p class="sethint">A shortcut at the top of Home to the newest episode of one podcast. Off unless you choose it.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`);
   h += acc("mix","Daily Mix", mixBody());
   if(KA_VAPID) h += acc("alerts","New-episode alerts", alertsBody());
@@ -2183,6 +2258,9 @@ window.KA_setState = function(st){
     lib.prefs.hidePlayed = !!st.prefs.hidePlayed;
     if(st.prefs.learn && typeof st.prefs.learn === "object") lib.prefs.learn = st.prefs.learn;
     if(st.prefs.mix && typeof st.prefs.mix === "object") lib.prefs.mix = st.prefs.mix;
+    if(Array.isArray(st.prefs.interests)) lib.prefs.interests = st.prefs.interests;
+    if(typeof st.prefs.learnOn === "boolean") lib.prefs.learnOn = st.prefs.learnOn;
+    if(Array.isArray(st.prefs.learnItems)) lib.prefs.learnItems = st.prefs.learnItems;
     if(st.prefs.pushTokens && typeof st.prefs.pushTokens === "object") lib.prefs.pushTokens = Object.assign({}, st.prefs.pushTokens, lib.prefs.pushTokens || {});
   }
   if(Array.isArray(st.siyumim)) lib.siyumim = st.siyumim;
@@ -2929,7 +3007,8 @@ document.addEventListener("keydown", e=>{
     return;
   }
   if(e.key !== "Escape") return;
-  if($("#siySheet").classList.contains("show")) closeSiyumStart();
+  if($("#intSheet").classList.contains("show")) saveInterests(myInterests());
+  else if($("#siySheet").classList.contains("show")) closeSiyumStart();
   else if(document.querySelector(".cele")) document.querySelector(".cele").remove();
   else if($("#lrnSheet").classList.contains("show")) closeLearnPick();
   else if($("#sponsorSheet").classList.contains("show")) closeSponsor();
@@ -3078,10 +3157,17 @@ document.addEventListener("click", e=>{
     if(stagedOpen){ try{ localStorage.setItem("kaOpenMode", stagedOpen); }catch(err){} }
     stagedTheme = stagedSection = stagedOpen = null;
     kaToast("Saved."); render(); return; }
+  const ik = e.target.closest("[data-intk]"); if(ik){ const k = ik.dataset.intk; intPick = intPick.includes(k) ? intPick.filter(x=>x!==k) : [...intPick, k]; paintInterests(); return; }
+  if(e.target.closest("#intGo")){ if(intPick.length) saveInterests(intPick.slice()); return; }
+  if(e.target.closest("#intSkip")){ saveInterests(myInterests()); return; }
+  if(e.target.closest("[data-intopen]")){ openInterests(); return; }
+  const stp = e.target.closest("[data-settopic]"); if(stp){ const k = stp.dataset.settopic, cur0 = myInterests(); lib.prefs.interests = cur0.includes(k) ? cur0.filter(x=>x!==k) : [...cur0, k]; store.set(lib); tabCache.home = null; openSet = "topics"; render(); return; }
+  const lon = e.target.closest("[data-learnon]"); if(lon){ lib.prefs.learnOn = lon.dataset.learnon === "1"; store.set(lib); tabCache.home = null; openSet = "learn"; render(); return; }
+  const lit = e.target.closest("[data-learnitem]"); if(lit){ const k = lit.dataset.learnitem; let cur0 = Array.isArray(lib.prefs.learnItems) && lib.prefs.learnItems.length ? lib.prefs.learnItems : LEARN.map(c=>c.k); cur0 = cur0.includes(k) ? cur0.filter(x=>x!==k) : [...cur0, k]; if(!cur0.length){ kaToast("Keep at least one, or turn it Off."); return; } lib.prefs.learnItems = cur0; store.set(lib); tabCache.home = null; openSet = "learn"; render(); return; }
   const sumEl = e.target.closest(".setacc>summary"); if(sumEl){
     e.preventDefault(); const d = sumEl.parentElement, was = d.open;
-    if(!["who","look","open"].includes(d.dataset.set)) document.querySelectorAll(".setacc").forEach(x=>{ if(!["who","look","open"].includes(x.dataset.set)) x.open = false; });
-    d.open = !was; if(!["who","look","open"].includes(d.dataset.set)) openSet = d.open ? d.dataset.set : ""; return; }
+    document.querySelectorAll(".setacc").forEach(x=>{ x.open = false; });
+    d.open = !was; openSet = d.open ? d.dataset.set : ""; return; }
   const play = e.target.closest("[data-play]"); if(play){ playEp(play.dataset.play); return; }
   const save = e.target.closest("[data-save]"); if(save){
     const id = save.dataset.save;
@@ -3122,6 +3208,7 @@ let tabCache={}, inSwitch=false; window.clearTabCache=function(){tabCache={};};
 let kaIgnorePop = false;
 function kaOpenLayer(){
   if(document.querySelector(".cele")) return "cele";
+  { const it = document.getElementById("intSheet"); if(it && it.classList.contains("show")) return "intSheet"; }
   for(const id of ["siySheet","lrnSheet","sponsorSheet","repSheet","claimSheet","plSheet","shareSheet","epSheet"]){ const el = document.getElementById(id); if(el && el.classList.contains("show")) return id; }
   const qv = document.getElementById("qv"); if(qv && !qv.classList.contains("hidden")) return "qv";
   const fp = document.getElementById("fp"); if(fp && fp.classList.contains("show")) return "fp";
@@ -3149,6 +3236,7 @@ function kaSyncBack(){
 function kaCloseTop(){
   const L = kaOpenLayer();
   if(L === "cele") document.querySelector(".cele").remove();
+  else if(L === "intSheet") saveInterests(myInterests());
   else if(L === "siySheet") closeSiyumStart();
   else if(L === "lrnSheet") closeLearnPick();
   else if(L === "sponsorSheet") closeSponsor();
