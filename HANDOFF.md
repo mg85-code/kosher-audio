@@ -38,3 +38,8 @@ Free tier only. No paid services. Never put message contents or sender details i
 - Source of truth for Jewdio is the repo root (index.html, sw.js, episodes.json, dl/jewdio.apk). tools/deploy_site.sh copies them into public/ and deploys.
 - GitHub had fallen 40 versions behind the live site (v214 vs v254). Commit to GitHub before every deploy so this does not happen again.
 - deploy_site.sh now also ships privacy.html and .well-known/assetlinks.json (needed so the Android app opens full screen).
+
+## Full-archive search (Dec 2026)
+- `tools/build_search.py` builds `search/` (word index + title blocks for every episode) from `episodes.json` + `archives/`.
+- `.github/workflows/search-index.yml` runs it automatically after any push that changes the catalog, and commits `search/`. Nothing to do by hand.
+- The app reads it from GitHub Pages (`https://mg85-code.github.io/kosher-audio/search/`) and shows a "From All Episodes" section in search.

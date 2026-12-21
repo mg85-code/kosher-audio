@@ -2129,6 +2129,67 @@ function rankedCatalogMatches(items, score){
   }
   return matches.sort((a,b)=>a.rank-b.rank).map(x=>x.item);
 }
+/* ---------- full-archive episode search (index on GitHub Pages, built daily by tools/build_search.py) ---------- */
+const ARC_BASE = location.hostname === 'kosher-audio.web.app' ? 'https://mg85-code.github.io/kosher-audio/search/' : 'search/';
+let arcMetaP = null; const arcFiles = new Map(), arcBlocks = new Map();
+let arcShown = 15, arcQ = "", arcRes = null, arcSeq = 0;
+function arcJSON(path, v){ return fetch(ARC_BASE + path + "?v=" + v).then(r=>{ if(!r.ok) throw Error("arc"); return r.json(); }); }
+function arcMeta(){ if(!arcMetaP) arcMetaP = fetch(ARC_BASE + "meta.json?d=" + dayKey()).then(r=>{ if(!r.ok) throw Error("arc"); return r.json(); }).catch(e=>{ arcMetaP = null; throw e; }); return arcMetaP; }
+function arcFile(m, w){ const name = m.split.includes(w.slice(0,2)) ? w.slice(0,3) : w.slice(0,2);
+  if(!arcFiles.has(name)) arcFiles.set(name, arcJSON("w/" + encodeURIComponent(name) + ".json", m.v).catch(()=>{ arcFiles.delete(name); return {}; }));
+  return arcFiles.get(name); }
+function arcDecode(str){ const out = []; let prev = -1; for(const p of str.split(",")){ prev += parseInt(p, 36) + 1; out.push(prev); } return out; }
+async function arcSearch(q){
+  const m = await arcMeta();
+  const terms = [...new Set(searchWords(q))].filter(t=>t.length >= 2 && !m.stop.includes(t)).slice(0, 6);
+  if(!terms.length) return [];
+  let hit = null;
+  for(const t of terms){
+    const d = await arcFile(m, t), ids = new Set();
+    for(const w in d) if(w === t || (t.length >= 3 && w.startsWith(t))) for(const n of arcDecode(d[w])) ids.add(n);
+    hit = hit ? new Set([...hit].filter(n=>ids.has(n))) : ids;
+    if(!hit.size) return [];
+  }
+  return [...hit].sort((a,b)=>b-a).slice(0, 600); // newest first
+}
+async function arcRows(m, nums){
+  const need = [...new Set(nums.map(n=>Math.floor(n / m.block)))];
+  await Promise.all(need.map(b=>{ if(!arcBlocks.has(b)) arcBlocks.set(b, arcJSON("t/" + b + ".json", m.v).catch(()=>{ arcBlocks.delete(b); return []; })); return arcBlocks.get(b); }));
+  const out = [];
+  for(const n of nums){ const rows = await arcBlocks.get(Math.floor(n / m.block)); const r = rows[n % m.block]; if(!r) continue;
+    const sid = m.shows[r[0]], show = sid && showById(sid); const id = sid + ":" + r[4];
+    if(show && visibleEp(show, {id, title:r[1]})) out.push(id); }
+  return out;
+}
+function paintArchive(){
+  const box = document.getElementById("arcRes"); if(!box || !arcRes || arcRes.q !== query) return;
+  const ids = arcRes.ids.filter(id=>epById(id) && !arcRes.skip.has(id)).slice(0, arcShown);
+  if(!ids.length){ box.innerHTML = arcRes.loading ? `<p class="cntline">Searching all episodes…</p>` : box.dataset.none ? noSearchResults(query) : ""; return; }
+  box.innerHTML = `<h2 class="sec">From All Episodes</h2><div class="eplist">` + ids.map(id=>{ const x = epById(id); return epRow(x.show, x.ep, {nodesc:true, fullDate:true}); }).join("") + `</div>` +
+    (arcRes.ids.length > arcShown ? `<div class="morewrap"><button class="bigbtn" data-more="searcharc">More episodes</button></div>` : "");
+}
+function runArchiveSearch(q, recentIds){
+  if(arcQ !== q){ arcQ = q; arcShown = 15; }
+  const seq = ++arcSeq;
+  if(arcRes && arcRes.q === q && !arcRes.loading){ arcRes.skip = recentIds; loadArcPage(seq); return; }
+  arcRes = {q, ids:[], skip:recentIds, loading:true}; paintArchive();
+  clearTimeout(runArchiveSearch.t);
+  runArchiveSearch.t = setTimeout(async ()=>{
+    try{
+      const nums = await arcSearch(q); if(seq !== arcSeq) return;
+      const m = await arcMeta(); const ids = await arcRows(m, nums); if(seq !== arcSeq) return;
+      arcRes = {q, ids, skip:recentIds, loading:true}; await loadArcPage(seq);
+    }catch(e){ if(seq === arcSeq){ arcRes = {q, ids:[], skip:recentIds, loading:false}; paintArchive(); } }
+  }, 350);
+}
+async function loadArcPage(seq){
+  const want = arcRes.ids.filter(id=>!arcRes.skip.has(id)).slice(0, arcShown);
+  const p = loadEpisodeArchives(want); if(p) await p;
+  if(seq !== arcSeq) return;
+  arcRes.loading = false; paintArchive();
+}
+function noSearchResults(q){ return `<p class="empty">Nothing found for "${esc(q)}". Try one of these:</p><div class="chips" style="justify-content:center">` +
+  ["Chassidus","Halacha","Parsha","Daf Yomi","Stories"].map(x=>`<button type="button" data-hist="${x}">${x}</button>`).join("") + `</div>`; }
 let searchShowsShown = 40, searchEpsShown = 25, searchQ = "";
 function renderSearch(){
   if(searchQ !== query){ searchQ = query; searchShowsShown = 40; searchEpsShown = 25; }
@@ -2168,10 +2229,12 @@ function renderSearch(){
   const epsH = eps.length ? `<h2 class="sec">Recent Episodes</h2><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep)).join("") + `</div>` +
     (epsAll.length > eps.length ? `<div class="morewrap"><button class="bigbtn" data-more="searcheps">More results (${epsAll.length - eps.length} more)</button></div>` : "") : "";
   h += epsFirst ? epsH + showsH : showsH + epsH;
-  if(!showsAll.length && !epsAll.length)
-    h += `<p class="empty">Nothing found for "${esc(query)}". Try one of these:</p><div class="chips" style="justify-content:center">` +
-      ["Chassidus","Halacha","Parsha","Daf Yomi","Stories"].map(x=>`<button type="button" data-hist="${x}">${x}</button>`).join("") + `</div>`;
+  const arcOn = qWords.some(w=>w.length >= 2);
+  const none = !showsAll.length && !epsAll.length;
+  if(arcOn) h += `<div id="arcRes"${none ? ' data-none="1"' : ""}></div>`;
+  else if(none) h += noSearchResults(query);
   main.innerHTML = h;
+  if(arcOn){ paintArchive(); runArchiveSearch(query, new Set(epsAll.map(x=>x.ep.id))); }
 }
 let showShown = 20, showQ = "";
 const countedViews = new Set();
@@ -3121,6 +3184,7 @@ document.addEventListener("click", e=>{
     else if(more.dataset.more === "show"){ showShown += 20; renderShow(openShowId, true); }
     else if(more.dataset.more === "searchshows"){ searchShowsShown += 40; render(); }
     else if(more.dataset.more === "searcheps"){ searchEpsShown += 25; render(); }
+    else if(more.dataset.more === "searcharc"){ arcShown += 15; more.disabled = true; more.textContent = "Loading\u2026"; loadArcPage(arcSeq); }
     return; }
   const srt = e.target.closest("[data-sort]"); if(srt){
     lib.prefs.sort = srt.dataset.sort === "old" ? "old" : "new";
