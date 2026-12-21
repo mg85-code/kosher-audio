@@ -805,7 +805,10 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
   var force = /[?&]landing=1/.test(location.search);
   var mode = localStorage.getItem("kaOpenMode") || "first";
   var seen = localStorage.getItem("kaSplashDay");
-  if(!force && (mode === "app" || (mode === "first" && seen) || (mode === "daily" && seen === k))){ if(sp) sp.remove(); }
+  // Inside the installed app the phone already showed its own opening screen: go straight in.
+  var inApp = document.referrer.indexOf("android-app://") === 0 || matchMedia("(display-mode: standalone)").matches || sessionStorage.getItem("kaInApp") === "1";
+  if(inApp) try{ sessionStorage.setItem("kaInApp","1"); }catch(e){}
+  if(!force && (inApp || mode === "app" || (mode === "first" && seen) || (mode === "daily" && seen === k))){ if(sp) sp.remove(); }
   else localStorage.setItem("kaSplashDay", k);
 }catch(e){} })();
 </script>
