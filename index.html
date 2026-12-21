@@ -2441,7 +2441,7 @@ function playEp(id, auto){
   lib.recent = [id, ...lib.recent.filter(r=>r!==id)].slice(0,40); store.set(lib);
   if("mediaSession" in navigator){ try{
     navigator.mediaSession.metadata = new MediaMetadata({title:x.ep.title, artist:x.show.title, album:"Jewdio",
-      artwork:[{src:x.ep.image||x.show.image, sizes:"512x512"}]});
+      artwork:[{src:thumb(x.ep.image||x.show.image, 512), sizes:"512x512", type:"image/jpeg"}]});
   }catch(e){} }
 }
 function togglePlay(){ if(!cur) return; $("#player").classList.remove("hidden"); document.body.classList.add("has-player"); var mf=document.getElementById("miniFloat"); if(mf) mf.style.display="none"; if(audio.paused){ if(audio.error){ try{ audio.load(); }catch(e){} } audio.play().catch(()=>{ playFailed(loadSeq, true); }); } else { audio.pause(); } }
@@ -2531,7 +2531,15 @@ if("mediaSession" in navigator){ try{
   navigator.mediaSession.setActionHandler("pause", ()=>{ audio.pause(); });
   navigator.mediaSession.setActionHandler("seekbackward", ()=>{ audio.currentTime = Math.max(0, audio.currentTime - 15); });
   navigator.mediaSession.setActionHandler("seekforward", ()=>{ audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 30); });
+  // Lock screen / notification: drag the progress bar, and skip to the next in the queue.
+  try{ navigator.mediaSession.setActionHandler("seekto", d=>{ if(d && isFinite(d.seekTime)) audio.currentTime = d.seekTime; }); }catch(e){}
+  try{ navigator.mediaSession.setActionHandler("nexttrack", ()=>{ const nxt = queueNextEp(); if(nxt) playEp(nxt.id); }); }catch(e){}
 }catch(e){} }
+function kaPositionState(){
+  if(!("mediaSession" in navigator) || !navigator.mediaSession.setPositionState) return;
+  try{ if(isFinite(audio.duration) && audio.duration > 0) navigator.mediaSession.setPositionState({duration:audio.duration, playbackRate:audio.playbackRate || 1, position:Math.min(audio.currentTime, audio.duration)}); }catch(e){}
+}
+["loadedmetadata","play","pause","seeked","ratechange"].forEach(ev=>audio.addEventListener(ev, ()=>{ kaPositionState(); try{ navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing"; }catch(e){} }));
 setInterval(saveProgress, 5000);
 function markPlayed(id){
   if(!id) return;
