@@ -1,0 +1,400 @@
+W/GCM-GMS ( 1466): Failed to get registration: java.io.IOException: AUTHENTICATION_FAILED
+E/HardwareInfoFeatureProviderImpl( 1052): java.lang.NumberFormatException: For input string: "E"
+W/Conscrypt( 1422): Could not set socket write timeout: java.net.SocketException: Socket closed
+V/WindowManagerShell(  831): Transition requested: android.os.BinderProxy@57e985b TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=49312 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ab4c8f8} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{c0551d1 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+I/ActivityTaskManager(  519): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+I/ActivityManager(  519): Start proc 4300:app.jewdio.twa/u0a192 for next-top-activity {app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+I/app.jewdio.twa( 4300): Using CollectorTypeCC GC.
+W/app.jewdio.twa( 4300): Unexpected CPU variant for x86: x86_64.
+W/app.jewdio.twa( 4300): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/app.jewdio.twa( 4300): Not starting debugger since process cannot load the jdwp agent.
+I/NearbyDiscovery( 1422): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/Conscrypt( 1422): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/nativeloader( 4300): Configuring clns-6 for other apk /data/app/~~6CdbYvVRbHbXI1e_2xyxvw==/app.jewdio.twa-bakPUalBFeDbW2WGatuDSQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~6CdbYvVRbHbXI1e_2xyxvw==/app.jewdio.twa-bakPUalBFeDbW2WGatuDSQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.jewdio.twa
+V/GraphicsEnvironment( 4300): ANGLE GameManagerService for app.jewdio.twa: false
+V/GraphicsEnvironment( 4300): app.jewdio.twa is not listed in per-application setting
+D/CoreBackPreview(  519): Window{8f1e94c u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b7dea9b, mPriority=0, mIsAnimationCallback=false}
+W/AiAiAutofill( 1581): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+I/ActivityTaskManager(  519): Displayed app.jewdio.twa/.LauncherActivity for user 0: +792ms
+V/WindowManager(  519): Sent Transition #6 createdAt=12-21 22:01:00.735 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=49312 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{74897b2 Task{661ea9d #8 type=standard A=10192:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{dcd0303 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  519):     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{74897b2 Task{661ea9d #8 type=standard A=10192:app.jewdio.twa}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=8)/@0x2766d8b sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+I/ImeTracker(  519): app.jewdio.twa:1da9968: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  519): app.jewdio.twa:1da9968: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1522): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.jewdio.twa fieldId=0 fieldName=null extras=null}, false)
+E/PhoneInterfaceManager( 1051): isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+E/PhoneInterfaceManager( 1051): isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+I/BlockstoreStorage( 1466): Clearing Blockstore Data for package app.jewdio.twa [CONTEXT service_id=258 ]
+W/GCM-GMS ( 1466): Failed to get direct boot token: java.io.IOException: AUTHENTICATION_FAILED
+I/SemanticLocation( 1422): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/default_model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1422): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+V/WindowManagerShell(  831): Transition requested: android.os.BinderProxy@55dbc3c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=2 lastActiveTime=50618 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@aab9dc5} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{82631a com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+E/SystemServiceRegistry( 1052): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+I/SemanticLocation( 1422): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1422): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/AiAiAutofill( 1581): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+I/SemanticLocation( 1422): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1422): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/bwel    ( 1422): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/AiAiAutofill( 1581): java.lang.SecurityException: caller is not user's Augmented Autofill Service
+W/ziparchive( 1545): Unable to open '/data/app/~~APqedLID3zpP7jp2dXEWKQ==/app.jewdio.twa-R1RCOFiT4A9SDO1TS2R8XQ==/base.apk': No such file or directory
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+E/.apps.wellbeing( 1545): Failed to open APK '/data/app/~~APqedLID3zpP7jp2dXEWKQ==/app.jewdio.twa-R1RCOFiT4A9SDO1TS2R8XQ==/base.apk': I/O error
+W/ResourcesManager( 1545): failed to preload asset path '/data/app/~~APqedLID3zpP7jp2dXEWKQ==/app.jewdio.twa-R1RCOFiT4A9SDO1TS2R8XQ==/base.apk'
+W/ResourcesManager( 1545): java.io.IOException: Failed to load asset path /data/app/~~APqedLID3zpP7jp2dXEWKQ==/app.jewdio.twa-R1RCOFiT4A9SDO1TS2R8XQ==/base.apk
+W/ziparchive( 1545): Unable to open '/data/app/~~APqedLID3zpP7jp2dXEWKQ==/app.jewdio.twa-R1RCOFiT4A9SDO1TS2R8XQ==/base.apk': No such file or directory
+E/.apps.wellbeing( 1545): Failed to open APK '/data/app/~~APqedLID3zpP7jp2dXEWKQ==/app.jewdio.twa-R1RCOFiT4A9SDO1TS2R8XQ==/base.apk': I/O error
+E/ResourcesManager( 1545): failed to add asset path '/data/app/~~APqedLID3zpP7jp2dXEWKQ==/app.jewdio.twa-R1RCOFiT4A9SDO1TS2R8XQ==/base.apk'
+E/ResourcesManager( 1545): java.io.IOException: Failed to load asset path /data/app/~~APqedLID3zpP7jp2dXEWKQ==/app.jewdio.twa-R1RCOFiT4A9SDO1TS2R8XQ==/base.apk
+W/PackageManager( 1545): Failure retrieving resources for app.jewdio.twa
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+W/Looper  ( 1422): java.lang.RuntimeException: Handler (acdu) {ed2db9b} sendMessageAtTime() called with no mQueue
+E/PhenotypeFlagCommitter( 4049): java.util.concurrent.TimeoutException: Timed out waiting for Task
+V/WindowManager(  519): Sent Transition #7 createdAt=12-21 22:01:02.047 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=2 lastActiveTime=50618 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{74897b2 Task{661ea9d #8 type=standard A=10192:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{fd570e4 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  519):     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{69ec149 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xb03599e sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8fad947 u0 app.jewdio.twa/.LauncherActivity)/@0xf3c0bd9 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+V/WindowManagerShell(  831): onTransitionReady android.os.BinderProxy@55dbc3c: {id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{69ec149 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x1d24e4b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8fad947 u0 app.jewdio.twa/.LauncherActivity)/@0x3686028 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+V/WindowManagerShell(  831): Transition doesn't have explicit remote, search filters for match for {id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{69ec149 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x1d24e4b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8fad947 u0 app.jewdio.twa/.LauncherActivity)/@0x3686028 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+V/WindowManagerShell(  831): start default transition animation, info = {id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{69ec149 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x1d24e4b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8fad947 u0 app.jewdio.twa/.LauncherActivity)/@0x3686028 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+D/CoreBackPreview(  519): Window{8f1e94c u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback null
+W/InputManager-JNI(  519): Input channel object '8f1e94c app.jewdio.twa/app.jewdio.twa.LauncherActivity (client)' was disposed without first being removed with the input manager!
+D/CarrierSvcBindHelper( 1051): onPackageModified: app.jewdio.twa
+D/ImsResolver( 1051): maybeAddedImsService, packageName: app.jewdio.twa
+W/BugleRcs( 4432): android.content.pm.PackageManager$NameNotFoundException: com.google.android.ims
+E/PhenotypeFlagCommitter( 4337): java.util.concurrent.TimeoutException: Timed out waiting for Task
+E/IndexablesProvider( 4566): java.lang.IllegalStateException: We should initialize FormFactorUtils before getting instance.
+W/ModernMediaScanner( 1751): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+E/PhenotypeFlagCommitter( 4337): java.util.concurrent.TimeoutException: Timed out waiting for Task
+I/TWAConnectionPool( 4337): Found app.jewdio.twa.DelegationService to handle request for https://kosher-audio.web.app/
+W/SQLiteLog( 1466): (28) double-quoted string literal: "app.jewdio.twa"
+I/AiAiEcho( 1581): AppFetcherImpl onPackageChanged app.jewdio.twa.
+I/AiAiEcho( 1581): AppIndexer Package:[app.jewdio.twa] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1581): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is updated.].
+I/SemanticLocation( 1422): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1422): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/Conscrypt( 1466): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1466): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/ProfileInstaller( 4300): Installing profile for app.jewdio.twa
+W/Icing   ( 1466): Failed to get Lockbox signed-in status: java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/PhenotypeRegOp( 1466): java.util.concurrent.TimeoutException: Timed out waiting for Task
+E/RecoverySnapshotStorage(  519): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10132.xml: open failed: ENOENT (No such file or directory)
+E/RecoverySnapshotStorage(  519): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/Vision  ( 1466): Couldn't read checkbot setting: android.provider.Settings$SettingNotFoundException: multi_cb
+E/PhenotypeFlagCommitter( 1466): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/Conscrypt( 1422): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1422): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/RecoverySnapshotStorage(  519): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10132.xml: open failed: ENOENT (No such file or directory)
+E/RecoverySnapshotStorage(  519): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/NetworkScheduler( 1422): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+W/RecoverableKeyStoreGms( 1466): [WrappingKeyManager] InternalRecoveryServiceException during wrapping key generation [CONTEXT service_id=172 ]
+W/RecoverableKeyStoreGms( 1466): android.security.keystore.recovery.InternalRecoveryServiceException: Failed to import secret key.
+W/RecoverableKeyStoreGms( 1466): 	at android.security.keystore.recovery.RecoveryController.wrapUnexpectedServiceSpecificException(RecoveryController.java:783)
+W/RecoverableKeyStoreGms( 1466): Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+W/RecoverableKeyStoreGms( 1466): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+W/RecoverableKeyStoreGms( 1466): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RecoverableKeyStoreGms( 1466): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RecoverableKeyStoreGms( 1466): 	at android.os.Parcel.readException(Parcel.java:2966)
+E/enyj    ( 1466): java.lang.RuntimeException: ManagedChannel allocation site
+W/PeoplePU( 1466): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+W/PeoplePU( 1466): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+W/PeoplePU( 1466): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/PeoplePU( 1466): android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+I/SemanticLocation( 1422): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1422): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/Conscrypt( 1466): Could not set socket write timeout: java.net.SocketException: Socket closed
+I/SemanticLocation( 1422): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1422): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/Conscrypt( 1422): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1466): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1422): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1422): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1422): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/GLSUser ( 1422): [AppCertManager] Exception while requesting key: 
+W/GLSUser ( 1422): java.io.IOException: Invalid device key response.
+W/SliceDataConverter( 1052): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.credentials.CredentialManagerPreferenceController
+W/SliceDataConverter( 1052): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:194)
+W/SliceDataConverter( 1052): Caused by: java.lang.reflect.InvocationTargetException
+W/SliceDataConverter( 1052): Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1052_4,5,main] that has not called Looper.prepare()
+W/SliceDataConverter( 1052): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.network.telephony.CallsDefaultSubscriptionController
+W/SliceDataConverter( 1052): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:194)
+W/SliceDataConverter( 1052): Caused by: java.lang.NoSuchMethodException: com.android.settings.network.telephony.CallsDefaultSubscriptionController.<init> [class android.content.Context, class java.lang.String]
+W/SliceDataConverter( 1052): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1052): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:194)
+W/SliceDataConverter( 1052): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1052): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+E/HardwareInfoFeatureProviderImpl( 1052): java.lang.NumberFormatException: For input string: "E"
+E/HardwareInfoFeatureProviderImpl( 1052): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:194)
+W/SliceDataConverter( 1052): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1052): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:194)
+W/SliceDataConverter( 1052): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1052): Caused by: java.lang.ClassNotFoundException: com.android.settings.applications.appinfo.ManageAppLocalePreferenceController
+W/SliceDataConverter( 1052): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.network.telephony.CallsDefaultSubscriptionController
+W/SliceDataConverter( 1052): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:194)
+W/SliceDataConverter( 1052): Caused by: java.lang.NoSuchMethodException: com.android.settings.network.telephony.CallsDefaultSubscriptionController.<init> [class android.content.Context, class java.lang.String]
+E/SystemServiceRegistry( 1052): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry( 1052): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:194)
+W/SliceDataConverter( 1052): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.accessibility.VibrationMainSwitchPreferenceController
+W/SliceDataConverter( 1052): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:194)
+W/SliceDataConverter( 1052): Caused by: java.lang.reflect.InvocationTargetException
+W/SliceDataConverter( 1052): Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1052_4,5,main] that has not called Looper.prepare()
+W/SliceDataConverter( 1052): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.fuelgauge.batteryusage.BatteryChartPreferenceController
+W/SliceDataConverter( 1052): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:194)
+W/SliceDataConverter( 1052): Caused by: java.lang.NoSuchMethodException: com.android.settings.fuelgauge.batteryusage.BatteryChartPreferenceController.<init> [class android.content.Context, class java.lang.String]
+W/SliceDataConverter( 1052): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.network.NetworkProviderSimsCategoryController
+W/SliceDataConverter( 1052): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:194)
+W/SliceDataConverter( 1052): Caused by: java.lang.NoSuchMethodException: com.android.settings.network.NetworkProviderSimsCategoryController.<init> [class android.content.Context, class java.lang.String]
+W/SliceDataConverter( 1052): java.lang.IllegalStateException: Invalid preference controller: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+W/SliceDataConverter( 1052): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:194)
+W/SliceDataConverter( 1052): Caused by: java.lang.ClassNotFoundException: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+W/SliceDataConverter( 1052): Caused by: java.lang.ClassNotFoundException: com.android.settings.development.DevelopmentMemtagFooterPreferenceController
+E/RecoverySnapshotStorage(  519): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10132.xml: open failed: ENOENT (No such file or directory)
+E/RecoverySnapshotStorage(  519): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/RecoverableKeyStoreGms( 1466): [WrappingKeyManager] InternalRecoveryServiceException during wrapping key generation [CONTEXT service_id=172 ]
+W/RecoverableKeyStoreGms( 1466): android.security.keystore.recovery.InternalRecoveryServiceException: Failed to import secret key.
+W/RecoverableKeyStoreGms( 1466): 	at android.security.keystore.recovery.RecoveryController.wrapUnexpectedServiceSpecificException(RecoveryController.java:783)
+W/RecoverableKeyStoreGms( 1466): Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+W/RecoverableKeyStoreGms( 1466): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+W/RecoverableKeyStoreGms( 1466): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RecoverableKeyStoreGms( 1466): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RecoverableKeyStoreGms( 1466): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/NetworkScheduler( 1422): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+E/PhenotypeFlagCommitter( 1466): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/ModernMediaScanner( 1751): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/ModernMediaScanner( 1751): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/ActivityManager(  519): Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:4
+W/ActivityManager(  519): android.os.DeadObjectException
+W/Conscrypt( 1466): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1466): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/ModernMediaScanner( 1751): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/MediaProvider( 1751): java.io.IOException: Failed to update quota type for /storage/emulated/0/Android
+W/MediaProvider( 1751): java.io.IOException: Failed to update quota type for /storage/emulated/0/Android/media
+I/HeterodyneSyncScheduler( 1422): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+W/AsyncOperation( 1422): OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+W/Conscrypt( 1422): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1422): Could not set socket write timeout: java.net.SocketException: Socket closed
+E/PhenotypeFlagCommitter( 1422): java.util.concurrent.TimeoutException: Timed out waiting for Task
+W/AsyncOperation( 1422): OperationException[Status{statusCode=No config packages for log source, or config package not registered, resolution=null}]
+I/PhenotypeBackgroundRecv( 1545): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing
+E/ApplicationPropertiesBu( 2950): java.lang.NumberFormatException: For input string: "messages"
+W/A       ( 2950): Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+W/A       ( 2950): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+W/A       ( 2950): Exception while fetching versionCode for package[com.google.android.apps.tv.launcherx].
+W/A       ( 2950): android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+E/VS.BluetoothShim( 1586): java.lang.NoSuchMethodException: android.bluetooth.BluetoothHeadset.startScoUsingVirtualVoiceCall [class android.bluetooth.BluetoothDevice]
+W/RcsClientLib( 4432): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 4432): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+W/RcsClientLib( 4432): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RcsClientLib( 4432): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RcsClientLib( 4432): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/RcsClientLib( 4432): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+W/RcsClientLib( 4432): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 4432): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+W/RcsClientLib( 4432): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RcsClientLib( 4432): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RcsClientLib( 4432): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/RcsClientLib( 4432): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+W/RcsClientLib( 4432): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 4432): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+W/RcsClientLib( 4432): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RcsClientLib( 4432): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RcsClientLib( 4432): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/RcsClientLib( 4432): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+W/RcsClientLib( 4432): java.lang.IllegalStateException: JibeService Not Initialized
+W/RcsClientLib( 4432): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3065)
+W/RcsClientLib( 4432): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/RcsClientLib( 4432): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/RcsClientLib( 4432): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/RcsClientLib( 4432): 	at com.google.android.aidl.BaseProxy.transactAndReadExceptionReturnVoid(PG:3)
+E/BugleRcsEngine( 5183): [2] JibeService.onDestroy: JibeService: onDestroy() unregister factory exception: java.lang.IllegalArgumentException: Receiver not registered: com.google.android.ims.receiver.sip.DebugOptionsReceiver@ff35770
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/AsyncOperation( 1422): OperationException[Status{statusCode=Configuration snapshot too large. See go/ph-configuration-snapshot-too-large. Config package: com.google.android.googlequicksearchbox, resolution=null}]
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+E/HardwareInfoFeatureProviderImpl( 1052): java.lang.NumberFormatException: For input string: "E"
+E/HardwareInfoFeatureProviderImpl( 1052): java.lang.NumberFormatException: For input string: "E"
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 5311): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+E/AmbientMusicServiceMana( 1581): oxe: java.lang.reflect.InvocationTargetException
+E/AmbientMusicServiceMana( 1581): Caused by: java.lang.reflect.InvocationTargetException
+E/AmbientMusicServiceMana( 1581): Caused by: java.lang.IllegalStateException: No underlying SoundTriggerModule available
+I/PhenotypeBackgroundRecv( 4432): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+E/PhoneInterfaceManager( 1051): isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+E/PhoneInterfaceManager( 1051): isVoNrEnabled: CommandException: com.android.internal.telephony.CommandException: REQUEST_NOT_SUPPORTED
+I/PhenotypeBackgroundRecv( 3951): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.projection.gearhead
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 3951): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.projection.gearhead
+W/WifiService(  519): Permission violation - getConfiguredNetworks not allowed for uid=10117, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10117 has no location permission
+I/PhenotypeBackgroundRecv( 3951): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.projection.gearhead
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+E/SystemServiceRegistry( 1052): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+I/PhenotypeBackgroundRecv( 5311): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+I/PhenotypeBackgroundRecv( 3951): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.projection.gearhead
+I/PhenotypeBackgroundRecv( 2954): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 2954): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+I/PhenotypeBackgroundRecv( 1522): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+E/AppOps  (  519): java.lang.SecurityException: Specified package "android" under uid 10173 but it is not
+E/AppOps  (  519): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3886)
+E/AppOps  (  519): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3746)
+E/AppOps  (  519): java.lang.SecurityException: Specified package "android" under uid 10173 but it is not
+E/AppOps  (  519): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3886)
+E/AppOps  (  519): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3746)
+E/AppOps  (  519): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3738)
+E/AppOps  (  519): java.lang.SecurityException: Specified package "android" under uid 10173 but it is not
+E/AppOps  (  519): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3886)
+E/AppOps  (  519): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3746)
+E/AppOps  (  519): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3738)
+E/AppOps  (  519): java.lang.SecurityException: Specified package "android" under uid 10173 but it is not
+E/AppOps  (  519): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3886)
+E/AppOps  (  519): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3746)
+E/AppOps  (  519): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:3738)
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+D/AndroidRuntime( 5420): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5420): Using default boot image
+I/AndroidRuntime( 5420): Leaving lock profiling enabled
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+D/AndroidRuntime( 5420): Calling main entry com.android.commands.uiautomator.Launcher
+W/AsyncOperation( 1422): OperationException[Status{statusCode=Stale snapshot for com.google.android.googlequicksearchbox(change count changed - expected 3  but was 2), resolution=null}]
+E/bwfc    ( 1422): bwdx: 29501: Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.dialer(change count changed - expected 5  but was 4)
+W/AsyncOperation( 1422): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.dialer(change count changed - expected 5  but was 4), resolution=null}]
+I/PhenotypeBackgroundRecv( 2716): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.dialer
+I/PhenotypeBackgroundRecv( 1522): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+D/AndroidRuntime( 5420): Shutting down VM
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 1545): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing
+W/app.jewdio.twa( 4300): Cleared Reference was only reachable from finalizer (only reported once)
+I/app.jewdio.twa( 4300): Background concurrent copying GC freed 16954(1003KB) AllocSpace objects, 6(312KB) LOS objects, 49% free, 2244KB/4489KB, paused 38us,8us total 457.508ms
+I/PhenotypeBackgroundRecv( 2954): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+I/PhenotypeBackgroundRecv( 4432): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging
+I/PhenotypeBackgroundRecv( 5311): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+I/PhenotypeBackgroundRecv( 1522): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 1522): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+I/PhenotypeBackgroundRecv( 1545): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 1545): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing
+I/PhenotypeBackgroundRecv( 2716): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.dialer
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 4432): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 5311): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+I/PhenotypeBackgroundRecv( 2716): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.dialer
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 5311): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 2954): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 2954): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+I/PhenotypeBackgroundRecv( 1545): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing
+D/AndroidRuntime( 5573): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5573): Using default boot image
+I/AndroidRuntime( 5573): Leaving lock profiling enabled
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 4432): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging
+I/PhenotypeBackgroundRecv( 2716): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.dialer
+D/AndroidRuntime( 5573): Calling main entry com.android.commands.uiautomator.Launcher
+I/PhenotypeBackgroundRecv( 1522): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 4432): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+I/PhenotypeBackgroundRecv( 3951): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.projection.gearhead
+I/PhenotypeBackgroundRecv( 2716): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.dialer
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+D/AndroidRuntime( 5573): Shutting down VM
+W/PeoplePU( 1466): android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+W/PeoplePU( 1466): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+W/PeoplePU( 1466): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+W/PeoplePU( 1466): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/PeoplePU( 1466): Caused by: android.os.RemoteException: Remote stack trace:
+W/PeoplePU( 1466): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+W/PeoplePU( 1466): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+W/PeoplePU( 1466): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/PeoplePU( 1466): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+W/PeoplePU( 1466): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+W/PeoplePU( 1466): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/ModernMediaScanner( 1751): Failed to visit /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/11042026-sms-denylist-metadata.txt
+W/ModernMediaScanner( 1751): Failed to visit /data/data/com.android.providers.downloads/cache/11042026-sms-denylist.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/11042026-sms-denylist.txt
+W/ModernMediaScanner( 1751): Failed to visit /data/data/com.android.providers.downloads/cache/08202014-metadata.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/08202014-metadata.txt
+W/ModernMediaScanner( 1751): Failed to visit /data/data/com.android.providers.downloads/cache/08202014-pins.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/08202014-pins.txt
+W/ModernMediaScanner( 1751): Failed to visit /data/data/com.android.providers.downloads/cache/model.smfb.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/model.smfb.metadata
+W/ModernMediaScanner( 1751): Failed to visit /data/data/com.android.providers.downloads/cache/model.smfb: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/model.smfb
+W/PhenotypeConfigurationU( 1422): Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+W/PhenotypeConfigurationU( 1422): bwix: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+W/PeoplePU( 1466): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+W/PeoplePU( 1466): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+W/PeoplePU( 1466): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/PeoplePU( 1466): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+W/PeoplePU( 1466): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+W/PeoplePU( 1466): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/PeoplePU( 1466): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+W/PeoplePU( 1466): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+W/PeoplePU( 1466): 	at android.os.Parcel.createException(Parcel.java:3041)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:3024)
+W/PeoplePU( 1466): 	at android.os.Parcel.readException(Parcel.java:2966)
+W/CorpusConfigHelper( 2950): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+W/ModernMediaScanner( 1751): Failed to visit /data/data/com.android.providers.downloads/cache/en.model.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.model.metadata
+W/PhenotypeConfigurationU( 1422): Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+W/PhenotypeConfigurationU( 1422): bwix: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+W/ModernMediaScanner( 1751): Failed to visit /data/data/com.android.providers.downloads/cache/en.model: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.model
+W/ModernMediaScanner( 1751): Failed to visit /data/data/com.android.providers.downloads/cache/en.fb.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.fb.metadata
+W/ModernMediaScanner( 1751): Failed to visit /data/data/com.android.providers.downloads/cache/en.fb: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/en.fb
+W/PhenotypeConfigurationU( 1422): Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+W/PhenotypeConfigurationU( 1422): bwix: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+W/ActivityManager(  519): Exception when unbinding service com.google.android.gms/.nearby.exposurenotification.WakeUpService
+W/ActivityManager(  519): android.os.DeadObjectException
+W/GmsPipelineLogger( 5669): java.lang.NullPointerException
+W/AsyncOperation( 5669): OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.trustlet_onbody(change count changed - expected 1  but was 0), resolution=null}]
+W/ConfigFileUtils( 5741): Failed to read asset ChimeraModuleSetList.pb: java.io.FileNotFoundException: ChimeraModuleSetList.pb
+I/SemanticLocation( 5669): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 5669): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 5669): java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 5669): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/ChimeraUPLUtils( 5741): Failed to invoke updateComplete: android.os.DeadObjectException
+E/ChimeraUPLUtils( 5741): Failed to invoke updateComplete: android.os.DeadObjectException
+E/ChimeraUPLUtils( 5741): Failed to invoke updateComplete: android.os.DeadObjectException
+W/GLSUser ( 5669): [AppCertManager] Exception while requesting key: 
+W/GLSUser ( 5669): java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+W/GLSUser ( 5669): Caused by: avvw: Parse Proto Exception.
+W/Conscrypt( 5669): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 5669): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/AndroidRuntime( 5984): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5984): Using default boot image
+I/AndroidRuntime( 5984): Leaving lock profiling enabled
+D/AndroidRuntime( 5984): Calling main entry com.android.commands.uiautomator.Launcher
+E/bwel    ( 5669): java.util.concurrent.TimeoutException: Timed out waiting for Task
+E/bwfc    ( 5669): bwdx: 29501: Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.gms(change count changed - expected 6  but was 2)
+W/AsyncOperation( 5669): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.gms(change count changed - expected 6  but was 2), resolution=null}]
+W/MobStoreFlagStore( 5669): Failed to commit due to stale snapshot for com.google.android.libraries.consentverifier#com.google.android.gms, triggering flag update. Experiments may be delayed til next app start.
+D/AndroidRuntime( 5984): Shutting down VM
+E/bwfc    ( 5669): bwdx: 29501: Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.gms(change count changed - expected 6  but was 2)
+W/AsyncOperation( 5669): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.consentverifier#com.google.android.gms(change count changed - expected 6  but was 2), resolution=null}]
+W/MobStoreFlagStore( 5741): Failed to commit due to stale snapshot for com.google.android.libraries.consentverifier#com.google.android.gms, triggering flag update. Experiments may be delayed til next app start.
+W/AsyncOperation( 5669): OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.tron.metrics(change count changed - expected 1  but was 0), resolution=null}]
+W/AsyncOperation( 5669): OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.tron.metrics(change count changed - expected 1  but was 0), resolution=null}]
