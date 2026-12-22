@@ -13,7 +13,7 @@ def feedinfo(url):
                 "cats": [c.get("text") for c in ch.findall(IT + "category")],
                 "latest": it(items[0], "pubDate") if items else "",
                 "audio": bool(items and items[0].find("enclosure") is not None),
-                "titles": [it(i, "title")[:110] for i in items[:25]]}
+                "titles": [it(i, "title")[:110] for i in items]}
     except Exception as e:
         return {"feed": url, "error": str(e)[:200]}
 out = {"terms": {}, "feeds": []}
