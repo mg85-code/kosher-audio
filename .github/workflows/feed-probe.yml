@@ -1,0 +1,19 @@
+# One-off lookup: finds podcast feeds and reads their episode titles. Changes nothing live.
+name: Feed probe
+on:
+  push:
+    branches: [feed-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: probe
+      - run: python3 probe/probe.py
+      - run: |
+          mkdir /tmp/r && cp probe-out.json /tmp/r/ && cd /tmp/r && git init -q && git config user.name probe && git config user.email probe@users.noreply.github.com
+          git checkout -q -b r && git add -A && git commit -qm results && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:feed-probe-results
