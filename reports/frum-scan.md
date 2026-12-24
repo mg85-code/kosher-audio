@@ -5,16 +5,16 @@ Automatic list of podcasts to check. Nothing was changed. Decide each one: block
 ## Possibly not frum or not appropriate (4)
 
 - **Uri L'Tzedek: Orthodox Social Justice** — Uri L'Tzedek (`uri-l-tzedek-orthodox-social-justice`)
-  - LGBT: Sacred Solidarity: Jewish LGBTQ+ Advocacy and Allyship In This Moment · Collective allyship during hard times with the President of LGBTQ+ organization ONE Community Angela Hughey
-  - Woman rabbi or cantor (not Orthodox): And if not now, then when? Everyday Life Social Justice with Rabba Dr. Mira Neshama Weil · Neither Pro-Choice Nor Pro-Life: Abortion in Jewish LawWith Rabbi Sarah Mulhern · Did Anti-Semitism Begin with the Story of Purim? Learn with Rabba Sara Hurwitz!
-  - Non-Orthodox movement: Interfaith Panel On The Death Penalty · Interfaith Allyship Training with Soraya Deen · Jewish Ethics of Interfaith Dialogue
+  - Woman rabbi or cantor (not Orthodox): Is Lab Created Meat Kosher? With Rabbi Dina Najman · Global Health Philanthropy and Jewish Values - An Interview with Rabbi Erica and Mark Gerson · And if not now, then when? Everyday Life Social Justice with Rabba Dr. Mira Neshama Weil
   - Christian / missionary: Jewish-Christian Allyship Training with The Reverend Aaron Dunn & Rabbi Dr. Shmuly Yanklowitz
+  - Non-Orthodox movement: Jewish Ethics of Interfaith Dialogue · Interfaith Allyship Training with Soraya Deen · Interfaith Panel On The Death Penalty
+  - LGBT: Collective allyship during hard times with the President of LGBTQ+ organization ONE Community Angela Hughey · Sacred Solidarity: Jewish LGBTQ+ Advocacy and Allyship In This Moment
 - **Echoes of Jewish History** — Jimmy Bitton (`echoes-of-jewish-history`)
-  - Christian / missionary: Ethnic Cleansing of Christians in the Middle East / George Deek, Israel’s Christian Envoy · Did Christianity Replace the Jews? Israel’s Challenge to an Ancient Belief — Malka Simkovich · What Turned Christians Against Jews
+  - Christian / missionary: What Turned Christians Against Jews · Was Jesus Palestinian? What History Actually Says · Did Christianity Replace the Jews? Israel’s Challenge to an Ancient Belief — Malka Simkovich
   - Non-Orthodox movement: Can American Jews Thrive Without Israel? / Rabbi Rick Jacobs, President, Union for Reform Judaism
 - **Ami's House** — Ami's House (`ami-s-house`)
-  - Christian / missionary: Who's Protecting Christians in the Middle East? · Babylon Bee CEO Seth Dillon on Christian Antisemitism / Ami's House #27
   - LGBT: Israeli Heroes on a Hijacked Plane & Candace Is a Lesbian?
+  - Christian / missionary: Babylon Bee CEO Seth Dillon on Christian Antisemitism / Ami's House #27 · Who's Protecting Christians in the Middle East?
 - **Truths - Jewish Wisdom for Today** — Levi Brackman (`truths-jewish-wisdom-for-today`)
   - LGBT: From Transgender Cantors to Science Denial - the Impact of Postmodernism on Judaism
   - Christian / missionary: Jewish Hell vs Christian and Islamic Hell - Bechukotai
