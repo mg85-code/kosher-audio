@@ -32,6 +32,35 @@ def words(text):
     return WORD.findall(t)
 
 
+HEB = {"ב": "b", "כ": "k", "ך": "k", "ק": "k", "ח": "k", "ג": "g", "ד": "d", "ז": "z", "ט": "t", "ת": "t",
+       "ס": "s", "ש": "s", "צ": "c", "ץ": "c", "פ": "p", "ף": "p", "ל": "l", "מ": "m", "ם": "m",
+       "נ": "n", "ן": "n", "ר": "r"}
+LAT = {"b": "b", "v": "b", "w": "b", "q": "k", "k": "k", "c": "k", "f": "p", "p": "p", "x": "k", "g": "g", "d": "d", "z": "z", "t": "t",
+       "s": "s", "l": "l", "m": "m", "n": "n", "r": "r"}
+
+
+def skel(w):
+    """Sound skeleton so Altein and אלטיין match: consonants only, similar sounds merged.
+    Must match skel() in index.html exactly."""
+    if any("\u05d0" <= ch <= "\u05ea" for ch in w):
+        start = "_" if w[:1] in "אעי" else ""
+        out = [HEB.get(ch, "") for ch in w]
+    else:
+        w = w.replace("sch", "s").replace("tz", "C").replace("ts", "C").replace("ch", "k").replace("kh", "k") \
+             .replace("ck", "k").replace("sh", "s").replace("ph", "p").replace("th", "t")
+        start = "_" if w[:1] in "aeiouy" else ""
+        out = ["c" if ch == "C" else LAT.get(ch, "") for ch in w]
+    r = ""
+    for ch in out:
+        if ch and (not r or r[-1] != ch):
+            r += ch
+    return start + r if len(r) >= 3 else r
+
+
+def is_heb(w):
+    return any("\u05d0" <= ch <= "\u05ea" for ch in w)
+
+
 def b36(n):
     s = ""
     while True:
@@ -78,6 +107,7 @@ def main():
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(os.path.join(tmp, "t"))
     os.makedirs(os.path.join(tmp, "w"))
+    os.makedirs(os.path.join(tmp, "k"))
 
     post = {}
     for n, (si, e) in enumerate(order):
@@ -107,8 +137,26 @@ def main():
         with open(os.path.join(tmp, "w", name + ".json"), "w") as f:
             json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
 
+    # Spelling bridge between Hebrew letters and English letters (Altein = אלטיין).
+    sk = {}
+    for w, ids in post.items():
+        if any(ch.isdigit() for ch in w):
+            continue
+        k = skel(w)
+        if len(k) < 3:
+            continue
+        side = sk.setdefault(k, {"h": set(), "l": set()})["h" if is_heb(w) else "l"]
+        side.update(ids)
+    kfiles = {}
+    for k, d in sk.items():
+        if d["h"] and d["l"]:
+            kfiles.setdefault(k[:2], {})[k] = {"h": enc(sorted(d["h"])), "l": enc(sorted(d["l"]))}
+    for name, d in kfiles.items():
+        with open(os.path.join(tmp, "k", name + ".json"), "w") as f:
+            json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+
     meta = {"v": time.strftime("%Y%m%d%H%M"), "n": len(order), "block": BLOCK,
-            "shows": show_ids, "split": sorted(split), "stop": sorted(STOP)}
+            "shows": show_ids, "split": sorted(split), "stop": sorted(STOP), "skel": 1}
     with open(os.path.join(tmp, "meta.json"), "w") as f:
         json.dump(meta, f, ensure_ascii=False, separators=(",", ":"))
     shutil.rmtree(OUT, ignore_errors=True)
