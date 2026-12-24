@@ -5,7 +5,7 @@ name: Search index
 on:
   push:
     branches: [main]
-    paths: ['episodes.json', 'archives/**', 'tools/build_search.py', '.github/workflows/search-index.yml']
+    paths: ['episodes.json', 'archives/**', 'tools/build_search.py', 'tools/frum_scan.py', 'tools/frum_reviewed.json', '.github/workflows/search-index.yml']
   workflow_dispatch:
 
 permissions:
@@ -23,9 +23,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build index
         run: python3 tools/build_search.py
+      - name: Safety scan (frum only)
+        run: python3 tools/frum_scan.py
       - name: Save index
         run: |
-          git add -A search
+          git add -A search reports
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "jewdio-search-bot"
           git config user.email "jewdio-search-bot@users.noreply.github.com"
