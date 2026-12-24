@@ -282,6 +282,13 @@ def main():
             _eps = [ep for ep in _eps if any(k.lower() in ep["title"].lower() for k in show["keep_episodes"])]
         if show.get("block_episodes"):
             _eps = [ep for ep in _eps if not any(k.lower() in ep["title"].lower() for k in show["block_episodes"])]
+        # Women-guest episodes (hidden in the Men section): ids listed in the
+        # catalog, plus any episode whose title names a listed woman guest.
+        _women = set(show.get("women_episodes") or prev.get(key, {}).get("women_episodes") or [])
+        if show.get("women_titles"):
+            _women |= {ep["id"] for ep in _eps if any(k.lower() in ep["title"].lower() for k in show["women_titles"])}
+        if _women:
+            row["women_episodes"] = sorted(_women)
         row["episodes"] = _eps[:MAX_EPISODES]
         archived += save_archive(row, fresh, before, backfill)
         print(f"{'OK   ' if parsed else 'STALE'} {row['title'][:55]:55} eps={len(row['episodes'])} total={row['episode_count']}")
