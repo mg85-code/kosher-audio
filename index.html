@@ -201,6 +201,10 @@ details.epmore[open]>summary{padding-bottom:4px}
 .intgrid button.on .ck{background:var(--head); border-color:var(--head); color:var(--bg)}
 .intgo{margin-top:14px; width:100%}
 .intgo:disabled{opacity:.45}
+.playallrow{display:flex; gap:10px; margin:4px 0 18px}
+.playallrow .bigbtn{flex:1; margin:0; padding:11px 14px; font-size:15px}
+.playallrow .bigbtn.ghost{background:var(--card); color:var(--head); border:1px solid var(--line)}
+.authorlink{background:none; border:0; padding:0; font:inherit; color:inherit; cursor:pointer; text-align:left; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
 .setchips{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
 .setchips button{padding:8px 13px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--head); font:inherit; font-size:14px; cursor:pointer}
 .setchips button.on{background:rgba(255,71,87,.12); color:var(--accent); font-weight:600; border-color:var(--accent)}
@@ -992,7 +996,7 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
     <button type="button" class="sh-act" id="shShare"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V14m0-10.5L8.6 6.9M12 3.5l3.4 3.4"/><path d="M5.5 12.5v7h13v-7"/></svg><span class="lbl">Share episode</span></button>
     <button type="button" class="sh-act" id="shSave"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg><span class="lbl">Favorite episode</span></button>
     <button type="button" class="sh-act" id="shPlaylist"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h10M4 11.5h10M4 16.5h6"/><path d="M17 15.5V8l4-1.2v7.2"/><circle cx="15.2" cy="16" r="1.9"/><circle cx="19.2" cy="14" r="1.9"/></svg><span class="lbl">Add to playlist</span></button>
-    <div class="sh-group">More</div><button type="button" class="sh-act" id="shCar"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16 6.5 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 2 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg><span class="lbl">Car mode</span></button>
+    <div class="sh-group">More</div><button type="button" class="sh-act" id="shPerson" hidden><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg><span class="lbl">More from this speaker</span></button><button type="button" class="sh-act" id="shCar"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16 6.5 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 2 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg><span class="lbl">Car mode</span></button>
     <button type="button" class="sh-act rep" id="shReport"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg><span class="lbl">Report episode</span></button>
     <button type="button" class="sh-act cancel" id="shCancel">Cancel</button>
   </div>
@@ -1491,6 +1495,16 @@ function showCard(s, badge){
     ${(()=>{ const src=(window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image; return src ? `<img loading="lazy" decoding="async" src="${esc(thumb(src,300))}" data-fb="${esc(src)}" alt="${esc(s.title)}" onerror="imgErr(this)">` : `<img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="${esc(s.title)}" onerror="imgErr(this)" onload="imgErr(this)">`; })()}
     <div class="t">${esc(s.title)}</div>${authorLine(s)}</button>`;
 }
+/* Who is speaking: a rabbi / speaker named in the title, else the podcast's host. */
+const KA_PERSON_RX = /\b(?:Rabbi|Rav|R'|R’|Reb|HaRav|Harav|Rebbe|Dr\.)\s+(?:[A-Z][a-z]+\.?\s+){0,2}[A-Z][a-z'’-]+/;
+function personOf(ep, show){
+  const m = String((ep && ep.title) || "").match(KA_PERSON_RX);
+  if(m) return m[0].replace(/[’']s$/,"").trim();
+  const a = authorName(show);
+  if(a && a.length <= 40 && !/podcast|network|media|institute|torah|yeshiva|kollel|org|center|centre|foundation|jewishpodcasts|chabad\.|\bthe\b|&|,|\|/i.test(a) && /^(?:(?:Rabbi|Rav|R'|Reb|Dr\.|Mrs\.|Rebbetzin)\s+)?[A-Z][a-z]+(?:\s+[A-Z][a-z'’-]+){1,3}$/.test(a)) return a;
+  return "";
+}
+function searchFor(q){ query = q; const si = document.getElementById("search"); if(si) si.value = q; openShowId = null; openPlaylistId = null; menuOpen = false; render(); scrollTo(0, 0); }
 function authorName(s){ const a = String((s && s.author) || "").trim(); return /@/.test(a) ? "" : a; }
 function authorLine(s){ const a = authorName(s); return a ? `<div class="a">${esc(a)}</div>` : ""; }
 function fmtLeft(s){
@@ -2229,6 +2243,17 @@ async function loadArcPage(seq){
   if(seq !== arcSeq) return;
   arcRes.loading = false; paintArchive();
 }
+/* Play every episode in the search results (recent first, then the full archive), never anything hidden for this section. */
+function searchPlay(shuffle){
+  const ids = [];
+  document.querySelectorAll("#main [data-play]").forEach(b=>{ const id = b.dataset.play, x = epById(id); if(x && visibleEp(x.show, x.ep) && !ids.includes(id)) ids.push(id); });
+  if(arcRes && arcRes.q === query) for(const id of arcRes.ids){ const x = epById(id); if(x && visibleEp(x.show, x.ep) && !ids.includes(id)) ids.push(id); }
+  if(!ids.length){ kaToast("Nothing to play yet."); return; }
+  let list = ids.slice(0, 60);
+  if(shuffle) for(let i = list.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  lib.queue = list.slice(1).concat(lib.queue.filter(q=>!list.includes(q))); store.set(lib);
+  playEp(list[0]); kaToast(shuffle ? "Shuffling " + list.length + " episodes." : "Playing " + list.length + " episodes in order.");
+}
 function noSearchResults(q){ return `<p class="empty">Nothing found for "${esc(q)}". Try one of these:</p><div class="chips" style="justify-content:center">` +
   ["Chassidus","Halacha","Parsha","Daf Yomi","Stories"].map(x=>`<button type="button" data-hist="${x}">${x}</button>`).join("") + `</div>`; }
 let searchShowsShown = 40, searchEpsShown = 25, searchQ = "";
@@ -2265,6 +2290,7 @@ function renderSearch(){
   if(fallbackNote) h += fallbackNote;
   else if(showsAll.length || epsAll.length)
     h += `<p class="cntline">${showsAll.length} show${showsAll.length === 1 ? "" : "s"} \u00B7 ${epsAll.length} episode${epsAll.length === 1 ? "" : "s"} match \u201C${esc(query)}\u201D</p>`;
+  if(epsAll.length || qWords.some(w=>w.length >= 2)) h += `<div class="playallrow"><button type="button" class="bigbtn" data-searchplay="all">Play all</button><button type="button" class="bigbtn ghost" data-searchplay="shuffle">Shuffle</button></div>`;
   const showsH = shows.length ? `<h2 class="sec">Podcasts</h2><div class="grid">` + shows.map(s=>showCard(s)).join("") + `</div>` +
     (showsAll.length > shows.length ? `<div class="morewrap"><button class="bigbtn" data-more="searchshows">More results (${showsAll.length - shows.length} more)</button></div>` : "") : "";
   const epsH = eps.length ? `<h2 class="sec">Recent Episodes</h2><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep)).join("") + `</div>` +
@@ -2323,7 +2349,7 @@ function renderShow(id, keepScroll){
   const epCount = s.episode_count ? Math.max(0, s.episode_count - (section==="men" && s.women_episodes ? s.women_episodes.length : 0)) : 0;
   main.innerHTML = `<div class="showtop"><button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="showmenu-wrap"><button type="button" class="showdots" data-showmenu="1" aria-label="Show options"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="showmenu hidden" id="showMenu"><button type="button" data-siyumstart="${s.id}">Start a siyum</button><button type="button" data-claimshow="${s.id}">Is this your podcast? Claim it</button><button type="button" class="rep" data-reportshow="${s.id}">Report show</button></div></div></div>
     <div class="showhead">${(()=>{ const src=(window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image; return `<img src="${esc(thumb(src,360))}" data-fb="${esc(src||"")}" alt="${esc(s.title)}" onerror="imgErr(this)">`; })()}
-    <div><div class="t">${esc(s.title)}</div>${authorLine(s)}
+    <div><div class="t">${esc(s.title)}</div>${(()=>{ const a = authorName(s); return a ? `<button type="button" class="a authorlink" data-person="${esc(a)}">${esc(a)}</button>` : ""; })()}
     <div class="cat">${esc(s.category)}</div></div>
     <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button>${latestEp?`<button type="button" class="bigbtn playlatest2" data-play="${latestEp.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play latest</button>`:""}</div></div>
     <p class="showdesc clamp" data-descmore="1">${esc(cleanText((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].description) || s.description || ("Episodes by " + (s.author||"") + ".")))}</p>
@@ -2974,6 +3000,8 @@ function openSheet(id, trigger){
   sheetTrigger = trigger || document.activeElement;
   $("#shTitle").textContent = x.ep.title;
   $("#shShow").textContent = x.show.title;
+  const who = personOf(x.ep, x.show), pb = $("#shPerson");
+  pb.hidden = !who; pb.dataset.person = who; $("#shPerson .lbl").textContent = "More from " + who;
   syncSheet();
   $("#epSheet").classList.add("show");
   $("#epSheet").setAttribute("aria-hidden", "false");
@@ -2999,6 +3027,7 @@ $("#shSave").addEventListener("click", ()=>{
   store.set(lib); renderEpisodeMutation();
 });
 $("#shCancel").addEventListener("click", closeSheet);
+$("#shPerson").addEventListener("click", ()=>{ const who = $("#shPerson").dataset.person; closeSheet(); if(who) searchFor(who); });
 /* ---------- listener reports (owner review; reporting never removes) ---------- */
 let repTarget = null;
 function openReport(type, id, title){
@@ -3301,6 +3330,8 @@ document.addEventListener("click", e=>{
     store.set(lib); render(); return; }
   if(e.target.closest("[data-back]")){ backFromShow(); return; }
   const hc = e.target.closest("[data-histclear]"); if(hc){ try{ localStorage.removeItem("kaSearchHist"); }catch(err){} render(); return; }
+  const pa = e.target.closest("[data-searchplay]"); if(pa){ searchPlay(pa.dataset.searchplay === "shuffle"); return; }
+  const pr = e.target.closest("[data-person]"); if(pr && !pr.closest("#epSheet")){ searchFor(pr.dataset.person); return; }
   const hb = e.target.closest("[data-hist]"); if(hb){ query = hb.dataset.hist; const si2 = document.getElementById("search"); if(si2) si2.value = query; render(); return; }
   if(e.target.closest("[data-sponsoropen]")){ openSponsor(); return; }
   if(e.target.closest("[data-gohome]")){ goHome(); return; }
