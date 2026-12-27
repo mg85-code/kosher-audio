@@ -264,6 +264,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 #claimSheet input, #sponsorSheet input{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin:8px 0 0}
 #carMode{position:fixed;inset:0;z-index:120;background:#0e0e12;color:#fdf9ee;display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;height:100dvh}
 #carMode.show{display:flex}
+#player,#fp,#carMode,#carMode *,#pPlay,#fpPlay{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .car-top{display:flex;justify-content:flex-start}
 #carExit{background:none;border:none;color:#cbbf9f;font:inherit;font-size:16px;min-height:48px;padding:8px 4px;cursor:pointer}
 #carImg{width:min(52vw,24dvh,210px);height:min(52vw,24dvh,210px);object-fit:cover;border-radius:18px;margin:14px auto 16px;background:#1d1d24}
@@ -2598,7 +2599,7 @@ function closeCar(){
 $("#carExit").addEventListener("click", closeCar);
 let carFired = false, carTimer = null, carSX = 0, carSY = 0;
 $("#carPlay").addEventListener("pointerdown", e=>{ carFired = false; carSX = e.clientX; carSY = e.clientY;
-  carTimer = setTimeout(()=>{ carFired = true; if(navigator.vibrate) navigator.vibrate(60); closeCar(); }, 1000); });
+  carTimer = setTimeout(()=>{ carFired = true; try{ getSelection().removeAllRanges(); }catch(_){} if(navigator.vibrate) navigator.vibrate(60); closeCar(); }, 1000); });
 $("#carPlay").addEventListener("pointermove", e=>{ if(carTimer && Math.hypot(e.clientX - carSX, e.clientY - carSY) > 14){ clearTimeout(carTimer); carTimer = null; } });
 ["pointerup","pointercancel","pointerleave"].forEach(ev=>$("#carPlay").addEventListener(ev, ()=>{ if(carTimer){ clearTimeout(carTimer); carTimer = null; } }));
 $("#carPlay").addEventListener("click", ()=>{ if(carFired){ carFired = false; return; } togglePlay(); setTimeout(syncCar, 60); });
@@ -2620,7 +2621,7 @@ audio.addEventListener("pause", syncCar);
   let t = null, fired = false;
   let sx = 0, sy = 0;
   btn.addEventListener("pointerdown", e=>{ fired = false; sx = e.clientX; sy = e.clientY;
-    t = setTimeout(()=>{ fired = true; if(navigator.vibrate) navigator.vibrate(60); openCar(); }, 1000); });
+    t = setTimeout(()=>{ fired = true; try{ getSelection().removeAllRanges(); }catch(_){} if(navigator.vibrate) navigator.vibrate(60); openCar(); }, 1000); });
   btn.addEventListener("pointermove", e=>{ if(t && Math.hypot(e.clientX - sx, e.clientY - sy) > 14){ clearTimeout(t); t = null; } });
   ["pointerup","pointercancel","pointerleave"].forEach(ev=>btn.addEventListener(ev, ()=>{ if(t){ clearTimeout(t); t = null; } }));
   btn.addEventListener("click", e=>{ if(fired){ e.stopImmediatePropagation(); e.preventDefault(); fired = false; } }, true);
