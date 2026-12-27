@@ -5,7 +5,7 @@ Automatic list of podcasts to check. Nothing was changed. Decide each one: block
 ## Possibly not frum or not appropriate (4)
 
 - **Uri L'Tzedek: Orthodox Social Justice** — Uri L'Tzedek (`uri-l-tzedek-orthodox-social-justice`)
-  - Woman rabbi or cantor (not Orthodox): Is Lab Created Meat Kosher? With Rabbi Dina Najman · Global Health Philanthropy and Jewish Values - An Interview with Rabbi Erica and Mark Gerson · And if not now, then when? Everyday Life Social Justice with Rabba Dr. Mira Neshama Weil
+  - Woman rabbi or cantor (not Orthodox): Did Anti-Semitism Begin with the Story of Purim? Learn with Rabba Sara Hurwitz! · Is Lab Created Meat Kosher? With Rabbi Dina Najman · Global Health Philanthropy and Jewish Values - An Interview with Rabbi Erica and Mark Gerson
   - Christian / missionary: Jewish-Christian Allyship Training with The Reverend Aaron Dunn & Rabbi Dr. Shmuly Yanklowitz
   - Non-Orthodox movement: Jewish Ethics of Interfaith Dialogue · Interfaith Allyship Training with Soraya Deen · Interfaith Panel On The Death Penalty
   - LGBT: Collective allyship during hard times with the President of LGBTQ+ organization ONE Community Angela Hughey · Sacred Solidarity: Jewish LGBTQ+ Advocacy and Allyship In This Moment
