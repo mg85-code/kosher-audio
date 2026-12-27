@@ -1789,6 +1789,65 @@ function parshaRow(){
   return `<div class="hrowh"><h2 class="sec">This Week: ${esc(hc.parsha.t.replace(/-/g," - "))}</h2></div><div class="hrow" data-noswipe>` + out.map(x=>{ const art = x.ep.image || x.show.image;
     return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="${esc(x.show.title)}" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
 }
+/* Upcoming Yom Tov / fast day shelf (Hebcal, diaspora). Wrong data is worse than none: if anything fails, no shelf. */
+const KA_HOLI = [
+  {k:"chanukah", rx:/^chanukah/i, label:"Chanukah", ahead:21, ep:/chanuk|hanuk|chanuka|\u05d7\u05e0\u05d5\u05db/i},
+  {k:"asara", rx:/^asara b/i, label:"Asara B'Teves", ahead:7, ep:/asara[h]? b.?teves|asara[h]? b.?tevet|10(th)? (of )?teves|\u05e2\u05e9\u05e8\u05d4 \u05d1\u05d8\u05d1\u05ea/i},
+  {k:"tubshvat", rx:/^tu bi?.?shvat/i, label:"Tu B'Shvat", ahead:10, ep:/tu b.?sh(e)?vat|tu bishvat|15(th)? (of )?shevat|\u05d8.?\u05d5 \u05d1\u05e9\u05d1\u05d8/i},
+  {k:"purim", rx:/^(erev |shushan )?purim$|^ta.anit esther/i, label:"Purim", ahead:30, ep:/purim|megil+[ao]s? esther|megillah|\u05e4\u05d5\u05e8\u05d9\u05dd/i},
+  {k:"pesach", rx:/^(erev )?pesach(?! sheni)|^ta.anit bechorot/i, label:"Pesach", ahead:30, ep:/pesach|passover|hagad+a|\bseder\b|matz[ao]h?|chametz|\u05e4\u05e1\u05d7/i},
+  {k:"lagbaomer", rx:/^lag ba.?omer/i, label:"Lag B'Omer", ahead:10, ep:/lag b.?omer|rashbi|shimon bar yochai|\u05dc.?\u05d2 \u05d1\u05e2\u05d5\u05de\u05e8/i},
+  {k:"shavuos", rx:/^(erev )?shavuot/i, label:"Shavuos", ahead:21, ep:/shavuos|shavuot|matan torah|megil+[ao]s? ruth?|\u05e9\u05d1\u05d5\u05e2\u05d5\u05ea/i},
+  {k:"tammuz", rx:/^tzom tammuz/i, label:"17 Tammuz", ahead:7, ep:/17(th)? (of )?tam+uz|shiva asar b.?tam+uz|three weeks|bein hamet?zarim/i},
+  {k:"tishabav", rx:/^(erev )?tish.a b.av/i, label:"Tisha B'Av", ahead:21, ep:/tisha b.?av|tishah b.?av|nine days|three weeks|churban|kinos|eicha|\u05ea\u05e9\u05e2\u05d4 \u05d1\u05d0\u05d1/i},
+  {k:"rh", rx:/^(erev )?rosh hashana(?! labehemot)|^leil selichot/i, label:"Rosh Hashana", ahead:30, ep:/rosh hashan|shofar|\belul\b|selichos|\u05e8\u05d0\u05e9 \u05d4\u05e9\u05e0\u05d4/i},
+  {k:"gedalia", rx:/^tzom gedaliah/i, label:"Tzom Gedalia", ahead:3, ep:/gedalia/i},
+  {k:"yk", rx:/^(erev )?yom kippur$/i, label:"Yom Kippur", ahead:10, ep:/yom kip+ur|kol nidre|ne.?ilah|\u05d9\u05d5\u05dd \u05db\u05d9\u05e4\u05d5\u05e8/i},
+  {k:"sukkos", rx:/^(erev )?sukkot|^shmini atzeret|^simchat torah/i, label:"Sukkos", ahead:10, ep:/suk+os|suk+ot|suc+os|suk+ah|lulav|esrog|etrog|simchas torah|hoshana|\u05e1\u05d5\u05db\u05d5\u05ea/i}
+];
+const KA_HOLI_NOT = /\bpesachim\b|\bmegil+ah? \d|pesach sheni|second passover|purim katan|\bdaf\b|\u05d3\u05e3 /i;
+let hebHol = null, hebHolLoading = false;
+function upcomingHoliday(){
+  const k = dayKey();
+  if(!(hebHol && hebHol.k === k)){
+    try{ const c = JSON.parse(localStorage.getItem("kaHebHol") || "null"); if(c && c.k === k) hebHol = c; }catch(e){}
+  }
+  if(!(hebHol && hebHol.k === k)){
+    if(!hebHolLoading && navigator.onLine !== false){
+      hebHolLoading = true;
+      const end = new Date(); end.setDate(end.getDate() + 31);
+      fetch("https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=off&nx=off&ss=off&mf=on&s=off&i=off&start=" + k + "&end=" + dayKey(end))
+        .then(r=>r.ok ? r.json() : null).then(j=>{
+          hebHolLoading = false; if(!j || !Array.isArray(j.items)) return;
+          const ev = j.items.filter(it=>it.category === "holiday" && it.date).map(it=>({d:String(it.date).slice(0,10), t:String(it.title||"").replace(/[\u2018\u2019]/g,"'")}));
+          hebHol = {k, ev}; try{ localStorage.setItem("kaHebHol", JSON.stringify(hebHol)); }catch(e){}
+          if(tab === "home" && !openShowId && !query && !menuOpen) renderHome();
+        }).catch(()=>{ hebHolLoading = false; });
+    }
+    return null;
+  }
+  const today = new Date(k + "T12:00:00");
+  for(const e of hebHol.ev){
+    const h = KA_HOLI.find(x=>x.rx.test(e.t)); if(!h) continue;
+    const days = Math.round((new Date(e.d + "T12:00:00") - today) / 864e5);
+    if(days >= 0 && days <= h.ahead) return {h, days};
+  }
+  return null;
+}
+function holidayRow(){
+  const up = upcomingHoliday(); if(!up) return "";
+  const since = new Date(); since.setDate(since.getDate() - 420); const sinceK = dayKey(since);
+  const seen = {}, out = [];
+  for(const x of allEpisodes()){
+    if((x.ep.date || "") < sinceK) break;
+    if(seen[x.show.id] || !up.h.ep.test(x.ep.title || "") || KA_HOLI_NOT.test(x.ep.title || "")) continue;
+    seen[x.show.id] = 1; out.push(x); if(out.length >= 12) break;
+  }
+  if(out.length < 3) return "";
+  const when = up.days === 0 ? "" : up.days === 1 ? " (tomorrow)" : ` (in ${up.days} days)`;
+  return `<div class="hrowh"><h2 class="sec">${up.days === 0 ? "" : "Coming up: "}${esc(up.h.label)}${when}</h2></div><div class="hrow" data-noswipe>` + out.map(x=>{ const art = x.ep.image || x.show.image;
+    return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="${esc(x.show.title)}" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
+}
 function openLearnPick(k){
   const c = LEARN.find(x=>x.k===k); if(!c) return;
   const cur0 = learnPicks()[k];
@@ -1833,6 +1892,7 @@ function renderHome(){
     nfy.slice(0,5).map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`; }
   if(fol.length){ h += `<div class="hrowh"><h2 class="sec">Your Podcasts</h2></div><div class="hrow" data-noswipe>` +
     fol.map(s=>showCard(s, unreadCount(s))).join("") + `</div>`; }
+  h += holidayRow();
   if(kidsMode()){
     for(const c of Object.keys(byCat)) h += homeRow(c, byCat[c], c);
   } else if(ints.length){
