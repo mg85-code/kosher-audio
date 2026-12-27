@@ -2,8 +2,6 @@
 <html lang="en">
 <head>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://wsrv.nl" crossorigin>
-<link rel="dns-prefetch" href="https://www.hebcal.com">
 <link rel="preload" href="episodes.json" as="fetch" crossorigin>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -77,9 +75,8 @@ header.top{background:var(--bg); color:var(--ink);
 .fp-ctl .main svg{width:32px; height:32px; display:block}
 .searchrow{margin-top:10px}
 .searchrow input{width:100%; padding:12px 18px 12px 42px; min-height:50px; border-radius:999px; border:1.5px solid var(--line); font-size:15px; box-shadow:0 2px 12px rgba(0,0,0,.05); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:16px center; background-size:18px;
-  font-family:inherit; background-color:var(--card); color:var(--ink); outline:none}
+  font-family:inherit; background:var(--card); color:var(--ink); outline:none}
 .searchrow input:focus{border-color:var(--accent)}
-.cntline.fbnote{text-align:left; color:var(--head); font-size:14.5px}
 .sections{display:flex; gap:8px; margin-top:12px; justify-content:center}
 .sections button{flex:none; padding:9px 22px; min-height:44px; border-radius:999px; border:1.5px solid var(--line);
   background:var(--card); color:var(--head); font-size:14.5px}
@@ -101,115 +98,7 @@ main{padding:8px 16px 120px; touch-action:pan-y; overflow-x:clip; -webkit-user-s
 h2.sec{font-size:17px; color:var(--head); margin:28px 0 12px; letter-spacing:.2px}
 main>h2.sec:first-child{margin-top:14px}
 .chips{display:flex; gap:8px; overflow-x:auto; padding:6px 0 10px; scrollbar-width:none}
-.hsub{color:var(--muted); font-size:15px; margin:-4px 0 12px}
-.qcats{margin:0 -16px 4px; padding:2px 16px 8px}
-.hrowh{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
-.hrowh .sec{margin-bottom:10px}
-.seeall{background:none; border:none; color:var(--accent); font:inherit; font-weight:600; font-size:14px; padding:8px 0; min-height:40px; cursor:pointer}
-.hrow{display:flex; gap:12px; overflow-x:auto; scrollbar-width:none; margin:0 -16px; padding:0 16px 6px; scroll-snap-type:x mandatory; scroll-padding:0 16px}
-.hrow::-webkit-scrollbar{display:none}
-.hrow .showcard{flex:none; width:136px; scroll-snap-align:start}
-.hrow .showcard img{width:136px; height:136px}
-.lrnrow .lrntile{flex:none; width:150px; min-height:0; scroll-snap-align:start; position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; padding:13px 14px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--head); font:inherit; cursor:pointer}
-.lrntile .lrnl{font-size:12.5px; font-weight:700; color:var(--accent)}
-.lrntile .lrnt{font-size:14.5px; font-weight:700; line-height:1.25; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; width:100%}
-.lrntile .lrns{font-size:12px; color:var(--muted); margin-top:2px; padding-right:28px; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
-.lrntile .lrnp{position:absolute; right:9px; bottom:9px; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center}
-.eptile .t{font-size:14px; -webkit-line-clamp:3; display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden}
-#lrnPick{max-height:52dvh; overflow:auto}
-#lrnSheet .sh-act.on, #siySheet .sh-act.on{border-color:var(--accent); color:var(--accent)}
-#lrnSheet #lrnPick .sh-act, #siySheet #lrnPick .sh-act{display:block!important; text-align:left!important; line-height:1.3; padding:12px 16px!important; height:auto!important; min-height:52px}
-#lrnPick .sh-act small{display:block; font-size:12.5px; margin-top:2px}
-.siyl{display:block; font-size:13.5px; font-weight:600; color:var(--head); margin:12px 0 6px}
-#siySheet input{width:100%; box-sizing:border-box; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); color:var(--head); font:inherit; font-size:16px}
-.sycard{border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin:0 0 10px; background:var(--card)}
-.sycard.fin{opacity:.75}
-.syhead{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
-.syt{font-weight:800; font-size:16px; color:var(--head)} .sys{font-size:13px; color:var(--muted); margin-top:2px}
-.syx{background:none; border:none; color:var(--muted); font-size:22px; line-height:1; width:36px; height:36px; margin:-8px -10px 0 0; cursor:pointer}
-.sybar{height:8px; border-radius:8px; background:rgba(127,127,127,.15); margin:12px 0 6px; overflow:hidden} .sybar i{display:block; height:100%; background:var(--accent); border-radius:8px}
-.syn{display:flex; justify-content:space-between; font-size:13px; color:var(--muted)} .syn b{color:var(--head)}
-.cele{position:fixed; inset:0; z-index:300; background:linear-gradient(180deg,#ff4757,#c81e5b); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px; overflow:hidden}
-.cele h1{font-size:34px; margin:12px 0 6px; color:#fff} .cele p{font-size:16px; margin:4px 0; opacity:.95} .cele .cbig{font-size:19px; font-weight:700} .cele .csub{opacity:.8; margin-top:10px}
-.cele .celeicon{font-size:60px}
-.cele .btns{display:grid; gap:10px; width:100%; max-width:300px; margin-top:26px; position:relative}
-.cele .btns button{border:none; border-radius:999px; padding:15px; font:inherit; font-weight:700; font-size:16px; cursor:pointer}
-.cele .b1{background:#fff; color:#c81e5b} .cele .b2{background:rgba(255,255,255,.18); color:#fff} .cele .b3{background:none; color:#fff; opacity:.85; font-weight:600}
-.cele .conf{position:absolute; width:10px; height:16px; border-radius:3px; opacity:.9}
-@media (prefers-reduced-motion: no-preference){ .cele .conf{animation:confall 2.6s ease-out both} @keyframes confall{from{transform:translateY(-60px) rotate(0)} } }
-.mixcard{border:1px solid var(--line); border-radius:16px; background:var(--card); margin:0 0 6px; overflow:hidden}
-.mixcard summary{list-style:none; display:flex; align-items:center; gap:12px; padding:14px 14px 14px 16px; cursor:pointer}
-.mixcard summary::-webkit-details-marker{display:none}
-.mixtxt{display:flex; flex-direction:column; gap:2px; flex:1; min-width:0} .mixtxt b{color:var(--head); font-size:16px} .mixtxt span{color:var(--muted); font-size:13px}
-.mixsee{color:var(--accent); font-weight:600; font-size:14px}
-.mixplay{width:46px; height:46px; border-radius:50%; border:none; background:var(--accent); color:#fff; display:grid; place-items:center; flex:none; cursor:pointer}
-.mixcard .eplist{padding:0 12px 4px; border-top:1px solid var(--line)}
-.mixpick{display:grid; gap:2px; max-height:260px; overflow:auto}
-.mixpick label{display:flex; gap:10px; align-items:center; padding:9px 2px; font-size:15px; color:var(--head); border-bottom:1px solid var(--line)}
-.mixpick input{width:20px; height:20px; accent-color:var(--accent); flex:none}
-.kidsbox{display:grid; gap:10px; margin-top:10px}
-.kidsbox input{width:100%; box-sizing:border-box; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); color:var(--head); font:inherit; font-size:16px}
-.lrn{padding:4px 0 6px}
-.lrnstats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; text-align:center}
-.lrnstats b{display:block; font-size:20px; color:var(--head)}
-.lrnstats span{font-size:12.5px; color:var(--muted)}
-.lrnweek{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; margin:16px 0 8px; height:96px}
-.lrnday{display:flex; flex-direction:column; align-items:center; gap:5px}
-.lrnday span{font-size:12px; color:var(--muted)}
-.lrnbar{flex:1; width:100%; max-width:26px; background:var(--tile, rgba(127,127,127,.12)); border-radius:7px; display:flex; align-items:flex-end; overflow:hidden}
-.lrnbar i{display:block; width:100%; background:var(--accent); border-radius:7px}
-.lrnday.rest .lrnbar{background:none; border:1.5px dashed var(--line)}
-.lrnnote{font-size:13px; color:var(--muted); margin:8px 0 0}
-.linkbtn{background:none; border:none; padding:0; color:var(--accent); font:inherit; font-weight:600; cursor:pointer}
-.showcard img, .ep img, .showhead img, .lrntile img{opacity:0; transition:opacity .28s ease}
-.showcard img.ld, .ep img.ld, .showhead img.ld, .lrntile img.ld{opacity:1}
-main.kafx{animation:kaview .2s ease-out both}
-@keyframes kaview{from{opacity:.35; transform:translateY(5px)} to{opacity:1; transform:none}}
-@media (prefers-reduced-motion: reduce){ .showcard img, .ep img, .showhead img{transition:none} main.kafx{animation:none} }
-details.epmore>summary{list-style:none; cursor:pointer; color:var(--accent); font-weight:600; font-size:14px; padding:2px 0 12px 76px}
-details.epmore>summary::-webkit-details-marker{display:none}
-details.epmore[open]>summary{padding-bottom:4px}
-@media (min-width:1000px){
-  body{max-width:none!important; margin:0!important; padding-left:236px!important}
-  body>header, body>main, body>.top, #main{max-width:1040px; margin-left:auto!important; margin-right:auto!important}
-  nav.tabs{top:0; bottom:0; left:0; right:auto; width:236px; max-width:none; margin:0; flex-direction:column; justify-content:flex-start; gap:4px;
-    padding:96px 14px 20px; border-top:none; border-right:1px solid var(--line); background:var(--bg)}
-  nav.tabs button{flex:none; flex-direction:row; justify-content:flex-start; gap:14px; min-height:46px; padding:10px 14px; border-radius:12px; font-size:15px}
-  nav.tabs button.on{background:var(--tile, rgba(127,127,127,.08))}
-  nav.tabs button.on svg{transform:none}
-  #player{left:calc(236px + 24px); right:24px; bottom:20px; max-width:980px}
-  .hrow .showcard{width:168px} .hrow .showcard img{width:168px; height:168px}
-  .lrnrow .lrntile{width:170px}
-}
-.bcount{display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:14px; margin:0 0 10px}
 .chips::-webkit-scrollbar{display:none}
-/* First-visit topics picker */
-#intSheet{position:fixed; inset:0; z-index:120; display:none; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.38)}
-#intSheet.show{display:flex}
-#intSheet .intbox{background:var(--bg); width:100%; max-width:520px; max-height:92vh; display:flex; flex-direction:column; border-radius:22px 22px 0 0; padding:18px 20px calc(16px + env(safe-area-inset-bottom,0px)); box-shadow:0 -8px 40px rgba(0,0,0,.18); animation:intUp .26s ease}
-@keyframes intUp{from{transform:translateY(40px); opacity:0}to{transform:none; opacity:1}}
-@media (min-width:700px){ #intSheet{align-items:center} #intSheet .intbox{border-radius:22px; padding-bottom:18px} }
-.inttop{display:flex; justify-content:space-between; align-items:center}
-.inttop b{font-size:13px; color:var(--muted); font-weight:600}
-.intskip{background:none; border:none; color:var(--muted); font:inherit; font-size:15px; font-weight:600; padding:8px 4px; cursor:pointer}
-#intSheet h2{font-size:22px; line-height:1.2; color:var(--head); margin:6px 0 4px}
-#intSheet .inthint{color:var(--muted); font-size:14px; margin:0 0 14px}
-.intgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; overflow-y:auto; padding:2px; margin:0 -2px}
-.intgrid button{display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; padding:11px 13px; min-height:48px; border-radius:14px; border:1.5px solid var(--line); background:var(--card); color:var(--head); font:inherit; font-size:15px; font-weight:600; cursor:pointer}
-.intgrid button .ck{flex:none; width:20px; height:20px; border-radius:50%; border:1.5px solid var(--line); display:grid; place-items:center; color:transparent}
-.intgrid button.on{border-color:var(--head)}
-.intgrid button.on .ck{background:var(--head); border-color:var(--head); color:var(--bg)}
-.intgo{margin-top:14px; width:100%}
-.intgo:disabled{opacity:.45}
-.playallrow{display:flex; gap:10px; margin:4px 0 18px}
-.playallrow .bigbtn{flex:1; margin:0; padding:11px 14px; font-size:15px}
-.playallrow .bigbtn.ghost{background:var(--card); color:var(--head); border:1px solid var(--line)}
-.authorlink{background:none; border:0; padding:0; font:inherit; color:inherit; cursor:pointer; text-align:left; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
-.setchips{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
-.setchips button{padding:8px 13px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--head); font:inherit; font-size:14px; cursor:pointer}
-.setchips button.on{background:rgba(255,71,87,.12); color:var(--accent); font-weight:600; border-color:var(--accent)}
-.setchips button.on::before{content:"\2713"; margin-right:5px}
-.hometopics{display:block; margin:18px auto 4px; background:none; border:none; color:var(--muted); font:inherit; font-size:14px; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
 .chips button{white-space:nowrap; padding:6px 12px; min-height:34px; font-size:13.5px; border-radius:999px; border:1px solid var(--line);
   background:var(--card); color:var(--head); font-size:14px}
 .chips button.on{background:var(--deep); color:var(--ondeep)}
@@ -244,9 +133,7 @@ details.epmore[open]>summary{padding-bottom:4px}
   border-radius:5px; padding:1px 5px; margin-left:6px; vertical-align:2px}
 .showhead{display:flex; gap:14px; margin-top:14px; flex-wrap:wrap}
 .showhead>div:not(.followrow){flex:1; min-width:0}
-.showhead>.followrow{flex-basis:100%; display:flex; gap:10px; justify-content:center; margin-top:14px}
-.showhead>.followrow .bigbtn{flex:1; max-width:190px; min-height:48px; margin:0; padding:0 14px; white-space:nowrap; display:flex; align-items:center; justify-content:center; gap:7px}
-.showhead>.followrow .playlatest2{background:var(--card); color:var(--accent); border:1.5px solid var(--accent)}
+.showhead>.followrow{flex-basis:100%; text-align:center; margin-top:12px}
 .showhead img{width:118px; height:118px; border-radius:12px; object-fit:cover; background:var(--tile)}
 .showhead .t{overflow-wrap:anywhere; font-size:20px; font-weight:bold; color:var(--head); line-height:1.2}
 .showhead .a{color:var(--muted); font-size:14px; margin-top:3px}
@@ -554,9 +441,6 @@ html:has(#splash){overflow:hidden}
 #lpLogoOpen:focus-visible{outline:2px solid var(--accent); outline-offset:5px}
 .lp-tag{font-size:clamp(15px,4.4vw,18px); font-weight:560; letter-spacing:-.025em; margin:21px 0 0; color:var(--head)}
 .lp-entry{margin:0 0 clamp(24px,6svh,52px); min-height:52px; display:grid; place-items:center}
-#lpOpen.lpdesk{background:var(--accent,#ff4757)!important; color:#fff!important; border:none!important; border-radius:999px!important; padding:14px 30px!important; font-weight:700; font-size:16px; cursor:pointer; box-shadow:0 8px 24px rgba(255,71,87,.3)}
-#lpOpen.lpdesk svg{display:none!important}
-.lphint{color:#888; font-size:13px; margin-top:10px; text-align:center}
 #lpOpen{font:inherit; border:0; background:none; color:var(--head); font-weight:720; letter-spacing:-.025em;
   display:inline-flex; min-height:52px; align-items:center; justify-content:center; gap:11px; cursor:pointer; padding:0 12px}
 #lpOpen svg{width:40px; height:40px; display:block; padding:9px; border:1px solid var(--line); border-radius:50%; color:var(--accent)}
@@ -609,17 +493,17 @@ nav.tabs button{position:relative}
 .ctlrow button[data-hideplayed].on .bx{background:var(--accent); border-color:var(--accent); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); background-size:100%}
 .followrow .bigbtn[data-follow]{background:var(--accent); color:#fff; border:none; border-radius:12px; font-weight:800; font-size:17px; min-height:52px; min-width:62%; padding:0 36px}
 .followrow .bigbtn.following[data-follow]{background:none; color:var(--accent); border:2px solid var(--accent)}
-#epSheet, #plSheet, #lrnSheet, #siySheet, #shareSheet, #repSheet, #claimSheet{position:fixed; inset:0; z-index:95; display:none}
+#epSheet, #plSheet, #shareSheet, #repSheet, #claimSheet{position:fixed; inset:0; z-index:95; display:none}
 #sponsorSheet{position:fixed; inset:0; z-index:130; display:none}
-#epSheet.show, #plSheet.show, #lrnSheet.show, #siySheet.show, #shareSheet.show, #repSheet.show, #claimSheet.show, #sponsorSheet.show{display:block}
-#epSheet .scrim, #plSheet .scrim, #lrnSheet .scrim, #siySheet .scrim, #shareSheet .scrim, #repSheet .scrim, #claimSheet .scrim, #sponsorSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
-#epSheet .sheet, #plSheet .sheet, #lrnSheet .sheet, #siySheet .sheet, #shareSheet .sheet, #repSheet .sheet, #claimSheet .sheet, #sponsorSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg); max-height:88dvh; overflow-y:auto; box-sizing:border-box;
+#epSheet.show, #plSheet.show, #shareSheet.show, #repSheet.show, #claimSheet.show, #sponsorSheet.show{display:block}
+#epSheet .scrim, #plSheet .scrim, #shareSheet .scrim, #repSheet .scrim, #claimSheet .scrim, #sponsorSheet .scrim{position:absolute; inset:0; background:rgba(0,0,0,.5)}
+#epSheet .sheet, #plSheet .sheet, #shareSheet .sheet, #repSheet .sheet, #claimSheet .sheet, #sponsorSheet .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--bg); max-height:88dvh; overflow-y:auto; box-sizing:border-box;
   border-radius:18px 18px 0 0; padding:16px 18px calc(16px + env(safe-area-inset-bottom));
   max-width:860px; margin:0 auto; animation:fpup .22s ease-out}
-#epSheet .sh-t, #plSheet .sh-t, #lrnSheet .sh-t, #siySheet .sh-t, #shareSheet .sh-t{font-weight:bold; font-size:15.5px; color:var(--head); line-height:1.3;
+#epSheet .sh-t, #plSheet .sh-t, #shareSheet .sh-t{font-weight:bold; font-size:15.5px; color:var(--head); line-height:1.3;
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-#epSheet .sh-s, #plSheet .sh-s, #lrnSheet .sh-s, #siySheet .sh-s, #shareSheet .sh-s{font-size:12.5px; color:var(--muted); margin:3px 0 6px}
-#epSheet .sh-act, #plSheet .sh-act, #lrnSheet .sh-act, #siySheet .sh-act, #shareSheet .sh-act{display:flex; align-items:center; width:100%; background:var(--card);
+#epSheet .sh-s, #plSheet .sh-s, #shareSheet .sh-s{font-size:12.5px; color:var(--muted); margin:3px 0 6px}
+#epSheet .sh-act, #plSheet .sh-act, #shareSheet .sh-act{display:flex; align-items:center; width:100%; background:var(--card);
   border:1px solid var(--line); border-radius:12px; padding:14px 16px; min-height:52px;
   font-size:15px; color:var(--head); margin-top:8px; text-align:center; justify-content:center; font-family:inherit}
 #epSheet .sh-act{justify-content:flex-start; text-align:left; gap:16px; padding:0 16px; background:none; border:0; border-radius:12px; margin-top:2px; min-height:52px}
@@ -664,14 +548,13 @@ nav.tabs button{position:relative}
 .setacc .libbody>*:first-child{margin-top:12px}
 .setacc .seg{border-radius:12px; padding:4px; gap:4px}
 .setacc .seg button{border-radius:9px; font-size:15px; font-weight:600}
-.setacc .seg.col{display:grid; grid-auto-flow:row; grid-template-columns:1fr; gap:4px}
+.setacc .seg.col{grid-template-columns:1fr; gap:4px}
 .setacc .seg.col button{text-align:left; padding:0 16px; min-height:48px}
 .savebtn{border-radius:12px; min-height:50px}
 .acctcard{border:none; background:none; padding:0}
 .acctcard input{border-radius:12px; min-height:50px; font-size:16px}
 .acctcard input:focus{outline:none; border-color:var(--accent)}
 .acctcard .acctrow{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:2px}
-#kaMode~.acctrow{grid-template-columns:1fr}
 .acctcard .acctrow .bigbtn,.acctcard .acctrow .gbtn{width:100%; border-radius:12px; min-height:50px; font-size:15.5px; font-weight:700}
 .acctcard .acctrow .bigbtn{background:var(--accent); color:#fff}
 .gfull{width:100%; display:flex; align-items:center; justify-content:center; gap:10px; border-radius:12px!important; min-height:50px; font-size:15.5px; font-weight:600; border-width:1.5px}
@@ -707,9 +590,7 @@ nav.tabs button{position:relative}
 .fp-ctl .fp-skip svg{stroke-width:1.8!important}
 .showsearch{width:100%; min-height:48px; padding:0 16px; margin-top:14px; border-radius:12px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); font-size:16px; font-family:inherit}
 .showsearch:focus{outline:none; border-color:var(--accent)}
-.ep .t{-webkit-line-clamp:2!important}
-.ep .m{white-space:normal!important; overflow:visible!important}
-.ep.noart{padding-left:2px}
+.ep .t{-webkit-line-clamp:3!important}
 /* Catalog load and Now Playing */
 .sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap}
 .catalog-wait{padding-top:22px}.skeleton-title,.catalog-wait .grid span{display:block;background:var(--line);border-radius:10px}
@@ -807,12 +688,8 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
   var d = new Date(), k = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
   var sp = document.getElementById("splash");
   var force = /[?&]landing=1/.test(location.search);
-  var mode = localStorage.getItem("kaOpenMode") || "first";
-  var seen = localStorage.getItem("kaSplashDay");
-  // Inside the installed app the phone already showed its own opening screen: go straight in.
-  var inApp = document.referrer.indexOf("android-app://") === 0 || matchMedia("(display-mode: standalone)").matches || sessionStorage.getItem("kaInApp") === "1";
-  if(inApp) try{ sessionStorage.setItem("kaInApp","1"); }catch(e){}
-  if(!force && (inApp || mode === "app" || (mode === "first" && seen) || (mode === "daily" && seen === k))){ if(sp) sp.remove(); }
+  var mode = localStorage.getItem("kaOpenMode") || "daily";
+  if(!force && (mode === "app" || (mode !== "landing" && localStorage.getItem("kaSplashDay") === k))){ if(sp) sp.remove(); }
   else localStorage.setItem("kaSplashDay", k);
 }catch(e){} })();
 </script>
@@ -820,11 +697,6 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 /* Landing: opens by swiping up, tapping the chevron, or tapping the play mark in the logo. */
 (function(){
   var sp = document.getElementById("splash"); if(!sp) return;
-  // Computers can't swipe: show a plain button instead.
-  if(matchMedia("(hover: hover) and (pointer: fine)").matches){
-    var lb = document.getElementById("lpOpen");
-    if(lb){ lb.classList.add("lpdesk"); lb.lastChild.textContent = "Open Jewdio"; lb.insertAdjacentHTML("afterend", '<div class="lphint">or press Enter</div>'); }
-  }
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var leaving = false, drag = null, suppress = false;
   function exit(vel){
@@ -897,7 +769,7 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 </script>
 <header class="top">
   <div class="brand">
-    <h1 class="wm" aria-label="Jewdio" data-gohome="1" role="link" tabindex="0" style="cursor:pointer"><img class="wm-d" src="wordmark-dark.png" alt="Jewdio" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></h1><button type="button" class="topgear" data-libsettings="1" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <h1 class="wm" aria-label="Jewdio"><img class="wm-d" src="wordmark-dark.png" alt="Jewdio" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></h1><button type="button" class="topgear" data-libsettings="1" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
   <div class="searchrow"><input id="search" type="search" placeholder="Search podcasts, speakers, episodes…" aria-label="Search"></div>
 </header>
@@ -996,7 +868,7 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
     <button type="button" class="sh-act" id="shShare"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V14m0-10.5L8.6 6.9M12 3.5l3.4 3.4"/><path d="M5.5 12.5v7h13v-7"/></svg><span class="lbl">Share episode</span></button>
     <button type="button" class="sh-act" id="shSave"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg><span class="lbl">Favorite episode</span></button>
     <button type="button" class="sh-act" id="shPlaylist"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h10M4 11.5h10M4 16.5h6"/><path d="M17 15.5V8l4-1.2v7.2"/><circle cx="15.2" cy="16" r="1.9"/><circle cx="19.2" cy="14" r="1.9"/></svg><span class="lbl">Add to playlist</span></button>
-    <div class="sh-group">More</div><button type="button" class="sh-act" id="shPerson" hidden><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg><span class="lbl">More from this speaker</span></button><button type="button" class="sh-act" id="shCar"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16 6.5 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 2 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg><span class="lbl">Car mode</span></button>
+    <div class="sh-group">More</div><button type="button" class="sh-act" id="shCar"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16 6.5 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 2 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg><span class="lbl">Car mode</span></button>
     <button type="button" class="sh-act rep" id="shReport"><svg class="shi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg><span class="lbl">Report episode</span></button>
     <button type="button" class="sh-act cancel" id="shCancel">Cancel</button>
   </div>
@@ -1063,42 +935,9 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
   <div class="sheet">
     <div class="sh-t" id="shrTitle"></div>
     <div class="sh-s" id="shrShow"></div>
-    <button type="button" class="sh-act sh-wa" id="shrWa"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp</button>
     <button type="button" class="sh-act" id="shrEp">Share this episode</button>
     <button type="button" class="sh-act" id="shrAt">Share from here</button>
     <button type="button" class="sh-act" id="shrCancel">Cancel</button>
-  </div>
-</div>
-<div id="intSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="intH">
-  <div class="intbox">
-    <div class="inttop"><b>Welcome to Jewdio</b><button type="button" class="intskip" id="intSkip">Skip</button></div>
-    <h2 id="intH">What do you like to listen to?</h2>
-    <p class="inthint">Pick a few. Home will show these. You can change it anytime in Settings.</p>
-    <div class="intgrid" id="intGrid"></div>
-    <button type="button" class="bigbtn intgo" id="intGo" disabled>Pick at least one</button>
-  </div>
-</div>
-<div id="siySheet" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="scrim" data-siyclose2="1"></div>
-  <div class="sheet">
-    <div class="sh-t">Start a siyum</div>
-    <div class="sh-s" id="siyShow"></div>
-    <label class="siyl" for="siyName">What are you finishing?</label>
-    <input id="siyName" type="text" maxlength="60" placeholder="Masechta Arachin, Sefer Tehillim, a course..." autocomplete="off">
-    <label class="siyl" for="siyTotal">How many shiurim?</label>
-    <input id="siyTotal" type="number" inputmode="numeric" min="1" max="5000" placeholder="34">
-    <p class="sh-s" style="margin-top:8px">Each episode of this podcast you finish counts as one.</p>
-    <button type="button" class="bigbtn" data-siygo="1" style="width:100%;margin-top:6px">Start</button>
-    <button type="button" class="sh-act" data-siyclose2="1">Cancel</button>
-  </div>
-</div>
-<div id="lrnSheet" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="scrim" data-lrnclose="1"></div>
-  <div class="sheet">
-    <div class="sh-t" id="lrnTitle">Choose your shiur</div>
-    <div class="sh-s">Jewdio will play its newest episode each day. Change it anytime.</div>
-    <div id="lrnPick"></div>
-    <button type="button" class="sh-act" data-lrnclose="1">Cancel</button>
   </div>
 </div>
 <div id="plSheet" aria-hidden="true">
@@ -1180,12 +1019,6 @@ function fmtT(s){ s=Math.max(0,Math.floor(s||0)); const h=Math.floor(s/3600), m=
 function fmtDate(d){ if(!d) return ""; const dt=new Date(d+"T12:00:00"); return dt.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}); }
 const KA_LOGO_TILE = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='#16161a'/><path d='M4 15v-2a8 8 0 0 1 16 0v2' fill='none' stroke='#ff4757' stroke-width='1.8' stroke-linecap='round'/><rect x='2.6' y='14' width='3.6' height='6' rx='1.6' fill='#ff4757'/><rect x='17.8' y='14' width='3.6' height='6' rx='1.6' fill='#ff4757'/><path d='M12 11.2c-1.5-1.1-3.4-1.5-5.2-1.1v6.2c1.8-.4 3.7 0 5.2 1.1 1.5-1.1 3.4-1.5 5.2-1.1V10.1c-1.8-.4-3.7 0-5.2 1.1z' fill='#ff4757'/></svg>");
 window.KA_LOGO_TILE = KA_LOGO_TILE;
-/* Small copies of podcast art (free resizing service). Full-size art is often
-   3000px / 0.5MB; tiles need ~300px. imgErr falls back to the original via data-fb. */
-function thumb(u, w){
-  if(!u || !/^https?:\/\//i.test(u)) return u || "";
-  return "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=" + w + "&h=" + w + "&fit=cover&output=webp&q=80";
-}
 window.imgErr = function(img){
   var fb = img.getAttribute && img.getAttribute("data-fb");
   if(fb){ img.removeAttribute("data-fb"); img.src = fb; return; }
@@ -1206,148 +1039,7 @@ function cleanText(s){
     .replace(/\s+([.,!?;:])/g, "$1")
     .trim();
 }
-function inSection(show){ if(KA_BLOCK_SHOWS.has(show.id)) return false; if(window.KA_hidden && window.KA_hidden.shows.has(show.id)) return false; if(kidsMode() && show.category !== "Kids") return false; const aud=(typeof KA_WOMEN_SHOWS!=="undefined" && KA_WOMEN_SHOWS[show.id]) ? "women" : show.audience; return section==="both" ? true : (aud===section || aud==="both"); }
-/* ---------- Siyum tracker ---------- */
-// Bavli masechtos in Daf Yomi order with their last daf (Daf Yomi starts at daf 2).
-const MASECHTOS = [["Berachot",64],["Shabbat",157],["Eruvin",105],["Pesachim",121],["Shekalim",22],["Yoma",88],["Sukkah",56],["Beitzah",40],["Rosh Hashana",35],["Taanit",31],["Megillah",32],["Moed Katan",29],["Chagigah",27],["Yevamot",122],["Ketubot",112],["Nedarim",91],["Nazir",66],["Sotah",49],["Gittin",90],["Kiddushin",82],["Bava Kamma",119],["Bava Metzia",119],["Bava Batra",176],["Sanhedrin",113],["Makkot",24],["Shevuot",49],["Avodah Zarah",76],["Horayot",14],["Zevachim",120],["Menachot",110],["Chullin",142],["Bechorot",61],["Arachin",34],["Temurah",34],["Keritot",28],["Meilah",37],["Niddah",73]];
-function siyumGuess(show){
-  // For a Daf Yomi podcast, suggest the rest of today's masechta.
-  if(!isDafShow(show)) return {name:"", total:""};
-  const hc = hebcalToday(), it = hc && hc.items && hc.items.dafyomi;
-  const m = it && String(it.t).match(/^(.+?)\s+(\d+)$/); if(!m) return {name:"", total:""};
-  const row = MASECHTOS.find(x=>x[0].toLowerCase() === m[1].toLowerCase()); if(!row) return {name:"Masechta " + m[1], total:""};
-  return {name:"Masechta " + row[0], total: Math.max(1, row[1] - parseInt(m[2],10) + 1)};
-}
-function siyumNext(name){
-  const i = MASECHTOS.findIndex(x=>"Masechta " + x[0] === name);
-  return i >= 0 && i < MASECHTOS.length - 1 ? {name:"Masechta " + MASECHTOS[i+1][0], total: MASECHTOS[i+1][1] - 1} : null;
-}
-function siyumCount(epId){
-  const list = lib.siyumim || []; let done = null;
-  for(const y of list){
-    if(y.fin || !String(epId).startsWith(y.show + ":") || (y.done || []).includes(epId)) continue;
-    y.done = (y.done || []).concat(epId);
-    if(y.done.length >= y.total){ y.fin = dayKey(); done = y; }
-  }
-  if(done) setTimeout(()=>showSiyumDone(done), 400);
-}
-function openSiyumStart(showId, preset){
-  const s = showById(showId); if(!s) return;
-  const g = preset || siyumGuess(s);
-  $("#siyShow").textContent = s.title; $("#siyName").value = g.name || ""; $("#siyTotal").value = g.total || "";
-  const sh = $("#siySheet"); sh.dataset.show = showId; sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
-  setTimeout(()=>{ try{ (g.name ? $("#siyTotal") : $("#siyName")).focus(); }catch(e){} }, 150);
-}
-function confirmRemoveSiyum(y){ return y.fin || !(y.done||[]).length || window.confirm("Remove " + y.name + "? Your progress will be lost."); }
-function closeSiyumStart(){ const sh = $("#siySheet"); sh.classList.remove("show"); sh.setAttribute("aria-hidden","true"); }
-function startSiyum(){
-  const sh = $("#siySheet"), name = $("#siyName").value.trim().slice(0,60), total = parseInt($("#siyTotal").value, 10);
-  if(!name){ kaToast("Write what you are finishing, like Masechta Arachin."); return; }
-  if(!(total >= 1 && total <= 5000)){ kaToast("Write how many shiurim there are."); return; }
-  lib.siyumim = (lib.siyumim || []).concat({id: Date.now().toString(36), show: sh.dataset.show, name, total, start: dayKey(), done: [], fin: null});
-  store.set(lib); closeSiyumStart(); kaToast("Siyum started. Each episode you finish counts."); render();
-}
-function showSiyumDone(y){
-  const s = showById(y.show), hrs = Math.round((y.done || []).reduce((a,id)=>{ const x = epById(id); return a + ((x && x.ep.duration) || 0); },0) / 3600);
-  const cols = ["#ffd166","#ffffff","#06d6a0","#ffe5ec","#ffb703"]; let conf = "";
-  for(let i=0;i<36;i++) conf += `<i class="conf" style="left:${(i*37)%100}%;top:${(i*53)%45}%;background:${cols[i%5]};transform:rotate(${i*29}deg)"></i>`;
-  const nx = siyumNext(y.name);
-  const el = document.createElement("div"); el.className = "cele"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Siyum");
-  el.innerHTML = `${conf}<div class="celeicon" aria-hidden="true">\u{1F389}</div><h1>Mazel tov!</h1><p class="cbig">You finished ${esc(y.name)}</p><p>${y.total} shiurim${hrs ? ` \u00B7 ${hrs} hours of learning` : ""}</p>${s ? `<p class="csub">With ${esc(s.title)} \u00B7 Started ${esc(fmtShortDate(y.start))}</p>` : ""}
-    <div class="btns"><button type="button" class="b1" data-siyshare="1">Share my siyum</button>${nx ? `<button type="button" class="b2" data-siynext="1">Start the next one: ${esc(nx.name.replace("Masechta ",""))}</button>` : ""}<button type="button" class="b3" data-siyclose="1">Close</button></div>`;
-  el.addEventListener("click", ev=>{
-    if(ev.target.closest("[data-siyclose]")){ el.remove(); return; }
-    if(ev.target.closest("[data-siyshare]")){
-      const t = `I just finished ${y.name}${s ? " with " + s.title : ""} on Jewdio. Mazel tov!`;
-      if(navigator.share) navigator.share({text: t, url: "https://kosher-audio.web.app/"}).catch(()=>{});
-      else if(navigator.clipboard) navigator.clipboard.writeText(t + " https://kosher-audio.web.app/").then(()=>kaToast("Copied. Paste it to share."), ()=>{});
-      return;
-    }
-    if(ev.target.closest("[data-siynext]")){ el.remove(); openSiyumStart(y.show, nx); }
-  });
-  document.body.appendChild(el);
-}
-function siyumSection(){
-  const list = (lib.siyumim || []).filter(y=>{ const s = showById(y.show); return s && inSection(s); });
-  if(!list.length) return "";
-  const act = list.filter(y=>!y.fin), fin = list.filter(y=>y.fin);
-  const card = y=>{ const s = showById(y.show), n = Math.min((y.done||[]).length, y.total), pct = Math.round(n / y.total * 100);
-    return `<div class="sycard${y.fin ? " fin" : ""}"><div class="syhead"><div><div class="syt">${esc(y.name)}</div><div class="sys">${esc(s.title)}</div></div><button type="button" class="syx" data-siyremove="${y.id}" aria-label="Remove ${esc(y.name)}">\u00D7</button></div>
-      <div class="sybar"><i style="width:${pct}%"></i></div><div class="syn"><span><b>${n}</b> of ${y.total}</span><span>${y.fin ? "Finished " + esc(fmtShortDate(y.fin)) + " \u2713" : (y.total - n) + " to go"}</span></div></div>`; };
-  return `<div class="libbody0">` + act.map(card).join("") + fin.map(card).join("") + `<p class="sethint">To start one, open a podcast, tap \u22EF and choose Start a siyum.</p></div>`;
-}
-function fmtShortDate(k){ try{ const d = new Date(k + "T12:00:00"); return d.toLocaleDateString("en-US",{month:"short", day:"numeric"}); }catch(e){ return k; } }
-
-/* ---------- Daily Mix (opt-in in Settings) ---------- */
-function mixShows(){
-  const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
-  const pick = lib.prefs.mix && Array.isArray(lib.prefs.mix.shows) ? lib.prefs.mix.shows : null;
-  return pick ? fol.filter(s=>pick.includes(s.id)) : fol;
-}
-function buildMix(){
-  const since = new Date(); since.setDate(since.getDate() - 14); const sinceK = dayKey(since), todayK = dayKey();
-  const per = mixShows().map(s=>(s.episodes || []).filter(e=>e.date && e.date >= sinceK && e.date <= todayK && !lib.played[e.id] && visibleEp(s, e)).slice(0,3).map(ep=>({show:s, ep})))
-    .filter(a=>a.length).sort((a,b)=>String(b[0].ep.date).localeCompare(String(a[0].ep.date)));
-  const out = []; let secs = 0;
-  for(let round=0; round<3; round++) for(const a of per){
-    const x = a[round]; if(!x) continue;
-    if(out.length >= 8 || (out.length >= 3 && secs >= 75*60)) break;
-    out.push(x); secs += x.ep.duration || 0;
-  }
-  return {items: out, secs};
-}
-function mixCard(){
-  if(!(lib.prefs.mix && lib.prefs.mix.on) || kidsMode()) return "";
-  const m = buildMix();
-  if(!m.items.length) return `<div class="hrowh"><h2 class="sec">Your Daily Mix</h2></div><p class="sethint" style="margin:0 0 6px">Nothing new from your mix podcasts right now. Check back later.</p>`;
-  return `<div class="hrowh"><h2 class="sec">Your Daily Mix</h2></div><details class="mixcard"><summary><span class="mixtxt"><b>${m.items.length} new episode${m.items.length===1?"":"s"}</b><span>${fmtDur(m.secs)} \u00B7 from ${new Set(m.items.map(x=>x.show.id)).size} podcast${new Set(m.items.map(x=>x.show.id)).size===1?"":"s"} you chose</span></span><span class="mixsee">List</span><button type="button" class="mixplay" data-mixplay="1" aria-label="Play your Daily Mix"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></summary><div class="eplist">` + m.items.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div></details>`;
-}
-function mixBody(){
-  const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
-  const on = !!(lib.prefs.mix && lib.prefs.mix.on);
-  const pick = lib.prefs.mix && Array.isArray(lib.prefs.mix.shows) ? lib.prefs.mix.shows : null;
-  let h = `<p class="sethint">A short playlist on Home, made fresh each day from new episodes of the podcasts you pick. Off unless you turn it on.</p>`;
-  if(!fol.length) return h + `<p class="sethint">Follow a few podcasts first, then come back here.</p>`;
-  h += `<div class="seg"><button type="button" class="${on?"":"on"}" data-mixset="off">Off</button><button type="button" class="${on?"on":""}" data-mixset="on">On</button></div>`;
-  if(on) h += `<p class="sethint" style="margin-top:12px">Podcasts in your mix:</p><div class="mixpick">` + fol.map(s=>`<label><input type="checkbox" data-mixshow="${s.id}"${!pick || pick.includes(s.id) ? " checked" : ""}><span>${esc(s.title)}</span></label>`).join("") + `</div>`;
-  return h;
-}
-/* ---------- New-episode alerts (opt-in, signed-in, never on Shabbos or Yom Tov) ---------- */
-const KA_VAPID = "BJrkztdS9Dqm8RJvHJ6y-0RmqOVBds45zQhG25ypVmK_BNGM-MPFNq98D1K-Th8AD48mEgwPSJjOPJ7IFpgZ6UE"; // Web Push public key from Firebase (Learning Tracker > Cloud Messaging). Empty = alerts hidden.
-function deviceId(){ try{ let d = localStorage.getItem("kaDeviceId"); if(!d){ d = Math.random().toString(36).slice(2,12) + Date.now().toString(36); localStorage.setItem("kaDeviceId", d); } return d; }catch(e){ return "web"; } }
-function pushSupported(){ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
-function pushOnHere(){ const t = (lib.prefs.pushTokens || {})[deviceId()]; return !!t && typeof Notification !== "undefined" && Notification.permission === "granted"; }
-function alertsBody(){
-  const ios = /iP(hone|ad|od)/.test(navigator.userAgent), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  if(!pushSupported()) return `<p class="sethint">${ios && !standalone ? "On iPhone, first add Jewdio to your Home Screen (tap Share, then Add to Home Screen), open it from there, and turn alerts on." : "This browser can't receive alerts."}</p>`;
-  if(!window.KA_signedIn) return `<p class="sethint">Sign in first, so Jewdio knows which podcasts you follow. Then turn alerts on here.</p><button type="button" class="gbtn" data-signinrow="1">Sign in</button>`;
-  if(pushOnHere()) return `<p class="sethint">Alerts are on for this device. One alert a day at most, only for podcasts you follow, and never on Shabbos or Yom Tov.</p><button type="button" class="gbtn" data-pushoff="1">Turn off alerts</button>`;
-  return `<p class="sethint">Get one alert a day when podcasts you follow have new episodes. Never on Shabbos or Yom Tov. Off unless you turn it on.</p><button type="button" class="bigbtn" data-pushon="1">Turn on alerts</button>`;
-}
-async function pushTurnOn(){
-  try{
-    if(!window.KA_pushToken) throw new Error("not ready");
-    const perm = await Notification.requestPermission();
-    if(perm !== "granted"){ kaToast("Alerts are blocked. Allow notifications for Jewdio in your phone settings."); return; }
-    const reg = await navigator.serviceWorker.ready;
-    const token = await window.KA_pushToken(KA_VAPID, reg, false);
-    if(!token) throw new Error("no token");
-    lib.prefs.pushTokens = Object.assign({}, lib.prefs.pushTokens || {}, {[deviceId()]: token});
-    store.set(lib); kaToast("Alerts are on."); render();
-  }catch(e){ kaToast("Could not turn on alerts here. Please try again."); }
-}
-async function pushTurnOff(){
-  const t = Object.assign({}, lib.prefs.pushTokens || {}); delete t[deviceId()];
-  lib.prefs.pushTokens = t; store.set(lib);
-  try{ if(window.KA_pushToken) await window.KA_pushToken(KA_VAPID, await navigator.serviceWorker.ready, true); }catch(e){}
-  kaToast("Alerts are off."); render();
-}
-/* Android app download. Paused while a fixed app is built (the current one crashes on open). */
-const KA_APK_READY = true;
-let kaInstallPrompt = null;
-addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); kaInstallPrompt = e; });
-function installHint(){ return `<p class="acctnote">To put Jewdio on your phone like an app: in Chrome, tap \u22EE at the top, then <b>Add to Home screen</b> (or <b>Install app</b>).</p>` + (kaInstallPrompt ? `<button type="button" class="bigbtn" data-pwainstall="1">Install Jewdio</button>` : ""); }
-function kidsMode(){ try{ return !!localStorage.getItem("kaKidsPin"); }catch(e){ return false; } }
+function inSection(show){ if(window.KA_hidden && window.KA_hidden.shows.has(show.id)) return false; const aud=(typeof KA_WOMEN_SHOWS!=="undefined" && KA_WOMEN_SHOWS[show.id]) ? "women" : show.audience; return section==="both" ? true : (aud===section || aud==="both"); }
 function showById(id){ return DATA.shows.find(s=>s.id===id); }
 const recentIndex = new Map(), archiveIndex = new Map(), archiveLists = new Map(), archiveRequests = new Map(), archiveErrors = new Set();
 function epById(id){
@@ -1360,24 +1052,16 @@ function epById(id){
 function episodeShowId(id){ const i = typeof id === 'string' ? id.lastIndexOf(':') : -1; return i>0 ? id.slice(0,i) : ''; }
 /* Women-guest episodes tagged in catalog women_episodes (preserved by build_episodes into episodes.json); seed below keeps live app correct until next catalog refresh. Hidden in Men. */
 const KA_WOMEN_EPS={"https-rss-libsyn-com-shows-251822-destinations-1":["6602617396","5507211338","4137895528","3871946625","4855232978","6466991315","2849707645","226729991","3579252150","5460056504","5700622197","7246510397","8188196540","8465940596","8471684523","2015811931","493488147","8144995728","2317219171","3472131064","5734079563","3970122960","3988452124","7538927388","5017313453","5246547157","8477534056","7602124886","223140778","6196751973","2563059671","4108330626","9792046697","9527113556","1501599895","892724291","9028670592","6015881314","5817314153","8082411679","7245884619","2677556498","9216042697","8706883117","7888880671","4024286823","6851625703","3326551043","2392080749","8038064222","9917304028","296913573","9486474679","1260640167","2260944758","7657219798","5017752137","5683265038","7780010129","8232700559","4836810237","3448890175","1142746976","5696842924","1263462921","660004146","9533812272","3203818260","1171640200","653994866","8294313466","8379794846","8482798761","5493846982","4079567492","607716114","4033196170","9178465518","343751552","4770563382","5075406944","5805256114","3756954285","9700727894","5643621501","7377773231","3150741165","321794420","133544600","9975424329","9031030863","5901710159","8690649190","3249475632","4116880368","715726682"],"https-feeds-simplecast-com-deq6nxqt":["1072588282","145983563","9632047552","4366398754","3621081151","8413367224","6751061059","8428955680","265044827","4597224570","5345440049","7675446461","8984283856","4752682975","8912324357","48045997","4302814912","4429320500","2550077444","8170887317","1742324027","5883188538","8759468444","7548795851","6157984824","2869525211","3180885768","3788382579","4010814174","9960047297"],"https-anchor-fm-s-ff33dd08-podcast-rss":["3840195568","6670846487","7980947498","64666232","8350905955","5719763420","9806413824","409256932","3427235244","6043381726","7072713347","5896204257","8641331025","374770374","1064961393","4154169700","1984112503","8797738328","3378756336","4261833380","3949395580","9458806696","6307743746","2975507500","7100694717","4565491132","4111057403","7823776382","8494101322","3576589052","6099879458","2081548154","7052597486","6384458455","5647361726","9314842254","4646815317","3910785163","7830550820","1330340113","6237767531","599596628","4588332696","7515658233","8271964562","645230710","991214980","2308608292","8517873258","5866866806","8860287040","8412495049","7012219841","9570983499","7295029661","9217090975","6229356965","298660477","1873824764","2971352883","1032921815","9839517706","1645139242"],"inside-artscroll-podcast":["3967304238","6506383870","5960712042","4348735547"],"clappy-and-frank-show":["4670150207"],"jewish-people-ideas-conversations-with-jewish-th":["5711769860","8526944014","666972519"],"meaningful-conversations-with-rabbi-simon-jacobs":["3226260327","2026748104"],"veiled-reference-mishpacha":["8686062455","1495472258","7018558873","936975310","1872610399","1088951439","3519320557","7045785180","4357199892","4952017780","6988065277","2581682852","6150775844","1417158808","2658977568","2465020735","7467053550","7609336340","4376735001"],"totally-unexpected-chavie-bruk":["766248083","353977739","7860557519","4691237879","4886679434","2876781808","1005115285","4045606259","9628424157","408757953","965081321","8648546712","9093497894","3621801580","9307618797","7301767750","5771881388","7329187318","9560068509","8341522688","447177475","5080368445","1264748076","7721905353","1424525358","4141026842","4466287940","4712334465","1311891445","1959467","2884182821","7016289606","7852839340","4248007051","4329670446","6108232366","8500505274","725728943","4982712356","2541926660","4702658180","2160585821","4800050076","7932614122","8548302670","621125786","2412284459","6051377871","4970928522","4878732270","6063992814","4276649977","1894632026","9049384758","2861572151","4904395882","4554019778","1589052012","4717152005","5610775083","7548034882"]};
-const KA_WOMEN_SHOWS={"veiled-reference-mishpacha":1,"totally-unexpected-chavie-bruk":1,"mrs-amit-yaghoubi-shiurim":1,"daily-chumash":1,"613-books-podcast":1,"the-jewish-entrepreneur-podcast":1,"talking-point-jewish-tv-channel":1,"the-confident-parent":1,"emunah-unfiltered":1,"choosing-to-be-chosen":1,"books-beyond-the-rabbi-sacks-podcast-with-dr-tan":1,"a-life-of-emunah":1,"daily-sefer-hamitzvos-with-mrs-vizel":1,"chinuch":1,"healing-your-way-with-malka-sima":1,"kabbalah-4-women":1,"the-secrets-of-jewish-women":1,"the-sicha-mrs-rivky-slonim":1,"how-s-married-life":1,"the-missing-peace-with-esther-gendelman-ms-lpc":1,"yutorah-dr-maryln-applebaum-recent-shiurim":1,"yutorah-rochelle-shoretz-recent-shiurim":1,"shaar-habitachon-the-gate-of-trust":1,"be-impactful-by-impact-fashion":1,"to-mom-life":1,"the-happy-birthway-podcast":1,"spotlight-women-sharing-their-stories":1,"the-ladies-talkshow":1,"https-rss-libsyn-com-shows-109762-destinations-6":1,"mishna-b-yom-at-home":1,"shuva-full-circle-baal-teshuva-integration":1,"parsha-with-morah-brookelynne":1,"the-magician-of-casablanca-a-sephardic-woman-s-q":1,"twice-blest-exploring-shakespeare-and-the-hebrew":1};
-/* Not frum / not Jewish (found by tools/frum_scan.py, reviewed). Never shown anywhere. */
-const KA_BLOCK_SHOWS=new Set(["from-the-bimah-jewish-lessons-for-life", "torah-talk", "valley-beit-midrash", "jewish-inspiration-for-living-a-moral-spiritual-", "all-else-is-commentary-a-podcast-of-jewish-ideas", "the-rabbi-s-husband", "torah-to-the-people", "neshamacast", "in-such-a-time-conversations-on-jewish-life-lead", "jew-ish-jew-curious-questions-and-answers-for-th", "daf-yummy", "amen-multiple-lenses-for-tefilah-education", "inspiring-parenting", "beacon-lights-of-history-jewish-heroes-and-proph", "j-tv-podcasts", "madlik-podcast-disruptive-torah-thoughts-on-juda", "dialogues-in-judaic-studies", "path-of-life-podcast", "jtec", "jewish-thought-final", "bizscale-with-tanya-capital-execution-amp-buildi", "this-isn-t-working", "excuse-the-interruption-with-dr-tanya-berfield-i", "joyride-with-reb-and-tanya", "thriving-amp-surviving-whispers-of-hope-with-tan", "responsa-cast", "naresponsa-podcast", "entrosa", "beyond-the-banner", "counter-talks", "bamboos-swayed", "complexity-welcome", "jewish-american-podcast", "parsha-ly-crazy", "sweet-as-honey-words-of-torah-and-wisdom-from-ra", "it-s-tanya-time", "the-jewish-divorce-project-podcast", "the-kibbitz", "it-s-who-you-know-the-podcast", "jewish-children-yudishe-kinder", "straight-from-the-pulpit-and-heart"]);
-/* Episodes whose title names a woman (guest or host) are hidden in the Men section. */
-const KA_WOMEN_RX=(function(){
-  const N="Chaya|Chaye|Chayale|Rivky|Rivkah|Rivka|Rifka|Sarah|Sara|Sora|Surie|Suri|Sury|Leah|Rochel|Rochie|Rachel|Racheli|Rachael|Miriam|Mimi|Esther|Esti|Estee|Chana|Chani|Channy|Chany|Chanie|Devorah|Devora|Dvora|Malka|Malky|Malki|Malkie|Shaindy|Sheindy|Mushky|Mushka|Mussy|Chavie|Chavi|Chavy|Chava|Brocha|Faigy|Faigie|Feigy|Feige|Feigie|Faige|Gitty|Gitti|Goldy|Goldie|Hindy|Henny|Tzipora|Tziporah|Tzippy|Tzivia|Yehudis|Yocheved|Batsheva|Bassy|Basya|Breindy|Breina|Perel|Pearl|Penina|Peninah|Shoshana|Shoshi|Shira|Shiri|Tova|Tovah|Tamar|Tammy|Naomi|Nechama|Nechamy|Elisheva|Ahuva|Aviva|Ayelet|Adina|Atara|Avigail|Avital|Batya|Dina|Dinah|Fraidy|Freidy|Freidel|Frumie|Frumee|Gila|Hadassah|Ilana|Leba|Leiba|Libby|Mindy|Mirel|Michal|Nava|Nili|Orit|Rena|Reva|Rikki|Rivi|Ruchie|Ruchy|Ruchama|Sari|Sima|Simi|Tehilla|Tehila|Tzirel|Tziri|Yael|Yaeli|Yehudit|Zahava|Zelda|Zissy|Ettie|Etty|Raizy|Raizel|Yitty|Chaiky|Chaiki|Shevy|Shifra|Toby|Tobi|Elka|Elke|Fruma|Golda|Kayla|Kaila|Leora|Margalit|Meira|Mira|Nechami|Pessy|Rina|Riva|Shulamis|Shulamit|Shlomit|Talia|Tali|Tirtza|Yaffa|Yonina|Zehava|Jessica|Jennifer|Lisa|Laura|Michelle|Melissa|Nicole|Rebecca|Emily|Hannah|Anna|Ashley|Amanda|Stephanie|Elizabeth|Deborah|Debbie|Allison|Alison|Julie|Lauren|Lori|Megan|Molly|Natalie|Samantha|Shari|Sherry|Stacy|Tracy|Wendy|Jill|Judy|Judith|Kathy|Katie|Kelly|Leslie|Marla|Marni|Marissa|Nancy|Pamela|Renee|Ronit|Shelly|Sophie|Erin|Gabrielle|Heather|Helen|Ellen|Emma|Hailey|Irena|Janet|Kara|Mandy|Maya|Monica|Olivia|Danielle|Dena|Jordana|Elana|Aliza|Shaina|Shayna";
-  const S="Imeinu|Imenu|Imainu|Hamalka|HaMalka|Hamalkah|HaMalkah|Hanevia|HaNevia|Haneviah|HaNeviah|Hatzadeikes|HaTzadeikes|Chapter|Perek|Part|Pt|Ch|Laughed|Laughs|Prays|Prayed|Teaches|Gives|Was|Is|Became|Becomes|And|Or|Vs|Versus|Meets|Wept|Cries|Cried|Dies|Died|Gave|Saw|Sees|Said|Says|Asked|Asks|Rivka|Rachel|Leah|Sarah|Yaakov|Avraham|Yitzchak|Lavan|Yehuda|Yosef|Esav|Moshe|Haman|Mordechai|Achashveirosh|Achashverosh|Shaul|Dovid|Boaz|Elkana|Pinchas|Amram|Lot|Vashti|Bilha|Zilpa|Hagar|Kayin|Aharon|Barak|Sisera|Yechezkel|Naval|Shimshon|Delila|Shechem|Hashem|Torah|Megillah|Megilla|Megilas|Story|Stories|Shiur|Class|Prayer|Tefillah|Tefila|Rabbeinu|Amen|Day|Night|Today|Tomorrow|Yomi|Yom|Shabbos|Shabbat|Parsha|Parshas|Bracha|Brachos|Rishona|Rishonah|Imeynu|Dmalchusa|D'malchusa|Shlishis|Only|Who|What|Why|How|When|Where|The|A|An|In|On|At|To|For|From|With|By|Of|Our|Your|My|His|Her|Their|Celebration|School|Seminary|Bais|Beis|High|Academy|Program|Shul|Week|Weekly|Daily|Lesson|Shiurim|Tehillim|Tefilla|Prophetess|Speaks|Wedding|Rosh|Chodesh|Hashana";
-  const head="\\b(?:Mrs\\.?|Rebbetzin|Rebbitzen|Rebbitzin|Rebbetzen|Morah|Ms\\.?)\\s+[A-Z]";
-  const tail="(?:"+N+")\\s+(?!(?:"+S+")\\b)(?:[A-Z]\\.\\s?)?[A-Z][a-z'\u2019]+";
-  const pre="(?<!(?:Megillas|Megillat|Megilas|Megilat|Megillah|Chayei|Chaye|Queen|of|Sefer|Kever|Kivrei|Shiras|Shirat|Rabbi|Rav|Reb|Jajam|Chacham|Hacham|Haham|Chief) )";
-  try{ return new RegExp(head+"|\\b"+pre+tail); }catch(e){ return new RegExp(head+"|\\b"+tail); }
-})();
-function epForWomen(e,show){ if(!e) return false; if(e.title && KA_WOMEN_RX.test(e.title)) return true; const sid=show?show.id:String(e.id||"").split(":")[0]; if(KA_WOMEN_SHOWS[sid]) return true; const suf=String(e.id||"").split(":").pop(); if(show&&show.women_episodes&&show.women_episodes.includes(e.id)) return true; const seed=KA_WOMEN_EPS[sid]; return !!(seed&&seed.includes(suf)); }
-function visibleEp(show, ep){ return !!show && !!ep && inSection(show) && !(section==="men" && epForWomen(ep, show)); }
+const KA_WOMEN_SHOWS={"veiled-reference-mishpacha":1,"totally-unexpected-chavie-bruk":1,"the-jewish-matchmaker":1,"torah-in-seven-with-baila-olidort":1,"more-to-the-story-with-lea-rubashkin-wolff":1,"thriving-amp-surviving-whispers-of-hope-with-tan":1,"accessing-your-best-self-with-devorah-vale":1,"tanya-made-tangible":1,"bizscale-with-tanya-capital-execution-amp-buildi":1,"this-isn-t-working":1};
+function epForWomen(e,show){ if(!e) return false; const sid=show?show.id:String(e.id||"").split(":")[0]; if(KA_WOMEN_SHOWS[sid]) return true; const suf=String(e.id||"").split(":").pop(); if(show&&show.women_episodes&&show.women_episodes.includes(e.id)) return true; const seed=KA_WOMEN_EPS[sid]; return !!(seed&&seed.includes(suf)); }
+function visibleEp(show, ep){ return !!show && !!ep && inSection(show) && !epBlocked(ep, show) && !(section==="men" && epForWomen(ep, show)); }
 function visibleEpId(id){ const x = epById(id); if(x) return visibleEp(x.show, x.ep);
   const s = showById(episodeShowId(id)); return s ? visibleEp(s, {id}) : !(section==="men" && epForWomen({id}, null)); }
+/* Blocked episodes (non-frum/Christian guests): seed keeps archive/search/queue clean even before Pages archives update. */
+const KA_BLOCKED={"echoes-of-jewish-history": ["George Deek", "Rick Jacobs", "David Wolpe", "Conrad Black", "Hussain Abdul-Hussain"], "straight-from-the-pulpit-and-heart": ["Pastor David Larmour"], "rabbi-in-the-hot-seat-with-rabbi-dov-ber-cohen": ["Nate Buzz", "Imam, a Monk and a Pastor"], "beacon-lights-of-history-jewish-heroes-and-proph": ["Early Church Collection"], "good-faith-effort": ["Pastor Sam Rodriguez", "Pastor Michael Fisher", "Nate Buzz"], "judaism-demystified-a-guide-for-today-s-perplexe": ["Pastor Dumisani Washington"], "talking-point-jewish-tv-channel": ["Pastor Dumisani Washington"], "talkline-with-zev-brenner-podcast-on-the-talklin": ["Pastor William Devlon"], "the-jewish-living-podcast": ["Pastor George and Cheryl Morrison", "Pastor Gil Monrose"], "from-the-bimah-jewish-lessons-for-life": ["Pastor Jeremy Battle"], "the-rabbi-s-husband": ["Pastor ", "Bishop Robert Stearns"], "the-yishai-fleisher-israel-podcast": ["How One Young Pastor", "Nate Buzz"], "excuse-the-interruption-with-dr-tanya-berfield-i": ["Reverend Christine Davies"], "uri-l-tzedek-orthodox-social-justice": ["Reverend Aaron Dunn"], "j-tv-podcasts": ["Christian Pastor:", "Zionist BISHOP"], "sparks-of-history": ["Reverend Johnnie Moore"], "jm-in-the-am-interviews": ["Bishop Robert Stearns"], "jm-rewind": ["Bishop Robert Stearns", "Pastor Bob Roberts"], "torah-to-the-people": ["Reverend Dr. Rosalyn Nichols"]};
+function epBlocked(ep,show){ const sid=show?show.id:episodeShowId(ep&&ep.id); const ks=[...(KA_BLOCKED[sid]||[]),...((show&&show.block_episodes)||[])]; const t=String((ep&&ep.title)||"").toLowerCase(); return ks.some(k=>t.includes(String(k).toLowerCase())); }
 function latestEpOf(show){ return allShowEpisodes(show).reduce((best,e)=> (!best || (e.date||"") > (best.date||"")) ? e : best, null); }
-function allShowEpisodes(show){ if(!inSection(show)) return []; let eps = archiveLists.get(show.id) || show.episodes; if(section==="men") eps = eps.filter(e=>!epForWomen(e,show)); return window.KA_hidden && window.KA_hidden.eps.size ? eps.filter(e=>!window.KA_hidden.eps.has(e.id)) : eps; }
+function allShowEpisodes(show){ if(!inSection(show)) return []; let eps = (archiveLists.get(show.id) || show.episodes).filter(e=>!epBlocked(e,show)); if(section==="men") eps = eps.filter(e=>!epForWomen(e,show)); return window.KA_hidden && window.KA_hidden.eps.size ? eps.filter(e=>!window.KA_hidden.eps.has(e.id)) : eps; }
 function hasArchive(show){ return show && show.episode_count > show.episodes.length; }
 function catalogText(s){ s=String(s||''); return (s.indexOf('\u2014')<0 && s.indexOf('\u2015')<0) ? s : s.replace(/\s*[\u2014\u2015]\s*/g, ', '); }
 function loadArchive(id){
@@ -1391,7 +1075,7 @@ function loadArchive(id){
     if(!Array.isArray(items)) throw Error('archive');
     const eps = new Map(show.episodes.map(ep=>[ep.id, ep]));
     for(const ep of items){
-      if(!ep || episodeShowId(ep.id) !== id || eps.has(ep.id) || !/^https?:\/\//i.test(ep.audio || '')) continue;
+      if(!ep || episodeShowId(ep.id) !== id || eps.has(ep.id) || epBlocked(ep,show) || !/^https?:\/\//i.test(ep.audio || '')) continue;
       const normalized = {...ep, title:catalogText(ep.title), description:catalogText(ep.description)};
       eps.set(ep.id, normalized); archiveIndex.set(ep.id, {show,ep:normalized});
     }
@@ -1470,7 +1154,7 @@ function dlRow(d){
   const img = d.x ? (d.x.ep.image || d.x.show.image) : "";
   const fb = d.x && d.x.ep.image && d.x.show.image && d.x.ep.image !== d.x.show.image ? ` data-fb="${esc(d.x.show.image)}"` : "";
   return `<div class="ep">
-    <img loading="lazy" decoding="async" src="${esc(img ? thumb(img,160) : "")}" data-fb="${esc(img)}" alt="${esc(d.x ? d.x.show.title : 'Episode')}" onerror="imgErr(this)">
+    <img loading="lazy" decoding="async" src="${esc(img)}" alt="${esc(d.x ? d.x.show.title : 'Episode')}"${fb} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(d.x ? d.x.ep.title : (d.meta.title || "Episode"))}</div>
     <div class="m">${esc(d.x ? d.x.show.title : (d.meta.showTitle || ""))}${d.meta.size ? " \u00B7 " + fmtSize(d.meta.size) : ""} \u00B7 Downloaded</div></div>
     <div class="acts">
@@ -1480,7 +1164,7 @@ function dlRow(d){
 }
 function bmRow(o){
   return `<div class="ep">
-    <img loading="lazy" decoding="async" src="${esc(thumb(o.x.ep.image || o.x.show.image,160))}" data-fb="${esc(o.x.ep.image || o.x.show.image)}" alt="${esc(o.x.show.title)}" onerror="imgErr(this)">
+    <img loading="lazy" src="${esc(o.x.ep.image || o.x.show.image)}" alt="${esc(o.x.show.title)}" ${o.x.ep.image && o.x.show.image && o.x.ep.image !== o.x.show.image ? `data-fb="${esc(o.x.show.image)}"` : ""} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(o.x.ep.title)}</div>
     <div class="m">${esc(o.x.show.title)} \u00B7 Bookmark at ${fmtT(o.b.t)}</div></div>
     <div class="acts">
@@ -1492,21 +1176,9 @@ function bmRow(o){
 function showCard(s, badge){
   return `<button class="showcard" data-open="${s.id}">
     ${badge ? `<span class="cbadge">${badge} new</span>` : ""}
-    ${(()=>{ const src=(window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image; return src ? `<img loading="lazy" decoding="async" src="${esc(thumb(src,300))}" data-fb="${esc(src)}" alt="${esc(s.title)}" onerror="imgErr(this)">` : `<img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="${esc(s.title)}" onerror="imgErr(this)" onload="imgErr(this)">`; })()}
-    <div class="t">${esc(s.title)}</div>${authorLine(s)}</button>`;
+    <img loading="lazy" decoding="async" src="${esc((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image || "data:image/gif;base64,R0lGODlhAQABAAAAACw=")}" alt="${esc(s.title)}" onerror="imgErr(this)" ${s.image?"":'onload="imgErr(this)"'}>
+    <div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div></button>`;
 }
-/* Who is speaking: a rabbi / speaker named in the title, else the podcast's host. */
-const KA_PERSON_RX = /\b(?:Rabbi|Rav|R'|R’|Reb|HaRav|Harav|Rebbe|Dr\.)\s+(?:[A-Z][a-z]+\.?\s+){0,2}[A-Z][a-z'’-]+/;
-function personOf(ep, show){
-  const m = String((ep && ep.title) || "").match(KA_PERSON_RX);
-  if(m) return m[0].replace(/[’']s$/,"").trim();
-  const a = authorName(show);
-  if(a && a.length <= 40 && !/podcast|network|media|institute|torah|yeshiva|kollel|org|center|centre|foundation|jewishpodcasts|chabad\.|\bthe\b|&|,|\|/i.test(a) && /^(?:(?:Rabbi|Rav|R'|Reb|Dr\.|Mrs\.|Rebbetzin)\s+)?[A-Z][a-z]+(?:\s+[A-Z][a-z'’-]+){1,3}$/.test(a)) return a;
-  return "";
-}
-function searchFor(q){ query = q; const si = document.getElementById("search"); if(si) si.value = q; openShowId = null; openPlaylistId = null; menuOpen = false; render(); scrollTo(0, 0); }
-function authorName(s){ const a = String((s && s.author) || "").trim(); return /@/.test(a) ? "" : a; }
-function authorLine(s){ const a = authorName(s); return a ? `<div class="a">${esc(a)}</div>` : ""; }
 function fmtLeft(s){
   s = Math.max(0, Math.round(s || 0));
   const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
@@ -1531,14 +1203,14 @@ function epRow(show, ep, opts={}){
   const inProg = !played && pos && pos.t > 20 && dur && (dur - pos.t) > 30;
   const pct = inProg ? Math.min(100, Math.max(2, Math.round(pos.t / dur * 100))) : 0;
   const dClean = opts.nodesc ? "" : cleanText(ep.description);
-  const art = ep.image || show.image;
-  return `<div class="ep${opts.noart ? " noart" : ""}"${opts.removable ? ` data-lp="${ep.id}"` : ""}>
-    ${opts.noart ? "" : `<img loading="lazy" decoding="async" src="${esc(thumb(art,160))}" data-fb="${esc(art)}" alt="${esc(show.title)}" onerror="imgErr(this)">`}
+  return `<div class="ep"${opts.removable ? ` data-lp="${ep.id}"` : ""}>
+    <img loading="lazy" src="${esc(ep.image||show.image)}" alt="${esc(show.title)}" ${ep.image && show.image && ep.image!==show.image ? `data-fb="${esc(show.image)}"` : ""} onerror="imgErr(this)">
     <div class="b"><div class="t">${esc(ep.title)}${opts.markNew && isNew(ep) ? '<span class="newdot">NEW</span>' : ''}</div>
     ${openShowId ? "" : `<div class="sn">${esc(show.title)}</div>`}<div class="m">${(opts.fullDate ? fmtDate(ep.date) : fmtDate(ep.date).replace(/, \d{4}$/,""))}${ep.duration? " · "+fmtT(ep.duration):""}${played? ' · <span class="pld">Played</span>' : inProg? " · "+fmtLeft(dur - pos.t) : ""}${dlMeta[ep.id] ? ' · <span class="pld">Downloaded</span>' : ""}</div>
     ${dClean? `<div class="d">${esc(dClean)}</div>`:""}${inProg? `<div class="pbar"><i style="width:${pct}%"></i></div>`:""}</div>
     <div class="acts">
       ${opts.removable? `<button class="rmbtn" data-remove="${ep.id}" title="Remove from this list" aria-label="Remove from this list">✕</button>`:""}
+      <button class="iconbtn ${saved?"saved":""}" data-save="${ep.id}" title="Favorite episode" aria-label="Favorite episode"><svg viewBox="0 0 24 24" width="22" height="22" fill="${saved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg></button>
       ${opts.removable ? "" : `<button class="iconbtn" data-menu="${ep.id}" title="More actions" aria-label="More actions"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>`}
       <button class="iconbtn play" data-play="${ep.id}" title="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
     </div></div>`;
@@ -1547,10 +1219,9 @@ function allEpisodes(){ const out=[]; for(const s of DATA.shows) if(inSection(s)
   out.sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")); return out; }
 
 function setHash(h){
-  try{ history.replaceState(history.state, "", h ? h : location.pathname + location.search); }catch(e){}
+  try{ history.replaceState(null, "", h ? h : location.pathname + location.search); }catch(e){}
 }
 function applyHash(){
-  if(String(location.hash || "") === "#/new"){ tab = "new"; openShowId = null; try{ history.replaceState(history.state, "", location.pathname + location.search); }catch(e){} return; }
   const m = String(location.hash || "").match(/^#\/(show|ep)\/([A-Za-z0-9\-_:.]+)(?:\/t\/(\d+))?/);
   if(!m) return;
   if(m[1] === "show"){ const s0 = showById(m[2]); if(s0 && inSection(s0)) openShowId = m[2]; }
@@ -1610,7 +1281,7 @@ function jbTile(x){
   const pos = lib.progress[x.ep.id], dur = epDur(x.ep, pos);
   const pct = pos && dur ? Math.min(100, Math.max(2, Math.round(pos.t / dur * 100))) : 0;
   return `<div class="jbtile" data-play="${x.ep.id}" data-lp="${x.ep.id}" role="button" aria-label="Play ${esc(x.ep.title)}">
-    <img loading="lazy" decoding="async" src="${esc(thumb(x.ep.image||x.show.image,300))}" data-fb="${esc(x.ep.image||x.show.image)}" alt="${esc(x.show.title)}" onerror="imgErr(this)">
+    <img loading="lazy" src="${esc(x.ep.image||x.show.image)}" alt="${esc(x.show.title)}" ${x.ep.image && x.show.image && x.ep.image!==x.show.image ? `data-fb="${esc(x.show.image)}"` : ""} onerror="imgErr(this)">
     <div class="jbt"><div class="t">${esc(x.ep.title)}</div><div class="s">${esc(x.show.title)}</div></div>
     <button class="rmbtn" data-remove="${x.ep.id}" title="Remove from this list" aria-label="Remove from this list">✕</button>
     ${pct ? `<div class="jbbar"><i style="width:${pct}%"></i></div>` : ""}</div>`;
@@ -1625,143 +1296,15 @@ function homeNewFromShows(){
   return out;
 }
 function unreadCount(s){ return s.episodes.filter(e=>isNew(e) && !(section==="men" && epForWomen(e,s))).length; }
-/* ---------- Today's Learning and This Week's Parsha (Hebcal calendar, free) ---------- */
-const LEARN = [
-  {k:"daf", label:"Daf Yomi", cat:"dafyomi", rx:/daf yomi|\bdaf\b/i, not:/halacha|mishn|yerushalmi|review|biyun|sugya|chazara|kids/i},
-  {k:"mishna", label:"Mishna Yomis", cat:"mishnayomi", rx:/mishn?a(h)? yomi|mishna(h)? yomit/i},
-  {k:"rambam", label:"Rambam", cat:"dailyRambam1", heb:true, rx:/rambam|mishneh torah/i},
-  {k:"chitas", label:"Chitas", text:"Chumash \u00B7 Tehillim \u00B7 Tanya", rx:/chitas|tanya/i, not:/kids/i},
-  {k:"halacha", label:"Halacha", text:"Today's halacha", rx:/halacha yomi|daily halacha|mishna berura|halacha a day/i},
-  {k:"nach", label:"Nach Yomi", cat:"nachyomi", heb:true, rx:/nach yomi|tanach yomi|\b929\b/i}
-];
-let hebcalDay = null, hebcalLoading = false;
-function hebcalToday(){
-  const k = dayKey();
-  if(hebcalDay && hebcalDay.k === k) return hebcalDay;
-  try{ const c = JSON.parse(localStorage.getItem("kaHebcal") || "null"); if(c && c.k === k){ hebcalDay = c; return c; } }catch(e){}
-  if(!hebcalLoading && navigator.onLine !== false){
-    hebcalLoading = true;
-    const end = new Date(); end.setDate(end.getDate() + 7);
-    fetch("https://www.hebcal.com/hebcal?v=1&cfg=json&F=on&myomi=on&dr1=on&nyomi=on&s=on&i=off&start=" + k + "&end=" + dayKey(end))
-      .then(r=>r.ok ? r.json() : null).then(j=>{
-        hebcalLoading = false; if(!j || !Array.isArray(j.items)) return;
-        const d = {k, items:{}, parsha:null};
-        for(const it of j.items){
-          if(it.date === k && it.category) d.items[it.category] = {t:it.title, h:it.hebrew};
-          if(it.category === "parashat" && !d.parsha) d.parsha = {t:String(it.title||"").replace(/^Parashat\s+/i,""), h:String(it.hebrew||"").replace(/^פרשת\s+/,"")};
-        }
-        hebcalDay = d; try{ localStorage.setItem("kaHebcal", JSON.stringify(d)); }catch(e){}
-        if(tab === "home" && !openShowId && !query && !menuOpen) renderHome();
-      }).catch(()=>{ hebcalLoading = false; });
-  }
-  return null;
-}
-/* Topics the person picks (first visit, or Settings). Home shows these. */
-const INTERESTS = [
-  {k:"daf", label:"Daf Yomi"}, {k:"parsha", label:"This week's Parsha", cat:"Parsha"},
-  {k:"shiurim", label:"Shiurim", cat:"Shiurim"}, {k:"halacha", label:"Halacha", cat:"Halacha"},
-  {k:"chassidus", label:"Chassidus", cat:"Chassidus"}, {k:"hashkafa", label:"Hashkafa & Musar", cat:"Hashkafa"},
-  {k:"inspiration", label:"Inspiration", cat:"Inspiration"}, {k:"stories", label:"Stories", cat:"Stories"},
-  {k:"life", label:"Jewish Life", cat:"Jewish Life"}, {k:"history", label:"History", cat:"History"},
-  {k:"chinuch", label:"Chinuch & Parenting", cat:"Chinuch"}, {k:"interviews", label:"Interviews", cat:"Interviews"},
-  {k:"kids", label:"Kids", cat:"Kids"}
-];
-function myInterests(){ return Array.isArray(lib.prefs.interests) ? lib.prefs.interests : []; }
-function interestList(){ return INTERESTS.filter(t=> t.k==="daf" ? DATA.shows.some(s=>inSection(s) && isDafShow(s)) : DATA.shows.some(s=>inSection(s) && s.category===t.cat)); }
-let intPick = [];
-const intCk = '<span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
-function paintInterests(){
-  $("#intGrid").innerHTML = interestList().map(t=>`<button type="button" data-intk="${t.k}" class="${intPick.includes(t.k)?"on":""}" aria-pressed="${intPick.includes(t.k)}"><span>${esc(t.label)}</span>${intCk}</button>`).join("");
-  const go = $("#intGo"); go.disabled = !intPick.length; go.textContent = intPick.length ? "Continue" : "Pick at least one";
-}
-function openInterests(){
-  intPick = myInterests().slice();
-  paintInterests();
-  const sh = $("#intSheet"); sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
-}
-function closeInterests(){ const sh = $("#intSheet"); sh.classList.remove("show"); sh.setAttribute("aria-hidden","true"); }
-function saveInterests(list){
-  const had = Array.isArray(lib.prefs.interests);
-  lib.prefs.interests = list;
-  // Learning Daf Yomi? Show today's daf on Home (can be changed in Settings).
-  if(list.includes("daf") && !had && lib.prefs.learnOn === undefined){ lib.prefs.learnOn = true; lib.prefs.learnItems = ["daf"]; }
-  store.set(lib); closeInterests(); tabCache.home = null; if(tab === "home" && !menuOpen) render();
-}
-let intAskTimer = 0;
-function maybeAskInterests(){
-  if(Array.isArray(lib.prefs.interests) || kidsMode() || lib.follows.length || lib.recent.length) return;
-  clearTimeout(intAskTimer);
-  intAskTimer = setTimeout(()=>{
-    if(Array.isArray(lib.prefs.interests) || document.getElementById("splash") && getComputedStyle(document.getElementById("splash")).display !== "none") { if(!Array.isArray(lib.prefs.interests)) maybeAskInterests(); return; }
-    if(tab !== "home" || menuOpen || openShowId || query || kaOpenLayer() !== "") return;
-    openInterests();
-  }, 900);
-}
-function learnShows(c){ return DATA.shows.filter(s=> inSection(s) && c.rx.test(s.title) && !(c.not && c.not.test(s.title)) && latestEpOf(s)); }
-function learnPicks(){ return lib.prefs.learn || {}; }
-function learnRow(){
-  if(kidsMode() || !lib.prefs.learnOn) return "";
-  const hc = hebcalToday();
-  const items = Array.isArray(lib.prefs.learnItems) && lib.prefs.learnItems.length ? lib.prefs.learnItems : LEARN.map(c=>c.k);
-  const tiles = LEARN.filter(c=>items.includes(c.k)).map(c=>{
-    const shows = learnShows(c); if(!shows.length) return "";
-    const it = c.cat && hc && hc.items[c.cat];
-    const today = c.text || (it ? (c.heb ? it.h : it.t) : "");
-    const pick = learnPicks()[c.k] ? showById(learnPicks()[c.k]) : null;
-    return `<button type="button" class="lrntile" data-learn="${c.k}"><span class="lrnl">${esc(c.label)}</span><span class="lrnt"${c.heb?' dir="rtl"':''}>${esc(today || "Today's shiur")}</span><span class="lrns">${pick && inSection(pick) ? esc(pick.title) : "Pick a shiur"}</span><span class="lrnp" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>`;
-  }).join("");
-  if(!tiles) return "";
-  return `<div class="hrowh"><h2 class="sec">Today's Learning</h2>${Object.keys(learnPicks()).length ? `<button type="button" class="seeall" data-learnedit="1">Change</button>` : ""}</div><div class="hrow lrnrow" data-noswipe>${tiles}</div>`;
-}
-function parshaKey(t){ return String(t||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z\u05d0-\u05ea]/g,"").replace(/sh/g,"s").replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1"); }
-function parshaRow(){
-  const hc = hebcalToday(); if(!hc || !hc.parsha) return "";
-  const names = hc.parsha.t.split("-").map(x=>x.trim().toLowerCase()).filter(Boolean);
-  const parts = names.map(parshaKey).filter(x=>x.length >= 3);
-  const heb = hc.parsha.h;
-  const since = new Date(); since.setDate(since.getDate() - 10); const sinceK = dayKey(since);
-  const seen = {}, out = [];
-  for(const x of allEpisodes()){
-    if((x.ep.date || "") < sinceK || seen[x.show.id]) continue;
-    const words = String(x.ep.title||"").split(/[\s,:;()\[\]|\-–—'"’]+/).map(parshaKey);
-    const raw = String(x.ep.title||"").toLowerCase().split(/[^a-z\u05d0-\u05ea]+/);
-    const hit = parts.some(p=>words.includes(p)) || names.some(n=>raw.includes(n)) || (heb && String(x.ep.title||"").includes(heb));
-    if(!hit) continue;
-    seen[x.show.id] = 1; out.push(x); if(out.length >= 12) break;
-  }
-  if(out.length < 3) return "";
-  return `<div class="hrowh"><h2 class="sec">This Week: ${esc(hc.parsha.t.replace(/-/g," - "))}</h2></div><div class="hrow" data-noswipe>` + out.map(x=>{ const art = x.ep.image || x.show.image;
-    return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="${esc(x.show.title)}" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
-}
-function openLearnPick(k){
-  const c = LEARN.find(x=>x.k===k); if(!c) return;
-  const cur0 = learnPicks()[k];
-  $("#lrnTitle").textContent = "Your " + c.label + " shiur";
-  $("#lrnPick").innerHTML = learnShows(c).sort((a,b)=>((latestEpOf(b)||{}).date||"").localeCompare((latestEpOf(a)||{}).date||"")).slice(0,25)
-    .map(s=>`<button type="button" class="sh-act${s.id===cur0?" on":""}" data-learnpick="${k}" data-show="${s.id}">${esc(s.title)}${authorName(s) && authorName(s)!==s.title ? `<small style="color:var(--muted)">${esc(authorName(s))}</small>` : ""}</button>`).join("");
-  const sh = $("#lrnSheet"); sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
-}
-function closeLearnPick(){ const sh = $("#lrnSheet"); sh.classList.remove("show"); sh.setAttribute("aria-hidden","true"); }
-function isDafShow(s){ return /\bdaf\b|daf yomi|\bamud\b|dirshu|\u05d3\u05e3/i.test((s && s.title) || ""); }
-function homeRow(title, shows, cat){
-  if(!shows.length) return "";
-  const other = shows.filter(x=>!isDafShow(x)), daf = shows.filter(isDafShow).slice(0,2);
-  shows = other.slice(0,3).concat(daf.slice(0,1), other.slice(3,7), daf.slice(1), other.slice(7));
-  return `<div class="hrowh"><h2 class="sec">${esc(title)}</h2>${cat ? `<button type="button" class="seeall" data-gocat="${esc(cat)}">See all</button>` : ""}</div><div class="hrow" data-noswipe>` + shows.slice(0,12).map(s=>showCard(s)).join("") + `</div>`;
-}
 function renderHome(){
   const hydrateHome = loadEpisodeArchives(lib.recent); if(hydrateHome) hydrateHome.then(()=>{ if(tab==="home" && !openShowId && !query && !menuOpen) renderHome(); });
   const cont = lib.recent.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep) && isInProgress(x.ep.id)).slice(0,4);
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const nfy = homeNewFromShows();
-  const shows = DATA.shows.filter(inSection);
   let h = `<div class="greet">${greeting()}</div>`;
-  if(window.KA_sponsor) h += `<div class="sponsorline" data-sponsoropen="1" role="button" tabindex="0" style="cursor:pointer" title="Sponsor a day or week"><div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
-  const byCat = {}; shows.forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
-  const ints = myInterests();
-  h += learnRow();
+  if(window.KA_sponsor) h += `<div class="sponsorline"><div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
   const feat = (window.KA_featured || []).map(showById).filter(s=>s && inSection(s));
-  if(feat.length) h += homeRow("Featured", feat, "");
+  if(feat.length) h += `<h2 class="sec">Featured</h2><div class="grid">` + feat.slice(0,8).map(s=>showCard(s)).join("") + `</div>`;
   const newCount = newForYouCount();
   if(newCount) h += `<button type="button" class="newline" data-gonew="1">${newCount} new episode${newCount===1?"":"s"} from podcasts you follow</button>`;
   const shortcut = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
@@ -1770,36 +1313,28 @@ function renderHome(){
     const ep = shortcutEp;
     h += `<button type="button" class="newline" data-play="${ep.id}">${esc(shortcut.title)} · ${esc(ep.title)}</button>`;
   }
-  if(cont.length){ h += `<div class="hrowh"><h2 class="sec">Continue Listening</h2></div><div class="eplist">` +
-    cont.map(x=>epRow(x.show,x.ep,{nodesc:true,removable:true})).join("") + `</div>`; }
-  h += mixCard();
-  if(nfy.length){ h += `<div class="hrowh"><h2 class="sec">New From Your Podcasts</h2><button type="button" class="seeall" data-gonew="1">See all</button></div><div class="eplist">` +
-    nfy.slice(0,5).map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`; }
-  if(fol.length){ h += `<div class="hrowh"><h2 class="sec">Your Podcasts</h2></div><div class="hrow" data-noswipe>` +
-    fol.map(s=>showCard(s, unreadCount(s))).join("") + `</div>`; }
-  if(kidsMode()){
-    for(const c of Object.keys(byCat)) h += homeRow(c, byCat[c], c);
-  } else if(ints.length){
-    // Only the topics this person chose, in the order shown in the picker.
-    for(const t of INTERESTS.filter(t=>ints.includes(t.k))){
-      if(t.k === "daf") h += homeRow("Daf Yomi", shows.filter(isDafShow), "");
-      else if(t.k === "parsha"){ h += parshaRow(); if(byCat.Parsha) h += homeRow("Parsha", byCat.Parsha, "Parsha"); }
-      else if(byCat[t.cat]) h += homeRow(t.label, byCat[t.cat], t.cat);
-    }
-  } else {
-    if(fol.length){
-      const cats = new Set(fol.map(s=>s.category));
-      h += homeRow("Because You Follow", shows.filter(s=> cats.has(s.category) && !lib.follows.includes(s.id)), "");
-    }
-    h += parshaRow();
-    const order = Object.keys(byCat).sort((a,b)=>byCat[b].length - byCat[a].length).slice(0,3);
-    for(const c of order) h += homeRow(c, byCat[c], c);
+  if(cont.length){ h += `<h2 class="sec">Continue Listening</h2><div class="jbgrid">` +
+    cont.map(jbTile).join("") + `</div>`; }
+  if(nfy.length){ h += `<h2 class="sec">New From Your Podcasts</h2><div class="eplist">` +
+    nfy.map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`; }
+  if(fol.length){ h += `<h2 class="sec">Your Podcasts</h2><div class="grid">` +
+    fol.slice(0,8).map(s=>showCard(s, unreadCount(s))).join("") + `</div>`; }
+  if(fol.length){
+    const cats = new Set(fol.map(s=>s.category));
+    const sugg = DATA.shows.filter(s=> inSection(s) && cats.has(s.category) && !lib.follows.includes(s.id)).slice(0,8);
+    if(sugg.length) h += `<h2 class="sec">Because You Follow</h2><div class="grid">` + sugg.map(s=>showCard(s)).join("") + `</div>`;
   }
-  if(!kidsMode()) h += `<button type="button" class="hometopics" data-intopen="1">${ints.length ? "Change your topics" : "Choose your topics"}</button>`;
+  if(!cont.length && !nfy.length && !fol.length){
+    const byCat = {};
+    DATA.shows.filter(inSection).forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
+    const pop = [], catKeys = Object.keys(byCat);
+    for(let i=0; pop.length<6 && i<6; i++) for(const c of catKeys){ if(byCat[c][i] && pop.length<6) pop.push(byCat[c][i]); }
+    h += `<h2 class="sec">Popular Podcasts</h2><div class="grid">` +
+      pop.map(s=>showCard(s)).join("") + `</div>`;
+  }
   h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
-  if(KA_APK_READY && /Android/i.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches && !document.referrer.startsWith("android-app://")) h += `<a class="dlapp" href="https://kosher-audio.web.app/dl/jewdio.apk"><span class="dlic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span><span class="dlt"><b>Download the app</b><small>Free for Android</small></span></a>`;
+  if(!/iP(hone|ad|od)/.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches) h += `<a class="dlapp" href="https://kosher-audio.web.app/dl/jewdio.apk"><span class="dlic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span><span class="dlt"><b>Download the app</b><small>Free for Android</small></span></a>`;
   main.innerHTML = h;
-  maybeAskInterests();
 }
 let browseShown = 18;
 let browseSort = "popular";
@@ -1810,19 +1345,11 @@ function renderBrowse(){
   if(browseSort==="newest") shows = [...shows].sort((a,b)=>((latestEpOf(b)||{}).date||"").localeCompare((latestEpOf(a)||{}).date||""));
   const vis = shows.slice(0, browseShown);
   const catCount = c => DATA.shows.filter(s=> inSection(s) && (c==="All" || s.category===c)).length;
-  main.innerHTML = `<div class="chips" data-noswipe>` + cats.map(c=>
-    `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)}</button>`).join("") + `</div><div class="bcount"><span>${shows.length.toLocaleString()} podcast${shows.length===1?"":"s"}</span><div id="sortBtn" role="button" aria-label="Sort" style="cursor:pointer;position:relative;flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 4px;color:var(--head);font-size:14px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Sort<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg><span id="sortMenu" style="display:none;position:absolute;top:40px;right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:6px;z-index:50;min-width:150px"><button type="button" data-sortopt="popular" style="display:flex;justify-content:space-between;width:100%;padding:10px 12px;background:none;border:none;color:var(--head);font:inherit;font-size:14px;text-align:left">Popular<span data-sortcheck="popular"></span></button><button type="button" data-sortopt="az" style="display:flex;justify-content:space-between;width:100%;padding:10px 12px;background:none;border:none;color:var(--head);font:inherit;font-size:14px;text-align:left">A-Z<span data-sortcheck="az"></span></button><button type="button" data-sortopt="newest" style="display:flex;justify-content:space-between;width:100%;padding:10px 12px;background:none;border:none;color:var(--head);font:inherit;font-size:14px;text-align:left">Newest<span data-sortcheck="newest"></span></button></span></div></div>` +
+  main.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><div class="chips" style="flex:1;min-width:0;padding:6px 0">` + cats.map(c=>
+    `<button data-cat="${esc(c)}" class="${c===category?"on":""}">${esc(c)} <span class="cnt">(${catCount(c).toLocaleString()})</span></button>`).join("") + `</div><div id="sortBtn" role="button" aria-label="Sort" style="cursor:pointer;position:relative;flex:none;display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;background:#ffe9eb;color:#c81e2b;font-size:13.5px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Sort<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg><span id="sortMenu" style="display:none;position:absolute;top:40px;right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:6px;z-index:50;min-width:150px"><button type="button" data-sortopt="popular" style="display:flex;justify-content:space-between;width:100%;padding:10px 12px;background:none;border:none;color:var(--head);font:inherit;font-size:14px;text-align:left">Popular<span data-sortcheck="popular"></span></button><button type="button" data-sortopt="az" style="display:flex;justify-content:space-between;width:100%;padding:10px 12px;background:none;border:none;color:var(--head);font:inherit;font-size:14px;text-align:left">A-Z<span data-sortcheck="az"></span></button><button type="button" data-sortopt="newest" style="display:flex;justify-content:space-between;width:100%;padding:10px 12px;background:none;border:none;color:var(--head);font:inherit;font-size:14px;text-align:left">Newest<span data-sortcheck="newest"></span></button></span></div></div>` +
     `<div class="grid">` + vis.map(s=>showCard(s)).join("") + `</div>` +
     (shows.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="browse">Show more (${shows.length - vis.length} more)</button></div>` : "") +
     (shows.length? "" : `<p class="empty">No podcasts in this category yet.</p>`);
-}
-function groupedRows(list, opts){
-  // One row per podcast; the rest of that podcast's episodes fold under "+N more".
-  const order = [], by = new Map();
-  for(const x of list){ if(!by.has(x.show.id)){ by.set(x.show.id, []); order.push(x.show.id); } by.get(x.show.id).push(x); }
-  return order.map(id=>{ const xs = by.get(id);
-    return epRow(xs[0].show, xs[0].ep, opts) + (xs.length > 1 ? `<details class="epmore"><summary>+ ${xs.length-1} more from ${esc(xs[0].show.title)}</summary>` + xs.slice(1).map(x=>epRow(x.show, x.ep, opts)).join("") + `</details>` : "");
-  }).join("");
 }
 function renderNew(){
   const news = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && isNew(x.ep));
@@ -1831,9 +1358,9 @@ function renderNew(){
   const todayS = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   for(const x of allEpisodes()){ if(x.ep.date && x.ep.date > todayS) continue; if(seenS[x.show.id]) continue; seenS[x.show.id] = 1; latest.push(x); if(latest.length >= 15) break; }
   let h = `<h2 class="sec">New From Podcasts You Follow</h2>`;
-  h += news.length ? `<div class="eplist">` + groupedRows(news, {markNew:true,nodesc:true}) + `</div>`
+  h += news.length ? `<div class="eplist">` + news.map(x=>epRow(x.show,x.ep,{markNew:true,nodesc:true})).join("") + `</div>`
     : (lib.follows.length ? (()=>{ const rec = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && !(x.ep.date && x.ep.date > todayS0)).sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")).slice(0,6);
-        return `<p class="empty">You're all caught up. Here are the latest from podcasts you follow.</p>` + (rec.length ? `<div class="eplist">` + groupedRows(rec, {nodesc:true}) + `</div>` : ""); })()
+        return `<p class="empty">You're all caught up. Here are the latest from podcasts you follow.</p>` + (rec.length ? `<div class="eplist">` + rec.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>` : ""); })()
       : `<p class="empty">Follow some podcasts and their newest episodes will appear here.</p>`);
   h += `<h2 class="sec">Just Added</h2><div class="eplist">` + latest.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`;
   main.innerHTML = h;
@@ -1855,46 +1382,31 @@ function updateSettingsGreeting(){
 }
 function updateSetSaveAll(){
   const b = document.getElementById("setSaveAll"); if(!b) return;
-  let om = "first"; try{ om = localStorage.getItem("kaOpenMode") || "first"; }catch(e){}
+  let om = "daily"; try{ om = localStorage.getItem("kaOpenMode") || "daily"; }catch(e){}
   const dirty = (stagedTheme && stagedTheme !== kaStoredTheme()) || (stagedSection && stagedSection !== section) || (stagedOpen && stagedOpen !== om);
   b.disabled = !dirty; b.style.display = dirty ? "" : "none"; b.textContent = "Save";
 }
 function renderMenu(){
   const t = stagedTheme || kaStoredTheme();
-  const om = stagedOpen || (()=>{ try{ return localStorage.getItem("kaOpenMode") || "first"; }catch(e){ return "first"; } })();
+  const om = stagedOpen || (()=>{ try{ return localStorage.getItem("kaOpenMode") || "daily"; }catch(e){ return "daily"; } })();
   const oopt = (v,l)=> `<button type="button" class="${om===v?"on":""}" data-open-pick="${v}">${l}</button>`;
   const opt = (v,l)=> `<button type="button" class="${t===v?"on":""}" data-theme-pick="${v}">${l}</button>`;
   const sopt = (v,l)=> `<button type="button" class="${(stagedSection||section)===v?"on":""}" data-secpick="${v}">${l}</button>`;
-  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "topics": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h10M4 18h6\"/></svg>", "What Home shows"], "learn": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5\"/></svg>", "Daf, Mishna, Rambam and more"], "home": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2.5 4.5 13.5H11L9.5 21.5 19 10h-6.5z\"/></svg>", "Shortcut on Home"], "alerts": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>", "Off unless you turn them on"], "mix": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h11M4 12h11M4 17h7\"/><path d=\"M17 14.5v5l4-2.5z\" fill=\"currentColor\"/></svg>", "A playlist of new episodes, if you want one"], "kids": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M6 21v-3.5a6 6 0 0 1 12 0V21\"/></svg>", "Only Kids podcasts, with a PIN"], "dl": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v10m0 0-4-4m4 4 4-4\"/><path d=\"M5 19.5h14\"/></svg>", "Offline listening"], "sup": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7z\"/></svg>", "Sponsor a day"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
+  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "home": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2.5 4.5 13.5H11L9.5 21.5 19 10h-6.5z\"/></svg>", "Shortcut on Home"], "dl": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v10m0 0-4-4m4 4 4-4\"/><path d=\"M5 19.5h14\"/></svg>", "Offline listening"], "sup": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7z\"/></svg>", "Sponsor a day"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
   const acc = (id, title, body)=> `<details class="libsec setacc" data-set="${id}"${openSet===id?" open":""}><summary><span class="sico">${(ICONS[id]||["",""])[0]}</span><span class="stxt"><b>${title}</b><small>${(ICONS[id]||["",""])[1]}</small></span></summary><div class="libbody">${body}</div></details>`;
-  if(kidsMode()){
-    main.innerHTML = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
-      <section class="set-hero"><p class="kicker">Settings</p><h1>Kids mode is on</h1><p class="tagline">Only the Kids podcasts show. A parent can turn it off with the PIN.</p></section>
-      <div class="kidsbox"><input id="kidsPinOff" type="password" inputmode="numeric" maxlength="8" placeholder="Parent PIN" aria-label="Parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidsoff="1">Turn off Kids mode</button></div>`;
-    return;
-  }
   let h = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${window.__setOrigin==="home"?"Home":"Library"}</button>`;
   h += `<section class="set-hero" aria-labelledby="setGreet"><p class="kicker">Settings</p><h1 id="setGreet">${greeting()}</h1><p class="tagline">The only free Frum podcasts app.</p></section>`;
 
   h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`);
   h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`);
-  h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg col" id="openSeg">` + oopt("first","Landing the first time only") + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
+  h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg col" id="openSeg">` + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
   const scShow = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
-  if(!kidsMode()){
-    const ints = myInterests();
-    h += acc("topics","Your topics", `<p class="sethint">Home shows these topics. Pick as many as you like.</p><div class="setchips">` + interestList().map(t=>`<button type="button" data-settopic="${t.k}" class="${ints.includes(t.k)?"on":""}" aria-pressed="${ints.includes(t.k)}">${esc(t.label)}</button>`).join("") + `</div>`);
-    const lOn = !!lib.prefs.learnOn, lItems = Array.isArray(lib.prefs.learnItems) && lib.prefs.learnItems.length ? lib.prefs.learnItems : LEARN.map(c=>c.k);
-    h += acc("learn","Today's Learning", `<p class="sethint">Today's daf, mishna and more, at the top of Home.</p><div class="seg"><button type="button" data-learnon="0" class="${lOn?"":"on"}">Off</button><button type="button" data-learnon="1" class="${lOn?"on":""}">On</button></div>` + (lOn ? `<p class="sethint" style="margin-top:12px">Show:</p><div class="setchips">` + LEARN.map(c=>`<button type="button" data-learnitem="${c.k}" class="${lItems.includes(c.k)?"on":""}" aria-pressed="${lItems.includes(c.k)}">${esc(c.label)}</button>`).join("") + `</div>` : ""));
-  }
   h += acc("home","Home screen", `<p class="sethint">A shortcut at the top of Home to the newest episode of one podcast. Off unless you choose it.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`);
-  h += acc("mix","Daily Mix", mixBody());
-  if(KA_VAPID) h += acc("alerts","New-episode alerts", alertsBody());
-  h += acc("kids","Kids mode", `<p class="sethint">Shows only the Kids podcasts, for a child's phone or tablet. Set a parent PIN to turn it off later.</p><div class="kidsbox"><input id="kidsPinOn" type="password" inputmode="numeric" maxlength="8" placeholder="Choose a 4-digit PIN" aria-label="Choose a parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidson="1">Turn on Kids mode</button></div>`);
   h += acc("dl","Downloads", `<p class="sethint">Only if you turn this on: when Jewdio opens, download the newest episode of each podcast you follow, so it plays offline. Off unless you choose it.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
   
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
-  if(/Android/i.test(navigator.userAgent) && !inApp) h += acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Your phone may ask to allow install. Already have it? Installing again updates it.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`);
+  if(!isIOS && !inApp) h += acc("apk","Android App", `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Your phone may ask to allow install.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>`);
   h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
   h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button><p class="acctnote" style="margin-top:12px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled style="display:none">Save</button>`;
@@ -1913,68 +1425,11 @@ function renderMenu(){
   updateSettingsGreeting();
   updateSetSaveAll();
 }
-/* ---------- My Learning: listening time, kept on this device only ---------- */
-const KA_STATS_KEY = "kaListenStats";
-function statsLoad(){ try{ const o = JSON.parse(localStorage.getItem(KA_STATS_KEY) || "{}"); return (o && typeof o === "object" && o.days) ? o : {days:{}}; }catch(e){ return {days:{}}; } }
-function statsSave(o){ try{ const keys = Object.keys(o.days).sort(); while(keys.length > 400) delete o.days[keys.shift()]; localStorage.setItem(KA_STATS_KEY, JSON.stringify(o)); }catch(e){} }
-function dayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
-// Shabbos and Yom Tov (diaspora days included) never break a streak.
-const hebFmt = (()=>{ try{ return new Intl.DateTimeFormat("en-u-ca-hebrew",{month:"long",day:"numeric"}); }catch(e){ return null; } })();
-function isRestDay(d){
-  if(d.getDay() === 6) return true;
-  if(!hebFmt) return false;
-  try{ const p = hebFmt.formatToParts(d), m = (p.find(x=>x.type==="month")||{}).value || "", n = +((p.find(x=>x.type==="day")||{}).value || 0);
-    if(/^Tish/.test(m)) return [1,2,10,15,16,22,23].includes(n);
-    if(/^Nisan/.test(m)) return [15,16,21,22].includes(n);
-    if(/^Sivan/.test(m)) return [6,7].includes(n);
-  }catch(e){}
-  return false;
-}
-let statsTick = 0;
-setInterval(()=>{
-  const now = Date.now(), last = statsTick; statsTick = now;
-  if(!last || typeof audio === "undefined" || audio.paused || audio.readyState < 3 || !cur) return;
-  const sec = Math.min(30, (now - last) / 1000); if(sec <= 0) return;
-  const o = statsLoad(), k = dayKey(); o.days[k] = Math.round(((o.days[k] || 0) + sec) * 10) / 10;
-  if(cur.show && cur.show.id){ o.shows = o.shows || {}; o.shows[cur.show.id] = Math.round((o.shows[cur.show.id] || 0) + sec); }
-  statsSave(o);
-}, 10000);
-function fmtDur(sec){ const m = Math.round(sec / 60); if(m < 60) return m + " min"; const h = Math.floor(m / 60), r = m % 60; return h + "h" + (r ? " " + r + "m" : ""); }
-function learningStats(){
-  const o = statsLoad(), day = k => o.days[k] || 0, MIN = 300; // a day counts from 5 minutes
-  const today = new Date(); today.setHours(12,0,0,0);
-  let streak = 0; const d = new Date(today);
-  if(day(dayKey(d)) < MIN) d.setDate(d.getDate() - 1); // today isn't over yet
-  for(let i=0; i<800; i++){
-    if(day(dayKey(d)) >= MIN) streak++;
-    else if(!isRestDay(d)) break;
-    d.setDate(d.getDate() - 1);
-  }
-  const week = []; const ws = new Date(today); ws.setDate(ws.getDate() - ws.getDay()); // Sunday
-  for(let i=0;i<7;i++){ const x = new Date(ws); x.setDate(ws.getDate()+i); week.push({d:x, s:day(dayKey(x)), rest:isRestDay(x), future:x > today}); }
-  const weekTotal = week.reduce((a,x)=>a+x.s,0);
-  const mk = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0");
-  const month = Object.keys(o.days).filter(k=>k.startsWith(mk)).reduce((a,k)=>a+o.days[k],0);
-  const all = Object.values(o.days).reduce((a,v)=>a+v,0);
-  const topId = Object.keys(o.shows || {}).sort((a,b)=>o.shows[b]-o.shows[a]).find(id=>{ const s = showById(id); return s && inSection(s); });
-  return {streak, week, weekTotal, month, all, top: topId ? showById(topId) : null};
-}
-function learningBody(st){
-  const max = Math.max(1, ...st.week.map(x=>x.s));
-  const names = ["S","M","T","W","T","F","\u05e9"];
-  return `<div class="lrn">
-    <div class="lrnstats"><div><b>${fmtDur(st.weekTotal)}</b><span>this week</span></div><div><b>${st.streak}</b><span>day streak</span></div><div><b>${fmtDur(st.month)}</b><span>this month</span></div></div>
-    <div class="lrnweek" aria-label="This week">${st.week.map((x,i)=>`<div class="lrnday${x.rest?" rest":""}"><div class="lrnbar"><i style="height:${x.s ? Math.max(6, Math.round(x.s / max * 100)) : 0}%"></i></div><span>${names[i]}</span></div>`).join("")}</div>
-    ${st.top ? `<p class="lrnnote">Most listened: <button type="button" class="linkbtn" data-open="${st.top.id}">${esc(st.top.title)}</button></p>` : ""}
-    <p class="lrnnote">${fmtDur(st.all)} in total. Shabbos and Yom Tov never break your streak. Kept on this device only.</p></div>`;
-}
 function renderLibrary(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const sav = lib.saved.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep));
   const rec = lib.recent.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep)).slice(0,12);
   const LICONS = {"Following":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v3M12 18v3M5 8v8M19 8v8M8.5 5.5v13M15.5 5.5v13"/></svg>',
-    "My Siyumim":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5c2.5-1 5-1 8 .8 3-1.8 5.5-1.8 8-.8V19c-2.5-1-5-1-8 .8-3-1.8-5.5-1.8-8-.8z"/><path d="M12 6.3v13.5"/></svg>',
-    "My Learning":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20v-9M20 20V4"/></svg>',
     "Favorites":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 4.2 2.3 4.8 5.3.7-3.9 3.7 1 5.2-4.7-2.6-4.7 2.6 1-5.2-3.9-3.7 5.3-.7z"/></svg>',
     "Playlists":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6.5h16M4 11.5h9M4 16.5h9"/><path d="M16.5 13.8v5.4l4.7-2.7z" fill="currentColor" stroke="none"/></svg>',
     "Downloads":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v9.5m0 0-4-4m4 4 4-4"/><path d="M5 19.5h14"/></svg>',
@@ -1984,12 +1439,8 @@ function renderLibrary(){
     return `<details class="libsec"${open?" open":""}><summary><span class="lic">${LICONS[key]||""}</span><span>${title}</span><span class="lchev" aria-hidden="true">\u203a</span></summary><div class="libbody">${body}</div></details>`; };
   let h = `<div class="greet" style="margin-top:10px">Library</div><button type="button" class="libsettings" data-libsettings="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings<span class="chev" aria-hidden="true">\u203a</span></button>`;
   h += `<details class="libsec setacc" style="margin:0 0 12px"><summary><span class="sico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg></span><span class="stxt"><b>${window.KA_signedIn ? "Account" : "Sign in"}</b><small>Sync your follows and place</small></span></summary><div class="libbody"><div id="kaAcctSlot2"><p class="empty">Loading account...</p></div></div></details><button type="button" class="libsettings" data-signinrow="1" style="display:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in<span class="chev" aria-hidden="true">\u203a</span></button>`;
-  const sy = siyumSection();
-  if(sy) h += sec("My Siyumim <span class=\"cnt\">(" + (lib.siyumim||[]).filter(y=>!y.fin).length + " going)</span>", sy, true);
-  const lst = learningStats();
-  if(lst.all >= 60) h += sec("My Learning <span class=\"cnt\">(" + fmtDur(lst.weekTotal) + " this week)</span>", learningBody(lst));
   if(fol.length) h += sec("Following" + (fol.length ? " <span class=\"cnt\">(" + fol.length + ")</span>" : ""),
-    (fol.length ? `<div class="grid">` + fol.map(s=>showCard(s, unreadCount(s))).join("") + `</div>` : `<p class="empty">Podcasts you follow will live here.</p>`));
+    (fol.length ? `<div class="grid">` + fol.map(s=>showCard(s)).join("") + `</div>` : `<p class="empty">Podcasts you follow will live here.</p>`));
   if(sav.length) h += sec("Favorites" + (sav.length ? " <span class=\"cnt\">(" + sav.length + ")</span>" : ""),
     sav.length ? `<div class="eplist">` + sav.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Tap the star on any episode and it will always be here.</p>`);
   const pls = lib.playlists;
@@ -2049,21 +1500,6 @@ function searchWords(text){
   return (String(text || "").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
     .replace(/['’׳״"]/gu, "").match(/[\p{L}\p{N}]+/gu) || []);
 }
-/* Sound skeleton so English and Hebrew spellings meet (Altein = אלטיין). Same as skel() in tools/build_search.py. */
-const SK_HEB = {"ב":"b","כ":"k","ך":"k","ק":"k","ח":"k","ג":"g","ד":"d","ז":"z","ט":"t","ת":"t","ס":"s","ש":"s","צ":"c","ץ":"c","פ":"p","ף":"p","ל":"l","מ":"m","ם":"m","נ":"n","ן":"n","ר":"r"};
-const SK_LAT = {b:"b",v:"b",w:"b",q:"k",k:"k",c:"k",f:"p",p:"p",x:"k",g:"g",d:"d",z:"z",t:"t",s:"s",l:"l",m:"m",n:"n",r:"r"};
-function isHebWord(w){ return /[\u05d0-\u05ea]/.test(w); }
-function skel(w){
-  let out, start;
-  if(isHebWord(w)){ start = "אעי".includes(w[0]) ? "_" : ""; out = Array.from(w, ch=>SK_HEB[ch] || ""); }
-  else {
-    w = w.replace(/sch/g,"s").replace(/tz/g,"C").replace(/ts/g,"C").replace(/ch/g,"k").replace(/kh/g,"k").replace(/ck/g,"k").replace(/sh/g,"s").replace(/ph/g,"p").replace(/th/g,"t");
-    start = "aeiouy".includes(w[0]) ? "_" : "";
-    out = Array.from(w, ch=> ch === "C" ? "c" : (SK_LAT[ch] || ""));
-  }
-  let r = ""; for(const ch of out) if(ch && r[r.length-1] !== ch) r += ch;
-  return r.length >= 3 ? start + r : r;
-}
 function searchField(record, key){
   let cache = searchFieldCache.get(record);
   if(!cache) searchFieldCache.set(record, cache = Object.create(null));
@@ -2119,55 +1555,6 @@ function createCatalogSearch(query){
     return best.reduce((sum,n)=>sum+n,0)-bonus;
   };
 }
-let SIDX = null; const termMemo = new Map();
-function searchIndex(){
-  let n = 0; for(const sh of DATA.shows) n += sh.episodes.length;
-  const sig = DATA.shows.length + ":" + n;
-  if(SIDX && SIDX.sig === sig) return SIDX;
-  termMemo.clear();
-  const map = new Map();
-  const add = (w, kind, obj)=>{ let e = map.get(w); if(!e) map.set(w, e = {s:[], e:[], st:[]}); const a = e[kind]; if(a[a.length-1] !== obj) a.push(obj); };
-  for(const sh of DATA.shows){
-    for(const k of ["title","author","category"]) for(const w of searchField(sh,k).words) add(w, "s", sh);
-    for(const w of searchField(sh,"title").words) add(w, "st", sh);
-    for(const ep of sh.episodes) for(const k of ["title","description"]) for(const w of searchField(ep,k).words) add(w, "e", ep);
-  }
-  const words = Array.from(map.keys()).sort(), byLen = new Map(), sk = new Map();
-  for(const w of words){ const L = w.length; if(!byLen.has(L)) byLen.set(L, []); byLen.get(L).push(w);
-    if(!/\p{N}/u.test(w)){ const k = skel(w); if(k.length >= 3){ if(!sk.has(k)) sk.set(k, []); sk.get(k).push(w); } } }
-  return SIDX = {sig, map, words, byLen, sk};
-}
-function termWords(term){
-  // Every indexed word the scorer could accept for this term: exact, prefix (3+ letters) or one typo.
-  if(termMemo.has(term)) return termMemo.get(term);
-  const I = searchIndex(), out = [];
-  if(I.map.has(term)) out.push(term);
-  if(term.length >= 3){
-    let lo = 0, hi = I.words.length;
-    while(lo < hi){ const m = (lo + hi) >> 1; if(I.words[m] < term) lo = m + 1; else hi = m; }
-    for(let i = lo; i < I.words.length && I.words[i].startsWith(term); i++) if(I.words[i] !== term) out.push(I.words[i]);
-  }
-  if(term.length >= 4 && term.length <= 40 && !/\p{N}/u.test(term))
-    for(const L of [term.length-1, term.length, term.length+1]) for(const w of (I.byLen.get(L) || []))
-      if(w !== term && Math.max(term.length, w.length) >= 5 && !/\p{N}/u.test(w) && oneSearchEdit(term, w)) out.push(w);
-  // Other alphabet, same sound: Altein finds אלטיין and the other way round.
-  if(!/\p{N}/u.test(term)){ const k = skel(term), heb = isHebWord(term); if(k.length >= 3) for(const w of (I.sk.get(k) || [])) if(isHebWord(w) !== heb && !out.includes(w)) out.push(w); }
-  termMemo.set(term, out); if(termMemo.size > 400) termMemo.delete(termMemo.keys().next().value);
-  return out;
-}
-function searchCandidates(q){
-  const terms = Array.from(new Set(searchWords(q)));
-  if(!terms.length || terms.length > 16) return null;
-  const I = searchIndex(); let best = null;
-  for(const t of terms){
-    const c = {s:new Set(), e:new Set(), st:new Set()};
-    for(const w of termWords(t)){ const e = I.map.get(w); for(const x of e.s) c.s.add(x); for(const x of e.e) c.e.add(x); for(const x of e.st) c.st.add(x); }
-    const size = c.s.size + c.e.size + c.st.size * 5;
-    if(!best || size < best.size) best = Object.assign(c, {size});
-    if(best.size === 0) break;
-  }
-  return best;
-}
 function rankedCatalogMatches(items, score){
   const matches = [];
   for(const item of items){
@@ -2176,132 +1563,26 @@ function rankedCatalogMatches(items, score){
   }
   return matches.sort((a,b)=>a.rank-b.rank).map(x=>x.item);
 }
-/* ---------- full-archive episode search (index on GitHub Pages, built daily by tools/build_search.py) ---------- */
-const ARC_BASE = location.hostname === 'kosher-audio.web.app' ? 'https://mg85-code.github.io/kosher-audio/search/' : 'search/';
-let arcMetaP = null; const arcFiles = new Map(), arcBlocks = new Map();
-let arcShown = 15, arcQ = "", arcRes = null, arcSeq = 0;
-function arcJSON(path, v){ return fetch(ARC_BASE + path + "?v=" + v).then(r=>{ if(!r.ok) throw Error("arc"); return r.json(); }); }
-function arcMeta(){ if(!arcMetaP) arcMetaP = fetch(ARC_BASE + "meta.json?d=" + dayKey()).then(r=>{ if(!r.ok) throw Error("arc"); return r.json(); }).catch(e=>{ arcMetaP = null; throw e; }); return arcMetaP; }
-function arcFile(m, w){ const name = m.split.includes(w.slice(0,2)) ? w.slice(0,3) : w.slice(0,2);
-  if(!arcFiles.has(name)) arcFiles.set(name, arcJSON("w/" + encodeURIComponent(name) + ".json", m.v).catch(()=>{ arcFiles.delete(name); return {}; }));
-  return arcFiles.get(name); }
-const arcSk = new Map();
-function arcSkFile(m, k){ if(!arcSk.has(k.slice(0,2))) arcSk.set(k.slice(0,2), arcJSON("k/" + encodeURIComponent(k.slice(0,2)) + ".json", m.v).catch(()=>{ arcSk.delete(k.slice(0,2)); return {}; })); return arcSk.get(k.slice(0,2)); }
-function arcDecode(str){ const out = []; let prev = -1; for(const p of str.split(",")){ prev += parseInt(p, 36) + 1; out.push(prev); } return out; }
-async function arcSearch(q){
-  const m = await arcMeta();
-  const terms = [...new Set(searchWords(q))].filter(t=>t.length >= 2 && !m.stop.includes(t)).slice(0, 6);
-  if(!terms.length) return [];
-  let hit = null, direct = null;
-  for(const t of terms){
-    const d = await arcFile(m, t), ids = new Set();
-    for(const w in d) if(w === t || (t.length >= 3 && w.startsWith(t))) for(const n of arcDecode(d[w])) ids.add(n);
-    const own = new Set(ids);
-    // Same sound in the other alphabet (Altein = אלטיין).
-    if(m.skel && !/\p{N}/u.test(t)){ const k = skel(t); if(k.length >= 3){ const kd = await arcSkFile(m, k), e = kd[k]; if(e) for(const n of arcDecode(isHebWord(t) ? e.l : e.h)) ids.add(n); } }
-    hit = hit ? new Set([...hit].filter(n=>ids.has(n))) : ids;
-    direct = direct ? new Set([...direct].filter(n=>own.has(n))) : own;
-    if(!hit.size) return [];
-  }
-  // Exact spelling first, then the other alphabet; newest first in each.
-  const a = [...direct].sort((x,y)=>y-x), b = [...hit].filter(n=>!direct.has(n)).sort((x,y)=>y-x);
-  return a.concat(b).slice(0, 600);
-}
-async function arcRows(m, nums){
-  const need = [...new Set(nums.map(n=>Math.floor(n / m.block)))];
-  await Promise.all(need.map(b=>{ if(!arcBlocks.has(b)) arcBlocks.set(b, arcJSON("t/" + b + ".json", m.v).catch(()=>{ arcBlocks.delete(b); return []; })); return arcBlocks.get(b); }));
-  const out = [];
-  for(const n of nums){ const rows = await arcBlocks.get(Math.floor(n / m.block)); const r = rows[n % m.block]; if(!r) continue;
-    const sid = m.shows[r[0]], show = sid && showById(sid); const id = sid + ":" + r[4];
-    if(show && visibleEp(show, {id, title:r[1]})) out.push(id); }
-  return out;
-}
-function paintArchive(){
-  const box = document.getElementById("arcRes"); if(!box || !arcRes || arcRes.q !== query) return;
-  const ids = arcRes.ids.filter(id=>epById(id) && !arcRes.skip.has(id)).slice(0, arcShown);
-  if(!ids.length){ box.innerHTML = arcRes.loading ? `<p class="cntline">Searching all episodes…</p>` : box.dataset.none ? noSearchResults(query) : ""; return; }
-  box.innerHTML = `<h2 class="sec">From All Episodes</h2><div class="eplist">` + ids.map(id=>{ const x = epById(id); return epRow(x.show, x.ep, {nodesc:true, fullDate:true}); }).join("") + `</div>` +
-    (arcRes.ids.length > arcShown ? `<div class="morewrap"><button class="bigbtn" data-more="searcharc">More episodes</button></div>` : "");
-}
-function runArchiveSearch(q, recentIds){
-  if(arcQ !== q){ arcQ = q; arcShown = 15; }
-  const seq = ++arcSeq;
-  if(arcRes && arcRes.q === q && !arcRes.loading){ arcRes.skip = recentIds; loadArcPage(seq); return; }
-  arcRes = {q, ids:[], skip:recentIds, loading:true}; paintArchive();
-  clearTimeout(runArchiveSearch.t);
-  runArchiveSearch.t = setTimeout(async ()=>{
-    try{
-      const nums = await arcSearch(q); if(seq !== arcSeq) return;
-      const m = await arcMeta(); const ids = await arcRows(m, nums); if(seq !== arcSeq) return;
-      arcRes = {q, ids, skip:recentIds, loading:true}; await loadArcPage(seq);
-    }catch(e){ if(seq === arcSeq){ arcRes = {q, ids:[], skip:recentIds, loading:false}; paintArchive(); } }
-  }, 350);
-}
-async function loadArcPage(seq){
-  const want = arcRes.ids.filter(id=>!arcRes.skip.has(id)).slice(0, arcShown);
-  const p = loadEpisodeArchives(want); if(p) await p;
-  if(seq !== arcSeq) return;
-  arcRes.loading = false; paintArchive();
-}
-/* Play every episode in the search results (recent first, then the full archive), never anything hidden for this section. */
-function searchPlay(shuffle){
-  const ids = [];
-  document.querySelectorAll("#main [data-play]").forEach(b=>{ const id = b.dataset.play, x = epById(id); if(x && visibleEp(x.show, x.ep) && !ids.includes(id)) ids.push(id); });
-  if(arcRes && arcRes.q === query) for(const id of arcRes.ids){ const x = epById(id); if(x && visibleEp(x.show, x.ep) && !ids.includes(id)) ids.push(id); }
-  if(!ids.length){ kaToast("Nothing to play yet."); return; }
-  let list = ids.slice(0, 60);
-  if(shuffle) for(let i = list.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
-  lib.queue = list.slice(1).concat(lib.queue.filter(q=>!list.includes(q))); store.set(lib);
-  playEp(list[0]); kaToast(shuffle ? "Shuffling " + list.length + " episodes." : "Playing " + list.length + " episodes in order.");
-}
-function noSearchResults(q){ return `<p class="empty">Nothing found for "${esc(q)}". Try one of these:</p><div class="chips" style="justify-content:center">` +
-  ["Chassidus","Halacha","Parsha","Daf Yomi","Stories"].map(x=>`<button type="button" data-hist="${x}">${x}</button>`).join("") + `</div>`; }
 let searchShowsShown = 40, searchEpsShown = 25, searchQ = "";
 function renderSearch(){
   if(searchQ !== query){ searchQ = query; searchShowsShown = 40; searchEpsShown = 25; }
-  const runQ = q=>{
-    const score = createCatalogSearch(q);
-    const rank = (items, f)=>{ const out=[]; for(const it of items){ const r=f(it); if(r!==null) out.push({it,r}); } out.sort((x,y)=>x.r-y.r); return out; };
-    const cand = searchCandidates(q);
-    const sh = rank(DATA.shows.filter(x=>inSection(x) && (!cand || cand.s.has(x))), s=>score([s,"title",0,true],[s,"author",4,true],[s,"category",8,false]));
-    const ep = rank(allEpisodes().filter(x=>!cand || cand.e.has(x.ep) || cand.st.has(x.show)), ({ep,show})=>score([ep,"title",0,true],[show,"title",4,true],[ep,"description",8,false]));
-    return {shows:sh.map(x=>x.it), eps:ep.map(x=>x.it), bestShow: sh.length ? sh[0].r : Infinity, bestEp: ep.length ? ep[0].r : Infinity};
-  };
-  let res = runQ(query), fallbackNote = "", epsFirst = false;
-  const qWords = searchWords(query);
-  if(!res.shows.length && !res.eps.length && qWords.length > 1 && qWords.length <= 6){
-    // Nothing matches every word: leave words out (one, then two) and keep the closest version.
-    let best = null;
-    const tryWords = ws=>{ const r = runQ(ws.join(" ")); const b = Math.min(r.bestShow, r.bestEp);
-      if(b < Infinity && (!best || b/ws.length < best.b/best.ws.length || (b/ws.length === best.b/best.ws.length && ws.length > best.ws.length))) best = {r, ws, b}; };
-    for(let i=0;i<qWords.length;i++) tryWords(qWords.filter((_,k)=>k!==i));
-    if(!best && qWords.length > 2) for(let i=0;i<qWords.length;i++) for(let j=i+1;j<qWords.length;j++) tryWords(qWords.filter((_,k)=>k!==i && k!==j));
-    if(best){
-      res = best.r;
-      fallbackNote = `<p class="cntline fbnote">Nothing matches all of \u201C${esc(query)}\u201D, so here are results for <b>\u201C${esc(best.ws.join(" "))}\u201D</b>.</p>`;
-      epsFirst = res.bestEp < res.bestShow;
-    }
-  }
-  const showsAll = res.shows, epsAll = res.eps;
+  const score = createCatalogSearch(query);
+  const showsAll = rankedCatalogMatches(DATA.shows.filter(inSection), s=>score([s,"title",0,true],[s,"author",4,true],[s,"category",8,false]));
+  const epsAll = rankedCatalogMatches(allEpisodes(), ({ep,show})=>score([ep,"title",0,true],[show,"title",4,true],[ep,"description",8,false]));
   const shows = showsAll.slice(0, searchShowsShown), eps = epsAll.slice(0, searchEpsShown);
   let h = "";
   try{ var hist = JSON.parse(localStorage.getItem("kaSearchHist")||"[]").filter(x=>x.toLowerCase()!==query.toLowerCase());
     if(hist.length) h += `<div class="chips">` + hist.map(x=>`<button type="button" data-hist="${esc(x)}">${esc(x)}</button>`).join("") + `<button type="button" data-histclear="1">Clear</button></div>`; }catch(err){}
-  if(fallbackNote) h += fallbackNote;
-  else if(showsAll.length || epsAll.length)
+  if(showsAll.length || epsAll.length)
     h += `<p class="cntline">${showsAll.length} show${showsAll.length === 1 ? "" : "s"} \u00B7 ${epsAll.length} episode${epsAll.length === 1 ? "" : "s"} match \u201C${esc(query)}\u201D</p>`;
-  if(epsAll.length || qWords.some(w=>w.length >= 2)) h += `<div class="playallrow"><button type="button" class="bigbtn" data-searchplay="all">Play all</button><button type="button" class="bigbtn ghost" data-searchplay="shuffle">Shuffle</button></div>`;
-  const showsH = shows.length ? `<h2 class="sec">Podcasts</h2><div class="grid">` + shows.map(s=>showCard(s)).join("") + `</div>` +
-    (showsAll.length > shows.length ? `<div class="morewrap"><button class="bigbtn" data-more="searchshows">More results (${showsAll.length - shows.length} more)</button></div>` : "") : "";
-  const epsH = eps.length ? `<h2 class="sec">Recent Episodes</h2><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep)).join("") + `</div>` +
-    (epsAll.length > eps.length ? `<div class="morewrap"><button class="bigbtn" data-more="searcheps">More results (${epsAll.length - eps.length} more)</button></div>` : "") : "";
-  h += epsFirst ? epsH + showsH : showsH + epsH;
-  const arcOn = qWords.some(w=>w.length >= 2);
-  const none = !showsAll.length && !epsAll.length;
-  if(arcOn) h += `<div id="arcRes"${none ? ' data-none="1"' : ""}></div>`;
-  else if(none) h += noSearchResults(query);
+  if(shows.length) h += `<h2 class="sec">Podcasts</h2><div class="grid">` + shows.map(s=>showCard(s)).join("") + `</div>` +
+    (showsAll.length > shows.length ? `<div class="morewrap"><button class="bigbtn" data-more="searchshows">More results (${showsAll.length - shows.length} more)</button></div>` : "");
+  if(eps.length) h += `<h2 class="sec">Recent Episodes</h2><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep)).join("") + `</div>` +
+    (epsAll.length > eps.length ? `<div class="morewrap"><button class="bigbtn" data-more="searcheps">More results (${epsAll.length - eps.length} more)</button></div>` : "");
+  if(!showsAll.length && !epsAll.length)
+    h += `<p class="empty">Nothing found for "${esc(query)}". Try one of these:</p><div class="chips" style="justify-content:center">` +
+      ["Chassidus","Halacha","Parsha","Daf Yomi","Stories"].map(x=>`<button type="button" data-hist="${x}">${x}</button>`).join("") + `</div>`;
   main.innerHTML = h;
-  if(arcOn){ paintArchive(); runArchiveSearch(query, new Set(epsAll.map(x=>x.ep.id))); }
 }
 let showShown = 20, showQ = "";
 const countedViews = new Set();
@@ -2347,11 +1628,11 @@ function renderShow(id, keepScroll){
   const vis = eps.slice(0, showShown);
   const latestEp = latestEpOf(s);
   const epCount = s.episode_count ? Math.max(0, s.episode_count - (section==="men" && s.women_episodes ? s.women_episodes.length : 0)) : 0;
-  main.innerHTML = `<div class="showtop"><button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="showmenu-wrap"><button type="button" class="showdots" data-showmenu="1" aria-label="Show options"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="showmenu hidden" id="showMenu"><button type="button" data-siyumstart="${s.id}">Start a siyum</button><button type="button" data-claimshow="${s.id}">Is this your podcast? Claim it</button><button type="button" class="rep" data-reportshow="${s.id}">Report show</button></div></div></div>
-    <div class="showhead">${(()=>{ const src=(window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image; return `<img src="${esc(thumb(src,360))}" data-fb="${esc(src||"")}" alt="${esc(s.title)}" onerror="imgErr(this)">`; })()}
-    <div><div class="t">${esc(s.title)}</div>${(()=>{ const a = authorName(s); return a ? `<button type="button" class="a authorlink" data-person="${esc(a)}">${esc(a)}</button>` : ""; })()}
+  main.innerHTML = `<div class="showtop"><button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="showmenu-wrap"><button type="button" class="showdots" data-showmenu="1" aria-label="Show options"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="showmenu hidden" id="showMenu"><button type="button" data-claimshow="${s.id}">Is this your podcast? Claim it</button><button type="button" class="rep" data-reportshow="${s.id}">Report show</button></div></div></div>
+    <div class="showhead"><img src="${esc((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image)}" alt="${esc(s.title)}" onerror="imgErr(this)">
+    <div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.author)}</div>
     <div class="cat">${esc(s.category)}</div></div>
-    <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button>${latestEp?`<button type="button" class="bigbtn playlatest2" data-play="${latestEp.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play latest</button>`:""}</div></div>
+    <div class="followrow"><button class="bigbtn ${following?"following":""}" data-follow="${s.id}">${following?"Following":"Follow"}</button></div></div>
     <p class="showdesc clamp" data-descmore="1">${esc(cleanText((window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].description) || s.description || ("Episodes by " + (s.author||"") + ".")))}</p>
     <div class="ctlrow">
       <button type="button" data-sort="new" class="${lib.prefs.sort === "old" ? "" : "on"}">Newest</button>
@@ -2359,9 +1640,10 @@ function renderShow(id, keepScroll){
       <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}"><span class="bx" aria-hidden="true"></span>Hide played</button>
     </div>
     <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes${epCount ? ` <span class="cnt">(${epCount.toLocaleString()})</span>` : ''}</h2>${s.archive_note ? `<p class="cntline">${esc(s.archive_note)}</p>` : ''}${pendingArchive ? '<p class="cntline" role="status">Loading older episodes…</p>' : archiveErrors.has(id) ? '<p class="cntline">Older episodes are unavailable right now.</p><button type="button" class="gbtn" data-archive-retry="1">Retry</button>' : ''}<div class="eplist">` +
-    vis.map(e=>epRow(s,e,{markNew:true,fullDate:true,noart:true})).join("") + `</div>` +
+    vis.map(e=>epRow(s,e,{markNew:true,fullDate:true})).join("") + `</div>` +
     (eps.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="show">Show more (${eps.length - vis.length} more)</button></div>` : "") +
-    (eps.length || pendingArchive ? "" : `<p class="empty">${showQ.trim() ? "No episodes match this search." : "Nothing to show here with these settings."}</p>`);
+    (eps.length || pendingArchive ? "" : `<p class="empty">${showQ.trim() ? "No episodes match this search." : "Nothing to show here with these settings."}</p>`) +
+    `<div class="showbar"><button type="button" data-follow="${s.id}">${following?"Following":"Follow"}</button>${latestEp?`<button type="button" class="playlatest" data-play="${latestEp.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play latest</button>`:""}</div>`;
   if(!keepScroll) window.scrollTo(0,0);
   const ss = document.getElementById("showSearch");
   if(ss) ss.addEventListener("input", function(){ showQ = ss.value; const pos = ss.selectionStart; renderShow(id, true); const n = document.getElementById("showSearch"); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } });
@@ -2370,7 +1652,7 @@ function renderShow(id, keepScroll){
 /* ---------- hooks for the account/sync script ---------- */
 window.KA_getState = function(){
   return { follows: lib.follows, saved: lib.saved, recent: lib.recent, progress: lib.progress, played: lib.played,
-    bookmarks: lib.bookmarks, queue: lib.queue, prefs: lib.prefs, siyumim: lib.siyumim || [],
+    bookmarks: lib.bookmarks, queue: lib.queue, prefs: lib.prefs,
     speed: (typeof curSpeed === "number") ? curSpeed : 1 };
 };
 window.KA_setState = function(st){
@@ -2386,14 +1668,7 @@ window.KA_setState = function(st){
   if(st.prefs && typeof st.prefs === "object"){
     if(st.prefs.sort === "old" || st.prefs.sort === "new") lib.prefs.sort = st.prefs.sort;
     lib.prefs.hidePlayed = !!st.prefs.hidePlayed;
-    if(st.prefs.learn && typeof st.prefs.learn === "object") lib.prefs.learn = st.prefs.learn;
-    if(st.prefs.mix && typeof st.prefs.mix === "object") lib.prefs.mix = st.prefs.mix;
-    if(Array.isArray(st.prefs.interests)) lib.prefs.interests = st.prefs.interests;
-    if(typeof st.prefs.learnOn === "boolean") lib.prefs.learnOn = st.prefs.learnOn;
-    if(Array.isArray(st.prefs.learnItems)) lib.prefs.learnItems = st.prefs.learnItems;
-    if(st.prefs.pushTokens && typeof st.prefs.pushTokens === "object") lib.prefs.pushTokens = Object.assign({}, st.prefs.pushTokens, lib.prefs.pushTokens || {});
   }
-  if(Array.isArray(st.siyumim)) lib.siyumim = st.siyumim;
   if(typeof st.speed === "number" && st.speed >= 0.5 && st.speed <= 3) lib.speed = st.speed;
   store.set(lib);
   window.__kaApplying = false;
@@ -2469,7 +1744,6 @@ audio.addEventListener("playing", ()=>{
   if(watchdogTO){ clearTimeout(watchdogTO); watchdogTO = null; }
 });
 function playEp(id, auto){
-  try{ if(typeof tabCache==="object" && tabCache) delete tabCache.home; }catch(e){}
   const x = epById(id); if(!x) return;
   if(!visibleEp(x.show, x.ep)){ kaToast(section==="men" ? "That episode is hidden in Men." : "That episode is not in this section."); return; }
   if(cur && cur.ep.id === id){ $("#player").classList.remove("hidden"); document.body.classList.add("has-player"); var mf=document.getElementById("miniFloat"); if(mf) mf.style.display="none"; togglePlay(); return; }
@@ -2493,11 +1767,11 @@ function playEp(id, auto){
   });
   $("#player").classList.remove("hidden"); var mf2=document.getElementById("miniFloat"); if(mf2) mf2.style.display="none";
   const pImgEl = $("#pImg");
-  const pArt = x.ep.image || x.show.image;
-  if(pArt) pImgEl.setAttribute("data-fb", pArt); else pImgEl.removeAttribute("data-fb");
+  if(x.ep.image && x.show.image && x.ep.image !== x.show.image) pImgEl.setAttribute("data-fb", x.show.image);
+  else pImgEl.removeAttribute("data-fb");
   pImgEl.onerror = function(){ window.imgErr(pImgEl); };
   pImgEl.alt = x.show.title;
-  pImgEl.src = thumb(pArt, 128);
+  pImgEl.src = x.ep.image || x.show.image;
   $("#pTitle").textContent = x.ep.title;
   $("#pShow").textContent = x.show.title;
   $("#pPlay").innerHTML = KA_PAUSE;
@@ -2505,7 +1779,7 @@ function playEp(id, auto){
   lib.recent = [id, ...lib.recent.filter(r=>r!==id)].slice(0,40); store.set(lib);
   if("mediaSession" in navigator){ try{
     navigator.mediaSession.metadata = new MediaMetadata({title:x.ep.title, artist:x.show.title, album:"Jewdio",
-      artwork:[{src:thumb(x.ep.image||x.show.image, 512), sizes:"512x512", type:"image/jpeg"}]});
+      artwork:[{src:x.ep.image||x.show.image, sizes:"512x512"}]});
   }catch(e){} }
 }
 function togglePlay(){ if(!cur) return; $("#player").classList.remove("hidden"); document.body.classList.add("has-player"); var mf=document.getElementById("miniFloat"); if(mf) mf.style.display="none"; if(audio.paused){ if(audio.error){ try{ audio.load(); }catch(e){} } audio.play().catch(()=>{ playFailed(loadSeq, true); }); } else { audio.pause(); } }
@@ -2521,7 +1795,7 @@ function syncCar(){
   if(audio.duration){
     $("#carBarFill").style.width = (audio.currentTime / audio.duration * 100) + "%";
     $("#carPos").textContent = fmtT(audio.currentTime);
-    $("#carLeft").textContent = isFinite(audio.duration) && audio.duration > 0 ? "-" + fmtT(Math.max(0, audio.duration - audio.currentTime)) : "--:--";
+    $("#carLeft").textContent = "-" + fmtT(Math.max(0, audio.duration - audio.currentTime));
   }
 }
 let carWakeLock = null;
@@ -2595,21 +1869,11 @@ if("mediaSession" in navigator){ try{
   navigator.mediaSession.setActionHandler("pause", ()=>{ audio.pause(); });
   navigator.mediaSession.setActionHandler("seekbackward", ()=>{ audio.currentTime = Math.max(0, audio.currentTime - 15); });
   navigator.mediaSession.setActionHandler("seekforward", ()=>{ audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 30); });
-  // Lock screen / notification: drag the progress bar, and skip to the next in the queue.
-  try{ navigator.mediaSession.setActionHandler("seekto", d=>{ if(d && isFinite(d.seekTime)) audio.currentTime = d.seekTime; }); }catch(e){}
-  try{ navigator.mediaSession.setActionHandler("nexttrack", ()=>{ const nxt = queueNextEp(); if(nxt) playEp(nxt.id); }); }catch(e){}
 }catch(e){} }
-function kaPositionState(){
-  if(!("mediaSession" in navigator) || !navigator.mediaSession.setPositionState) return;
-  try{ if(isFinite(audio.duration) && audio.duration > 0) navigator.mediaSession.setPositionState({duration:audio.duration, playbackRate:audio.playbackRate || 1, position:Math.min(audio.currentTime, audio.duration)}); }catch(e){}
-}
-["loadedmetadata","play","pause","seeked","ratechange"].forEach(ev=>audio.addEventListener(ev, ()=>{ kaPositionState(); try{ navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing"; }catch(e){} }));
 setInterval(saveProgress, 5000);
 function markPlayed(id){
   if(!id) return;
-  const was = !!lib.played[id];
   lib.played[id] = true;
-  if(!was) siyumCount(id);
   delete lib.progress[id];
 }
 function saveProgress(finished){
@@ -2808,19 +2072,17 @@ function syncFPSeek(){
   const s = $("#fpSeek");
   if(document.activeElement !== s) s.value = Math.floor(audio.currentTime / audio.duration * 1000);
   $("#fpCur").textContent = fmtT(audio.currentTime);
-  $("#fpRem").textContent = isFinite(audio.duration) && audio.duration > 0 ? "-" + fmtT(Math.max(0, audio.duration - audio.currentTime)) : "--:--";
+  $("#fpRem").textContent = "-" + fmtT(Math.max(0, audio.duration - audio.currentTime));
 }
 function syncFP(){
   if(!cur) return;
   const img = $("#fpImg");
   img.alt = cur.show.title;
-  const art = cur.ep.image || cur.show.image;
-  const src = thumb(art, 760);
-  if(img.getAttribute("src") !== src){
-    if(art) img.setAttribute("data-fb", art); else img.removeAttribute("data-fb");
-    img.onerror = function(){ window.imgErr(img); };
-    img.src = src;
-  }
+  if(cur.ep.image && cur.show.image && cur.ep.image !== cur.show.image) img.setAttribute("data-fb", cur.show.image);
+  else img.removeAttribute("data-fb");
+  img.onerror = function(){ window.imgErr(img); };
+  const src = cur.ep.image || cur.show.image;
+  if(img.getAttribute("src") !== src) img.src = src;
   $("#fpTitle").textContent = cur.ep.title;
   $("#fpShow").textContent = cur.show.title;
   $("#fpPlay").innerHTML = audio.paused ? KA_PLAY : KA_PAUSE;
@@ -2963,12 +2225,6 @@ function shareEp(id){
   at.dataset.t = t;
   $("#shareSheet").classList.add("show"); $("#shareSheet").setAttribute("aria-hidden", "false");
 }
-$("#shrWa").addEventListener("click", ()=>{
-  const id = shareId, x = id && epById(id); if(!x) return;
-  const t = shareTime(id), url = epLink(id) + (t > 0 ? "/t/" + t : "");
-  const text = "\u201C" + x.ep.title + "\u201D on " + x.show.title + (t > 0 ? " (from " + fmtT(t) + ")" : "") + "\n" + url;
-  closeShare(); window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
-});
 $("#shrEp").addEventListener("click", ()=>{ const id = shareId; closeShare(); if(id) doShare(id, 0); });
 $("#shrAt").addEventListener("click", ()=>{ const id = shareId, t = parseInt($("#shrAt").dataset.t, 10) || 0; closeShare(); if(id && t > 0) doShare(id, t); });
 $("#shrCancel").addEventListener("click", closeShare);
@@ -3000,8 +2256,6 @@ function openSheet(id, trigger){
   sheetTrigger = trigger || document.activeElement;
   $("#shTitle").textContent = x.ep.title;
   $("#shShow").textContent = x.show.title;
-  const who = personOf(x.ep, x.show), pb = $("#shPerson");
-  pb.hidden = !who; pb.dataset.person = who; $("#shPerson .lbl").textContent = "More from " + who;
   syncSheet();
   $("#epSheet").classList.add("show");
   $("#epSheet").setAttribute("aria-hidden", "false");
@@ -3027,7 +2281,6 @@ $("#shSave").addEventListener("click", ()=>{
   store.set(lib); renderEpisodeMutation();
 });
 $("#shCancel").addEventListener("click", closeSheet);
-$("#shPerson").addEventListener("click", ()=>{ const who = $("#shPerson").dataset.person; closeSheet(); if(who) searchFor(who); });
 /* ---------- listener reports (owner review; reporting never removes) ---------- */
 let repTarget = null;
 function openReport(type, id, title){
@@ -3116,25 +2369,6 @@ $("#plSheet").addEventListener("click", e=>{
   }
 });
 $("#epSheet").addEventListener("click", e=>{ if(e.target.closest("[data-sheetclose]")) closeSheet(); });
-document.addEventListener("change", e=>{
-  const cb = e.target.closest && e.target.closest("[data-mixshow]"); if(!cb) return;
-  const fol = lib.follows.map(showById).filter(s=>s && inSection(s)).map(s=>s.id);
-  const cur0 = lib.prefs.mix && Array.isArray(lib.prefs.mix.shows) ? lib.prefs.mix.shows.filter(id=>fol.includes(id)) : fol.slice();
-  const next = cb.checked ? Array.from(new Set(cur0.concat(cb.dataset.mixshow))) : cur0.filter(id=>id!==cb.dataset.mixshow);
-  lib.prefs.mix = Object.assign({}, lib.prefs.mix || {}, {shows: next}); store.set(lib); tabCache = {};
-});
-$("#siySheet").addEventListener("click", e=>{
-  if(e.target.closest("[data-siyclose2]")){ closeSiyumStart(); return; }
-  if(e.target.closest("[data-siygo]")) startSiyum();
-});
-$("#lrnSheet").addEventListener("click", e=>{
-  if(e.target.closest("[data-lrnclose]")){ closeLearnPick(); return; }
-  const b = e.target.closest("[data-learnpick]"); if(!b) return;
-  lib.prefs.learn = Object.assign({}, lib.prefs.learn || {}, {[b.dataset.learnpick]: b.dataset.show}); store.set(lib);
-  closeLearnPick(); const s = showById(b.dataset.show), ep = s && latestEpOf(s);
-  if(tab === "home" && !openShowId && !query && !menuOpen) renderHome();
-  if(ep){ kaToast("Saved. Playing the newest " + (s.title || "episode") + "."); playEp(ep.id); }
-});
 let fpTouchY = null;
 $("#fp").addEventListener("touchstart", e=>{ fpTouchY = e.touches[0].clientY; }, {passive:true});
 $("#fp").addEventListener("touchend", e=>{
@@ -3154,18 +2388,8 @@ document.addEventListener("keydown", e=>{
     return;
   }
   if(e.key !== "Escape") return;
-  if($("#intSheet").classList.contains("show")) saveInterests(myInterests());
-  else if($("#siySheet").classList.contains("show")) closeSiyumStart();
-  else if(document.querySelector(".cele")) document.querySelector(".cele").remove();
-  else if($("#lrnSheet").classList.contains("show")) closeLearnPick();
-  else if($("#sponsorSheet").classList.contains("show")) closeSponsor();
-  else if($("#repSheet").classList.contains("show")) closeReport();
-  else if($("#claimSheet").classList.contains("show")) closeClaim();
-  else if($("#plSheet").classList.contains("show")) closePlSheet();
-  else if($("#shareSheet").classList.contains("show")) closeShare();
-  else if(sheet.classList.contains("show")) closeSheet();
+  if(sheet.classList.contains("show")) closeSheet();
   else if(!$("#qv").classList.contains("hidden")) closeQueue();
-  else if($("#fp").classList.contains("show") && !$("#speedSheet").classList.contains("hidden")) $("#speedSheet").classList.add("hidden");
   else if($("#fp").classList.contains("show")) closeFP();
 });
 
@@ -3207,28 +2431,6 @@ document.addEventListener("click", e=>{
   if(e.target.closest("[data-libsettings]")){ window.__setOrigin = tab; menuOpen = true; openSet = ""; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-setback]")){ menuOpen = false; tab = window.__setOrigin || "library"; stagedTheme=null; stagedSection=null; stagedOpen=null; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-gonew]")){ switchTab("new", 0); return; }
-  const lt = e.target.closest("[data-learn]"); if(lt){ const k = lt.dataset.learn, sid = learnPicks()[k], s = sid && showById(sid);
-    const ep = s && inSection(s) ? latestEpOf(s) : null; if(ep){ playEp(ep.id); return; } openLearnPick(k); return; }
-  if(e.target.closest("[data-learnedit]")){ const ks = LEARN.filter(c=>learnShows(c).length).map(c=>c.k); const k = ks.find(x=>learnPicks()[x]) || ks[0]; if(k) openLearnPick(k); return; }
-  const ss = e.target.closest("[data-siyumstart]"); if(ss){ const m = document.getElementById("showMenu"); if(m) m.classList.add("hidden"); openSiyumStart(ss.dataset.siyumstart); return; }
-  const sr = e.target.closest("[data-siyremove]"); if(sr){ const y = (lib.siyumim||[]).find(x=>x.id===sr.dataset.siyremove);
-    if(y && confirmRemoveSiyum(y)){ lib.siyumim = lib.siyumim.filter(x=>x.id!==y.id); store.set(lib); render(); kaToast("Removed."); } return; }
-  if(e.target.closest("[data-mixplay]")){ e.preventDefault(); const m = buildMix(); if(m.items.length){ const ids = m.items.map(x=>x.ep.id);
-    lib.queue = ids.slice(1).concat(lib.queue.filter(q=>!ids.includes(q))); store.set(lib); playEp(ids[0]); kaToast("Playing your Daily Mix."); } return; }
-  const ms = e.target.closest("[data-mixset]"); if(ms){ lib.prefs.mix = Object.assign({}, lib.prefs.mix || {}, {on: ms.dataset.mixset === "on"}); store.set(lib); tabCache = {}; render(); return; }
-  if(e.target.closest("[data-pushon]")){ pushTurnOn(); return; }
-  if(e.target.closest("[data-pushoff]")){ pushTurnOff(); return; }
-  if(e.target.closest("[data-pwainstall]")){ if(kaInstallPrompt){ kaInstallPrompt.prompt(); kaInstallPrompt.userChoice.finally(()=>{ kaInstallPrompt = null; render(); }); } return; }
-  if(e.target.closest("[data-kidson]")){ const v = (document.getElementById("kidsPinOn")||{}).value || "";
-    if(!/^\d{4,8}$/.test(v)){ kaToast("Choose a PIN of 4 to 8 numbers."); return; }
-    try{ localStorage.setItem("kaKidsPin", v); }catch(err){ kaToast("Could not turn it on in this browser."); return; }
-    if(cur && !inSection(cur.show)){ try{ audio.pause(); }catch(err){} cur = null; $("#player").classList.add("hidden"); document.body.classList.remove("has-player"); $("#fp").classList.remove("show"); setHash(""); }
-    menuOpen = false; tab = "home"; openShowId = null; query = ""; category = "All"; tabCache = {}; render(); window.scrollTo(0,0); kaToast("Kids mode is on."); return; }
-  if(e.target.closest("[data-kidsoff]")){ const v = (document.getElementById("kidsPinOff")||{}).value || ""; let pin = ""; try{ pin = localStorage.getItem("kaKidsPin") || ""; }catch(err){}
-    if(v !== pin){ kaToast("That PIN is not right."); return; }
-    try{ localStorage.removeItem("kaKidsPin"); }catch(err){}
-    menuOpen = false; tab = "home"; tabCache = {}; render(); window.scrollTo(0,0); kaToast("Kids mode is off."); return; }
-  const gc = e.target.closest("[data-gocat]"); if(gc){ category = gc.dataset.gocat; browseShown = 18; tabCache = {}; switchTab("browse", 0); window.scrollTo(0,0); return; }
   if(e.target.closest("[data-shareapp]")){
     const shareText = "Jewdio: 2,100+ free frum podcasts, no ads. https://kosher-audio.web.app";
     if(navigator.share){ navigator.share({title:"Jewdio", text:shareText}).catch(()=>{}); }
@@ -3268,7 +2470,6 @@ document.addEventListener("click", e=>{
     else if(more.dataset.more === "show"){ showShown += 20; renderShow(openShowId, true); }
     else if(more.dataset.more === "searchshows"){ searchShowsShown += 40; render(); }
     else if(more.dataset.more === "searcheps"){ searchEpsShown += 25; render(); }
-    else if(more.dataset.more === "searcharc"){ arcShown += 15; more.disabled = true; more.textContent = "Loading\u2026"; loadArcPage(arcSeq); }
     return; }
   const srt = e.target.closest("[data-sort]"); if(srt){
     lib.prefs.sort = srt.dataset.sort === "old" ? "old" : "new";
@@ -3305,13 +2506,6 @@ document.addEventListener("click", e=>{
     if(stagedOpen){ try{ localStorage.setItem("kaOpenMode", stagedOpen); }catch(err){} }
     stagedTheme = stagedSection = stagedOpen = null;
     kaToast("Saved."); render(); return; }
-  const ik = e.target.closest("[data-intk]"); if(ik){ const k = ik.dataset.intk; intPick = intPick.includes(k) ? intPick.filter(x=>x!==k) : [...intPick, k]; paintInterests(); return; }
-  if(e.target.closest("#intGo")){ if(intPick.length) saveInterests(intPick.slice()); return; }
-  if(e.target.closest("#intSkip")){ saveInterests(myInterests()); return; }
-  if(e.target.closest("[data-intopen]")){ openInterests(); return; }
-  const stp = e.target.closest("[data-settopic]"); if(stp){ const k = stp.dataset.settopic, cur0 = myInterests(); lib.prefs.interests = cur0.includes(k) ? cur0.filter(x=>x!==k) : [...cur0, k]; store.set(lib); tabCache.home = null; openSet = "topics"; render(); return; }
-  const lon = e.target.closest("[data-learnon]"); if(lon){ lib.prefs.learnOn = lon.dataset.learnon === "1"; store.set(lib); tabCache.home = null; openSet = "learn"; render(); return; }
-  const lit = e.target.closest("[data-learnitem]"); if(lit){ const k = lit.dataset.learnitem; let cur0 = Array.isArray(lib.prefs.learnItems) && lib.prefs.learnItems.length ? lib.prefs.learnItems : LEARN.map(c=>c.k); cur0 = cur0.includes(k) ? cur0.filter(x=>x!==k) : [...cur0, k]; if(!cur0.length){ kaToast("Keep at least one, or turn it Off."); return; } lib.prefs.learnItems = cur0; store.set(lib); tabCache.home = null; openSet = "learn"; render(); return; }
   const sumEl = e.target.closest(".setacc>summary"); if(sumEl){
     e.preventDefault(); const d = sumEl.parentElement, was = d.open;
     document.querySelectorAll(".setacc").forEach(x=>{ x.open = false; });
@@ -3330,11 +2524,8 @@ document.addEventListener("click", e=>{
     store.set(lib); render(); return; }
   if(e.target.closest("[data-back]")){ backFromShow(); return; }
   const hc = e.target.closest("[data-histclear]"); if(hc){ try{ localStorage.removeItem("kaSearchHist"); }catch(err){} render(); return; }
-  const pa = e.target.closest("[data-searchplay]"); if(pa){ searchPlay(pa.dataset.searchplay === "shuffle"); return; }
-  const pr = e.target.closest("[data-person]"); if(pr && !pr.closest("#epSheet")){ searchFor(pr.dataset.person); return; }
   const hb = e.target.closest("[data-hist]"); if(hb){ query = hb.dataset.hist; const si2 = document.getElementById("search"); if(si2) si2.value = query; render(); return; }
   if(e.target.closest("[data-sponsoropen]")){ openSponsor(); return; }
-  if(e.target.closest("[data-gohome]")){ goHome(); return; }
   if(e.target.closest("[data-sponsorclose]") || e.target.closest("#spCancel")){ closeSponsor(); return; }
   const sk = e.target.closest("[data-spkind]"); if(sk){ spKind = sk.dataset.spkind;
     document.querySelectorAll("[data-spkind]").forEach(b=>b.classList.toggle("on", b===sk));
@@ -3355,82 +2546,6 @@ document.addEventListener("click", e=>{
 });
 function tabOrder(){ const b = document.getElementById("dashTab"); return (b && b.style.display !== "none") ? ["home","browse","new","dashboard","library"] : ["home","browse","new","library"]; }
 let tabCache={}, inSwitch=false; window.clearTabCache=function(){tabCache={};};
-/* ---------- Back button: close the top layer instead of leaving Jewdio ---------- */
-let kaIgnorePop = false;
-function kaOpenLayer(){
-  if(document.querySelector(".cele")) return "cele";
-  { const it = document.getElementById("intSheet"); if(it && it.classList.contains("show")) return "intSheet"; }
-  for(const id of ["siySheet","lrnSheet","sponsorSheet","repSheet","claimSheet","plSheet","shareSheet","epSheet"]){ const el = document.getElementById(id); if(el && el.classList.contains("show")) return id; }
-  const qv = document.getElementById("qv"); if(qv && !qv.classList.contains("hidden")) return "qv";
-  const fp = document.getElementById("fp"); if(fp && fp.classList.contains("show")) return "fp";
-  const car = document.getElementById("carMode"); if(car && !car.classList.contains("hidden") && car.offsetParent !== null) return "car";
-  if(menuOpen) return "menu";
-  if(openPlaylistId) return "playlist";
-  if(openShowId) return "show";
-  if(query) return "search";
-  if(tab !== "home") return "tab";
-  return "";
-}
-function kaSyncBack(){
-  if(kaIgnorePop) return; // a Back step is already being removed
-  const open = !!kaOpenLayer(), guarded = !!(history.state && history.state.kaGuard);
-  try{
-    if(open && !guarded){
-      // The step underneath is plain Home, so going back never reopens the page.
-      const here = location.href;
-      history.replaceState(null, "", location.pathname + location.search);
-      history.pushState({kaGuard:1}, "", here);
-    }
-    else if(!open && guarded){ kaIgnorePop = true; history.back(); }
-  }catch(e){}
-}
-function kaCloseTop(){
-  const L = kaOpenLayer();
-  if(L === "cele") document.querySelector(".cele").remove();
-  else if(L === "intSheet") saveInterests(myInterests());
-  else if(L === "siySheet") closeSiyumStart();
-  else if(L === "lrnSheet") closeLearnPick();
-  else if(L === "sponsorSheet") closeSponsor();
-  else if(L === "repSheet") closeReport();
-  else if(L === "claimSheet") closeClaim();
-  else if(L === "plSheet") closePlSheet();
-  else if(L === "shareSheet") closeShare();
-  else if(L === "epSheet") closeSheet();
-  else if(L === "qv") closeQueue();
-  else if(L === "fp") closeFP();
-  else if(L === "car") closeCar();
-  else if(L === "menu"){ menuOpen = false; render(); window.scrollTo(0,0); }
-  else if(L === "playlist"){ openPlaylistId = null; render(); }
-  else if(L === "show") backFromShow();
-  else if(L === "search"){ query = ""; const si = document.getElementById("search"); if(si){ si.value = ""; si.blur(); } render(); }
-  else if(L === "tab") switchTab("home", -1);
-}
-// Pictures fade in once loaded; failed ones still show their letter tile.
-document.addEventListener("load", e=>{ const t = e.target; if(t && t.tagName === "IMG") t.classList.add("ld"); }, true);
-document.addEventListener("error", e=>{ const t = e.target; if(t && t.tagName === "IMG") setTimeout(()=>t.classList.add("ld"), 600); }, true);
-function kaMarkLoaded(){ document.querySelectorAll("main img:not(.ld)").forEach(i=>{ if(i.complete && i.naturalWidth) i.classList.add("ld"); }); }
-function kaViewFx(){ const m = document.getElementById("main"); if(!m) return; m.classList.remove("kafx"); void m.offsetWidth; m.classList.add("kafx"); }
-// Keep one Back step in history while anything is open.
-["render","openFP","closeFP","openSheet","closeSheet","openQueue","closeQueue","openSponsor","closeSponsor","openReport","closeReport",
- "openClaim","closeClaim","openPlSheet","closePlSheet","closeShare","openLearnPick","closeLearnPick","openSiyumStart","closeSiyumStart",
- "showSiyumDone","openCar","closeCar","switchTab","enterShow","backFromShow"].forEach(name=>{
-  const fn = window[name]; if(typeof fn !== "function" || fn.__kaBack) return;
-  const fx = ["switchTab","enterShow","backFromShow"].includes(name);
-  const w = function(){ const r = fn.apply(this, arguments); try{ kaSyncBack(); kaMarkLoaded(); if(fx) kaViewFx(); }catch(e){} return r; };
-  w.__kaBack = true; window[name] = w;
-});
-document.addEventListener("click", ()=>{ setTimeout(kaSyncBack, 0); }, true);
-addEventListener("popstate", ()=>{
-  if(kaIgnorePop){ kaIgnorePop = false; return; }
-  kaCloseTop();
-  setTimeout(kaSyncBack, 0);
-});
-/* Tapping the Jewdio logo: back to the top of Home from anywhere. */
-function goHome(){
-  const fp = document.getElementById("fp"); if(fp && fp.classList.contains("show") && typeof closeFP === "function") closeFP();
-  if(tab === "home" && !openShowId && !openPlaylistId && !menuOpen && !query){ scrollTo({top:0, behavior:"smooth"}); return; }
-  tabScroll.home = 0; switchTab("home"); scrollTo(0, 0);
-}
 function switchTab(name, dir, fromX){
   if(!tabOrder().includes(name)) return;
   clearTimeout(searchTimer);
@@ -3446,7 +2561,6 @@ function switchTab(name, dir, fromX){
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x.dataset.tab===name));
   inSwitch=true;
   const cacheable=["home","browse","new"];
-  if(name==="home") delete tabCache.home; // Home changes as you listen: always redraw it
   if(switched && cacheable.includes(name) && tabCache[name] && catalogState==="ready"){
     main.replaceChildren(tabCache[name]); delete tabCache[name];
     updateNewBadge(); var sr2=document.querySelector(".searchrow"); if(sr2) sr2.style.display="";
@@ -3472,7 +2586,7 @@ document.addEventListener("touchstart", e=>{
   if(menuOpen || openShowId || openPlaylistId || query) return;
   if($("#fp").classList.contains("show") || $("#epSheet").classList.contains("show")) return;
   if(!$("#qv").classList.contains("hidden")) return;
-  if(e.target.closest("input,textarea,select,.chips,[data-noswipe],nav.tabs,header,#player,#fp,#epSheet,#shareSheet,#plSheet,#repSheet,#claimSheet,#sponsorSheet,#lrnSheet,#siySheet,.cele,.mixcard,#carMode,.sheet.show")) return;
+  if(e.target.closest("input,textarea,select,.chips,[data-noswipe],nav.tabs,header,#player,#fp,#epSheet,#shareSheet,#plSheet,#repSheet,#claimSheet,#sponsorSheet,#carMode,.sheet.show")) return;
   const t = e.touches[0];
   tabSwipe = {x:t.clientX, y:t.clientY, at:Date.now(), dx:0, locked:false};
 }, {passive:true});
@@ -3541,17 +2655,7 @@ function checkSponsorAvail(){
   }).catch(function(){ out.textContent = ""; });
 }
 document.getElementById("spDate").addEventListener("change", checkSponsorAvail);
-document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#fchat [data-sponsoropen]")){ var fc=document.getElementById("fchat"); if(fc) fc.classList.remove("show"); document.body.classList.remove("fb-open"); openSponsor(); } })
-/* Safety net: never leave the page stuck unscrollable after a window closes. */
-function kaFixScrollLock(){
-  const b = document.body, sh = id=>{ const el = document.getElementById(id); return !!(el && el.classList.contains("show")); };
-  if(b.classList.contains("fb-open") && !sh("fchat")) b.classList.remove("fb-open");
-  if(b.classList.contains("fp-open") && !sh("fp") && !sh("carMode")) b.classList.remove("fp-open");
-  if(!b.classList.contains("fp-open") && (sh("fp") || sh("carMode"))) b.classList.add("fp-open");
-}
-document.addEventListener("click", ()=>setTimeout(kaFixScrollLock, 350), true);
-addEventListener("popstate", ()=>setTimeout(kaFixScrollLock, 350));
-document.addEventListener("keydown", e=>{ if(e.key === "Escape") setTimeout(kaFixScrollLock, 350); });;
+document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#fchat [data-sponsoropen]")){ var fc=document.getElementById("fchat"); if(fc) fc.classList.remove("show"); openSponsor(); } });
 function sendSponsor(){
   const date = document.getElementById("spDate").value;
   const text = document.getElementById("spText").value.trim();
@@ -3561,24 +2665,18 @@ function sendSponsor(){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ kaToast("Please check the email address."); return; }
   var todayS2=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   if(date<todayS2){ kaToast("Please pick today or a future date."); return; }
-  var spBtn=document.getElementById("spSend"); if(spBtn){ if(spBtn.disabled) return; }
-  if(!window.KA_checkSponsor || !window.KA_sponsorRequest){ kaToast("Still connecting. Please try again in a moment."); return; }
-  if(spBtn) spBtn.disabled=true;
-  // Open the payment tab now, while the tap still counts: phones block tabs opened after a wait.
-  var payWin = null; try{ payWin = window.open("", "_blank"); if(payWin && payWin.document){ payWin.document.title = "Opening secure payment"; payWin.document.body.innerHTML = '<p style="font:18px system-ui,sans-serif;padding:32px;color:#444">Opening secure payment\u2026</p>'; } }catch(e){}
-  var dropWin = function(){ try{ if(payWin && !payWin.closed) payWin.close(); }catch(e){} };
+  var spBtn=document.getElementById("spSend"); if(spBtn){ if(spBtn.disabled) return; spBtn.disabled=true; }
+  if(!window.KA_checkSponsor){ kaToast("Please try again in a moment."); return; }
   window.KA_checkSponsor(date, spKind).then(function(r){
-    if(r !== "available"){ dropWin(); var spB4=document.getElementById("spSend"); if(spB4) spB4.disabled=false; kaToast(r === "shabbos" ? "No sponsorship on Shabbos." : "That day is already sponsored."); return; }
+    if(r !== "available"){ var spB4=document.getElementById("spSend"); if(spB4) spB4.disabled=false; kaToast(r === "shabbos" ? "No sponsorship on Shabbos." : "That day is already sponsored."); return; }
     const ded = document.getElementById("spDed").value.trim();
     return window.KA_sponsorRequest({kind:spKind, amount:spAmount, date:date, text:text, dedication:ded, name:name, email:email}).then(function(){
       closeSponsor(); var spB2=document.getElementById("spSend"); if(spB2) spB2.disabled=false;
       var links = {36:"https://buy.stripe.com/8x26oH8qU3HFa8R3X1bbG04",72:"https://buy.stripe.com/6oU28r22w6TRbcV8dhbbG05",180:"https://buy.stripe.com/4gMfZhcHagurgxfbptbbG06"};
       kaToast("Thank you! Opening secure payment.");
-      var payUrl = links[spAmount] + "?prefilled_email=" + encodeURIComponent(email);
-      if(payWin && !payWin.closed){ try{ payWin.location.href = payUrl; return; }catch(e){} }
-      location.href = payUrl; // pop-up blocked: open it here instead
+      window.open(links[spAmount] + "?prefilled_email=" + encodeURIComponent(email), "_blank");
     });
-  }).catch(function(err){ dropWin(); var spB3=document.getElementById("spSend"); if(spB3) spB3.disabled=false; kaToast(err && err.message === "cooldown" ? "Please wait a minute before sending another sponsor request." : "Could not send. Please try again."); });
+  }).catch(function(err){ var spB3=document.getElementById("spSend"); if(spB3) spB3.disabled=false; kaToast(err && err.message === "cooldown" ? "Please wait a minute before sending another sponsor request." : "Could not send. Please try again."); });
 }
 let searchTimer = null;
 $("#search").addEventListener("focus", e=>{ if(!e.target.value.trim() && catalogState==="ready"){ main.innerHTML = `<div class="popsearch"><h3>Popular</h3>` + ["Daf Yomi","Parsha","Halacha","Stories","Kids stories"].map(x=>`<button type="button" data-hist="${x}"><span class="ic">\u2197</span>${x}</button>`).join("") + `</div>`; } });
@@ -3610,9 +2708,9 @@ async function loadCatalog(){
     if(!Array.isArray(d.shows) || !d.shows.length) throw Error("catalog");
     DATA=d; for(const s of d.shows){ s.title=catalogText(s.title); s.author=catalogText(s.author); s.description=catalogText(s.description); for(const e of s.episodes){ e.title=catalogText(e.title); e.description=catalogText(e.description); } }
     window.KA_catalog = { shows: DATA.shows.length, episodes: DATA.shows.reduce((t,s)=>t+(s.episode_count||s.episodes.length),0), titles: Object.fromEntries(DATA.shows.map(s=>[s.id,s.title])) };
-    for(const show of DATA.shows) for(const ep of show.episodes) recentIndex.set(ep.id,{show,ep});
+    for(const show of DATA.shows){ show.episodes=show.episodes.filter(ep=>!epBlocked(ep,show)); for(const ep of show.episodes) recentIndex.set(ep.id,{show,ep}); }
     catalogState = "ready";
-    applyHash(); render(); (window.requestIdleCallback || setTimeout)(()=>{ try{ searchIndex(); }catch(e){} }, {timeout:4000}); if(!window.__kaHashBound){ window.__kaHashBound=true; addEventListener("hashchange", ()=>{ if(catalogState==="ready"){ applyHash(); render(); } }); }
+    applyHash(); render(); if(!window.__kaHashBound){ window.__kaHashBound=true; addEventListener("hashchange", ()=>{ if(catalogState==="ready"){ applyHash(); render(); } }); }
     if(lib.prefs.autoDownload && lib.follows.length){
       const todo = lib.follows.map(showById).filter(s=>s && inSection(s))
         .map(s=>latestEpOf(s)).filter(ep=>ep && !dlMeta[ep.id])
@@ -3805,15 +2903,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         if (tooBig && !text) text = "[A voice note was too long to send]";
         ft.value = ""; ft.style.height = "auto"; fbBlob = null; recUI();
         addBub("me", (text ? esc(text) : "\uD83C\uDFA4 Voice note") + (audio ? '<audio controls src="' + audio + '"></audio>' : ""));
-        return fbInit().then(function (x) { return x; }, function () { return null; }).then(function (x) {
-          /* Two copies: the owner dashboard (kosherFeedback) and the shared inbox.
-             It counts as sent if either one gets through. */
-          var main1 = window.KA_sendFeedback ? Promise.resolve().then(function () { return window.KA_sendFeedback(text || "[Voice note]", FLAG_RE.test(text || ""), audio); }) : Promise.reject(new Error("no account code"));
-          var inbox = !x ? Promise.reject(new Error("inbox offline")) : (x.auth.currentUser ? Promise.resolve() : x.U.signInAnonymously(x.auth)).then(function () { return fbRest(x, text, audio); });
-          var settle = function (p) { return p.then(function () { return true; }, function (e) { try { console.warn("feedback copy failed", e && e.message); } catch (er) {} return false; }); };
-          return Promise.all([settle(main1), settle(inbox)]).then(function (ok) {
-            if (!ok[0] && !ok[1]) throw new Error("feedback not sent");
-            if (!ok[1]) return;
+        return fbInit().then(function (x) {
+          return (x.auth.currentUser ? Promise.resolve() : x.U.signInAnonymously(x.auth)).then(function () {
+            if (window.KA_sendFeedback) window.KA_sendFeedback(text || "[Voice note]", FLAG_RE.test(text || ""), audio);
+            return fbRest(x, text, audio);
+          }).then(function () {
             try {
               x.auth.currentUser.getIdToken().then(function (tok) {
                 var base = "projects/" + CFG.projectId + "/databases/(default)/documents";
@@ -3862,7 +2956,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     var code = (e && e.code) || "";
     var map = {
       "auth/invalid-credential": "Email or password is not correct.",
-      "auth/user-not-found": "No account with that email yet. Tap Create account at the top.",
+      "auth/user-not-found": "No account with that email yet. Tap Create account.",
       "auth/wrong-password": "Email or password is not correct.",
       "auth/email-already-in-use": "That email already has an account. Tap Sign in.",
       "auth/weak-password": "Password is too short. Use at least 6 characters.",
@@ -4386,8 +3480,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     }
     slot.innerHTML = '<div class="acctcard">' +
       '<p class="acctnote">Sign in to keep your followed shows, saved episodes and listening place in sync on all your devices. Jewdio works without an account too.</p>' +
-      '<div class="seg" id="kaMode" style="margin:4px 0 10px"><button type="button" data-acm="in">Sign in</button><button type="button" data-acm="up">Create account</button></div>' +
-      '<input id="kaName" type="text" placeholder="Your name" autocomplete="name" value="' + escH(draft.name) + '">' +
+      '<input id="kaName" type="text" placeholder="Your name (for a new account)" autocomplete="name" value="' + escH(draft.name) + '">' +
       '<input id="kaEmail" type="email" placeholder="Email" autocomplete="email" value="' + escH(draft.email) + '">' +
       '<div class="passwrap"><input id="kaPass" type="password" placeholder="Password" autocomplete="current-password" value="' + escH(draft.pass) + '"><button type="button" class="eyebtn" id="kaEye" aria-label="Show password"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18" style="display:none"/></svg></button></div>' +
       '<div class="acctrow"><button type="button" class="bigbtn" id="kaSignIn">Sign in</button>' +
@@ -4396,18 +3489,6 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       '<div style="margin-top:6px"><button type="button" class="fblink" id="kaForgot">Forgot password</button></div>' +
       '<div class="acctmsg" id="kaAcctMsg">' + escH(acctMsg) + '</div>' +
       '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div></div>";
-    function setAcMode(m) {
-      draft.mode = m;
-      var up = m === "up";
-      document.querySelectorAll("#kaMode [data-acm]").forEach(function (b) { b.classList.toggle("on", b.dataset.acm === m); });
-      document.getElementById("kaName").style.display = up ? "" : "none";
-      document.getElementById("kaSignIn").style.display = up ? "none" : "";
-      var su = document.getElementById("kaSignUp"); su.style.display = up ? "" : "none"; su.className = up ? "bigbtn" : "gbtn";
-      document.getElementById("kaForgot").style.display = up ? "none" : "";
-      document.getElementById("kaPass").setAttribute("autocomplete", up ? "new-password" : "current-password");
-    }
-    document.getElementById("kaMode").addEventListener("click", function (e) { var b = e.target.closest("[data-acm]"); if (b) { setAcMode(b.dataset.acm); msg(""); } });
-    setAcMode(draft.mode === "up" ? "up" : "in");
     document.getElementById("kaName").addEventListener("input", function (e) { draft.name = e.target.value; });
     document.getElementById("kaEmail").addEventListener("input", function (e) { draft.email = e.target.value; });
     document.getElementById("kaPass").addEventListener("input", function (e) { draft.pass = e.target.value; });
@@ -4417,7 +3498,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       this.setAttribute("aria-label", show ? "Hide password" : "Show password");
       this.querySelector(".slash").style.display = show ? "" : "none";
     });
-    document.getElementById("kaPass").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById(draft.mode === "up" ? "kaSignUp" : "kaSignIn").click(); } });
+    document.getElementById("kaPass").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById("kaSignIn").click(); } });
     document.getElementById("kaEmail").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById("kaPass").focus(); } });
     document.getElementById("kaSignIn").addEventListener("click", function () {
       if (needFb()) return;
@@ -4490,14 +3571,6 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var A = mods[1], F = mods[2];
       var auth = A.getAuth(app), db = F.getFirestore(app);
       FB = { A: A, F: F, auth: auth, db: db };
-      // New-episode alerts: get or remove this device's push token (Firebase Cloud Messaging, free).
-      window.KA_pushToken = async function (vapidKey, reg, remove) {
-        var M = await import(B + "firebase-messaging.js");
-        if (!(await M.isSupported())) throw new Error("unsupported");
-        var messaging = M.getMessaging(app);
-        if (remove) { try { await M.deleteToken(messaging); } catch (e) {} return ""; }
-        return M.getToken(messaging, { vapidKey: vapidKey, serviceWorkerRegistration: reg });
-      };
       countsRef = F.doc(db, "kosherStats", "counts");
       // Count this visit in the public dashboard counters. Silent on failure.
       F.updateDoc(countsRef, { visits: F.increment(1), updated: F.serverTimestamp() }).catch(function () {});
@@ -4728,8 +3801,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         };
         if (flagged) docData.flagged = true;
         if (audio && audio.length <= 750000) docData.audio = audio;
-        try{var last=+localStorage.getItem("kaFbAt")||0; if(Date.now()-last<8000) return Promise.resolve("skip"); localStorage.setItem("kaFbAt",String(Date.now()));}catch(e){}
-        return F.addDoc(F.collection(db, "kosherFeedback"), docData);
+        try{var last=+localStorage.getItem("kaFbAt")||0; if(Date.now()-last<60000) return Promise.resolve(); localStorage.setItem("kaFbAt",String(Date.now()));}catch(e){} return F.addDoc(F.collection(db, "kosherFeedback"), docData).catch(function () {});
       };
       window.KA_reportAction = function (action, report) {
         var ref = F.doc(db, "kosherReports", report.id);
