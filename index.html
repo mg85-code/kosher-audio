@@ -477,6 +477,7 @@ body.fp-open{overflow:hidden}
 
 main>.greet:first-child{margin-top:10px}
 .sethint{font-size:13.5px; color:var(--muted); line-height:1.5; margin:-4px 0 10px}
+.claimwant{display:grid;gap:6px;margin:0 0 10px}.claimwant button{text-align:left;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--head);font-size:15px}.claimwant button.on{border-color:var(--accent);color:var(--accent);font-weight:bold;background:rgba(255,71,87,.08)}
 .seg{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; padding:4px; background:var(--card); border:1px solid var(--line); border-radius:999px}
 .seg button{border:1px solid transparent; background:none; min-height:44px; border-radius:999px; font-size:14.5px; color:var(--head); padding:0 6px}
 .seg button.on{background:rgba(255,71,87,.12); color:var(--accent); font-weight:bold; border-color:var(--accent)}
@@ -1033,9 +1034,15 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 <div id="claimSheet" role="dialog" aria-modal="true" aria-labelledby="claimTitle" aria-hidden="true">
   <div class="scrim" data-claimclose="1"></div>
   <div class="sheet">
-    <div class="sh-t" id="claimTitle">Claim this podcast</div>
+    <div class="sh-t" id="claimTitle">Is this your podcast?</div>
     <div class="sh-s" id="claimTarget"></div>
-    <p class="acctnote">Tell us who you are. Once approved, you will see your plays, views and followers in Jewdio.</p>
+    <p class="acctnote" style="margin-bottom:6px">What would you like?</p>
+    <div class="claimwant" id="claimWant" role="radiogroup">
+      <button type="button" data-want="stats" class="on" role="radio" aria-checked="true">See my plays and followers</button>
+      <button type="button" data-want="fix" role="radio" aria-checked="false">Fix my podcast's details</button>
+      <button type="button" data-want="remove" role="radio" aria-checked="false">Remove it from Jewdio</button>
+    </div>
+    <p class="acctnote" id="claimHint">Tell us who you are. Once approved, you will see your plays, views and followers in Jewdio.</p>
     <input id="claimName" maxlength="80" placeholder="Your name (required)" aria-label="Your name">
     <input id="claimEmail" maxlength="120" placeholder="Your email (required)" aria-label="Your email" inputmode="email">
     <textarea id="claimNote" maxlength="500" placeholder="How can we verify it is yours? A link to your site or feed helps. (required)" aria-label="Verification note"></textarea>
@@ -2463,7 +2470,7 @@ function renderShow(id, keepScroll){
   const vis = eps.slice(0, showShown);
   const latestEp = latestEpOf(s);
   const epCount = s.episode_count ? Math.max(0, s.episode_count - (section==="men" && s.women_episodes ? s.women_episodes.length : 0)) : 0;
-  main.innerHTML = `<div class="showtop"><button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="showmenu-wrap"><button type="button" class="showdots" data-showmenu="1" aria-label="Show options"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="showmenu hidden" id="showMenu"><button type="button" data-siyumstart="${s.id}">Start a siyum</button><button type="button" data-claimshow="${s.id}">Is this your podcast? Claim it</button><button type="button" class="rep" data-reportshow="${s.id}">Report show</button></div></div></div>
+  main.innerHTML = `<div class="showtop"><button class="backbtn" data-back="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="showmenu-wrap"><button type="button" class="showdots" data-showmenu="1" aria-label="Show options"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="showmenu hidden" id="showMenu"><button type="button" data-siyumstart="${s.id}">Start a siyum</button><button type="button" data-claimshow="${s.id}">Is this your podcast?</button><button type="button" class="rep" data-reportshow="${s.id}">Report show</button></div></div></div>
     <div class="showhead">${(()=>{ const src=(window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image; return `<img src="${esc(thumb(src,360))}" data-fb="${esc(src||"")}" alt="${esc(s.title)}" onerror="imgErr(this)">`; })()}
     <div><div class="t">${esc(s.title)}</div>${(()=>{ const a = authorName(s); return a ? `<button type="button" class="a authorlink" data-person="${esc(a)}">${esc(a)}</button>` : ""; })()}
     <div class="cat">${esc(s.category)}</div></div>
@@ -3187,8 +3194,20 @@ function openClaim(id, title){
   $("#claimName").value = window.KA_profileName || "";
   $("#claimEmail").value = (window.KASYNC.user && window.KASYNC.user.email) || "";
   $("#claimNote").value = "";
+  setClaimWant("stats");
   const sh = $("#claimSheet"); sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
 }
+const CLAIM_WANT = {
+  stats:{label:"See stats", hint:"Tell us who you are. Once approved, you will see your plays, views and followers in Jewdio.", ph:"How can we verify it is yours? A link to your site or feed helps. (required)"},
+  fix:{label:"Fix details", hint:"Tell us who you are and what to fix (name, picture, description, which section it shows in).", ph:"What should we fix, and how can we verify it is yours? (required)"},
+  remove:{label:"Remove", hint:"We respect your wishes. Once we confirm it is yours, we take it off Jewdio within 48 hours.", ph:"How can we verify it is yours? A link to your site or feed helps. (required)"}
+};
+let claimWant = "stats";
+function setClaimWant(w){ claimWant = CLAIM_WANT[w] ? w : "stats";
+  document.querySelectorAll("#claimWant [data-want]").forEach(b=>{ const on = b.dataset.want === claimWant; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+  $("#claimHint").textContent = CLAIM_WANT[claimWant].hint; $("#claimNote").placeholder = CLAIM_WANT[claimWant].ph;
+  $("#claimSend").textContent = claimWant === "remove" ? "Send removal request" : "Send"; }
+$("#claimWant").addEventListener("click", e=>{ const b = e.target.closest("[data-want]"); if(b) setClaimWant(b.dataset.want); });
 function closeClaim(){ const sh = $("#claimSheet"); sh.classList.remove("show"); sh.setAttribute("aria-hidden","true"); claimTarget = null; }
 $("#claimCancel").addEventListener("click", closeClaim);
 $("#claimSheet").addEventListener("click", e=>{ if(e.target.closest("[data-claimclose]")) closeClaim(); });
@@ -3197,8 +3216,8 @@ $("#claimSend").addEventListener("click", async ()=>{
   const name = $("#claimName").value.trim(), email = $("#claimEmail").value.trim(), note = $("#claimNote").value.trim();
   if(!name || !email || !note){ kaToast("Please fill in name, email and the verification note."); return; }
   if(!window.KA_sendClaim){ kaToast("Still connecting. Please try again in a moment."); return; }
-  const t = claimTarget; closeClaim();
-  try{ await window.KA_sendClaim(t.id, t.title, name, email, note); kaToast("Claim sent. We will review it and let you know."); }
+  const t = claimTarget, want = claimWant; closeClaim();
+  try{ await window.KA_sendClaim(t.id, t.title, name, email, "[" + CLAIM_WANT[want].label + "] " + note); kaToast(want === "remove" ? "Request sent. We will confirm it is yours and remove it within 48 hours." : "Sent. We will review it and let you know."); }
   catch(e){ kaToast("Could not send the claim. Please try again."); }
 });
 let plSheetEp = null;
