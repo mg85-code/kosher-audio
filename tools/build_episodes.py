@@ -103,7 +103,7 @@ def parse_feed(data, show, limit=MAX_EPISODES):
             continue
         # Selected-episodes shows: only keep episodes matching keep list
         if show.get("block_episodes"):
-            _bt = txt(it, "title")
+            _bt = txt(it, "title") + " " + txt(it, "description")
             if any(k.lower() in _bt.lower() for k in show["block_episodes"]):
                 continue
         if show.get("keep_episodes"):
@@ -193,7 +193,7 @@ def save_archive(show, fresh, before, backfill=()):
     if show.get("keep_episodes"):
         entries = [ep for ep in entries if any(k.lower() in ep["title"].lower() for k in show["keep_episodes"])]
     if show.get("block_episodes"):
-        entries = [ep for ep in entries if not any(k.lower() in ep["title"].lower() for k in show["block_episodes"])]
+        entries = [ep for ep in entries if not any(k.lower() in (ep["title"]+" "+ep.get("description","")).lower() for k in show["block_episodes"])]
     entries.sort(key=lambda ep: ep["date"], reverse=True)
     latest_ids = {ep["id"] for ep in show["episodes"]}
     older = [ep for ep in entries if ep["id"] not in latest_ids]
@@ -281,7 +281,7 @@ def main():
         if show.get("keep_episodes"):
             _eps = [ep for ep in _eps if any(k.lower() in ep["title"].lower() for k in show["keep_episodes"])]
         if show.get("block_episodes"):
-            _eps = [ep for ep in _eps if not any(k.lower() in ep["title"].lower() for k in show["block_episodes"])]
+            _eps = [ep for ep in _eps if not any(k.lower() in (ep["title"]+" "+ep.get("description","")).lower() for k in show["block_episodes"])]
         # Women-guest episodes (hidden in the Men section): ids listed in the
         # catalog, plus any episode whose title names a listed woman guest.
         _women = set(show.get("women_episodes") or prev.get(key, {}).get("women_episodes") or [])
