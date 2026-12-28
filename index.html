@@ -31,7 +31,7 @@
 <style>
 :root{
   --bg:#ffffff; --card:#ffffff; --ink:#141414; --muted:#6b6b76; --line:#ececec;
-  --head:#16161a; --accent:#d92d40; --accent2:#ff8f96;
+  --head:#16161a; --accent:#ff4757; --accent2:#ff8f96;
   --deep:#16161a; --ondeep:#f5f5f7; --deep2:#26262b;
   --tile:#ededf0; --tile-ink:#9a9aa0; --radius:14px;
 }
@@ -228,7 +228,7 @@ body.kids .fblink, body.kids [data-feedback], body.kids [data-sponsoropen], body
 #epPage .ept-t{font-size:clamp(21px,5.8vw,27px); line-height:1.18; font-weight:760; letter-spacing:-.02em}
 #epPage .ept-s{display:block; margin-top:6px; padding:0; background:none; border:none; color:var(--accent2); font:inherit; font-size:15px; text-align:start}
 #epPage .ept-m{margin-top:4px; font-size:13.5px; opacity:.75}
-#epPage .ept-play{max-width:none; min-height:52px; border:none; border-radius:14px; background:#d92d40; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:18px 0 12px; padding:14px; font-size:17px}
+#epPage .ept-play{max-width:none; min-height:52px; border:none; border-radius:14px; background:var(--accent); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:18px 0 12px; padding:14px; font-size:17px}
 #epPage .ept-play svg{width:20px; height:20px}
 #epPage .ept-acts{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:16px}
 #epPage .ept-acts button{display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px 2px; min-height:58px; background:rgba(255,255,255,.08); border:none; border-radius:12px; color:var(--ondeep); font:inherit; font-size:12px}
@@ -501,7 +501,6 @@ body.fp-open{overflow:hidden}
 :root[data-theme="dark"] .set-hero{background:#291e21;border-color:#433039}
 .set-hero .kicker{font-size:13px;font-weight:600;margin:0 0 5px}
 .set-hero :is(.kicker,.set-greet-name){color:var(--accent)}
-:root:not([data-theme="dark"]) .set-hero .kicker{color:#b8263a}
 :root[data-theme="dark"] .set-hero :is(.kicker,.set-greet-name){color:var(--accent)}
 .set-hero h1{font-size:21px;font-weight:600;line-height:1.2;margin:0;overflow-wrap:anywhere}
 .set-hero .tagline{font-size:14px;margin:6px 0 0;color:var(--head);opacity:.78}
