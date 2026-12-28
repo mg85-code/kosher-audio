@@ -215,7 +215,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role=button]:focu
 .setlegal{display:flex; justify-content:center; gap:20px; margin:22px 0 8px; font-size:14px}
 .setlegal a{color:var(--muted); text-decoration:underline; text-underline-offset:3px; padding:6px 2px}
 /* Kids mode: no sign-in, feedback, voice notes, alerts, sponsoring, app download or claims */
-body.kids .fblink, body.kids [data-feedback], body.kids [data-sponsoropen], body.kids .dlapp, body.kids [data-signinrow], body.kids [data-claimshow], body.kids #fchat{display:none!important}
+body.nosponsor [data-sponsoropen], body.kids .fblink, body.kids [data-feedback], body.kids [data-sponsoropen], body.kids .dlapp, body.kids [data-signinrow], body.kids [data-claimshow], body.kids #fchat{display:none!important}
 #speedSheet .spdone{position:absolute; right:0; top:0; min-height:40px; padding:0 6px; background:none; border:none; color:var(--ondeep); font:inherit; font-size:15px; font-weight:700}
 /* Episode page: opens when you tap an episode */
 #epPage{position:fixed; inset:0; z-index:59; display:none; flex-direction:column; background:var(--deep); color:var(--ondeep); padding:calc(10px + env(safe-area-inset-top)) 0 0}
@@ -1410,6 +1410,15 @@ const KA_APK_READY = true;
 let kaInstallPrompt = null;
 addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); kaInstallPrompt = e; });
 function installHint(){ return `<p class="acctnote">To put Jewdio on your phone like an app: in Chrome, tap \u22EE at the top, then <b>Add to Home screen</b> (or <b>Install app</b>).</p>` + (kaInstallPrompt ? `<button type="button" class="bigbtn" data-pwainstall="1">Install Jewdio</button>` : ""); }
+/* Inside the Android app (Google Play rules): no sponsor buttons or links. The website keeps them.
+   Chrome shares storage with the app, so this is remembered only for the app's own session. */
+function inAndroidApp(){
+  try{
+    if(document.referrer.startsWith("android-app://app.jewdio.twa")) sessionStorage.setItem("kaInApp", "1");
+    return sessionStorage.getItem("kaInApp") === "1";
+  }catch(e){ return false; }
+}
+function noSponsor(){ return kidsMode() || inAndroidApp(); }
 function kidsMode(){ try{ return !!localStorage.getItem("kaKidsPin"); }catch(e){ return false; } }
 function showById(id){ return DATA.shows.find(s=>s.id===id); }
 const recentIndex = new Map(), archiveIndex = new Map(), archiveLists = new Map(), archiveRequests = new Map(), archiveErrors = new Set();
@@ -1705,7 +1714,7 @@ function updateNewBadge(){
   b.textContent = n > 99 ? "99+" : String(n);
   b.classList.toggle("hidden", !n);
 }
-function render(){ document.body.classList.toggle("kids", kidsMode()); document.querySelectorAll("[data-tab]").forEach(function(b){ b.classList.toggle("on", b.dataset.tab===tab && !menuOpen); }); var tg=document.querySelector(".topgear"); if(tg) tg.style.display = (tab==="home" && !menuOpen && !openShowId && !query) ? "" : "none";
+function render(){ document.body.classList.toggle("kids", kidsMode()); document.body.classList.toggle("nosponsor", noSponsor()); document.querySelectorAll("[data-tab]").forEach(function(b){ b.classList.toggle("on", b.dataset.tab===tab && !menuOpen); }); var tg=document.querySelector(".topgear"); if(tg) tg.style.display = (tab==="home" && !menuOpen && !openShowId && !query) ? "" : "none";
   if(!inSwitch) tabCache={};
   updateNewBadge();
   var sr=document.querySelector(".searchrow"); if(sr) sr.style.display=(tab==="library"||tab==="dashboard"||menuOpen)?"none":"";
@@ -1940,7 +1949,7 @@ function renderHome(){
   const nfy = homeNewFromShows();
   const shows = DATA.shows.filter(inSection);
   let h = `<div class="greet">${greeting()}</div>`;
-  if(window.KA_sponsor) h += (kidsMode() ? `<div class="sponsorline">` : `<div class="sponsorline" data-sponsoropen="1" role="button" tabindex="0" style="cursor:pointer" title="Sponsor a day or week">`) + `<div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
+  if(window.KA_sponsor) h += (noSponsor() ? `<div class="sponsorline">` : `<div class="sponsorline" data-sponsoropen="1" role="button" tabindex="0" style="cursor:pointer" title="Sponsor a day or week">`) + `<div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
   const byCat = {}; shows.forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
   const ints = myInterests();
   h += learnRow();
@@ -1981,7 +1990,7 @@ function renderHome(){
   }
   h += holidayRow();
   if(!kidsMode()) h += `<button type="button" class="hometopics" data-intopen="1">${ints.length ? "Change your topics" : "Choose your topics"}</button>`;
-  if(!kidsMode()) h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
+  if(!noSponsor()) h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
   if(KA_APK_READY && /Android/i.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches && !document.referrer.startsWith("android-app://")) h += `<a class="dlapp" href="https://kosher-audio.web.app/dl/jewdio.apk"><span class="dlic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span><span class="dlt"><b>Download the app</b><small>Free for Android</small></span></a>`;
   main.innerHTML = h;
   maybeAskInterests();
@@ -2080,7 +2089,7 @@ function renderMenu(){
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
   if(/Android/i.test(navigator.userAgent) && !inApp) h += acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Installing again updates it.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`);
-  h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
+  if(!inAndroidApp()) h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
   h += acc("fb","Feedback", `<p class="acctnote">Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`);
   h += `<p class="setlegal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms of use</a><a href="copyright.html" target="_blank" rel="noopener">Copyright</a></p>`;
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled style="display:none">Save</button>`;
@@ -3796,7 +3805,7 @@ document.addEventListener("touchend", endTabSwipe, {passive:true});
 document.addEventListener("touchcancel", ()=>{ if(tabSwipe && tabSwipe.raf) cancelAnimationFrame(tabSwipe.raf); tabSwipe = null; main.style.transition=""; main.style.transform=""; main.style.willChange=""; }, {passive:true});
 let spKind = "day", spAmount = 36;
 function openSponsor(){
-  if(kidsMode()) return;
+  if(noSponsor()) return;
   const sh = document.getElementById("sponsorSheet");
   const d = document.getElementById("spDate");
   const today = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -4117,7 +4126,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           });
         }).then(function () {
           setTimeout(function () { addBub("bot", "Thank you for using Jewdio, and thank you for the feedback!"); }, 500);
-          setTimeout(function () { addBub("bot", "Would you consider sponsoring a day of Jewdio? It\u2019s only $36, in the merit of anyone \u2014 a birthday, a yahrzeit, leilui nishmas.<br><button type=\"button\" data-sponsoropen=\"1\" style=\"margin-top:8px;background:var(--accent);color:#fff;border:none;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer\">Sponsor a day</button>"); }, 1300);
+          if (!(window.noSponsor && noSponsor())) setTimeout(function () { addBub("bot", "Would you consider sponsoring a day of Jewdio? It\u2019s only $36, in the merit of anyone \u2014 a birthday, a yahrzeit, leilui nishmas.<br><button type=\"button\" data-sponsoropen=\"1\" style=\"margin-top:8px;background:var(--accent);color:#fff;border:none;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer\">Sponsor a day</button>"); }, 1300);
           if (tooBig) setTimeout(function () { addBub("bot", "The voice note was too long to attach, but your message still reached us."); }, 1100);
         }, function () { addBub("bot", "Could not send. Please try again."); });
       });
