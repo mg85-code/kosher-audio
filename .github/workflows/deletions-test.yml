@@ -1,0 +1,26 @@
+name: Deleted episodes test run (changes nothing)
+on:
+  push:
+    branches: [deletions-test]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Test run (reads every feed, writes only a report)
+        run: python3 tools/build_episodes.py --dry-run | tail -60
+      - name: Save only the report
+        run: |
+          cp reports/deletions-test.md /tmp/report.md
+          git config user.name test-run; git config user.email test-run@users.noreply.github.com
+          git checkout --orphan deletions-test-results
+          git rm -rfq . >/dev/null
+          cp /tmp/report.md deletions-test.md
+          git add deletions-test.md
+          git commit -qm "Deleted episodes test report"
+          git push -f origin deletions-test-results
