@@ -266,6 +266,7 @@ def main():
     archived = 0
     # ---- Owner deletions: work out everything first, change nothing yet ----
     planner = Planner(datetime.now(timezone.utc).date().isoformat())
+    planner.preview = args.dry_run
     plans, all_eps, sizes = {}, {}, {}
     for show, (parsed, err) in zip(catalog["shows"], results):
         key = show["id"]
