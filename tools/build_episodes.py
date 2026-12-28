@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog.json"
 OUT = ROOT / "episodes.json"
 MAX_EPISODES = 5
+REPORTS = Path(__file__).resolve().parent.parent / "reports"  # same as ROOT / "reports"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from deletions import Planner
 ARCHIVE = ROOT / "archives"
 TOTALS = ROOT / "catalog-totals.json"
 UA = {"User-Agent": "Mozilla/5.0 (KosherAudio/1.0; +https://mg85-code.github.io/kosher-audio/)"}
@@ -181,7 +184,7 @@ def episode_union(*sources):
     return list(out.values())
 
 
-def save_archive(show, fresh, before, backfill=()):
+def save_archive(show, fresh, before, backfill=(), gone=frozenset()):
     key = show["id"]
     if not re.fullmatch(r"[A-Za-z0-9_-]+", key):
         raise ValueError("invalid show id")
@@ -189,7 +192,7 @@ def save_archive(show, fresh, before, backfill=()):
     stored = load_json(path, [])
     # Preserve every public episode we've seen even when a publisher's feed
     # rolls forward. The latest-five shelf remains separate and small.
-    entries = episode_union(fresh, backfill, before, stored)
+    entries = [ep for ep in episode_union(fresh, backfill, before, stored) if ep["id"] not in gone]
     if show.get("keep_episodes"):
         entries = [ep for ep in entries if any(k.lower() in ep["title"].lower() for k in show["keep_episodes"])]
     if show.get("block_episodes"):
@@ -210,7 +213,7 @@ def save_archive(show, fresh, before, backfill=()):
     return len(older)
 
 
-def reconcile(shows):
+def reconcile(shows, drop=frozenset()):
     """Make each show's count match what is actually stored.
 
     Archive shards and episodes.json can be committed in separate batches; if
@@ -225,7 +228,7 @@ def reconcile(shows):
         shelf_ids = {ep["id"] for ep in show["episodes"]}
         seen, older = set(), []
         for ep in stored:
-            if ep["id"] in seen:
+            if ep["id"] in seen or ep["id"] in drop:
                 continue
             seen.add(ep["id"])
             older.append(ep)
@@ -247,6 +250,8 @@ def main():
     from datetime import datetime, timezone
     parser = argparse.ArgumentParser()
     parser.add_argument("--backfill-dir", type=Path, help="Merge records from a publisher-feed archive census")
+    parser.add_argument("--dry-run", action="store_true", help="Work out what would be removed and write reports/deletions-test.md. Changes nothing.")
+    parser.add_argument("--approve-large", action="store_true", help="A person checked: allow a run that removes more than the safety limits.")
     args = parser.parse_args()
     catalog = load_json(CATALOG, {"shows": []})
     previous = load_json(OUT, {"shows": []})
@@ -258,12 +263,47 @@ def main():
         with ThreadPoolExecutor(max_workers=6) as ex:
             results = list(ex.map(lambda show: load_one(show, limit=None), catalog["shows"]))
     archived = 0
+    # ---- Owner deletions: work out everything first, change nothing yet ----
+    planner = Planner(datetime.now(timezone.utc).date().isoformat())
+    plans, all_eps, sizes = {}, {}, {}
     for show, (parsed, err) in zip(catalog["shows"], results):
         key = show["id"]
-        before = prev.get(key, {}).get("episodes", [])
-        fresh = parsed["episodes"] if parsed else []
+        if key in planner.dnl["shows"]:
+            continue
+        full_read = bool(parsed) and err is None and bool(parsed.get("episodes")) and not args.backfill_dir
+        if not args.backfill_dir:
+            planner.feed_result(key, show.get("title", key), full_read, err)
+        known = planner.strip_dnl(key, episode_union(prev.get(key, {}).get("episodes", []), load_json(ARCHIVE / (key + ".json"), [])))
+        for ep in known:
+            all_eps[ep["id"]] = ep
+        sizes[key] = len(known)
+        fresh = planner.strip_dnl(key, parsed["episodes"] if parsed else [])
+        plans[key] = planner.plan_show(key, show.get("title", key), fresh, known, full_read)
+    audio_summary = None if args.backfill_dir else planner.run_audio_checks()
+    problems = planner.safety(sizes, sum(sizes.values()))
+    report = planner.report(all_eps, args.dry_run, audio_summary, problems)
+    REPORTS.mkdir(exist_ok=True)
+    if args.dry_run:
+        (REPORTS / "deletions-test.md").write_text(report, encoding="utf-8")
+        print(report)
+        return
+    if problems and not args.approve_large:
+        (REPORTS / "removed-episodes.md").write_text(report, encoding="utf-8")
+        print(report)
+        raise SystemExit("Safety stop: this run would remove too many episodes. Nothing was changed. Re-run with --approve-large once a person has checked.")
+    # ---- Build the catalog ----
+    for show, (parsed, err) in zip(catalog["shows"], results):
+        key = show["id"]
+        if key in planner.dnl["shows"]:
+            # Owner asked us never to list this podcast: drop it and its archive.
+            (ARCHIVE / (key + ".json")).unlink(missing_ok=True)
+            print(f"DNL  {show.get('title', key)[:55]}")
+            continue
+        gone = planner.gone.get(key, set()) | planner.dnl["episodes"]
+        before = [ep for ep in prev.get(key, {}).get("episodes", []) if ep["id"] not in gone]
+        fresh = plans.get(key, [])
         source = load_json(args.backfill_dir / (key + ".json"), {}) if args.backfill_dir else {}
-        backfill = source.get("episodes", [])
+        backfill = [ep for ep in source.get("episodes", []) if ep["id"] not in gone]
         if args.backfill_dir and not parsed and backfill:
             parsed = source
             fresh = backfill
@@ -281,7 +321,7 @@ def main():
             row["block_episodes"] = show["block_episodes"]
         if show.get("title_override"):
             row["title"] = show["title_override"]
-        _eps = episode_union(fresh, before)
+        _eps = [ep for ep in episode_union(fresh, before) if ep["id"] not in gone]
         if show.get("keep_episodes"):
             _eps = [ep for ep in _eps if any(k.lower() in ep["title"].lower() for k in show["keep_episodes"])]
         if show.get("block_episodes"):
@@ -294,14 +334,16 @@ def main():
         if _women:
             row["women_episodes"] = sorted(_women)
         row["episodes"] = _eps[:MAX_EPISODES]
-        archived += save_archive(row, fresh, before, backfill)
+        if planner.is_hidden(key):
+            row["hidden"] = True  # feed gone 14 days: hidden in the app, nothing erased
+        archived += save_archive(row, fresh, before, backfill, gone)
         print(f"{'OK   ' if parsed else 'STALE'} {row['title'][:55]:55} eps={len(row['episodes'])} total={row['episode_count']}")
         shows_out.append(row)
     previous_keys = set(prev)
     now_keys = {p["id"] for p in shows_out}
-    if previous_keys - now_keys:
-        raise SystemExit(f"Refusing to remove {len(previous_keys - now_keys)} shows from the episode catalog")
-    fixed = reconcile(shows_out)
+    if (previous_keys - now_keys) - planner.dnl["shows"]:
+        raise SystemExit(f"Refusing to remove {len((previous_keys - now_keys) - planner.dnl['shows'])} shows from the episode catalog")
+    fixed = reconcile(shows_out, planner.dnl["episodes"] | {e for v in planner.gone.values() for e in v})
     if fixed:
         print(f"Reconciled {fixed} shows with their archive shards")
     # Backfill doesn't imply a successful fresh crawl or move the daily marker.
@@ -311,6 +353,9 @@ def main():
     total_eps = sum(s["episode_count"] for s in shows_out)
     write_json(TOTALS, {"episodes": total_eps, "shows": len(shows_out)})
     print(f"Wrote {OUT}: {len(shows_out)} shows, {total_eps} episodes ({archived} archived), {len(failed)} failed")
+    planner.save_state()
+    (REPORTS / "removed-episodes.md").write_text(report, encoding="utf-8")
+    print(report)
 
 if __name__ == "__main__":
     main()
