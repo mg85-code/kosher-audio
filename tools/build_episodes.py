@@ -195,11 +195,14 @@ def save_archive(show, fresh, before, backfill=()):
     if show.get("block_episodes"):
         entries = [ep for ep in entries if not any(k.lower() in (ep["title"]+" "+ep.get("description","")).lower() for k in show["block_episodes"])]
     entries.sort(key=lambda ep: ep["date"], reverse=True)
+    # The archive keeps every episode, the newest five included, with its full
+    # description and picture. episodes.json stays small for fast startup; the
+    # app reads the archive when a podcast or episode is opened.
     latest_ids = {ep["id"] for ep in show["episodes"]}
     older = [ep for ep in entries if ep["id"] not in latest_ids]
-    if stored or older:
+    if stored or entries:
         ARCHIVE.mkdir(exist_ok=True)
-        write_json(path, older)
+        write_json(path, entries)
     dated = [ep["date"] for ep in entries if ep["date"]]
     show["episode_count"] = len(entries)
     if dated:
@@ -212,8 +215,9 @@ def reconcile(shows):
 
     Archive shards and episodes.json can be committed in separate batches; if
     a shard comes from another run, counts drift and the shelf can repeat in
-    the archive. This removes shelf episodes and duplicates from each shard,
-    sets episode_count to shelf + archive, and returns the number of fixes."""
+    the archive. This removes duplicates from each shard (the shard keeps the
+    shelf episodes too, with full details), sets episode_count to the number of
+    distinct episodes, and returns the number of fixes."""
     fixed = 0
     for show in shows:
         path = ARCHIVE / (show["id"] + ".json")
@@ -221,11 +225,11 @@ def reconcile(shows):
         shelf_ids = {ep["id"] for ep in show["episodes"]}
         seen, older = set(), []
         for ep in stored:
-            if ep["id"] in shelf_ids or ep["id"] in seen:
+            if ep["id"] in seen:
                 continue
             seen.add(ep["id"])
             older.append(ep)
-        count = len(show["episodes"]) + len(older)
+        count = len(shelf_ids | seen)
         if older != stored:
             write_json(path, older)
         if older != stored or show.get("episode_count") != count:
