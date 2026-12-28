@@ -30,8 +30,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{
-  --bg:#ffffff; --card:#ffffff; --ink:#141414; --muted:#8a8a93; --line:#ececec;
-  --head:#16161a; --accent:#ff4757; --accent2:#ff8f96;
+  --bg:#ffffff; --card:#ffffff; --ink:#141414; --muted:#6b6b76; --line:#ececec;
+  --head:#16161a; --accent:#d92d40; --accent2:#ff8f96;
   --deep:#16161a; --ondeep:#f5f5f7; --deep2:#26262b;
   --tile:#ededf0; --tile-ink:#9a9aa0; --radius:14px;
 }
@@ -204,6 +204,18 @@ details.epmore[open]>summary{padding-bottom:4px}
 .popsearch .pshead{display:flex; justify-content:space-between; align-items:baseline; margin:18px 2px 6px}
 .popsearch .pshead h3{margin:0}
 .mp-extra svg{vertical-align:-3px; margin:0 2px}
+.epgone .t{color:var(--muted); font-style:italic}
+.wmlink{display:inline-block; color:inherit}
+h1.wm{position:relative}
+.wmtm{position:absolute; top:2px; right:-13px; font-size:11px; font-weight:600; color:var(--muted); line-height:1}
+footer .tm{font-size:.7em; vertical-align:super; line-height:0}
+.footlinks{display:flex; justify-content:center; flex-wrap:wrap; gap:6px 18px; margin-top:10px; font-size:13px}
+.footlinks a{color:var(--muted); text-decoration:underline; text-underline-offset:3px; padding:4px 2px}
+button:focus-visible, a:focus-visible, summary:focus-visible, [role=button]:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.setlegal{display:flex; justify-content:center; gap:20px; margin:22px 0 8px; font-size:14px}
+.setlegal a{color:var(--muted); text-decoration:underline; text-underline-offset:3px; padding:6px 2px}
+/* Kids mode: no sign-in, feedback, voice notes, alerts, sponsoring, app download or claims */
+body.kids .fblink, body.kids [data-feedback], body.kids [data-sponsoropen], body.kids .dlapp, body.kids [data-signinrow], body.kids [data-claimshow], body.kids #fchat{display:none!important}
 #speedSheet .spdone{position:absolute; right:0; top:0; min-height:40px; padding:0 6px; background:none; border:none; color:var(--ondeep); font:inherit; font-size:15px; font-weight:700}
 /* Episode page: opens when you tap an episode */
 #epPage{position:fixed; inset:0; z-index:59; display:none; flex-direction:column; background:var(--deep); color:var(--ondeep); padding:calc(10px + env(safe-area-inset-top)) 0 0}
@@ -216,7 +228,7 @@ details.epmore[open]>summary{padding-bottom:4px}
 #epPage .ept-t{font-size:clamp(21px,5.8vw,27px); line-height:1.18; font-weight:760; letter-spacing:-.02em}
 #epPage .ept-s{display:block; margin-top:6px; padding:0; background:none; border:none; color:var(--accent2); font:inherit; font-size:15px; text-align:start}
 #epPage .ept-m{margin-top:4px; font-size:13.5px; opacity:.75}
-#epPage .ept-play{max-width:none; min-height:52px; border:none; border-radius:14px; background:var(--accent); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:18px 0 12px; padding:14px; font-size:17px}
+#epPage .ept-play{max-width:none; min-height:52px; border:none; border-radius:14px; background:#d92d40; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:18px 0 12px; padding:14px; font-size:17px}
 #epPage .ept-play svg{width:20px; height:20px}
 #epPage .ept-acts{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:16px}
 #epPage .ept-acts button{display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px 2px; min-height:58px; background:rgba(255,255,255,.08); border:none; border-radius:12px; color:var(--ondeep); font:inherit; font-size:12px}
@@ -489,6 +501,7 @@ body.fp-open{overflow:hidden}
 :root[data-theme="dark"] .set-hero{background:#291e21;border-color:#433039}
 .set-hero .kicker{font-size:13px;font-weight:600;margin:0 0 5px}
 .set-hero :is(.kicker,.set-greet-name){color:var(--accent)}
+:root:not([data-theme="dark"]) .set-hero .kicker{color:#b8263a}
 :root[data-theme="dark"] .set-hero :is(.kicker,.set-greet-name){color:var(--accent)}
 .set-hero h1{font-size:21px;font-weight:600;line-height:1.2;margin:0;overflow-wrap:anywhere}
 .set-hero .tagline{font-size:14px;margin:6px 0 0;color:var(--head);opacity:.78}
@@ -923,13 +936,13 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 </script>
 <header class="top">
   <div class="brand">
-    <h1 class="wm" aria-label="Jewdio" data-gohome="1" role="link" tabindex="0" style="cursor:pointer"><img class="wm-d" src="wordmark-dark.png" alt="Jewdio" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></h1><button type="button" class="topgear" data-libsettings="1" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <h1 class="wm"><a href="./" class="wmlink" data-gohome="1" aria-label="Jewdio, go to Home"><img class="wm-d" src="wordmark-dark.png" alt="" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></a><span class="wmtm" aria-label="trademark">™</span></h1><button type="button" class="topgear" data-libsettings="1" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
   <div class="searchrow"><input id="search" type="search" placeholder="Search podcasts, speakers, episodes…" aria-label="Search"></div>
 </header>
 <div id="offlineBar" class="offlinebar" hidden>You are offline. Downloaded episodes still play.</div>
 <main id="main" aria-busy="true"><div class="catalog-wait" role="status"><span class="sr-only">Loading podcasts</span><div class="skeleton-title" aria-hidden="true"></div><div class="grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></main>
-<footer>Jewdio is free. New episodes are added every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button></footer>
+<footer>Jewdio<span class="tm">™</span> is free. New episodes are added every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button><div class="footlinks"><a href="copyright.html">Copyright and removal</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div></footer>
 
 <nav class="tabs" id="tabs">
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Home</button>
@@ -938,7 +951,7 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
   <button data-tab="dashboard" id="dashTab" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard<span class="tabbadge hidden" id="dashBadge"></span></button>
   <button data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6"/></svg>Library</button>
 </nav>
-<div id="player" class="hidden">
+<div id="player" class="hidden" role="region" aria-label="Player">
   <div id="speedSheet" class="hidden">
     <div class="sv"><span id="speedVal">1.0x</span><small>Playback speed</small><button type="button" class="spdone" id="speedDone">Done</button></div>
     <input type="range" id="speedSlider" min="0.5" max="3" step="0.05" value="1" aria-label="Playback speed">
@@ -954,9 +967,9 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
       <button id="speedBtn" class="mp-extra" title="Playback speed">1×</button>
     </div>
   </div>
-  <div class="seekrow"><span id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="1000" value="0"><span id="pDur">0:00</span></div>
+  <div class="seekrow"><span id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="1000" value="0" aria-label="Seek"><span id="pDur">0:00</span></div>
 </div>
-<div id="fp" aria-hidden="true">
+<div id="fp" aria-hidden="true" role="region" aria-label="Now playing">
   <div class="fp-top" id="fpDrag"><span class="fp-grab" aria-hidden="true"></span>
     <button id="fpClose" type="button" aria-label="Minimize player"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>
     <div class="fp-label">Now Playing</div>
@@ -1001,7 +1014,7 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
   </div>
   <div class="qv-body" id="qvBody"></div>
 </div>
-<button id="miniFloat" type="button" aria-label="Open player" style="display:none;position:fixed;left:16px;bottom:92px;z-index:55;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.25);align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button><div id="toast" class="hidden"><span id="toastMsg"></span><button id="toastAct" type="button" class="hidden">Undo</button></div>
+<button id="miniFloat" type="button" aria-label="Open player" style="display:none;position:fixed;left:16px;bottom:92px;z-index:55;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.25);align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button><div id="toast" class="hidden" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastAct" type="button" class="hidden">Undo</button></div>
 <div class="fchat" id="fchat" role="dialog" aria-label="Feedback">
   <div class="fch"><div><b>Feedback</b><small>Goes straight to the developer</small></div><button type="button" class="fcx" id="fx" aria-label="Close feedback">✕</button></div>
   <div class="fmsgs" id="chat"><div class="bub bot">Hi! Tell me what you think of Jewdio, or what you wish it had. Tap the mic to leave a voice note.</div></div>
@@ -1257,7 +1270,7 @@ function cleanText(s){
 }
 const KA_HIDDEN_SEED={"kosher-books-4-kids":1,"the-continuous-history-of-the-jewish-people":1,"jewish-children-yudishe-kinder":1,"jewish-children-yudishe-kinder-by-sholem-aleiche":1,"beacon-lights-of-history-jewish-heroes-and-proph":1,"dor-ledor-the-jewish-story":1,"parsha-ly-crazy":1,"m54-podcast":1,"joyride-with-reb-and-tanya":1,"the-twelve-minute-shiur":1,"torah-talk":1,"from-the-bimah-jewish-lessons-for-life":1,"torah-to-the-people":1,"in-such-a-time-conversations-on-jewish-life-lead":1,"amen-multiple-lenses-for-tefilah-education":1,"inspiring-parenting":1,"parsha-stories":1,"unpacking-israeli-history":1,"the-grand-conversation-machon-siach":1,"two-judgmental-jewish-girls":1,"the-jewish-girls-club-podcast":1};
 function kaSeedHidden(id){ return !window.KA_hiddenLoaded && !!KA_HIDDEN_SEED[id]; }
-function inSection(show){ if(KA_BLOCK_SHOWS.has(show.id)) return false; if(kaSeedHidden(show.id)) return false; if(window.KA_hidden && window.KA_hidden.shows.has(show.id)) return false; if(kidsMode() && show.category !== "Kids") return false; const aud=(typeof KA_WOMEN_SHOWS!=="undefined" && KA_WOMEN_SHOWS[show.id]) ? "women" : show.audience; return section==="both" ? true : (aud===section || aud==="both"); }
+function inSection(show){ if(show.hidden) return false; if(KA_BLOCK_SHOWS.has(show.id)) return false; if(kaSeedHidden(show.id)) return false; if(window.KA_hidden && window.KA_hidden.shows.has(show.id)) return false; if(kidsMode() && show.category !== "Kids") return false; const aud=(typeof KA_WOMEN_SHOWS!=="undefined" && KA_WOMEN_SHOWS[show.id]) ? "women" : show.audience; return section==="both" ? true : (aud===section || aud==="both"); }
 /* ---------- Siyum tracker ---------- */
 // Bavli masechtos in Daf Yomi order with their last daf (Daf Yomi starts at daf 2).
 const MASECHTOS = [["Berachot",64],["Shabbat",157],["Eruvin",105],["Pesachim",121],["Shekalim",22],["Yoma",88],["Sukkah",56],["Beitzah",40],["Rosh Hashana",35],["Taanit",31],["Megillah",32],["Moed Katan",29],["Chagigah",27],["Yevamot",122],["Ketubot",112],["Nedarim",91],["Nazir",66],["Sotah",49],["Gittin",90],["Kiddushin",82],["Bava Kamma",119],["Bava Metzia",119],["Bava Batra",176],["Sanhedrin",113],["Makkot",24],["Shevuot",49],["Avodah Zarah",76],["Horayot",14],["Zevachim",120],["Menachot",110],["Chullin",142],["Bechorot",61],["Arachin",34],["Temurah",34],["Keritot",28],["Meilah",37],["Niddah",73]];
@@ -1602,7 +1615,7 @@ function bmRow(o){
 function showCard(s, badge){
   return `<button class="showcard" data-open="${s.id}">
     ${badge ? `<span class="cbadge">${badge} new</span>` : ""}
-    ${(()=>{ const src=(window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image; return src ? `<img loading="lazy" decoding="async" src="${esc(thumb(src,300))}" data-fb="${esc(src)}" alt="${esc(s.title)}" onerror="imgErr(this)">` : `<img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="${esc(s.title)}" onerror="imgErr(this)" onload="imgErr(this)">`; })()}
+    ${(()=>{ const src=(window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image; return src ? `<img loading="lazy" decoding="async" src="${esc(thumb(src,300))}" data-fb="${esc(src)}" alt="" onerror="imgErr(this)">` : `<img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="${esc(s.title)}" onerror="imgErr(this)" onload="imgErr(this)">`; })()}
     <div class="t">${esc(s.title)}</div>${authorLine(s)}</button>`;
 }
 /* Who is speaking: a rabbi / speaker named in the title, else the podcast's host. */
@@ -1653,6 +1666,7 @@ function epRow(show, ep, opts={}){
       <button class="iconbtn play" data-play="${ep.id}" title="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
     </div></div>`;
 }
+function epKnownGone(id){ const s = showById(episodeShowId(id)); if(!s || s.hidden) return true; return archiveLists.has(s.id) || !hasArchive(s); }
 function epArtVaries(s, eps){ const seen = new Set(); for(const e of eps){ if(e.image && e.image !== s.image) seen.add(e.image); if(seen.size >= 2) return true; } return false; }
 function allEpisodes(){ const out=[]; for(const s of DATA.shows) if(inSection(s)) for(const e of s.episodes) if(!(section==="men" && epForWomen(e,s))) out.push({show:s, ep:e});
   out.sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")); return out; }
@@ -1664,12 +1678,13 @@ function applyHash(){
   if(String(location.hash || "") === "#/new"){ tab = "new"; openShowId = null; try{ history.replaceState(history.state, "", location.pathname + location.search); }catch(e){} return; }
   const m = String(location.hash || "").match(/^#\/(show|ep)\/([A-Za-z0-9\-_:.]+)(?:\/t\/(\d+))?/);
   if(!m) return;
-  if(m[1] === "show"){ const s0 = showById(m[2]); if(s0 && inSection(s0)) openShowId = m[2]; }
+  if(m[1] === "show"){ const s0 = showById(m[2]); if(s0 && inSection(s0)) openShowId = m[2]; else if(!s0 || s0.hidden) setTimeout(()=>kaToast("This podcast is no longer available."), 600); }
   else {
     const s = showById(episodeShowId(m[2])); if(s && inSection(s)) openShowId=s.id;
     const ready = epById(m[2]) ? Promise.resolve(true) : loadArchive(s?.id);
     ready.then(()=>{
-      const x = epById(m[2]); if(!x || openShowId !== x.show.id || !visibleEp(x.show, x.ep)) return;
+      const x = epById(m[2]); if(!x && epKnownGone(m[2])){ kaToast("This episode is no longer available."); return; }
+      if(!x || openShowId !== x.show.id || !visibleEp(x.show, x.ep)) return;
       const t = m[3] ? parseInt(m[3],10) : 0;
       kaToast((t ? 'Shared from ' + fmtT(t) + ': ' : 'Shared: ') + x.ep.title, 'Play', ()=>{if(t) pendingSeek={id:x.ep.id,t}; playEp(x.ep.id);});
     });
@@ -1691,7 +1706,7 @@ function updateNewBadge(){
   b.textContent = n > 99 ? "99+" : String(n);
   b.classList.toggle("hidden", !n);
 }
-function render(){ document.querySelectorAll("[data-tab]").forEach(function(b){ b.classList.toggle("on", b.dataset.tab===tab && !menuOpen); }); var tg=document.querySelector(".topgear"); if(tg) tg.style.display = (tab==="home" && !menuOpen && !openShowId && !query) ? "" : "none";
+function render(){ document.body.classList.toggle("kids", kidsMode()); document.querySelectorAll("[data-tab]").forEach(function(b){ b.classList.toggle("on", b.dataset.tab===tab && !menuOpen); }); var tg=document.querySelector(".topgear"); if(tg) tg.style.display = (tab==="home" && !menuOpen && !openShowId && !query) ? "" : "none";
   if(!inSwitch) tabCache={};
   updateNewBadge();
   var sr=document.querySelector(".searchrow"); if(sr) sr.style.display=(tab==="library"||tab==="dashboard"||menuOpen)?"none":"";
@@ -1842,7 +1857,7 @@ function parshaRow(){
   }
   if(out.length < 3) return "";
   return `<div class="hrowh"><h2 class="sec">This Week: ${esc(hc.parsha.t.replace(/-/g," - "))}</h2></div><div class="hrow" data-noswipe>` + out.map(x=>{ const art = x.ep.image || x.show.image;
-    return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="${esc(x.show.title)}" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
+    return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
 }
 /* Upcoming Yom Tov / fast day shelf (Hebcal, diaspora). Wrong data is worse than none: if anything fails, no shelf. */
 const KA_HOLI = [
@@ -1901,7 +1916,7 @@ function holidayRow(){
   if(out.length < 3) return "";
   const when = up.days === 0 ? "" : up.days === 1 ? " (tomorrow)" : ` (in ${up.days} days)`;
   return `<div class="hrowh"><h2 class="sec">${up.days === 0 ? "" : "Coming up: "}${esc(up.h.label)}${when}</h2></div><div class="hrow" data-noswipe>` + out.map(x=>{ const art = x.ep.image || x.show.image;
-    return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="${esc(x.show.title)}" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
+    return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
 }
 function openLearnPick(k){
   const c = LEARN.find(x=>x.k===k); if(!c) return;
@@ -1926,7 +1941,7 @@ function renderHome(){
   const nfy = homeNewFromShows();
   const shows = DATA.shows.filter(inSection);
   let h = `<div class="greet">${greeting()}</div>`;
-  if(window.KA_sponsor) h += `<div class="sponsorline" data-sponsoropen="1" role="button" tabindex="0" style="cursor:pointer" title="Sponsor a day or week"><div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
+  if(window.KA_sponsor) h += (kidsMode() ? `<div class="sponsorline">` : `<div class="sponsorline" data-sponsoropen="1" role="button" tabindex="0" style="cursor:pointer" title="Sponsor a day or week">`) + `<div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
   const byCat = {}; shows.forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
   const ints = myInterests();
   h += learnRow();
@@ -1967,7 +1982,7 @@ function renderHome(){
   }
   h += holidayRow();
   if(!kidsMode()) h += `<button type="button" class="hometopics" data-intopen="1">${ints.length ? "Change your topics" : "Choose your topics"}</button>`;
-  h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
+  if(!kidsMode()) h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
   if(KA_APK_READY && /Android/i.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches && !document.referrer.startsWith("android-app://")) h += `<a class="dlapp" href="https://kosher-audio.web.app/dl/jewdio.apk"><span class="dlic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span><span class="dlt"><b>Download the app</b><small>Free for Android</small></span></a>`;
   main.innerHTML = h;
   maybeAskInterests();
@@ -2067,7 +2082,8 @@ function renderMenu(){
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
   if(/Android/i.test(navigator.userAgent) && !inApp) h += acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Installing again updates it.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`);
   h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
-  h += acc("fb","Feedback", `<p class="acctnote">Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button><p class="acctnote" style="margin-top:12px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
+  h += acc("fb","Feedback", `<p class="acctnote">Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`);
+  h += `<p class="setlegal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms of use</a><a href="copyright.html" target="_blank" rel="noopener">Copyright</a></p>`;
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled style="display:none">Save</button>`;
   main.innerHTML = h;
   const scIn = document.getElementById("shortcutSearch");
@@ -2154,15 +2170,18 @@ function renderLibrary(){
   const sec = (title, body, open) => { const key = Object.keys(LICONS).find(k=>title.startsWith(k)) || "";
     return `<details class="libsec"${open?" open":""}><summary><span class="lic">${LICONS[key]||""}</span><span>${title}</span><span class="lchev" aria-hidden="true">\u203a</span></summary><div class="libbody">${body}</div></details>`; };
   let h = `<div class="greet" style="margin-top:10px">Library</div><button type="button" class="libsettings" data-libsettings="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings<span class="chev" aria-hidden="true">\u203a</span></button>`;
-  h += `<details class="libsec setacc" style="margin:0 0 12px"><summary><span class="sico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg></span><span class="stxt"><b>${window.KA_signedIn ? "Account" : "Sign in"}</b><small>Sync your follows and place</small></span></summary><div class="libbody"><div id="kaAcctSlot2"><p class="empty">Loading account...</p></div></div></details><button type="button" class="libsettings" data-signinrow="1" style="display:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in<span class="chev" aria-hidden="true">\u203a</span></button>`;
+  if(!kidsMode()) h += `<details class="libsec setacc" style="margin:0 0 12px"><summary><span class="sico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg></span><span class="stxt"><b>${window.KA_signedIn ? "Account" : "Sign in"}</b><small>Sync your follows and place</small></span></summary><div class="libbody"><div id="kaAcctSlot2"><p class="empty">Loading account...</p></div></div></details><button type="button" class="libsettings" data-signinrow="1" style="display:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in<span class="chev" aria-hidden="true">\u203a</span></button>`;
   const sy = siyumSection();
   if(sy) h += sec("My Siyumim <span class=\"cnt\">(" + (lib.siyumim||[]).filter(y=>!y.fin).length + " going)</span>", sy, true);
   const lst = learningStats();
   if(lst.all >= 60) h += sec("My Learning <span class=\"cnt\">(" + fmtDur(lst.weekTotal) + " this week)</span>", learningBody(lst));
   if(fol.length) h += sec("Following" + (fol.length ? " <span class=\"cnt\">(" + fol.length + ")</span>" : ""),
     (fol.length ? `<div class="grid">` + fol.map(s=>showCard(s, unreadCount(s))).join("") + `</div>` : `<p class="empty">Podcasts you follow will live here.</p>`));
-  if(sav.length) h += sec("Favorites" + (sav.length ? " <span class=\"cnt\">(" + sav.length + ")</span>" : ""),
-    sav.length ? `<div class="eplist">` + sav.map(x=>epRow(x.show,x.ep)).join("") + `</div>` : `<p class="empty">Tap the star on any episode and it will always be here.</p>`);
+  // Favorites whose episode the owner deleted: say so instead of silently dropping them.
+  const savGone = lib.saved.filter(id=>!epById(id) && epKnownGone(id));
+  if(sav.length || savGone.length) h += sec("Favorites" + " <span class=\"cnt\">(" + (sav.length + savGone.length) + ")</span>",
+    `<div class="eplist">` + sav.map(x=>epRow(x.show,x.ep)).join("") + savGone.map(id=>{ const s0 = showById(episodeShowId(id));
+      return `<div class="ep noart epgone"><div class="b"><div class="t">No longer available</div>${s0 && !s0.hidden ? `<div class="sn">${esc(s0.title)}</div>` : ""}</div><div class="acts"><button class="rmbtn" data-unsave="${esc(id)}" title="Remove from Favorites" aria-label="Remove from Favorites">\u2715</button></div></div>`; }).join("") + `</div>`);
   const pls = lib.playlists;
   h += sec("Playlists" + (pls.length ? " <span class=\"cnt\">(" + pls.length + ")</span>" : ""),
     (pls.length ? pls.map(p=>`<div class="plrow" data-plopen="${p.id}" role="button" tabindex="0"><span class="pln">${esc(p.name)}</span><span class="plc">${p.eps.filter(id=>visibleEpId(id)).length} episode${p.eps.filter(id=>visibleEpId(id)).length===1?"":"s"}</span><button type="button" class="pldel" data-pldel="${p.id}" title="Delete playlist" aria-label="Delete playlist">\u2715</button></div>`).join("")
@@ -3285,6 +3304,7 @@ $("#repSend").addEventListener("click", async ()=>{
 });
 let claimTarget = null;
 function openClaim(id, title){
+  if(kidsMode()) return;
   if(!window.KASYNC || !window.KASYNC.user){
     kaToast("Please sign in to claim your podcast.");
     menuOpen = true; openShowId = null; openPlaylistId = null; query = ""; tab = "library"; openSet = "acct"; render(); return;
@@ -3442,6 +3462,7 @@ document.addEventListener("click", e=>{ var sb=e.target.closest("#sortBtn"); var
 document.addEventListener("click", e=>{
   if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
+  if(e.target.closest("[data-signinrow]") && kidsMode()) return;
   if(e.target.closest("[data-signinrow]")){ menuOpen = true; openSet = "acct"; openShowId = null; openPlaylistId = null; query = ""; render(); setTimeout(()=>{ var a=document.querySelector('[data-set="acct"]'); if(a) a.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
   if(e.target.closest("[data-libsettings]")){ window.__setOrigin = tab; menuOpen = true; openSet = ""; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-setback]")){ menuOpen = false; tab = window.__setOrigin || "library"; stagedTheme=null; stagedSection=null; stagedOpen=null; window.scrollTo(0,0); render(); return; }
@@ -3462,6 +3483,7 @@ document.addEventListener("click", e=>{
     if(!/^\d{4,8}$/.test(v)){ kaToast("Choose a PIN of 4 to 8 numbers."); return; }
     try{ localStorage.setItem("kaKidsPin", v); }catch(err){ kaToast("Could not turn it on in this browser."); return; }
     if(cur && !inSection(cur.show)){ try{ audio.pause(); }catch(err){} cur = null; $("#player").classList.add("hidden"); document.body.classList.remove("has-player"); $("#fp").classList.remove("show"); setHash(""); }
+    if(pushOnHere()) pushTurnOff(); // no alerts on a child's device
     menuOpen = false; tab = "home"; openShowId = null; query = ""; category = "All"; tabCache = {}; render(); window.scrollTo(0,0); kaToast("Kids mode is on."); return; }
   if(e.target.closest("[data-kidsoff]")){ const v = (document.getElementById("kidsPinOff")||{}).value || ""; let pin = ""; try{ pin = localStorage.getItem("kaKidsPin") || ""; }catch(err){}
     if(v !== pin){ kaToast("That PIN is not right."); return; }
@@ -3557,6 +3579,7 @@ document.addEventListener("click", e=>{
     document.querySelectorAll(".setacc").forEach(x=>{ x.open = false; });
     d.open = !was; openSet = d.open ? d.dataset.set : ""; return; }
   const play = e.target.closest("[data-play]"); if(play){ playEp(play.dataset.play); return; }
+  const uns = e.target.closest("[data-unsave]"); if(uns){ lib.saved = lib.saved.filter(x=>x!==uns.dataset.unsave); store.set(lib); render(); return; }
   const epr = e.target.closest(".ep"); if(epr && !e.target.closest("button,a,input,[data-person],[data-descmore],[data-remove]")){ const pb = epr.querySelector("[data-play]"); if(pb){ openEpPage(pb.dataset.play); return; } }
   const save = e.target.closest("[data-save]"); if(save){
     const id = save.dataset.save;
@@ -3575,7 +3598,7 @@ document.addEventListener("click", e=>{
   const pr = e.target.closest("[data-person]"); if(pr && !pr.closest("#epSheet")){ searchFor(pr.dataset.person); return; }
   const hb = e.target.closest("[data-hist]"); if(hb){ query = hb.dataset.hist; const si2 = document.getElementById("search"); if(si2) si2.value = query; render(); return; }
   if(e.target.closest("[data-sponsoropen]")){ openSponsor(); return; }
-  if(e.target.closest("[data-gohome]")){ goHome(); return; }
+  if(e.target.closest("[data-gohome]")){ e.preventDefault(); goHome(); return; }
   if(e.target.closest("[data-sponsorclose]") || e.target.closest("#spCancel")){ closeSponsor(); return; }
   const sk = e.target.closest("[data-spkind]"); if(sk){ spKind = sk.dataset.spkind;
     document.querySelectorAll("[data-spkind]").forEach(b=>b.classList.toggle("on", b===sk));
@@ -3774,6 +3797,7 @@ document.addEventListener("touchend", endTabSwipe, {passive:true});
 document.addEventListener("touchcancel", ()=>{ if(tabSwipe && tabSwipe.raf) cancelAnimationFrame(tabSwipe.raf); tabSwipe = null; main.style.transition=""; main.style.transform=""; main.style.willChange=""; }, {passive:true});
 let spKind = "day", spAmount = 36;
 function openSponsor(){
+  if(kidsMode()) return;
   const sh = document.getElementById("sponsorSheet");
   const d = document.getElementById("spDate");
   const today = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -4049,6 +4073,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   function blobUrl(b) { return new Promise(function (r, j) { var f = new FileReader(); f.onload = function () { r(f.result); }; f.onerror = j; f.readAsDataURL(b); }); }
   function closeFb() { recStop(true); fbBlob = null; $("fchat").classList.remove("show"); document.body.classList.remove("fb-open"); }
   function openFb() {
+    if (window.kidsMode && kidsMode()) return;
     $("fchat").classList.add("show"); document.body.classList.add("fb-open");
     recUI(); $("ft").focus();
   }
