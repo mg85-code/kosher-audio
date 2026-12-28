@@ -1,0 +1,25 @@
+name: Firebase rules check (read-only, not signed in)
+on:
+  push:
+    branches: [rules-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try to read each collection as a stranger
+        run: |
+          B="https://firestore.googleapis.com/v1/projects/learning-tracker-ca12f/databases/(default)/documents"
+          K="AIzaSyCOf7YXC2Zi10BxPcRpS0zZ8Q1uPuqmCAc"
+          for c in kosherUsers kosherProfiles kosherFeedback kosherSponsorRequests kosherShowStats kosherClaims kosherProducers kosherReports kosherHidden; do
+            code=$(curl -s -m 15 -o r.json -w "%{http_code}" "$B/$c?pageSize=1&key=$K")
+            n=$(python3 -c "import json;print(len(json.load(open('r.json')).get('documents',[])))" 2>/dev/null || echo "?")
+            echo "$c HTTP=$code readable_docs=$n" | tee -a rules.txt
+          done
+      - name: Save the result (status codes and counts only, no data)
+        run: |
+          cp rules.txt /tmp/rules.txt
+          git config user.name probe; git config user.email probe@users.noreply.github.com
+          git checkout --orphan rules-probe-results; git rm -rfq . >/dev/null
+          cp /tmp/rules.txt rules.txt; git add rules.txt; git commit -qm "rules check result"; git push -f origin rules-probe-results
