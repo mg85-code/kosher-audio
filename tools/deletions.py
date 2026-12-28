@@ -5,7 +5,9 @@ Rules (one daily run at a time; state lives in deletions_state.json):
 1. Deletions are only judged after a successful full read of the feed: no
    error and at least one audio episode. Never on an error or an empty feed.
 2. Missing from the feed while OLDER episodes are still listed: probably
-   deleted. Removed once it is missing on 3 daily runs in a row.
+   deleted. Once it is missing on 3 daily runs in a row, its audio link is
+   checked: removed only if the audio is gone (404/410). If it still plays it
+   is kept (some feeds rotate episodes in and out) and rechecked weekly.
 3. Missing and everything older is missing too (rolled off the end): kept,
    but its audio link is checked a few at a time. Removed after 3 checks on
    different days that all answer 404 or 410. Timeouts, blocks (401/403/429)
@@ -126,6 +128,10 @@ class Planner:
         self.newly_hidden = []  # (show_id, title)
         self.titles = {}
         self.sizes, self.total = {}, 0
+        self.preview = False    # test run: check the audio of every middle-missing episode now
+        self.due_mid = []       # missing from the middle long enough; audio decides
+        self.kept_playing = []
+        self.mid_result = {"ok": 0, "dead": 0, "unclear": 0}
 
     # ---- rule 6 -------------------------------------------------------
     def strip_dnl(self, show_id, eps):
@@ -182,7 +188,11 @@ class Planner:
                 if rec["last"] != self.today:
                     rec["n"] += 1
                     rec["last"] = self.today
-                if rec["n"] >= MISSING_RUNS:
+                recent_ok = rec.get("plays") and (date.fromisoformat(self.today) - date.fromisoformat(rec["plays"])).days < 7
+                if (rec["n"] >= MISSING_RUNS or self.preview) and ep.get("audio") and not recent_ok:
+                    # Missing long enough: remove only if its audio is gone too (checked below).
+                    self.due_mid.append((show_id, ep))
+                elif rec["n"] >= MISSING_RUNS and not ep.get("audio"):
                     gone.add(eid)
                 else:
                     self.pending.setdefault(show_id, []).append((eid, ep.get("title", ""), ep.get("date", ""), rec["n"]))
@@ -195,7 +205,29 @@ class Planner:
         return fresh
 
     # ---- rule 3 -------------------------------------------------------
+    def check_missing(self, checker=check_audio):
+        """Episodes missing from the middle of their feed long enough: remove only
+        when the audio link is gone (404/410). Still plays: keep it (rechecked weekly).
+        Unclear (timeout, block): wait for the next run."""
+        from concurrent.futures import ThreadPoolExecutor
+        miss = self.state["missing"]
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            answers = list(ex.map(lambda x: checker(x[1]["audio"]), self.due_mid))
+        for (show_id, ep), ans in zip(self.due_mid, answers):
+            rec = miss.get(ep["id"], {})
+            if ans == "dead":
+                self.mid_result["dead"] += 1
+                self.gone.setdefault(show_id, set()).add(ep["id"])
+            elif ans == "ok":
+                self.mid_result["ok"] += 1
+                rec["plays"] = self.today
+                self.kept_playing.append((show_id, ep))
+            else:
+                self.mid_result["unclear"] += 1
+                self.pending.setdefault(show_id, []).append((ep["id"], ep.get("title", ""), ep.get("date", ""), rec.get("n", 1)))
+
     def run_audio_checks(self, budget=AUDIO_BUDGET, checker=check_audio):
+        self.check_missing(checker)
         audio = self.state["audio"]
         # least recently checked first, so every link gets its turn
         self.rolled.sort(key=lambda x: audio.get(x[1]["id"], {}).get("checked", ""))
@@ -249,7 +281,10 @@ class Planner:
         pend_dead = [(sid, x) for sid, xs in self.pending.items() for x in xs if x[3] < 0]
         L.append("")
         L.append(f"- Removed this run: **{len(removed)}**")
-        L.append(f"- Missing from the middle of their feed, removed after {MISSING_RUNS} runs in a row: **{len(pend_mid)}** waiting")
+        mr = self.mid_result
+        if sum(mr.values()):
+            L.append(f"- Missing from the middle of their feed, audio checked: **{mr['dead']} gone** (removed), **{mr['ok']} still play** (kept), {mr['unclear']} unclear (wait)")
+        L.append(f"- Missing from the middle, waiting for {MISSING_RUNS} runs in a row (then the audio decides): **{len(pend_mid)}**")
         L.append(f"- Old episodes whose audio answered 404/410, removed after {DEAD_AUDIO_CHECKS} checks: **{len(pend_dead)}** waiting")
         if audio_summary:
             (res, n) = audio_summary
