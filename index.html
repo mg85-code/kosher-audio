@@ -201,7 +201,29 @@ details.epmore[open]>summary{padding-bottom:4px}
 .intgrid button.on .ck{background:var(--head); border-color:var(--head); color:var(--bg)}
 .intgo{margin-top:14px; width:100%}
 .intgo:disabled{opacity:.45}
-.popsearch .pshead{display:flex; justify-content:space-between; align-items:center}
+.popsearch .pshead{display:flex; justify-content:space-between; align-items:baseline; margin:18px 2px 6px}
+.popsearch .pshead h3{margin:0}
+#speedSheet .spdone{position:absolute; right:0; top:0; min-height:40px; padding:0 6px; background:none; border:none; color:var(--ondeep); font:inherit; font-size:15px; font-weight:700}
+/* Episode page: opens when you tap an episode */
+#epPage{position:fixed; inset:0; z-index:59; display:none; flex-direction:column; background:var(--deep); color:var(--ondeep); padding:calc(10px + env(safe-area-inset-top)) 0 0}
+#epPage.show{display:flex; animation:fpup .22s ease-out}
+#epPage .ept-top{display:flex; justify-content:space-between; align-items:center; padding:0 12px}
+#epPage .ept-top button{width:44px; height:44px; display:grid; place-items:center; background:none; border:none; color:var(--ondeep); padding:0}
+#epPage .ept-scroll{flex:1; overflow-y:auto; padding:4px 22px calc(28px + env(safe-area-inset-bottom)); overscroll-behavior:contain}
+#epPage .ept-in{max-width:520px; margin:0 auto}
+#epPImg{display:block; width:min(62vw,30dvh,300px); height:min(62vw,30dvh,300px); object-fit:cover; border-radius:14px; margin:6px auto 18px; box-shadow:0 18px 44px rgba(0,0,0,.45)}
+#epPage .ept-t{font-size:clamp(21px,5.8vw,27px); line-height:1.18; font-weight:760; letter-spacing:-.02em}
+#epPage .ept-s{display:block; margin-top:6px; padding:0; background:none; border:none; color:var(--accent2); font:inherit; font-size:15px; text-align:start}
+#epPage .ept-m{margin-top:4px; font-size:13.5px; opacity:.75}
+#epPage .ept-play{max-width:none; min-height:52px; border:none; border-radius:14px; background:var(--accent); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:18px 0 12px; padding:14px; font-size:17px}
+#epPage .ept-play svg{width:20px; height:20px}
+#epPage .ept-acts{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:16px}
+#epPage .ept-acts button{display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px 2px; min-height:58px; background:rgba(255,255,255,.08); border:none; border-radius:12px; color:var(--ondeep); font:inherit; font-size:12px}
+#epPage .ept-acts button.on{color:var(--accent2)}
+#epPage .ept-acts svg{width:21px; height:21px}
+#epPage .ept-d{font-size:15px; line-height:1.55; white-space:pre-line; overflow-wrap:anywhere; opacity:.92; border-top:1px solid rgba(255,255,255,.14); padding-top:14px}
+
+.popsearch .pshead button{width:auto; padding:4px 0 4px 12px; border:none; color:var(--accent); font-size:14px; font-weight:600}
 .playallrow{display:flex; gap:10px; margin:4px 0 18px}
 .playallrow .bigbtn{flex:1; margin:0; padding:11px 14px; font-size:15px}
 .playallrow .bigbtn.ghost{background:var(--card); color:var(--head); border:1px solid var(--line)}
@@ -342,7 +364,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 #speedBtn{border:1px solid var(--accent); border-radius:6px; font-size:12px !important; min-width:48px !important}
 #player .mp-extra{display:none}
 #speedSheet{border-bottom:1px solid rgba(255,255,255,.22); padding:8px 4px 12px; margin-bottom:9px}
-#speedSheet .sv{text-align:center; font-size:26px; font-weight:bold; color:var(--ondeep); line-height:1.1}
+#speedSheet .sv{position:relative; text-align:center; font-size:26px; font-weight:bold; color:var(--ondeep); line-height:1.1}
 #speedSheet .sv small{display:block; font-size:10.5px; letter-spacing:1.6px; text-transform:uppercase; color:var(--accent2); font-weight:normal; margin-top:2px}
 #speedSlider{-webkit-appearance:none; appearance:none; display:block; width:100%; height:44px; background:transparent; margin:2px 0 0; padding:0}
 #speedSlider::-webkit-slider-runnable-track{height:5px; border-radius:3px; background:rgba(253,249,238,.35)}
@@ -917,7 +939,7 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 </nav>
 <div id="player" class="hidden">
   <div id="speedSheet" class="hidden">
-    <div class="sv"><span id="speedVal">1.0x</span><small>Playback speed</small></div>
+    <div class="sv"><span id="speedVal">1.0x</span><small>Playback speed</small><button type="button" class="spdone" id="speedDone">Done</button></div>
     <input type="range" id="speedSlider" min="0.5" max="3" step="0.05" value="1" aria-label="Playback speed">
     <div class="ticks" id="speedTicks"><button type="button" data-speed="0.5" style="--pos:0.0000">0.5</button><button type="button" data-speed="1" style="--pos:0.2000">1.0</button><button type="button" data-speed="1.5" style="--pos:0.4000">1.5</button><button type="button" data-speed="2" style="--pos:0.6000">2.0</button><button type="button" data-speed="2.5" style="--pos:0.8000">2.5</button><button type="button" data-speed="3" style="--pos:1.0000">3.0</button></div>
   </div>
@@ -1004,6 +1026,23 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
     <button type="button" class="sh-act cancel" id="shCancel">Cancel</button>
   </div>
 </div>
+<div id="epPage" role="dialog" aria-modal="true" aria-labelledby="epPT" aria-hidden="true">
+  <div class="ept-top"><button type="button" id="epPClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" id="epPMore" aria-label="More actions"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div>
+  <div class="ept-scroll"><div class="ept-in">
+    <img id="epPImg" alt="">
+    <div class="ept-t" id="epPT" dir="auto"></div>
+    <button type="button" class="ept-s" id="epPShow" dir="auto"></button>
+    <div class="ept-m" id="epPMeta"></div>
+    <button type="button" class="bigbtn ept-play" id="epPPlay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span id="epPPlayLbl">Play</span></button>
+    <div class="ept-acts">
+      <button type="button" id="epPDl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download</span></button>
+      <button type="button" id="epPFav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favorite</span></button>
+      <button type="button" id="epPQueue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M17 15v6M14 18h6"/></svg><span>Queue</span></button>
+      <button type="button" id="epPShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5h14v-5"/></svg><span>Share</span></button>
+    </div>
+    <div class="ept-d" id="epPDesc" dir="auto"></div>
+  </div></div>
+</div>
 <div id="carMode" aria-hidden="true">
   <div class="car-top"><button type="button" id="carExit">✕ Exit car mode</button></div>
   <img id="carImg" alt="">
@@ -1080,9 +1119,9 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 </div>
 <div id="intSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="intH">
   <div class="intbox">
-    <div class="inttop"><b>Welcome to Jewdio</b><button type="button" class="intskip" id="intSkip">Skip</button></div>
+    <div class="inttop"><span></span><button type="button" class="intskip" id="intSkip">Skip</button></div>
     <h2 id="intH">What do you like to listen to?</h2>
-    <p class="inthint">Pick a few. Home will show these. You can change it anytime in Settings.</p>
+    <p class="inthint">You can change this later.</p>
     <div class="intgrid" id="intGrid"></div>
     <button type="button" class="bigbtn intgo" id="intGo" disabled>Pick at least one</button>
   </div>
@@ -1606,6 +1645,7 @@ function epRow(show, ep, opts={}){
       <button class="iconbtn play" data-play="${ep.id}" title="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
     </div></div>`;
 }
+function epArtVaries(s, eps){ const seen = new Set(); for(const e of eps){ if(e.image && e.image !== s.image) seen.add(e.image); if(seen.size >= 2) return true; } return false; }
 function allEpisodes(){ const out=[]; for(const s of DATA.shows) if(inSection(s)) for(const e of s.episodes) if(!(section==="men" && epForWomen(e,s))) out.push({show:s, ep:e});
   out.sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")); return out; }
 
@@ -1988,7 +2028,7 @@ function renderMenu(){
   const oopt = (v,l)=> `<button type="button" class="${om===v?"on":""}" data-open-pick="${v}">${l}</button>`;
   const opt = (v,l)=> `<button type="button" class="${t===v?"on":""}" data-theme-pick="${v}">${l}</button>`;
   const sopt = (v,l)=> `<button type="button" class="${(stagedSection||section)===v?"on":""}" data-secpick="${v}">${l}</button>`;
-  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "topics": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h10M4 18h6\"/></svg>", "What Home shows"], "learn": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5\"/></svg>", "Daf, Mishna, Rambam and more"], "home": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2.5 4.5 13.5H11L9.5 21.5 19 10h-6.5z\"/></svg>", "Shortcut on Home"], "alerts": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>", "Off unless you turn them on"], "mix": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h11M4 12h11M4 17h7\"/><path d=\"M17 14.5v5l4-2.5z\" fill=\"currentColor\"/></svg>", "A playlist of new episodes, if you want one"], "kids": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M6 21v-3.5a6 6 0 0 1 12 0V21\"/></svg>", "Only Kids podcasts, with a PIN"], "dl": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v10m0 0-4-4m4 4 4-4\"/><path d=\"M5 19.5h14\"/></svg>", "Offline listening"], "sup": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7z\"/></svg>", "Sponsor a day"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
+  const ICONS = {"who": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.7a3.5 3.5 0 010 6.6M18.5 14.8c1.8.7 3 2.4 3.3 5.2\"/></svg>", "Audience"], "look": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg>", "Day, night or auto"], "open": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 10v9.5h11V10\"/></svg>", "Landing or straight in"], "acct": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6\"/></svg>", "Sign in and sync"], "apk": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "Install the app"], "topics": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h10M4 18h6\"/></svg>", "What Home shows"], "learn": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5\"/></svg>", "Daf, Mishna, Rambam and more"], "home": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2.5 4.5 13.5H11L9.5 21.5 19 10h-6.5z\"/></svg>", "Shortcut on Home"], "alerts": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>", "When new episodes come out"], "mix": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h11M4 12h11M4 17h7\"/><path d=\"M17 14.5v5l4-2.5z\" fill=\"currentColor\"/></svg>", "New episodes in one playlist"], "kids": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M6 21v-3.5a6 6 0 0 1 12 0V21\"/></svg>", "Only Kids podcasts, with a PIN"], "dl": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v10m0 0-4-4m4 4 4-4\"/><path d=\"M5 19.5h14\"/></svg>", "Offline listening"], "sup": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7z\"/></svg>", "Sponsor a day"], "fb": ["<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>", "Tell us what you think"]};
   const acc = (id, title, body)=> `<details class="libsec setacc" data-set="${id}"${openSet===id?" open":""}><summary><span class="sico">${(ICONS[id]||["",""])[0]}</span><span class="stxt"><b>${title}</b><small>${(ICONS[id]||["",""])[1]}</small></span></summary><div class="libbody">${body}</div></details>`;
   if(kidsMode()){
     main.innerHTML = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -1997,29 +2037,29 @@ function renderMenu(){
     return;
   }
   let h = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${window.__setOrigin==="home"?"Home":"Library"}</button>`;
-  h += `<section class="set-hero" aria-labelledby="setGreet"><p class="kicker">Settings</p><h1 id="setGreet">${greeting()}</h1><p class="tagline">The only free Frum podcasts app.</p></section>`;
+  h += `<section class="set-hero" aria-labelledby="setGreet"><p class="kicker">Settings</p><h1 id="setGreet">${greeting()}</h1></section>`;
 
-  h += acc("who","Who do you want?", `<p class="sethint">Men, women, or everyone.</p><div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`);
+  h += acc("who","Who do you want?", `<div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`);
   h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`);
-  h += acc("open","When Jewdio opens", `<p class="sethint">Choose what you see each time Jewdio opens.</p><div class="seg col" id="openSeg">` + oopt("first","Landing the first time only") + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
+  h += acc("open","When Jewdio opens", `<div class="seg col" id="openSeg">` + oopt("first","Landing the first time only") + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
   const scShow = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
   if(!kidsMode()){
     const ints = myInterests();
-    h += acc("topics","Your topics", `<p class="sethint">Home shows these topics. Pick as many as you like.</p><div class="setchips">` + interestList().map(t=>`<button type="button" data-settopic="${t.k}" class="${ints.includes(t.k)?"on":""}" aria-pressed="${ints.includes(t.k)}">${esc(t.label)}</button>`).join("") + `</div>`);
+    h += acc("topics","Your topics", `<div class="setchips">` + interestList().map(t=>`<button type="button" data-settopic="${t.k}" class="${ints.includes(t.k)?"on":""}" aria-pressed="${ints.includes(t.k)}">${esc(t.label)}</button>`).join("") + `</div>`);
     const lOn = !!lib.prefs.learnOn, lItems = Array.isArray(lib.prefs.learnItems) && lib.prefs.learnItems.length ? lib.prefs.learnItems : LEARN.map(c=>c.k);
-    h += acc("learn","Today's Learning", `<p class="sethint">Today's daf, mishna and more, at the top of Home.</p><div class="seg"><button type="button" data-learnon="0" class="${lOn?"":"on"}">Off</button><button type="button" data-learnon="1" class="${lOn?"on":""}">On</button></div>` + (lOn ? `<p class="sethint" style="margin-top:12px">Show:</p><div class="setchips">` + LEARN.map(c=>`<button type="button" data-learnitem="${c.k}" class="${lItems.includes(c.k)?"on":""}" aria-pressed="${lItems.includes(c.k)}">${esc(c.label)}</button>`).join("") + `</div>` : ""));
+    h += acc("learn","Today's Learning", `<div class="seg"><button type="button" data-learnon="0" class="${lOn?"":"on"}">Off</button><button type="button" data-learnon="1" class="${lOn?"on":""}">On</button></div>` + (lOn ? `<p class="sethint" style="margin-top:12px">Show:</p><div class="setchips">` + LEARN.map(c=>`<button type="button" data-learnitem="${c.k}" class="${lItems.includes(c.k)?"on":""}" aria-pressed="${lItems.includes(c.k)}">${esc(c.label)}</button>`).join("") + `</div>` : ""));
   }
-  h += acc("home","Home screen", `<p class="sethint">A shortcut at the top of Home to the newest episode of one podcast. Off unless you choose it.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`);
+  h += acc("home","Home screen", `<p class="sethint">The newest episode of one podcast, at the top of Home.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`);
   h += acc("mix","Daily Mix", mixBody());
   if(KA_VAPID) h += acc("alerts","New-episode alerts", alertsBody());
-  h += acc("kids","Kids mode", `<p class="sethint">Shows only the Kids podcasts, for a child's phone or tablet. Set a parent PIN to turn it off later.</p><div class="kidsbox"><input id="kidsPinOn" type="password" inputmode="numeric" maxlength="8" placeholder="Choose a 4-digit PIN" aria-label="Choose a parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidson="1">Turn on Kids mode</button></div>`);
-  h += acc("dl","Downloads", `<p class="sethint">Only if you turn this on: when Jewdio opens, download the newest episode of each podcast you follow, so it plays offline. Off unless you choose it.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
+  h += acc("kids","Kids mode", `<p class="sethint">Only Kids podcasts. A parent PIN turns it off.</p><div class="kidsbox"><input id="kidsPinOn" type="password" inputmode="numeric" maxlength="8" placeholder="Choose a 4-digit PIN" aria-label="Choose a parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidson="1">Turn on Kids mode</button></div>`);
+  h += acc("dl","Downloads", `<p class="sethint">Download the newest episode of each podcast you follow, to play offline.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
   
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
-  if(/Android/i.test(navigator.userAgent) && !inApp) h += acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Your phone may ask to allow install. Already have it? Installing again updates it.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`);
+  if(/Android/i.test(navigator.userAgent) && !inApp) h += acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Installing again updates it.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`);
   h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
-  h += acc("fb","Feedback", `<p class="acctnote">Tell us what you think of Jewdio, or what you wish it had. Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button><p class="acctnote" style="margin-top:12px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
+  h += acc("fb","Feedback", `<p class="acctnote">Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button><p class="acctnote" style="margin-top:12px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled style="display:none">Save</button>`;
   main.innerHTML = h;
   const scIn = document.getElementById("shortcutSearch");
@@ -2482,7 +2522,7 @@ function renderShow(id, keepScroll){
       <button type="button" data-hideplayed="1" class="${lib.prefs.hidePlayed ? "on" : ""}"><span class="bx" aria-hidden="true"></span>Hide played</button>
     </div>
     <input id="showSearch" class="showsearch" type="search" placeholder="Search this show's episodes" value="${esc(showQ)}" aria-label="Search this show's episodes"><h2 class="sec">Episodes${epCount ? ` <span class="cnt">(${epCount.toLocaleString()})</span>` : ''}</h2>${s.archive_note ? `<p class="cntline">${esc(s.archive_note)}</p>` : ''}${pendingArchive ? '<p class="cntline" role="status">Loading older episodes…</p>' : archiveErrors.has(id) ? '<p class="cntline">Older episodes are unavailable right now.</p><button type="button" class="gbtn" data-archive-retry="1">Retry</button>' : ''}<div class="eplist">` +
-    vis.map(e=>epRow(s,e,{markNew:true,fullDate:true,noart:true})).join("") + `</div>` +
+    vis.map(e=>epRow(s,e,{markNew:true,fullDate:true,noart:!epArtVaries(s,vis)})).join("") + `</div>` +
     (eps.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="show">Show more (${eps.length - vis.length} more)</button></div>` : "") +
     (eps.length || pendingArchive ? "" : `<p class="empty">${showQ.trim() ? "No episodes match this search." : "Nothing to show here with these settings."}</p>`);
   if(!keepScroll) window.scrollTo(0,0);
@@ -2762,7 +2802,14 @@ speedSlider.addEventListener("change", ()=> applySpeed(curSpeed, true));
 $("#speedTicks").addEventListener("click", e=>{
   const b = e.target.closest("[data-speed]"); if(!b) return;
   applySpeed(parseFloat(b.dataset.speed), true);
+  setTimeout(()=>$("#speedSheet").classList.add("hidden"), 350);
 });
+$("#speedDone").addEventListener("click", ()=>$("#speedSheet").classList.add("hidden"));
+document.addEventListener("click", e=>{
+  const ss = $("#speedSheet"); if(ss.classList.contains("hidden")) return;
+  if(e.target.closest("#speedSheet,#fpSpeed,#speedBtn")) return;
+  ss.classList.add("hidden");
+}, true);
 applySpeed(curSpeed, false);
 /* ---------- toast (small, with optional Undo) ---------- */
 let toastTO = null;
@@ -2886,6 +2933,47 @@ $("#qvBody").addEventListener("click", e=>{
 $("#shPlayNext").addEventListener("click", ()=>{ const id = sheetEpId; closeSheet(); if(id) addToQueue(id, true); });
 $("#shQueue").addEventListener("click", ()=>{ const id = sheetEpId; closeSheet(); if(id) addToQueue(id, false); });
 
+/* ---------- Episode page: tap an episode to see it and play it ---------- */
+let epPageId = null;
+function syncEpPage(){
+  const x = epPageId && epById(epPageId); if(!x) return;
+  const pos = lib.progress[x.ep.id], dur = epDur(x.ep, pos), playing = cur && cur.ep.id === x.ep.id;
+  const left = (!lib.played[x.ep.id] && pos && pos.t > 20 && dur && dur - pos.t > 30) ? Math.round((dur - pos.t) / 60) : 0;
+  $("#epPPlayLbl").textContent = playing ? "Open player" : left ? "Resume" : "Play";
+  $("#epPMeta").textContent = [fmtDate(x.ep.date), x.ep.duration ? fmtT(x.ep.duration) : "", left ? left + " min left" : (lib.played[x.ep.id] ? "Played" : "")].filter(Boolean).join(" \u00b7 ");
+  const fav = lib.saved.includes(x.ep.id); $("#epPFav").classList.toggle("on", fav); $("#epPFav span").textContent = fav ? "Favorited" : "Favorite";
+  const dl = !!dlMeta[x.ep.id]; $("#epPDl").classList.toggle("on", dl); $("#epPDl span").textContent = dl ? "Downloaded" : "Download";
+}
+function openEpPage(id){
+  const x = epById(id); if(!x) return;
+  if(cur && cur.ep.id === id){ openFP(); return; }
+  epPageId = id;
+  const art = x.ep.image || x.show.image;
+  const im = $("#epPImg"); im.src = thumb(art, 600); im.dataset.fb = art; im.onerror = function(){ imgErr(this); }; im.alt = x.show.title;
+  $("#epPT").textContent = x.ep.title; $("#epPShow").textContent = x.show.title;
+  const d = cleanText(x.ep.description || "");
+  // The daily episode list keeps only a few words for the newest episodes; a cut-off sentence looks broken, so hide it.
+  const full = d.length >= 120 || /[.!?)"\u201d]$/.test(d);
+  $("#epPDesc").textContent = full ? (d.length >= 390 && !/[.!?)"\u201d]$/.test(d) ? d + "\u2026" : d) : ""; $("#epPDesc").hidden = !full;
+  syncEpPage();
+  const pg = $("#epPage"); pg.querySelector(".ept-scroll").scrollTop = 0;
+  pg.classList.add("show"); pg.setAttribute("aria-hidden", "false");
+}
+function closeEpPage(){ epPageId = null; const pg = $("#epPage"); pg.classList.remove("show"); pg.setAttribute("aria-hidden", "true"); }
+$("#epPClose").addEventListener("click", closeEpPage);
+$("#epPPlay").addEventListener("click", ()=>{
+  const id = epPageId; if(!id) return;
+  if(!(cur && cur.ep.id === id)) playEp(id);
+  if(cur && cur.ep.id === id){ openFP(); setTimeout(closeEpPage, 260); }
+});
+$("#epPShow").addEventListener("click", ()=>{ const x = epPageId && epById(epPageId); closeEpPage(); if(x) enterShow(x.show.id); });
+$("#epPMore").addEventListener("click", ()=>{ if(epPageId) openSheet(epPageId); });
+$("#epPFav").addEventListener("click", ()=>{ const id = epPageId; if(!id) return;
+  lib.saved = lib.saved.includes(id) ? lib.saved.filter(x=>x!==id) : [id, ...lib.saved]; store.set(lib); renderEpisodeMutation(); syncEpPage(); });
+$("#epPDl").addEventListener("click", ()=>{ const id = epPageId; if(!id) return;
+  if(dlMeta[id]) kaToast("Already downloaded. Find it in your Library."); else { downloadEp(id); setTimeout(syncEpPage, 400); } });
+$("#epPQueue").addEventListener("click", ()=>{ if(epPageId) addToQueue(epPageId, false); });
+$("#epPShare").addEventListener("click", ()=>{ if(epPageId) shareEp(epPageId); });
 /* ---------- sleep timer ---------- */
 let sleepMode = null, sleepMins = 0, sleepTO = null;
 function updateSleepUI(){
@@ -3457,6 +3545,7 @@ document.addEventListener("click", e=>{
     document.querySelectorAll(".setacc").forEach(x=>{ x.open = false; });
     d.open = !was; openSet = d.open ? d.dataset.set : ""; return; }
   const play = e.target.closest("[data-play]"); if(play){ playEp(play.dataset.play); return; }
+  const epr = e.target.closest(".ep"); if(epr && !e.target.closest("button,a,input,[data-person],[data-descmore],[data-remove]")){ const pb = epr.querySelector("[data-play]"); if(pb){ openEpPage(pb.dataset.play); return; } }
   const save = e.target.closest("[data-save]"); if(save){
     const id = save.dataset.save;
     lib.saved = lib.saved.includes(id) ? lib.saved.filter(x=>x!==id) : [id, ...lib.saved];
@@ -3502,6 +3591,8 @@ function kaOpenLayer(){
   { const it = document.getElementById("intSheet"); if(it && it.classList.contains("show")) return "intSheet"; }
   for(const id of ["siySheet","lrnSheet","sponsorSheet","repSheet","claimSheet","plSheet","shareSheet","epSheet"]){ const el = document.getElementById(id); if(el && el.classList.contains("show")) return id; }
   const qv = document.getElementById("qv"); if(qv && !qv.classList.contains("hidden")) return "qv";
+  const fp0 = document.getElementById("fp"); if(fp0 && fp0.classList.contains("show")) return "fp";
+  { const ep = document.getElementById("epPage"); if(ep && ep.classList.contains("show")) return "epPage"; }
   const fp = document.getElementById("fp"); if(fp && fp.classList.contains("show")) return "fp";
   const car = document.getElementById("carMode"); if(car && !car.classList.contains("hidden") && car.offsetParent !== null) return "car";
   if(menuOpen) return "menu";
@@ -3537,6 +3628,7 @@ function kaCloseTop(){
   else if(L === "shareSheet") closeShare();
   else if(L === "epSheet") closeSheet();
   else if(L === "qv") closeQueue();
+  else if(L === "epPage") closeEpPage();
   else if(L === "fp") closeFP();
   else if(L === "car") closeCar();
   else if(L === "menu"){ menuOpen = false; render(); window.scrollTo(0,0); }
@@ -3553,7 +3645,7 @@ function kaViewFx(){ const m = document.getElementById("main"); if(!m) return; m
 // Keep one Back step in history while anything is open.
 ["render","openFP","closeFP","openSheet","closeSheet","openQueue","closeQueue","openSponsor","closeSponsor","openReport","closeReport",
  "openClaim","closeClaim","openPlSheet","closePlSheet","closeShare","openLearnPick","closeLearnPick","openSiyumStart","closeSiyumStart",
- "showSiyumDone","openCar","closeCar","switchTab","enterShow","backFromShow"].forEach(name=>{
+ "showSiyumDone","openCar","closeCar","openEpPage","closeEpPage","switchTab","enterShow","backFromShow"].forEach(name=>{
   const fn = window[name]; if(typeof fn !== "function" || fn.__kaBack) return;
   const fx = ["switchTab","enterShow","backFromShow"].includes(name);
   const w = function(){ const r = fn.apply(this, arguments); try{ kaSyncBack(); kaMarkLoaded(); if(fx) kaViewFx(); }catch(e){} return r; };
@@ -4548,7 +4640,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       return;
     }
     slot.innerHTML = '<div class="acctcard">' +
-      '<p class="acctnote">Sign in to keep your followed shows, saved episodes and listening place in sync on all your devices. Jewdio works without an account too.</p>' +
+      '<p class="acctnote">Keep your podcasts and listening place on all your devices.</p>' +
       '<div class="seg" id="kaMode" style="margin:4px 0 10px"><button type="button" data-acm="in">Sign in</button><button type="button" data-acm="up">Create account</button></div>' +
       '<input id="kaName" type="text" placeholder="Your name" autocomplete="name" value="' + escH(draft.name) + '">' +
       '<input id="kaEmail" type="email" placeholder="Email" autocomplete="email" value="' + escH(draft.email) + '">' +
