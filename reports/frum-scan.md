@@ -14,19 +14,24 @@ Automatic list of podcasts to check. Nothing was changed. Decide each one: block
   - LGBT: From Transgender Cantors to Science Denial - the Impact of Postmodernism on Judaism
   - Christian / missionary: Jewish Hell vs Christian and Islamic Hell - Bechukotai
 
-## Possibly not Jewish at all (11)
+## Possibly not Jewish at all (16)
 
-- **10 Minutes With AY** — Aim Humor (`10-minutes-with-ay`): AY needs 10 minutes to vent every few days.. AY is a guy who tweets some jokes and thoughts on Twitter and can be found at @aimhumor, he als
-- **Moments of The Heart** — Dorice Horenstein (`moments-of-the-heart`): Welcome to Dorice Horenstein, Moments of the Heart- The four relationships one should experience to live wholeheartedly! In this podcast we 
-- **Z Report Live!** — Yossi Zweig (`z-report-live`): The Z Report Live is a exciting show on the Nachum Segal Network & The JE Network. The show airs every Wednesday from 11am-1pm EST for the l
-- **Hope to Recharge** — Matana Poupko Jacobs (`hope-to-recharge`): The intention of this show is to bring hope and community to those who are personally struggling with depression and anxiety or has a loved 
-- **Neshamos.org Podcast: Stories of Hope and Healing** — Neshamos.org (`neshamos-org-podcast`): We at Neshamos are on a mission to promote mental and emotional health and healing within our community Among the many ways we do this is by
-- **Lie of the Land - Mishpacha** — mishpachalieoftheland (`lie-of-the-land-mishpacha`): The Family First serial you couldn’t put down—now a compelling audiobook. Secrets, struggles, and shifting truths come to life in this emoti
-- **I've Got a Question!** — Shira Greenspan - The Koren Podcast Network (`ive-got-a-question-koren-kids`): I've Got a Question! is a place for kids to ask the questions they've always wondered about! Why is there so much blood in the story of Pesa
+- **10 Minutes With AY** — Aim Humor (`10-minutes-with-ay`): AY needs 10 minutes to vent every few days.. AY is a guy who tweets so
+- **Moments of The Heart** — Dorice Horenstein (`moments-of-the-heart`): Welcome to Dorice Horenstein, Moments of the Heart- The four relations
+- **Z Report Live!** — Yossi Zweig (`z-report-live`): The Z Report Live is a exciting show on the Nachum Segal Network & The
+- **Bilvavi Mishkan Evneh** — Reb Yirmi (`bilvavi-mishkan-evneh`): Building a Sanctuary in the Heart takes a person to the most basic and
+- **Journey Through the Nevi’im and Ketuvim** — Hillel Gross (`journey-through-the-nevi-im-and-ketuvim`): Journey Through Tanach with Hillel Gross began in mid-2021 in The Gevu
+- **The Mr. Chicken Show** — Doc and Mr. Chicken (`the-mr-chicken-show`): Hey Kids! Have a question? Ask Doc & Mr. Chicken! On this hysterically
+- **More to the Story with Lea Rubashkin-Wolff** — Lea Rubashkin (`more-to-the-story-with-lea-rubashkin-wolff`): Join host Lea Rubashkin-Wolff as she seeks the sacred in the everyday 
+- **Neshamos.org Podcast: Stories of Hope and Healing** — Neshamos.org (`neshamos-org-podcast`): We at Neshamos are on a mission to promote mental and emotional health
+- **Hope to Recharge** — Matana Poupko Jacobs (`hope-to-recharge`): The intention of this show is to bring hope and community to those who
+- **5 Minute Tanach Chapter - Yitzchok Lowy** — Yitzchok Lowy (`5-minute-tanach-chapter-yitzchok-lowy`): Short English Classes on the Daily Tanach Chapter according to the 929
+- **Lie of the Land - Mishpacha** — mishpachalieoftheland (`lie-of-the-land-mishpacha`): The Family First serial you couldn’t put down—now a compelling audiobo
+- **I've Got a Question!** — Shira Greenspan - The Koren Podcast Network (`ive-got-a-question-koren-kids`): I've Got a Question! is a place for kids to ask the questions they've 
 - **Building Jerusalem** — Yitzi Tuvel (`building-jerusalem`): Conversations with artists, scholars, politicians, and mystics.
 - **Yoreh Deah** — podcast@ou.org (`yoreh-deah-ou`): Yoreh Deah
-- **The Amida Army Podcast** — The Amida Army (`the-amida-army-podcast`): The Amida Army seeks to unite women across the globe in an effort to try to pray one Shemona Esrei per day as a merit for the chayalim, host
-- **The Middle Class** — Moshe Alpert (`the-middle-class-moshe-alpert`): The Middle Class explores the real financial life of the Orthodox middle class with honest, practical conversations. From tuition and housin
+- **The Middle Class** — Moshe Alpert (`the-middle-class-moshe-alpert`): The Middle Class explores the real financial life of the Orthodox midd
+- **The Amida Army Podcast** — The Amida Army (`the-amida-army-podcast`): The Amida Army seeks to unite women across the globe in an effort to t
 
 ## Possibly woman-hosted but not in Women (0)
 
