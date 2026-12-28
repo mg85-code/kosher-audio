@@ -3,11 +3,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jewdio Copyright and Removal Requests</title>
 <style>body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:680px;margin:0 auto;padding:24px 18px 60px;line-height:1.55;color:#1c1a17;background:#f6f3ec}h1{font-size:26px}h2{font-size:18px;margin-top:26px}p,li{font-size:15.5px}.muted{color:#6f6a5f}a{color:#b3262f}</style>
-</head><body>
+</head><body data-email="mgoldstein621@gmail.com"><!-- Contact email: change it here only. -->
 <h1>Copyright and removal requests</h1>
 <p>Jewdio helps people find and play podcasts from their public feeds. The audio plays from each podcast's own server. The podcasts belong to their creators.</p>
 <h2>Want something removed?</h2>
-<p>Email <a href="mailto:mgoldstein621@gmail.com?subject=Copyright%20or%20removal%20request">mgoldstein621@gmail.com</a> and tell us:</p>
+<p>Email <a class="email" href="#">the address below</a> and tell us:</p>
 <ol>
 <li>The podcast, episode or picture, with a link if you have one</li>
 <li>What you'd like: remove it, or fix its details</li>
@@ -23,4 +23,8 @@
 <h2>What happens next</h2>
 <p>We aim to act within 48 hours, not counting Shabbos and Yom Tov. We may ask a question to make sure the request is real. Once something is removed at the owner's request, we work to keep it from coming back.</p>
 <p class="muted"><a href="terms.html">Terms of use</a> · <a href="privacy.html">Privacy policy</a> · <a href="./">Jewdio</a></p>
+<script>
+(function(){var e=document.body.getAttribute("data-email"),s="?subject="+encodeURIComponent("Copyright or removal request");
+document.querySelectorAll("a.email").forEach(function(a){a.href="mailto:"+e+s;a.textContent=e;});})();
+</script>
 </body></html>
