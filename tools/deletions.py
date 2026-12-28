@@ -280,7 +280,7 @@ class Planner:
             L += ["", "## Examples (up to 20)", ""]
             for sid, eid in ex[:20]:
                 ep = all_eps.get(eid, {})
-                L.append(f"- **{self.titles.get(sid, sid)}**: {ep.get('title', eid)} ({ep.get('date', '')})")
+                L.append(f"- **{self.titles.get(sid) or sid}**: {ep.get('title', eid)} ({ep.get('date', '')})")
         if self.newly_hidden:
             L += ["", "## Podcasts hidden (feed gone 14 days)", ""] + [f"- {t} (`{s}`)" for s, t in self.newly_hidden]
         moved_ex = [(sid, o, n) for sid, m in self.moved.items() for o, n in m.items()][:10]
