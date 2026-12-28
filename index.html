@@ -203,6 +203,7 @@ details.epmore[open]>summary{padding-bottom:4px}
 .intgo:disabled{opacity:.45}
 .popsearch .pshead{display:flex; justify-content:space-between; align-items:baseline; margin:18px 2px 6px}
 .popsearch .pshead h3{margin:0}
+.mp-extra svg{vertical-align:-3px; margin:0 2px}
 #speedSheet .spdone{position:absolute; right:0; top:0; min-height:40px; padding:0 6px; background:none; border:none; color:var(--ondeep); font:inherit; font-size:15px; font-weight:700}
 /* Episode page: opens when you tap an episode */
 #epPage{position:fixed; inset:0; z-index:59; display:none; flex-direction:column; background:var(--deep); color:var(--ondeep); padding:calc(10px + env(safe-area-inset-top)) 0 0}
@@ -947,9 +948,9 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
     <img id="pImg" alt="">
     <div class="info"><div class="pt" id="pTitle"></div><div class="ps" id="pShow"></div></div>
     <div class="ctl">
-      <button id="pBack" class="mp-extra" title="Back 15 seconds">↺ 15</button>
+      <button id="pBack" class="mp-extra" title="Back 15 seconds" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3.5v5h5"/></svg>15</button>
       <button id="pPlay" class="main" title="Play or pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
-      <button id="pFwd" class="mp-extra" title="Forward 30 seconds">30 ↻</button>
+      <button id="pFwd" class="mp-extra" title="Forward 30 seconds" aria-label="Forward 30 seconds">30<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5v5h-5"/></svg></button>
       <button id="speedBtn" class="mp-extra" title="Playback speed">1×</button>
     </div>
   </div>
@@ -1482,9 +1483,9 @@ function purgeSavedQueue(handleCurrent){
 window.KA_purgeQueue = function(){ return purgeSavedQueue(true); };
 function hasArchive(show){ return show && show.episode_count > show.episodes.length; }
 function catalogText(s){ s=String(s||''); return (s.indexOf('\u2014')<0 && s.indexOf('\u2015')<0) ? s : s.replace(/\s*[\u2014\u2015]\s*/g, ', '); }
-function loadArchive(id){
+function loadArchive(id, force){
   const show = showById(id);
-  if(!hasArchive(show) || archiveLists.has(id)) return Promise.resolve(true);
+  if(!show || (!hasArchive(show) && !force) || archiveLists.has(id)) return Promise.resolve(true);
   if(archiveRequests.has(id)) return archiveRequests.get(id);
   if(!/^[A-Za-z0-9_-]+$/.test(id)) return Promise.resolve(false);
   const archiveBase = location.hostname === 'kosher-audio.web.app' ? 'https://mg85-code.github.io/kosher-audio/archives/' : 'archives/';
@@ -1493,7 +1494,14 @@ function loadArchive(id){
     if(!Array.isArray(items)) throw Error('archive');
     const eps = new Map(show.episodes.map(ep=>[ep.id, ep]));
     for(const ep of items){
-      if(!ep || episodeShowId(ep.id) !== id || eps.has(ep.id) || epBlocked(ep,show) || !/^https?:\/\//i.test(ep.audio || '')) continue;
+      if(!ep || episodeShowId(ep.id) !== id || epBlocked(ep,show) || !/^https?:\/\//i.test(ep.audio || '')) continue;
+      const have = eps.get(ep.id);
+      if(have){ // newest episodes: the archive has the full description and the episode's own picture
+        const d = catalogText(ep.description);
+        if(d && d.length > (have.description || '').length) have.description = d;
+        if(ep.image && (!have.image || have.image === show.image)) have.image = ep.image;
+        continue;
+      }
       const normalized = {...ep, title:catalogText(ep.title), description:catalogText(ep.description)};
       eps.set(ep.id, normalized); archiveIndex.set(ep.id, {show,ep:normalized});
     }
@@ -2956,6 +2964,10 @@ function openEpPage(id){
   const full = d.length >= 120 || /[.!?)"\u201d]$/.test(d);
   $("#epPDesc").textContent = full ? (d.length >= 390 && !/[.!?)"\u201d]$/.test(d) ? d + "\u2026" : d) : ""; $("#epPDesc").hidden = !full;
   syncEpPage();
+  if(!full && !archiveLists.has(x.show.id)){
+    const sid = x.show.id, want = id;
+    loadArchive(sid, true).then(()=>{ if(epPageId === want){ const y = epById(want); if(y && ((y.ep.description || "").length > d.length || (y.ep.image || "") !== art)) openEpPage(want); } });
+  }
   const pg = $("#epPage"); pg.querySelector(".ept-scroll").scrollTop = 0;
   pg.classList.add("show"); pg.setAttribute("aria-hidden", "false");
 }
@@ -3828,9 +3840,9 @@ let searchTimer = null;
 function saveSearchHist(q){ q = String(q || "").trim(); if(q.length < 3) return; try{ let hs = JSON.parse(localStorage.getItem("kaSearchHist")||"[]"); hs = [q, ...hs.filter(x=>x.toLowerCase()!==q.toLowerCase() && q.toLowerCase().indexOf(x.toLowerCase())!==0)].slice(0,8); localStorage.setItem("kaSearchHist", JSON.stringify(hs)); }catch(err){} }
 function searchStartPanel(){
   let hist = []; try{ hist = JSON.parse(localStorage.getItem("kaSearchHist")||"[]"); }catch(err){}
-  const row = (x, ic)=>`<button type="button" data-hist="${esc(x)}"><span class="ic">${ic}</span>${esc(x)}</button>`;
-  return `<div class="popsearch">` + (hist.length ? `<div class="pshead"><h3>Recent searches</h3><button type="button" class="seeall" data-histclear="1">Clear</button></div>` + hist.map(x=>row(x, "\u21BA")).join("") : "") +
-    `<h3>Popular</h3>` + ["Daf Yomi","Parsha","Halacha","Stories","Kids stories"].map(x=>row(x, "\u2197")).join("") + `</div>`;
+  const row = (x, ic)=>`<button type="button" data-hist="${esc(x)}"><span class="ic">${ic}</span>${esc(x)}</button>`; // icons are SVG, never text arrows (fonts draw those differently)
+  return `<div class="popsearch">` + (hist.length ? `<div class="pshead"><h3>Recent searches</h3><button type="button" class="seeall" data-histclear="1">Clear</button></div>` + hist.map(x=>row(x, '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>')).join("") : "") +
+    `<h3>Popular</h3>` + ["Daf Yomi","Parsha","Halacha","Stories","Kids stories"].map(x=>row(x, '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5l5.5-5.5 4 4 7.5-7.5"/><path d="M15 7.5h5.5V13"/></svg>')).join("") + `</div>`;
 }
 $("#search").addEventListener("focus", e=>{ if(!e.target.value.trim() && catalogState==="ready"){ main.innerHTML = searchStartPanel(); } });
 $("#search").addEventListener("keydown", e=>{ if(e.key==="Enter"){ var q=e.target.value.trim(); if(q.length>2){ try{ var hs=JSON.parse(localStorage.getItem("kaSearchHist")||"[]"); hs=[q,...hs.filter(x=>x.toLowerCase()!==q.toLowerCase() && q.toLowerCase().indexOf(x.toLowerCase())!==0)].slice(0,6); localStorage.setItem("kaSearchHist",JSON.stringify(hs)); }catch(err){} } e.target.blur(); } });
