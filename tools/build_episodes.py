@@ -251,6 +251,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--backfill-dir", type=Path, help="Merge records from a publisher-feed archive census")
     parser.add_argument("--dry-run", action="store_true", help="Work out what would be removed and write reports/deletions-test.md. Changes nothing.")
+    parser.add_argument("--remove-deleted", action="store_true", help="Actually remove deleted episodes (same as creating the file deletions_enabled).")
     parser.add_argument("--approve-large", action="store_true", help="A person checked: allow a run that removes more than the safety limits.")
     args = parser.parse_args()
     catalog = load_json(CATALOG, {"shows": []})
@@ -280,6 +281,13 @@ def main():
         fresh = planner.strip_dnl(key, parsed["episodes"] if parsed else [])
         plans[key] = planner.plan_show(key, show.get("title", key), fresh, known, full_read)
     audio_summary = None if args.backfill_dir else planner.run_audio_checks()
+    if not (args.remove_deleted or (ROOT / "deletions_enabled").exists()):
+        # Mendel has not approved removals yet: count and report only, remove nothing
+        # (the do-not-list still applies, because the owner asked).
+        for sid, ids in planner.gone.items():
+            for eid in ids:
+                planner.pending.setdefault(sid, []).append((eid, all_eps.get(eid, {}).get("title", ""), all_eps.get(eid, {}).get("date", ""), 99))
+        planner.gone = {}
     problems = planner.safety(sizes, sum(sizes.values()))
     report = planner.report(all_eps, args.dry_run, audio_summary, problems)
     REPORTS.mkdir(exist_ok=True)
