@@ -1166,7 +1166,7 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
     <h2 id="intH">What do you like to listen to?</h2>
     <p class="inthint">You can change this later.</p>
     <div class="intgrid" id="intGrid"></div>
-    <button type="button" class="bigbtn intgo" id="intGo" disabled>Pick at least one</button>
+    <button type="button" class="bigbtn intgo" id="intGo">Use the default Home</button>
   </div>
 </div>
 <div id="siySheet" role="dialog" aria-modal="true" aria-hidden="true">
@@ -1845,7 +1845,7 @@ let intPick = [];
 const intCk = '<span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
 function paintInterests(){
   $("#intGrid").innerHTML = interestList().map(t=>`<button type="button" data-intk="${t.k}" class="${intPick.includes(t.k)?"on":""}" aria-pressed="${intPick.includes(t.k)}"><span>${esc(t.label)}</span>${intCk}</button>`).join("");
-  const go = $("#intGo"); go.disabled = !intPick.length; go.textContent = intPick.length ? "Continue" : "Pick at least one";
+  const go = $("#intGo"); go.disabled = false; go.textContent = intPick.length ? "Continue" : "Use the default Home";
 }
 function openInterests(){
   intPick = myInterests().slice();
@@ -3014,7 +3014,7 @@ function kaWarmHost(url){ try{ const o = new URL(url).origin; if(kaWarmHosts.has
 document.addEventListener("pointerdown", e=>{
   const t = e.target; if(!t || !t.closest) return;
   const op = t.closest("[data-open]"); if(op){ loadArchive(op.dataset.open); return; }
-  const er = t.closest(".ep, .eptile, [data-play]"); if(er){ const pb = er.matches("[data-play]") ? er : er.querySelector("[data-play]"); const x = pb && epById(pb.dataset.play); if(x && x.ep.audio) kaWarmHost(x.ep.audio); }
+  const er = t.closest(".ep, .eptile, [data-play]"); if(er){ const pb = er.matches("[data-play]") ? er : er.querySelector("[data-play]"); const x = pb && epById(pb.dataset.play); if(x && x.ep.audio) kaWarmHost(x.ep.audio); if(x){ const a = x.ep.image || x.show.image; if(a) (new Image()).src = thumb(a, 600); } }
 }, {passive:true, capture:true});
 document.getElementById("search")?.addEventListener("focus", ()=>{ try{ arcMeta().catch(()=>{}); }catch(e){} }, {once:true});
 // When the phone is idle and on a good connection, fetch the full episode lists of the
@@ -3045,7 +3045,9 @@ function openEpPage(id){
   if(cur && cur.ep.id === id){ openFP(); return; }
   epPageId = id;
   const art = x.ep.image || x.show.image;
-  const im = $("#epPImg"); im.src = thumb(art, 600); im.dataset.fb = art; im.onerror = function(){ imgErr(this); }; im.alt = x.show.title;
+  const im = $("#epPImg"); im.alt = x.show.title; im.dataset.name = x.show.title; im.onerror = function(){ imgErr(this); };
+  im.dataset.fb = art; im.src = thumb(art, 160); // already on the phone from the list: appears instantly
+  const big = new Image(); big.decoding = "async"; big.onload = ()=>{ if(epPageId === id) im.src = big.src; }; big.src = thumb(art, 600);
   $("#epPT").textContent = x.ep.title; $("#epPShow").textContent = x.show.title;
   const d = cleanText(x.ep.description || "");
   // The daily episode list keeps only a few words for the newest episodes; a cut-off sentence looks broken, so hide it.
@@ -3656,7 +3658,7 @@ document.addEventListener("click", e=>{
     stagedTheme = stagedSection = stagedOpen = null;
     kaToast("Saved."); render(); return; }
   const ik = e.target.closest("[data-intk]"); if(ik){ const k = ik.dataset.intk; intPick = intPick.includes(k) ? intPick.filter(x=>x!==k) : [...intPick, k]; paintInterests(); return; }
-  if(e.target.closest("#intGo")){ if(intPick.length) saveInterests(intPick.slice()); return; }
+  if(e.target.closest("#intGo")){ saveInterests(intPick.slice()); return; }
   if(e.target.closest("#intSkip")){ saveInterests(myInterests()); return; }
   if(e.target.closest("[data-intopen]")){ openInterests(); return; }
   const stp = e.target.closest("[data-settopic]"); if(stp){ const k = stp.dataset.settopic, cur0 = myInterests(); lib.prefs.interests = cur0.includes(k) ? cur0.filter(x=>x!==k) : [...cur0, k]; store.set(lib); tabCache.home = null; openSet = "topics"; render(); return; }
