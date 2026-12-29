@@ -218,9 +218,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role=button]:focu
 .setlegal a{color:var(--muted); text-decoration:underline; text-underline-offset:3px; padding:6px 2px}
 /* ===== Player polish (like Spotify / Apple Music): proportion to the screen, calmer details ===== */
 #fp{background:linear-gradient(180deg, var(--fptint, #2a2522) 0%, var(--deep) 62%) !important; transition:background .6s ease}
-#fp .fp-artwrap{flex:1 1 auto; display:flex; align-items:center; justify-content:center; min-height:0; margin:8px 0 14px !important}
+#fp .fp-artwrap{flex:1 1 auto; display:flex; align-items:center; justify-content:center; min-height:110px; margin:8px 0 14px !important; overflow:hidden}
 /* artwork: as big as the screen allows, leaving room for everything else (no scrolling) */
-#fp #fpImg{width:min(calc(100vw - 48px), calc(100dvh - 440px), 440px) !important; height:min(calc(100vw - 48px), calc(100dvh - 440px), 440px) !important; min-width:150px; min-height:150px; border-radius:12px !important; object-fit:cover; box-shadow:0 22px 50px rgba(0,0,0,.5) !important; transform:scale(1); transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s}
+/* the picture fills the space left over, so it shrinks smoothly when the speed or sleep panel opens and never covers the title */
+#fp #fpImg{height:100% !important; width:auto !important; max-height:min(calc(100vw - 48px), 440px) !important; max-width:min(calc(100vw - 48px), 440px) !important; aspect-ratio:1/1; min-width:0; min-height:0; border-radius:12px !important; object-fit:cover; box-shadow:0 22px 50px rgba(0,0,0,.5) !important; transform:scale(1); transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s}
 #fp.fp-paused #fpImg{transform:scale(.9); box-shadow:0 10px 26px rgba(0,0,0,.35) !important}
 /* title: two lines at most, then the podcast name in a quieter tone */
 #fp .fp-t{font-size:clamp(19px,5.4vw,24px) !important; line-height:1.22 !important; letter-spacing:-.02em !important; font-weight:760; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2 !important; overflow:hidden; width:100%; max-width:490px; margin-inline:auto}
@@ -244,6 +245,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role=button]:focu
 #fp .fp-acts button svg{background:rgba(255,255,255,.07) !important}
 #fp .fp-acts button small{opacity:.7 !important; font-weight:600 !important}
 @media (prefers-reduced-motion: reduce){ #fp #fpImg, #fp button{transition:none} }
+/* speed and sleep panels line up with the rest of the player, not the full screen width */
+#speedVal{cursor:pointer}
+#epPage .ept-top{width:100%; max-width:560px; margin:0 auto; box-sizing:border-box}
+#fp #speedSheet, #fp #sleepSheet{width:100%; max-width:560px; margin-inline:auto !important; box-sizing:border-box}
+/* computer screens: the mini player sits in the content area, never under the side menu */
+@media (min-width:1000px){ #player{left:calc(236px + 24px) !important; right:24px !important; max-width:980px !important; margin:0 auto !important} }
 /* swipe-down areas: the player (except sliders) and the top of the episode page */
 #fp{touch-action:none}
 #fp input, #fp #speedSheet, #fp #sleepSheet{touch-action:auto}
@@ -2907,6 +2914,8 @@ $("#speedTicks").addEventListener("click", e=>{
   setTimeout(()=>$("#speedSheet").classList.add("hidden"), 350);
 });
 $("#speedDone").addEventListener("click", ()=>$("#speedSheet").classList.add("hidden"));
+// tapping the big speed number goes straight back to normal speed
+$("#speedVal").addEventListener("click", ()=>{ applySpeed(1, true); });
 document.addEventListener("click", e=>{
   const ss = $("#speedSheet"); if(ss.classList.contains("hidden")) return;
   if(e.target.closest("#speedSheet,#fpSpeed,#speedBtn")) return;
