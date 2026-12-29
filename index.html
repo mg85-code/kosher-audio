@@ -244,6 +244,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role=button]:focu
 #fp .fp-acts button svg{background:rgba(255,255,255,.07) !important}
 #fp .fp-acts button small{opacity:.7 !important; font-weight:600 !important}
 @media (prefers-reduced-motion: reduce){ #fp #fpImg, #fp button{transition:none} }
+/* swipe-down areas: the player (except sliders) and the top of the episode page */
+#fp{touch-action:none}
+#fp input, #fp #speedSheet, #fp #sleepSheet{touch-action:auto}
+#epPage .ept-top, #epPImg{touch-action:none}
 /* Kids mode: no sign-in, feedback, voice notes, alerts, sponsoring, app download or claims */
 body.nosponsor [data-sponsoropen], body.kids .fblink, body.kids [data-feedback], body.kids [data-sponsoropen], body.kids .dlapp, body.kids [data-signinrow], body.kids [data-claimshow], body.kids #fchat{display:none!important}
 #speedSheet .spdone{position:absolute; right:0; top:0; min-height:40px; padding:0 6px; background:none; border:none; color:var(--ondeep); font:inherit; font-size:15px; font-weight:700}
@@ -2867,9 +2871,13 @@ $("#pFwd").addEventListener("click", ()=>{ audio.currentTime = Math.min(audio.du
 $("#pSeek").addEventListener("input", e=>{ if(audio.duration) audio.currentTime = audio.duration * e.target.value / 1000; });
 $("#speedBtn").addEventListener("click", ()=>{ $("#speedSheet").classList.toggle("hidden"); });
 const speedSlider = $("#speedSlider");
+let speedDragging = false;
+speedSlider.addEventListener("pointerdown", ()=>{ speedDragging = true; });
+addEventListener("pointerup", ()=>{ speedDragging = false; });
 speedSlider.addEventListener("input", ()=>{
   let v = parseFloat(speedSlider.value);
-  if(Math.abs(v - 1) < 0.06){ v = 1; speedSlider.value = 1; }
+  // a finger dragging past 1.0x clicks into place there; arrow keys move in small steps freely
+  if(speedDragging && Math.abs(v - 1) < 0.06){ v = 1; speedSlider.value = 1; }
   applySpeed(v, false);
 });
 speedSlider.addEventListener("change", ()=> applySpeed(curSpeed, true));
@@ -3062,7 +3070,9 @@ function openEpPage(id){
   pg.classList.add("show"); pg.setAttribute("aria-hidden", "false");
 }
 function closeEpPage(){ epPageId = null; const pg = $("#epPage"); pg.classList.remove("show"); pg.setAttribute("aria-hidden", "true"); }
-$("#epPClose").addEventListener("click", closeEpPage);
+function slideCloseEpPage(){ const pg = $("#epPage"); if(!pg.classList.contains("show") || pg.dataset.closing) return; pg.dataset.closing = "1"; slideDownClose(pg, ()=>{ delete pg.dataset.closing; closeEpPage(); }) || (delete pg.dataset.closing); }
+$("#epPClose").addEventListener("click", slideCloseEpPage);
+makeSwipeDown($("#epPage"), $("#epPage .ept-scroll"), ()=>$("#epPage").classList.contains("show"), slideCloseEpPage);
 $("#epPPlay").addEventListener("click", ()=>{
   const id = epPageId; if(!id) return;
   if(!(cur && cur.ep.id === id)) playEp(id);
@@ -3193,53 +3203,55 @@ const fpPanel = $("#fp"), fpDrag = $("#fpDrag");
 const reducedPlayerMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let playerDrag = null, playerCloseAnimation = null;
 function clearPlayerTransform(){ fpPanel.style.transform = ""; fpPanel.style.borderRadius = ""; }
+/* Closing feels like the sheet really goes down: it follows your finger, then slides off the bottom. */
+function slideDownClose(panel, done, fast){
+  if(reducedPlayerMotion.matches || !panel.animate){ done(); return; }
+  const start = getComputedStyle(panel).transform;
+  const a = panel.animate([{transform: start === "none" ? "translateY(0)" : start}, {transform: "translateY(100%)"}],
+    {duration: fast ? 170 : 260, easing: "cubic-bezier(.4,0,.7,.2)", fill: "forwards"});
+  a.onfinish = ()=>{ done(); a.cancel(); panel.style.transform = ""; };
+  return a;
+}
 function motionClosePlayer(){
   if(!fpPanel.classList.contains("show") || playerCloseAnimation) return;
-  const box = playerEl.getBoundingClientRect();
-  if(reducedPlayerMotion.matches || !fpPanel.animate || !box.width){ closeFP(); return; }
-  const start = getComputedStyle(fpPanel).transform;
-  const round = getComputedStyle(fpPanel).borderRadius;
-  const sx = box.width / fpPanel.offsetWidth, sy = box.height / fpPanel.offsetHeight;
-  const animation = fpPanel.animate([
-    {transform:start,borderRadius:round,opacity:1},
-    {transform:`translate(${box.left}px,${box.top}px) scale(${sx},${sy})`,borderRadius:"16px",opacity:.08}
-  ],{duration:220,easing:"cubic-bezier(.24,.72,.24,1)",fill:"forwards"});
-  playerCloseAnimation=animation;
-  animation.onfinish=()=>{ if(playerCloseAnimation===animation) closeFP(); };
+  playerCloseAnimation = slideDownClose(fpPanel, closeFP, playerDragFast) || null; playerDragFast = false;
 }
-fpDrag.addEventListener("pointerdown",e=>{
-  if(!e.isPrimary || e.button!==0 || e.target.closest("button") || playerCloseAnimation || fpPanel.scrollTop>1) return;
-  playerDrag={id:e.pointerId,x:e.clientX,y:e.clientY,lastY:e.clientY,lastT:e.timeStamp,speed:0};
-  fpDrag.setPointerCapture(e.pointerId);
-});
-fpDrag.addEventListener("pointermove",e=>{
-  const d=playerDrag;
-  if(!d || d.id!==e.pointerId) return;
-  const y=Math.max(0,e.clientY-d.y);
-  if(Math.abs(e.clientX-d.x)>y+28){ playerDrag=null; clearPlayerTransform(); return; }
-  const elapsed=e.timeStamp-d.lastT;
-  if(elapsed>0) d.speed=(e.clientY-d.lastY)/elapsed;
-  d.lastY=e.clientY; d.lastT=e.timeStamp;
-  if(reducedPlayerMotion.matches) return;
-  const scale=Math.max(.91,1-y/2000), x=(1-scale)*fpPanel.offsetWidth/2;
-  fpPanel.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
-  fpPanel.style.borderRadius=`${Math.min(16,y/10)}px`;
-});
-function endPlayerDrag(e){
-  const d=playerDrag;
-  if(!d || d.id!==e.pointerId) return;
-  playerDrag=null;
-  const y=e.clientY-d.y;
-  if(e.type==="pointerup" && (y>Math.min(112,innerHeight*.18) || (y>24 && d.speed>.65 && e.timeStamp-d.lastT<100))){ motionClosePlayer(); return; }
-  const from=getComputedStyle(fpPanel).transform, round=getComputedStyle(fpPanel).borderRadius;
-  clearPlayerTransform();
-  if(!reducedPlayerMotion.matches && from!=="none" && fpPanel.animate){
-    fpPanel.animate([{transform:from,borderRadius:round},{transform:"none",borderRadius:"0px"}],{duration:160,easing:"ease-out"});
-  }
+let playerDragFast = false;
+/* Drag down from anywhere on the sheet (not on a slider), when it is scrolled to the top. */
+function makeSwipeDown(panel, scroller, isOpen, close, setFast){
+  let d = null;
+  panel.addEventListener("pointerdown", e=>{
+    if(!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0) || !isOpen()) return;
+    if(e.target.closest("input,textarea,select,#speedSheet,#sleepSheet,.ept-d") || (scroller && scroller.scrollTop > 1)) return;
+    delete panel.dataset.dragged;
+    d = {id: e.pointerId, x: e.clientX, y: e.clientY, lastY: e.clientY, lastT: e.timeStamp, speed: 0, on: false};
+  });
+  panel.addEventListener("pointermove", e=>{
+    if(!d || d.id !== e.pointerId) return;
+    const dy = e.clientY - d.y, dx = e.clientX - d.x;
+    if(!d.on){
+      if(Math.abs(dx) > 10 && Math.abs(dx) > dy) { d = null; return; }
+      if(dy < 10) return;
+      d.on = true; panel.dataset.dragged = "1"; try{ panel.setPointerCapture(e.pointerId); }catch(_){}
+      panel.style.transition = "none";
+    }
+    const el = e.timeStamp - d.lastT; if(el > 0) d.speed = (e.clientY - d.lastY) / el;
+    d.lastY = e.clientY; d.lastT = e.timeStamp;
+    panel.style.transform = `translateY(${Math.max(0, dy)}px)`;
+  });
+  const end = e=>{
+    if(!d || d.id !== e.pointerId) return;
+    const was = d; d = null; if(!was.on) return;
+    const dy = e.clientY - was.y;
+    if(e.type === "pointerup" && (dy > Math.min(120, innerHeight * .18) || (dy > 30 && was.speed > .6))){ if(setFast) setFast(was.speed > .9); close(); return; }
+    const from = getComputedStyle(panel).transform; panel.style.transform = "";
+    if(!reducedPlayerMotion.matches && from !== "none" && panel.animate) panel.animate([{transform: from}, {transform: "translateY(0)"}], {duration: 200, easing: "cubic-bezier(.2,.8,.2,1)"});
+  };
+  panel.addEventListener("pointerup", end); panel.addEventListener("pointercancel", end);
+  // a drag that started on a button should not also tap it
+  panel.addEventListener("click", e=>{ if(panel.dataset.dragged){ e.stopPropagation(); e.preventDefault(); delete panel.dataset.dragged; } }, true);
 }
-fpDrag.addEventListener("pointerup",endPlayerDrag);
-fpDrag.addEventListener("pointercancel",endPlayerDrag);
-fpDrag.addEventListener("lostpointercapture",endPlayerDrag);
+makeSwipeDown(fpPanel, fpPanel, ()=>fpPanel.classList.contains("show") && !playerCloseAnimation, motionClosePlayer, v=>{ playerDragFast = v; });
 $("#fpClose").addEventListener("click", motionClosePlayer);
 $("#fpPlay").addEventListener("click", togglePlay);
 $("#fpBack").addEventListener("click", ()=>{ audio.currentTime = Math.max(0, audio.currentTime - 15); });
@@ -3484,14 +3496,7 @@ $("#lrnSheet").addEventListener("click", e=>{
   if(tab === "home" && !openShowId && !query && !menuOpen) renderHome();
   if(ep){ kaToast("Saved. Playing the newest " + (s.title || "episode") + "."); playEp(ep.id); }
 });
-let fpTouchY = null;
-$("#fp").addEventListener("touchstart", e=>{ fpTouchY = e.touches[0].clientY; }, {passive:true});
-$("#fp").addEventListener("touchend", e=>{
-  if(fpTouchY === null) return;
-  const dy = e.changedTouches[0].clientY - fpTouchY;
-  fpTouchY = null;
-  if(dy > 70 && $("#fp").scrollTop <= 0) closeFP();
-}, {passive:true});
+// (Swipe-down to close the player lives in makeSwipeDown: it follows the finger and slides down.)
 document.addEventListener("keydown", e=>{
   const sheet=$("#epSheet");
   if(e.key === "Tab" && sheet.classList.contains("show")){
@@ -3754,8 +3759,8 @@ function kaCloseTop(){
   else if(L === "shareSheet") closeShare();
   else if(L === "epSheet") closeSheet();
   else if(L === "qv") closeQueue();
-  else if(L === "epPage") closeEpPage();
-  else if(L === "fp") closeFP();
+  else if(L === "epPage") slideCloseEpPage();
+  else if(L === "fp") motionClosePlayer();
   else if(L === "car") closeCar();
   else if(L === "menu"){ menuOpen = false; render(); window.scrollTo(0,0); }
   else if(L === "playlist"){ openPlaylistId = null; render(); }
