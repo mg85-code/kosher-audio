@@ -208,6 +208,7 @@ details.epmore[open]>summary{padding-bottom:4px}
 .wmlink{display:inline-block; color:inherit}
 h1.wm{position:relative}
 .wmtm{position:absolute; top:2px; right:-13px; font-size:11px; font-weight:600; color:var(--muted); line-height:1}
+.betatag{flex:none; align-self:center; margin:0 auto 0 18px; transform:translateY(-6px); padding:3px 8px 2px; border:1px solid var(--line); border-radius:999px; background:none; color:var(--muted); font:inherit; font-size:10.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; line-height:1.4; cursor:pointer}
 footer .tm{font-size:.7em; vertical-align:super; line-height:0}
 .footlinks{display:flex; justify-content:center; flex-wrap:wrap; gap:6px 18px; margin-top:10px; font-size:13px}
 .footlinks a{color:var(--muted); text-decoration:underline; text-underline-offset:3px; padding:4px 2px}
@@ -935,7 +936,7 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 </script>
 <header class="top">
   <div class="brand">
-    <h1 class="wm"><a href="./" class="wmlink" data-gohome="1" aria-label="Jewdio, go to Home"><img class="wm-d" src="wordmark-dark.png" alt="" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></a><span class="wmtm" aria-label="trademark">™</span></h1><button type="button" class="topgear" data-libsettings="1" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <h1 class="wm"><a href="./" class="wmlink" data-gohome="1" aria-label="Jewdio, go to Home"><img class="wm-d" src="wordmark-dark.png" alt="" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></a><span class="wmtm" aria-label="trademark">™</span></h1><button type="button" class="betatag" data-beta="1" aria-label="Jewdio is in beta. Tap to send feedback">Beta</button><button type="button" class="topgear" data-libsettings="1" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
   <div class="searchrow"><input id="search" type="search" placeholder="Search podcasts, speakers, episodes…" aria-label="Search"></div>
 </header>
@@ -1251,9 +1252,9 @@ window.imgErr = function(img){
   var fb = img.getAttribute && img.getAttribute("data-fb");
   if(fb){ img.removeAttribute("data-fb"); img.src = fb; return; }
   img.onerror = null;
-  var nm = (img.getAttribute("alt") || "K"), hh = 0; for(var k=0;k<nm.length;k++) hh = (hh*31 + nm.charCodeAt(k)) >>> 0;
+  var nm = (img.getAttribute("data-name") || img.getAttribute("alt") || "K"), hh = 0; for(var k=0;k<nm.length;k++) hh = (hh*31 + nm.charCodeAt(k)) >>> 0;
   var TILEC = ["#3d5a80","#6a4c93","#2a7f62","#b5532f","#8a5a44","#a23b5a","#4a6741","#34607d"][hh % 8];
-  var L = (Array.from((img.getAttribute("alt") || "K").trim())[0] || "K").toUpperCase().replace(/[&<>"]/g, "K");
+  var L = (Array.from((img.getAttribute("data-name") || img.getAttribute("alt") || "K").trim())[0] || "K").toUpperCase().replace(/[&<>"]/g, "K");
   img.src = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='" + TILEC + "'/><text x='50' y='69' font-size='54' font-family='Arial,Helvetica,sans-serif' font-weight='bold' fill='#ffffff' text-anchor='middle'>" + L + "</text></svg>");
 };
 function cleanText(s){
@@ -1623,7 +1624,7 @@ function bmRow(o){
 function showCard(s, badge){
   return `<button class="showcard" data-open="${s.id}">
     ${badge ? `<span class="cbadge">${badge} new</span>` : ""}
-    ${(()=>{ const src=(window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image; return src ? `<img loading="lazy" decoding="async" src="${esc(thumb(src,300))}" data-fb="${esc(src)}" alt="" onerror="imgErr(this)">` : `<img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="${esc(s.title)}" onerror="imgErr(this)" onload="imgErr(this)">`; })()}
+    ${(()=>{ const src=(window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image; return src ? `<img loading="lazy" decoding="async" src="${esc(thumb(src,300))}" data-fb="${esc(src)}" alt="" data-name="${esc(s.title)}" onerror="imgErr(this)">` : `<img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="${esc(s.title)}" onerror="imgErr(this)" onload="imgErr(this)">`; })()}
     <div class="t">${esc(s.title)}</div>${authorLine(s)}</button>`;
 }
 /* Who is speaking: a rabbi / speaker named in the title, else the podcast's host. */
@@ -1865,7 +1866,7 @@ function parshaRow(){
   }
   if(out.length < 3) return "";
   return `<div class="hrowh"><h2 class="sec">This Week: ${esc(hc.parsha.t.replace(/-/g," - "))}</h2></div><div class="hrow" data-noswipe>` + out.map(x=>{ const art = x.ep.image || x.show.image;
-    return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
+    return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="" data-name="${esc(x.show.title)}" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
 }
 /* Upcoming Yom Tov / fast day shelf (Hebcal, diaspora). Wrong data is worse than none: if anything fails, no shelf. */
 const KA_HOLI = [
@@ -1924,7 +1925,7 @@ function holidayRow(){
   if(out.length < 3) return "";
   const when = up.days === 0 ? "" : up.days === 1 ? " (tomorrow)" : ` (in ${up.days} days)`;
   return `<div class="hrowh"><h2 class="sec">${up.days === 0 ? "" : "Coming up: "}${esc(up.h.label)}${when}</h2></div><div class="hrow" data-noswipe>` + out.map(x=>{ const art = x.ep.image || x.show.image;
-    return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
+    return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="" data-name="${esc(x.show.title)}" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
 }
 function openLearnPick(k){
   const c = LEARN.find(x=>x.k===k); if(!c) return;
@@ -3607,6 +3608,7 @@ document.addEventListener("click", e=>{
   const hb = e.target.closest("[data-hist]"); if(hb){ query = hb.dataset.hist; const si2 = document.getElementById("search"); if(si2) si2.value = query; render(); return; }
   if(e.target.closest("[data-sponsoropen]")){ openSponsor(); return; }
   if(e.target.closest("[data-gohome]")){ e.preventDefault(); goHome(); return; }
+  if(e.target.closest("[data-beta]")){ if(kidsMode()) kaToast("Jewdio is in beta."); else { kaToast("Jewdio is in beta. Tell us what to improve."); setTimeout(()=>document.querySelector("[data-feedback]")?.click(), 900); } return; }
   if(e.target.closest("[data-sponsorclose]") || e.target.closest("#spCancel")){ closeSponsor(); return; }
   const sk = e.target.closest("[data-spkind]"); if(sk){ spKind = sk.dataset.spkind;
     document.querySelectorAll("[data-spkind]").forEach(b=>b.classList.toggle("on", b===sk));
