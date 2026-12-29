@@ -1,6 +1,6 @@
 // Kosher Audio helper (Cloudflare Worker, free tier). Resolves links to public audio files,
 // streams them with CORS, and stores feedback. No keys, no paid services.
-const ALLOWED_ORIGINS = ['https://kosher-audio.web.app', 'https://kosher-audio.firebaseapp.com', 'http://localhost:5000', 'http://localhost:8080'];
+const ALLOWED_ORIGINS = ['https://kosher-audio.web.app', 'https://kosher-audio.firebaseapp.com', 'https://jewdio.app', 'https://www.jewdio.app', 'http://localhost:5000', 'http://localhost:8080'];
 const UA = 'Mozilla/5.0 (compatible; KosherAudio/1.0)';
 
 const cors = (req, extra = {}) => {
