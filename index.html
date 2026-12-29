@@ -1275,6 +1275,10 @@ window.KA_LOGO_TILE = KA_LOGO_TILE;
    3000px / 0.5MB; tiles need ~300px. imgErr falls back to the original via data-fb. */
 /* The public address used in share links. Switch to "https://jewdio.app" once it is live.
    Both addresses open the same site. */
+/* Admin check by a short fingerprint of the email (the address itself is not in the page).
+   The real protection is the database rules; this only shows or hides the dashboard button. */
+function KA_isAdminEmail(e){ let h = 0x811c9dc5; for(const b of new TextEncoder().encode(String(e || "").toLowerCase())){ h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h === 3903699373; }
+window.KA_isAdminEmail = KA_isAdminEmail;
 const KA_SITE = "https://kosher-audio.web.app";
 const KA_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
 function thumb(u, w){
@@ -4302,7 +4306,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   window.KA_paintOwner = paintOwner;
   window.KA_refreshBadge = function () {
     var badge = document.getElementById("dashBadge");
-    if (!badge || !window.KASYNC.user || !(window.KASYNC.user.uid === ADMIN_UID || (window.KASYNC.user.email||"").toLowerCase()==="mendelgoldstein85@gmail.com")) return;
+    if (!badge || !window.KASYNC.user || !(window.KASYNC.user.uid === ADMIN_UID || KA_isAdminEmail(window.KASYNC.user.email))) return;
     var cols = ["kosherReports", "kosherClaims", "kosherSponsorRequests"];
     Promise.all(cols.map(function (c) {
       return FB.F.getDocs(FB.F.collection(FB.db, c)).then(function (snap) {
@@ -4680,9 +4684,9 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<details style="margin-top:14px"><summary style="color:var(--muted);font-size:13px;cursor:pointer">More</summary><button type="button" id="kaDeleteAcct" style="background:none;border:none;color:var(--muted);font-size:13px;padding:10px 0;cursor:pointer">Delete my account</button></details>' +
         '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div>" +
         "" + "</div>";
-      var dt = document.getElementById("dashTab"); if (dt) dt.style.display = (u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com") ? "" : "none";
-      if ((u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com") && window.KA_refreshBadge) window.KA_refreshBadge();
-      if ((u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com") && !window.__kaBadgeTimer) {
+      var dt = document.getElementById("dashTab"); if (dt) dt.style.display = (u.uid === ADMIN_UID || KA_isAdminEmail(u.email)) ? "" : "none";
+      if ((u.uid === ADMIN_UID || KA_isAdminEmail(u.email)) && window.KA_refreshBadge) window.KA_refreshBadge();
+      if ((u.uid === ADMIN_UID || KA_isAdminEmail(u.email)) && !window.__kaBadgeTimer) {
         window.__kaBadgeTimer = setInterval(function () { if (window.KA_refreshBadge) window.KA_refreshBadge(); }, 30000);
         document.addEventListener("visibilitychange", function () { if (!document.hidden && window.KA_refreshBadge) window.KA_refreshBadge(); });
       }
@@ -5127,8 +5131,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         window.KASYNC.user = u;
         window.KA_signedIn = !!u;
         var dtb = document.getElementById("dashTab");
-        if (dtb) dtb.style.display = u && (u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com") ? "" : "none";
-        if (u && (u.uid === ADMIN_UID || (u.email||"").toLowerCase()==="mendelgoldstein85@gmail.com")) {
+        if (dtb) dtb.style.display = u && (u.uid === ADMIN_UID || KA_isAdminEmail(u.email)) ? "" : "none";
+        if (u && (u.uid === ADMIN_UID || KA_isAdminEmail(u.email))) {
           setTimeout(function () { if (window.KA_refreshBadge) window.KA_refreshBadge(); }, 800);
           if (!window.__kaBadgeTimer) {
             window.__kaBadgeTimer = setInterval(function () { if (window.KA_refreshBadge) window.KA_refreshBadge(); }, 30000);
