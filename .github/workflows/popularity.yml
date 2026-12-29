@@ -1,0 +1,36 @@
+name: Podcast popularity (Apple ratings)
+# Daily batch; each podcast is re-measured about once a week. Reads public Apple pages only.
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [popularity-test]
+permissions:
+  contents: write
+concurrency:
+  group: popularity
+  cancel-in-progress: false
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Measure (test branch: first 120 podcasts, report only)
+        env:
+          ONLY: ${{ github.ref_name == 'popularity-test' && '120' || '0' }}
+        run: python3 tools/popularity.py
+      - name: Save
+        run: |
+          git config user.name jewdio-bot; git config user.email jewdio-bot@users.noreply.github.com
+          if [ "${{ github.ref_name }}" = "popularity-test" ]; then
+            cp reports/popularity.md /tmp/p.md
+            git checkout --orphan popularity-test-results; git rm -rfq . >/dev/null
+            cp /tmp/p.md popularity.md; git add popularity.md; git commit -qm "popularity test report"; git push -f origin popularity-test-results
+          else
+            git add popularity.json pop.json reports/popularity.md
+            git diff --cached --quiet || { git commit -qm "Update podcast popularity"; git pull --rebase -q && git push; }
+          fi
