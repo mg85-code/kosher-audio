@@ -3,6 +3,7 @@
 <head>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://wsrv.nl" crossorigin>
+<link rel="preconnect" href="https://mg85-code.github.io" crossorigin>
 <link rel="dns-prefetch" href="https://www.hebcal.com">
 <link rel="preload" href="episodes.json" as="fetch" crossorigin>
 <meta charset="UTF-8">
@@ -1246,6 +1247,7 @@ window.KA_LOGO_TILE = KA_LOGO_TILE;
    3000px / 0.5MB; tiles need ~300px. imgErr falls back to the original via data-fb. */
 function thumb(u, w){
   if(!u || !/^https?:\/\//i.test(u)) return u || "";
+  w = w <= 160 ? 160 : w <= 360 ? 360 : 600; // three sizes only, so a picture loaded once is reused everywhere
   return "https://wsrv.nl/?url=" + encodeURIComponent(u) + "&w=" + w + "&h=" + w + "&fit=cover&output=webp&q=80";
 }
 window.imgErr = function(img){
@@ -2969,6 +2971,28 @@ $("#qvBody").addEventListener("click", e=>{
 $("#shPlayNext").addEventListener("click", ()=>{ const id = sheetEpId; closeSheet(); if(id) addToQueue(id, true); });
 $("#shQueue").addEventListener("click", ()=>{ const id = sheetEpId; closeSheet(); if(id) addToQueue(id, false); });
 
+/* ---------- Load ahead: start fetching the moment a finger touches ---------- */
+const kaWarmHosts = new Set();
+function kaWarmHost(url){ try{ const o = new URL(url).origin; if(kaWarmHosts.has(o) || kaWarmHosts.size > 40) return; kaWarmHosts.add(o);
+  const l = document.createElement("link"); l.rel = "preconnect"; l.href = o; l.crossOrigin = "anonymous"; document.head.appendChild(l); }catch(e){} }
+document.addEventListener("pointerdown", e=>{
+  const t = e.target; if(!t || !t.closest) return;
+  const op = t.closest("[data-open]"); if(op){ loadArchive(op.dataset.open); return; }
+  const er = t.closest(".ep, .eptile, [data-play]"); if(er){ const pb = er.matches("[data-play]") ? er : er.querySelector("[data-play]"); const x = pb && epById(pb.dataset.play); if(x && x.ep.audio) kaWarmHost(x.ep.audio); }
+}, {passive:true, capture:true});
+document.getElementById("search")?.addEventListener("focus", ()=>{ try{ arcMeta().catch(()=>{}); }catch(e){} }, {once:true});
+// When the phone is idle and on a good connection, fetch the full episode lists of the
+// podcasts you follow, so opening them is instant. Skipped on Data Saver or slow networks.
+setTimeout(function warmFollowed(){
+  try{
+    const cn = navigator.connection || {};
+    if(cn.saveData || /2g/.test(cn.effectiveType || "")) return;
+    const ids = (lib.follows || []).slice(0, 12); let i = 0;
+    const next = ()=>{ if(i >= ids.length) return; const id = ids[i++];
+      (window.requestIdleCallback || setTimeout)(()=>{ loadArchive(id).finally(next); }); };
+    next();
+  }catch(e){}
+}, 6000);
 /* ---------- Episode page: tap an episode to see it and play it ---------- */
 let epPageId = null;
 function syncEpPage(){
