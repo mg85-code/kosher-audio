@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - name: Measure (test branch: first 120 podcasts, report only)
+      - name: "Measure (test branch: first 120 podcasts, report only)"
         env:
           ONLY: ${{ github.ref_name == 'popularity-test' && '120' || '0' }}
         run: python3 tools/popularity.py
