@@ -1273,6 +1273,10 @@ const KA_LOGO_TILE = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='htt
 window.KA_LOGO_TILE = KA_LOGO_TILE;
 /* Small copies of podcast art (free resizing service). Full-size art is often
    3000px / 0.5MB; tiles need ~300px. imgErr falls back to the original via data-fb. */
+/* The public address used in share links. Switch to "https://jewdio.app" once it is live.
+   Both addresses open the same site. */
+const KA_SITE = "https://kosher-audio.web.app";
+const KA_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
 function thumb(u, w){
   if(!u || !/^https?:\/\//i.test(u)) return u || "";
   w = w <= 160 ? 160 : w <= 360 ? 360 : 600; // three sizes only, so a picture loaded once is reused everywhere
@@ -1353,8 +1357,8 @@ function showSiyumDone(y){
     if(ev.target.closest("[data-siyclose]")){ el.remove(); return; }
     if(ev.target.closest("[data-siyshare]")){
       const t = `I just finished ${y.name}${s ? " with " + s.title : ""} on Jewdio. Mazel tov!`;
-      if(navigator.share) navigator.share({text: t, url: "https://kosher-audio.web.app/"}).catch(()=>{});
-      else if(navigator.clipboard) navigator.clipboard.writeText(t + " https://kosher-audio.web.app/").then(()=>kaToast("Copied. Paste it to share."), ()=>{});
+      if(navigator.share) navigator.share({text: t, url: KA_SITE + "/"}).catch(()=>{});
+      else if(navigator.clipboard) navigator.clipboard.writeText(t + " " + KA_SITE + "/").then(()=>kaToast("Copied. Paste it to share."), ()=>{});
       return;
     }
     if(ev.target.closest("[data-siynext]")){ el.remove(); openSiyumStart(y.show, nx); }
@@ -1540,7 +1544,7 @@ function loadArchive(id, force){
   if(!show || (!hasArchive(show) && !force) || archiveLists.has(id)) return Promise.resolve(true);
   if(archiveRequests.has(id)) return archiveRequests.get(id);
   if(!/^[A-Za-z0-9_-]+$/.test(id)) return Promise.resolve(false);
-  const archiveBase = location.hostname === 'kosher-audio.web.app' ? 'https://mg85-code.github.io/kosher-audio/archives/' : 'archives/';
+  const archiveBase = KA_LOCAL ? 'archives/' : 'https://mg85-code.github.io/kosher-audio/archives/';
   const url = archiveBase + encodeURIComponent(id) + '.json';
   const request = fetch(url).then(r=>{ if(!r.ok) throw Error('archive'); return r.json(); }).then(items=>{
     if(!Array.isArray(items)) throw Error('archive');
@@ -2022,7 +2026,7 @@ function renderHome(){
   h += holidayRow();
   if(!kidsMode()) h += `<button type="button" class="hometopics" data-intopen="1">${ints.length ? "Change your topics" : "Choose your topics"}</button>`;
   if(!noSponsor()) h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
-  if(KA_APK_READY && /Android/i.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches && !document.referrer.startsWith("android-app://")) h += `<a class="dlapp" href="https://kosher-audio.web.app/dl/jewdio.apk"><span class="dlic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span><span class="dlt"><b>Download the app</b><small>Free for Android</small></span></a>`;
+  if(KA_APK_READY && /Android/i.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches && !document.referrer.startsWith("android-app://")) h += `<a class="dlapp" href="dl/jewdio.apk"><span class="dlic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span><span class="dlt"><b>Download the app</b><small>Free for Android</small></span></a>`;
   main.innerHTML = h;
   maybeAskInterests();
 }
@@ -2119,7 +2123,7 @@ function renderMenu(){
   
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
-  if(/Android/i.test(navigator.userAgent) && !inApp) h += acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Installing again updates it.</p><a class="bigbtn" href="https://kosher-audio.web.app/dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`);
+  if(/Android/i.test(navigator.userAgent) && !inApp) h += acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Installing again updates it.</p><a class="bigbtn" href="dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`);
   if(!inAndroidApp()) h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
   h += acc("fb","Feedback", `<p class="acctnote">Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`);
   h += `<p class="setlegal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms of use</a><a href="copyright.html" target="_blank" rel="noopener">Copyright</a></p>`;
@@ -2406,7 +2410,7 @@ function rankedCatalogMatches(items, score){
   return matches.sort((a,b)=>a.rank-b.rank).map(x=>x.item);
 }
 /* ---------- full-archive episode search (index on GitHub Pages, built daily by tools/build_search.py) ---------- */
-const ARC_BASE = location.hostname === 'kosher-audio.web.app' ? 'https://mg85-code.github.io/kosher-audio/search/' : 'search/';
+const ARC_BASE = KA_LOCAL ? 'search/' : 'https://mg85-code.github.io/kosher-audio/search/';
 let arcMetaP = null; const arcFiles = new Map(), arcBlocks = new Map();
 let arcShown = 15, arcQ = "", arcRes = null, arcSeq = 0;
 function arcJSON(path, v){ return fetch(ARC_BASE + path + "?v=" + v).then(r=>{ if(!r.ok) throw Error("arc"); return r.json(); }); }
@@ -3571,7 +3575,7 @@ document.addEventListener("click", e=>{
     menuOpen = false; tab = "home"; tabCache = {}; render(); window.scrollTo(0,0); kaToast("Kids mode is off."); return; }
   const gc = e.target.closest("[data-gocat]"); if(gc){ category = gc.dataset.gocat; browseShown = 18; tabCache = {}; switchTab("browse", 0); window.scrollTo(0,0); return; }
   if(e.target.closest("[data-shareapp]")){
-    const shareText = "Jewdio: 2,100+ free frum podcasts, no ads. https://kosher-audio.web.app";
+    const shareText = "Jewdio: 2,100+ free frum podcasts, no ads. " + KA_SITE;
     if(navigator.share){ navigator.share({title:"Jewdio", text:shareText}).catch(()=>{}); }
     else if(navigator.clipboard){ navigator.clipboard.writeText(shareText).then(()=>kaToast("Copied. Paste it anywhere to share Jewdio.")); }
     return; }
@@ -4705,7 +4709,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         card.insertAdjacentHTML("beforeend", ph);
         card.querySelectorAll("[data-prodshare]").forEach(function (b) {
           b.addEventListener("click", function () {
-            var text = "Listen to " + b.dataset.prodtitle + " on Jewdio, the free Frum podcasts app: https://kosher-audio.web.app/#/show/" + encodeURIComponent(b.dataset.prodshare);
+            var text = "Listen to " + b.dataset.prodtitle + " on Jewdio, the free Frum podcasts app: " + KA_SITE + "/#/show/" + encodeURIComponent(b.dataset.prodshare);
             if (navigator.share) navigator.share({ text: text }).catch(function () {});
             else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { msg("Share text copied. Paste it anywhere."); });
           });
