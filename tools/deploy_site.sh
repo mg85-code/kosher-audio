@@ -1,6 +1,6 @@
 #!/bin/bash
 # Sync the podcast app into public/ (Firebase Hosting root) and deploy.
-# Downloader lives in public/downloader/, untouched here.
+# The old downloader page was removed; /downloader redirects to the home page (firebase.json).
 set -e
 cd "$(dirname "$0")/.."
 # KEEP_LIVE_CATALOG=1 deploys app changes only: the catalog files are copied
@@ -23,8 +23,9 @@ if Path('catalog-totals.json').exists():
     for show in latest:
         path=Path('archives')/(show['id']+'.json')
         archive=json.loads(path.read_text()) if path.exists() else []
-        all_ids=[e['id'] for e in show['episodes'] + archive]
-        if len(set(all_ids)) != len(all_ids) or len(all_ids) != show['episode_count']:
+        # The archive also holds the newest five (full text and pictures), so count distinct episodes.
+        all_ids=set(e['id'] for e in show['episodes'] + archive)
+        if len(all_ids) != show['episode_count']:
             sys.exit(f"ABORT: archive mismatch for {show['id']}")
         count+=len(all_ids)
     totals=json.loads(Path('catalog-totals.json').read_text())

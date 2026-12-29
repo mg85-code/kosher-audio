@@ -221,8 +221,8 @@ export default {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
     try {
-      if (url.pathname === '/api/resolve') return json(req, await resolve(url.searchParams.get('url') || ''));
-      if (url.pathname === '/api/file') return proxy(req, url);
+      // The downloader was retired: these no longer resolve links or pass audio through.
+      if (url.pathname === '/api/resolve' || url.pathname === '/api/file') return json(req, { error: 'gone', message: 'This service has ended. Visit https://kosher-audio.web.app' }, 410);
       if (url.pathname === '/api/feedback' && req.method === 'POST') {
         const b = await req.json().catch(() => ({}));
         const text = String(b.text || '').slice(0, 2000).trim();
