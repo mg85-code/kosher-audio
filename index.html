@@ -1973,6 +1973,7 @@ function closeLearnPick(){ const sh = $("#lrnSheet"); sh.classList.remove("show"
 function isDafShow(s){ return /\bdaf\b|daf yomi|\bamud\b|dirshu|\u05d3\u05e3/i.test((s && s.title) || ""); }
 function homeRow(title, shows, cat){
   if(!shows.length) return "";
+  shows = byPopularity(shows);
   const other = shows.filter(x=>!isDafShow(x)), daf = shows.filter(isDafShow).slice(0,2);
   shows = other.slice(0,3).concat(daf.slice(0,1), other.slice(3,7), daf.slice(1), other.slice(7));
   return `<div class="hrowh"><h2 class="sec">${esc(title)}</h2>${cat ? `<button type="button" class="seeall" data-gocat="${esc(cat)}">See all</button>` : ""}</div><div class="hrow" data-noswipe>` + shows.slice(0,12).map(s=>showCard(s)).join("") + `</div>`;
@@ -2032,9 +2033,28 @@ function renderHome(){
 }
 let browseShown = 18;
 let browseSort = "popular";
+/* Popularity order for Home rows and Browse.
+   For now: worldwide popularity (Apple Podcasts rating counts, refreshed weekly by tools/popularity.py).
+   Later, when Jewdio has enough listeners, switch KA_POP_SOURCE to "jewdio" to use our own play counts. */
+const KA_POP_SOURCE = "world";
+let KA_POP = (()=>{ try{ return JSON.parse(localStorage.getItem("kaPop") || "{}").m || {}; }catch(e){ return {}; } })();
+function popOf(s){ return KA_POP[s.id] || 0; }
+function byPopularity(list){ return list.map((s,i)=>[s,i]).sort((a,b)=> popOf(b[0]) - popOf(a[0]) || a[1] - b[1]).map(x=>x[0]); }
+(function loadPop(){
+  let c = {}; try{ c = JSON.parse(localStorage.getItem("kaPop") || "{}"); }catch(e){}
+  if(c.d === dayKey()) return;
+  const url = (KA_LOCAL ? "pop.json" : "https://mg85-code.github.io/kosher-audio/pop.json") + "?d=" + dayKey();
+  setTimeout(()=>fetch(url).then(r=>r.ok ? r.json() : null).then(m=>{
+    if(!m || typeof m !== "object") return;
+    const changed = JSON.stringify(m) !== JSON.stringify(KA_POP); KA_POP = m;
+    try{ localStorage.setItem("kaPop", JSON.stringify({d: dayKey(), m})); }catch(e){}
+    if(changed && (tab === "home" || tab === "browse") && !openShowId && !query && !menuOpen && scrollY < 40) render();
+  }).catch(()=>{}), 1500);
+})();
 function renderBrowse(){
   const cats = ["All", ...[...new Set(DATA.shows.filter(inSection).map(s=>s.category))].sort((a,b)=>a.localeCompare(b))];
   let shows = DATA.shows.filter(s=> inSection(s) && (category==="All" || s.category===category));
+  if(browseSort==="popular") shows = byPopularity(shows);
   if(browseSort==="az") shows = [...shows].sort((a,b)=>a.title.replace(/^[^\p{L}\p{N}]+/u,"").localeCompare(b.title.replace(/^[^\p{L}\p{N}]+/u,"")));
   if(browseSort==="newest") shows = [...shows].sort((a,b)=>((latestEpOf(b)||{}).date||"").localeCompare((latestEpOf(a)||{}).date||""));
   const vis = shows.slice(0, browseShown);
