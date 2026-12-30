@@ -81,4 +81,5 @@ jobs:
           git commit -qm "Daily refresh: feeds read, archives updated (newest five kept), totals checked" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
       - name: Stop if unsafe
         if: steps.guard.outputs.ok != 'yes'
-        run: { echo "Refresh not saved: see reports/guard.log on branch refresh-attempt"; exit 1; }
+        run: |
+          echo "Refresh not saved: see reports/guard.log on branch refresh-attempt"; exit 1
