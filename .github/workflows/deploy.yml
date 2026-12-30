@@ -10,6 +10,10 @@ on:
     branches: [main]
     paths: ['index.html', 'sw.js', 'manifest.webmanifest', 'privacy.html', 'icon.svg', 'icons/**', 'dl/**', '.well-known/**', 'tools/deploy_site.sh', '.github/workflows/deploy.yml']
   workflow_dispatch:
+    inputs:
+      catalog:
+        description: "Also publish the catalog from GitHub (only if it is not smaller than live)"
+        default: "no"
 
 concurrency:
   group: deploy-jewdio
@@ -38,12 +42,27 @@ jobs:
           if [ -z "$SA" ]; then echo "Missing FIREBASE_SERVICE_ACCOUNT secret"; exit 1; fi
           printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
 
+      - name: Check the catalog is not smaller than live
+        if: inputs.catalog == 'yes'
+        run: |
+          curl -sf https://kosher-audio.web.app/catalog-totals.json -o live-totals.json || { echo "ABORT: could not read live totals"; exit 1; }
+          python3 -c "import json,sys; l=json.load(open('live-totals.json')); g=json.load(open('catalog-totals.json')); print('live',l,'github',g); sys.exit(0 if g['shows']>=l['shows'] and g['episodes']>=l['episodes'] else 1)" || { echo "ABORT: GitHub catalog is smaller than live"; exit 1; }
+
       - name: Deploy
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
           FIREBASE_BIN: firebase
-          KEEP_LIVE_CATALOG: "1"   # app changes only; the live catalog is kept as it is
+          KEEP_LIVE_CATALOG: ${{ inputs.catalog == 'yes' && '' || '1' }}   # default: app changes only, live catalog kept
         run: bash tools/deploy_site.sh
+
+      - name: Check the live site
+        run: |
+          sleep 20
+          want=$(grep -o 'ka-shell-v[0-9]*' sw.js); got=$(curl -s https://kosher-audio.web.app/sw.js | grep -o 'ka-shell-v[0-9]*')
+          echo "sw: github $want, live $got"; [ "$want" = "$got" ] || exit 1
+          curl -s https://kosher-audio.web.app/catalog-totals.json; echo
+          curl -s -o /dev/null -w "downloader: %{http_code}\n" https://kosher-audio.web.app/downloader
+          curl -s -o /dev/null -w "old app file: %{http_code}\n" https://kosher-audio.web.app/dl/kosher-audio.apk
 
       - name: Remove credentials
         if: always()
