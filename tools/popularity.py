@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DETAILS = ROOT / "popularity.json"
 OUT = ROOT / "pop.json"
 REPORT = ROOT / "reports" / "popularity.md"
+PINNED = ["kiddush-club-news-for-jews"]  # owner pins, first = top
 UA = {"User-Agent": "Mozilla/5.0 (compatible; JewdioBot/1.0; +https://kosher-audio.web.app)"}
 SEARCH_BUDGET = int(os.environ.get("SEARCH_BUDGET", "800"))   # Apple searches per run
 PAGE_BUDGET = int(os.environ.get("PAGE_BUDGET", "1500"))      # Apple pages per run
@@ -120,6 +121,11 @@ def main():
     det = {k: v for k, v in det.items() if k in known}
     DETAILS.write_text(json.dumps(det, ensure_ascii=False, separators=(",", ":"), sort_keys=True))
     pop = {k: v["ratings"] for k, v in det.items() if v.get("ratings")}
+    # Owner pins: always first in the Popular order, in this order.
+    top = max(pop.values(), default=0)
+    for i, k in enumerate(reversed(PINNED)):
+        if k in known:
+            pop[k] = top + 1 + i
     OUT.write_text(json.dumps(pop, separators=(",", ":"), sort_keys=True))
     on_apple = sum(1 for v in det.values() if v.get("apple"))
     looked = sum(1 for v in det.values() if "apple" in v)
