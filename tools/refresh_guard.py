@@ -12,7 +12,12 @@ ROOT = Path(__file__).resolve().parent.parent
 base = json.load(open(sys.argv[1]))
 base_totals = json.load(open(sys.argv[2]))
 new = json.load(open(ROOT / "episodes.json"))
-bshows = {s["id"]: s for s in base["shows"]}
+# Podcasts on the owner's do-not-list are meant to disappear: leave them out of the baseline.
+dnl = set(json.load(open(ROOT / "do_not_list.json")).get("shows", []))
+gone_eps = sum(s.get("episode_count", 0) for s in base["shows"] if s["id"] in dnl)
+gone_shows = sum(1 for s in base["shows"] if s["id"] in dnl)
+base_totals = {"episodes": base_totals["episodes"] - gone_eps, "shows": base_totals["shows"] - gone_shows}
+bshows = {s["id"]: s for s in base["shows"] if s["id"] not in dnl}
 kept = []
 for s in new["shows"]:
     b = bshows.get(s["id"])
