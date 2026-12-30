@@ -1,0 +1,36 @@
+# Read-only browser check of the live site.
+name: Live check
+on:
+  push:
+    branches: [live-check]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - run: |
+          cat > c.js <<'JS'
+          const { chromium, devices } = require('playwright');
+          (async()=>{ const b=await chromium.launch();
+          for(const site of ['https://jewdio.app/','https://kosher-audio.web.app/']){
+            const c=await b.newContext({...devices['Pixel 7']}); const p=await c.newPage(); const errs=[];
+            p.on('pageerror',e=>errs.push(e.message));
+            await p.addInitScript(()=>{localStorage.setItem('kaSplashDay','x');localStorage.setItem('kaOpenMode','app');});
+            await p.goto(site); await p.waitForTimeout(9000);
+            const r=await p.evaluate(()=>{
+              const shows=(window.DATA&&DATA.shows)||[];
+              const vis=shows.filter(s=>typeof inSection==='function'? inSection(s):true);
+              const hiddenIds=shows.filter(s=>s.hidden||(typeof kaSeedHidden==='function'&&kaSeedHidden(s.id))||(window.KA_hidden&&KA_hidden.shows.has(s.id))).map(s=>s.id);
+              const leaked=hiddenIds.filter(id=>vis.find(s=>s.id===id));
+              const feat=(window.KA_featured||[]);
+              return {sw:document.querySelector('.topgear')?.getAttribute('aria-label'), shows:shows.length, episodes:shows.reduce((a,s)=>a+(s.episode_count||0),0), withCover:shows.filter(s=>s.image).length,
+                hidden:hiddenIds.length, hiddenVisible:leaked.length, featuredFirst:feat[0]||null, featured:feat.slice(0,5),
+                homeFirstFeatured:(document.querySelector('#main .showcard .t, #main .showcard b')||{}).textContent||null};
+            });
+            await p.evaluate(()=>document.querySelector('.topgear').click()); await p.waitForTimeout(1500);
+            await p.evaluate(()=>{const s=document.querySelector('#kaAcctSum'); s&&s.click();}); await p.waitForTimeout(1500);
+            r.googleButton=!!(await p.$('#kaGoogle')); r.acctHead=await p.evaluate(()=>document.querySelector('#kaAcctHead')?.innerText.slice(0,60));
+            r.errors=errs; console.log(site, JSON.stringify(r)); await c.close(); }
+          await b.close(); })();
+          JS
+          node c.js
