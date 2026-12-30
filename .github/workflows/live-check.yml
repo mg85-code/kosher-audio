@@ -16,16 +16,16 @@ jobs:
             const c=await b.newContext({...devices['Pixel 7']}); const p=await c.newPage(); const errs=[];
             p.on('pageerror',e=>errs.push(e.message));
             await p.addInitScript(()=>{localStorage.setItem('kaSplashDay','x');localStorage.setItem('kaOpenMode','app');});
-            await p.goto(site); await p.waitForTimeout(9000);
+            await p.goto(site); await p.waitForTimeout(15000);
             const r=await p.evaluate(()=>{
-              const shows=(window.DATA&&DATA.shows)||[];
+              const shows=(typeof DATA!=='undefined'&&DATA.shows)||[];
               const vis=shows.filter(s=>typeof inSection==='function'? inSection(s):true);
               const hiddenIds=shows.filter(s=>s.hidden||(typeof kaSeedHidden==='function'&&kaSeedHidden(s.id))||(window.KA_hidden&&KA_hidden.shows.has(s.id))).map(s=>s.id);
               const leaked=hiddenIds.filter(id=>vis.find(s=>s.id===id));
               const feat=(window.KA_featured||[]);
               return {sw:document.querySelector('.topgear')?.getAttribute('aria-label'), shows:shows.length, episodes:shows.reduce((a,s)=>a+(s.episode_count||0),0), withCover:shows.filter(s=>s.image).length,
                 hidden:hiddenIds.length, hiddenVisible:leaked.length, featuredFirst:feat[0]||null, featured:feat.slice(0,5),
-                homeFirstFeatured:(document.querySelector('#main .showcard .t, #main .showcard b')||{}).textContent||null};
+                homeRows:[...document.querySelectorAll('#main h2.sec')].slice(0,4).map(h=>h.textContent), firstCardAfterFeatured:(()=>{const h=[...document.querySelectorAll('#main h2.sec')].find(x=>/featured/i.test(x.textContent)); if(!h) return null; const row=h.closest('.hrowh')?.nextElementSibling||h.nextElementSibling; return row? (row.querySelector('[data-open]')?.getAttribute('data-open')||row.textContent.slice(0,80)):null;})()};
             });
             await p.evaluate(()=>document.querySelector('.topgear').click()); await p.waitForTimeout(1500);
             await p.evaluate(()=>{const s=document.querySelector('#kaAcctSum'); s&&s.click();}); await p.waitForTimeout(1500);
