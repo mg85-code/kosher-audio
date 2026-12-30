@@ -11,10 +11,10 @@ jobs:
           KEY=AIzaSyBJjCZcFEtLb2XbntweJBIxOs2kgQFA0uU
           echo "== authorized domains (learning-tracker-ca12f) =="
           curl -s "https://identitytoolkit.googleapis.com/v1/projects?key=$KEY" -H "Referer: https://jewdio.app/" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('authorizedDomains') or d)"
-          for O in https://jewdio.app https://www.jewdio.app https://kosher-audio.web.app; do
+          for O in https://jewdio.app https://www.jewdio.app https://kosher-audio.web.app https://example.com; do
             echo "== $O =="
             curl -s "https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key=$KEY" -H "Referer: $O/" -H "Origin: $O" -H 'Content-Type: application/json' \
-              -d "{\"providerId\":\"google.com\",\"continueUri\":\"$O/__/auth/handler\"}" | python3 -c "import json,sys;d=json.load(sys.stdin);print('OK: Google sign-in page ready' if d.get('authUri') else d.get('error',d))"
+              -d "{\"providerId\":\"google.com\",\"continueUri\":\"https://learning-tracker-ca12f.firebaseapp.com/__/auth/handler\"}" | python3 -c "import json,sys;d=json.load(sys.stdin);print('OK: Google sign-in page ready' if d.get('authUri') else d.get('error',d))"
           done
           echo "== assetlinks =="
           for H in jewdio.app kosher-audio.web.app; do echo $H; curl -s https://$H/.well-known/assetlinks.json | python3 -c "import json,sys;[print(' ',x['target']['package_name'],x['target']['sha256_cert_fingerprints']) for x in json.load(sys.stdin)]"; done
