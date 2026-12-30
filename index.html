@@ -272,7 +272,8 @@ body.nosponsor [data-sponsoropen], body.kids .fblink, body.kids [data-feedback],
 #epPage .ept-play{max-width:none; min-height:52px; border:none; border-radius:14px; background:var(--accent); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:18px 0 12px; padding:14px; font-size:17px}
 #epPage .ept-play svg{width:20px; height:20px}
 #epPage .ept-acts{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:16px}
-#epPage .ept-acts button{display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px 2px; min-height:58px; background:rgba(255,255,255,.08); border:none; border-radius:12px; color:var(--ondeep); font:inherit; font-size:12px}
+#epPage .ept-acts button{display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 2px; min-height:58px; background:none; border:none; border-radius:12px; color:var(--ondeep); font:inherit; font-size:12.5px; opacity:.92; transition:opacity .15s, transform .12s}
+#epPage .ept-acts button:active{opacity:.6; transform:scale(.96)}
 #epPage .ept-acts button.on{color:var(--accent2)}
 #epPage .ept-acts svg{width:21px; height:21px}
 #epPage .ept-d{font-size:15px; line-height:1.55; white-space:pre-line; overflow-wrap:anywhere; opacity:.92; border-top:1px solid rgba(255,255,255,.14); padding-top:14px}
@@ -867,7 +868,55 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 .setsaveall{position:sticky;bottom:86px;z-index:40;box-shadow:0 8px 28px rgba(0,0,0,.16)}
 .brand{display:flex;align-items:center;justify-content:space-between} .topgear{background:none;border:none;color:var(--head);padding:8px;cursor:pointer}
 #player{position:fixed} #pClose{position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center;align-self:center;padding:0} #pClose svg{width:11px;height:11px} :root{color-scheme:light} [data-theme="dark"]{color-scheme:dark}
-#player .ctl #pClose{position:absolute;top:6px;right:8px;width:22px;height:22px;min-width:22px;min-height:22px;padding:0;border-radius:50%;border:none;background:transparent;color:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;z-index:2} #player .ctl .main{min-width:44px;flex:none;display:flex;align-items:center;justify-content:center;padding:0} #player .ctl .main svg{margin:0 auto}</style>
+#player .ctl #pClose{position:absolute;top:6px;right:8px;width:22px;height:22px;min-width:22px;min-height:22px;padding:0;border-radius:50%;border:none;background:transparent;color:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;z-index:2} #player .ctl .main{min-width:44px;flex:none;display:flex;align-items:center;justify-content:center;padding:0} #player .ctl .main svg{margin:0 auto}
+/* Account and settings (v310) */
+.topgear{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;padding:0!important;transition:transform .12s}
+.topgear:active{transform:scale(.94)}
+.topav{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:15px;line-height:1;display:grid;place-items:center}
+.topav[hidden]{display:none}
+.topgear.signed svg{display:none}
+.acctop{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 6px;overflow:hidden}
+.acchead{display:flex;align-items:center;gap:14px;padding:16px}
+.accav{flex:none;width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-size:21px;font-weight:700;display:grid;place-items:center;position:relative;overflow:hidden}
+.accav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.accav.out{background:rgba(255,71,87,.12);color:var(--accent)}
+.accav.out svg{width:30px;height:30px}
+.acctxt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.acctxt b{font-size:17px;font-weight:700;color:var(--head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acctxt small{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accav.out+.acctxt small{white-space:normal;line-height:1.35}
+.accok{display:flex;align-items:center;gap:5px;font-size:12.5px;color:#1e8a4c;margin-top:4px}
+:root[data-theme="dark"] .accok{color:#5fd08f}
+.accout{flex:none;border-radius:999px;border:1px solid var(--line);background:none;color:var(--head);font:inherit;font-size:14px;font-weight:700;padding:0 16px;min-height:40px;cursor:pointer}
+.acctmore{border-top:1px solid var(--line)}
+.acctsum{list-style:none;cursor:pointer;padding:0 16px;min-height:52px;font-weight:700;font-size:15px;color:var(--head);display:flex;align-items:center}
+.acctsum::-webkit-details-marker{display:none}
+.acctsum::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.acctmore[open]>.acctsum::after{transform:rotate(225deg)}
+.acctop.out .acctmore{border-top:none}
+.acctop.out .acctmore:not([open])>.acctsum{margin:0 16px 16px;justify-content:center;background:var(--accent);color:#fff;border-radius:12px;min-height:50px}
+.acctop.out .acctmore:not([open])>.acctsum::after{display:none}
+.acctmore #kaAcctSlot{padding:0 16px 16px}
+.acctmore #kaAcctSlot>.acctcard>*:first-child{margin-top:0}
+.setgrp-h{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 6px 8px}
+.setgrp{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.setgrp>.libsec.setacc{margin:0;border:0;border-radius:0;background:none}
+.setgrp>.libsec.setacc+.libsec.setacc{border-top:1px solid var(--line)}
+.setgrp .libsec.setacc>summary{min-height:60px;padding:8px 16px}
+.setgrp .sico{width:36px;height:36px;border-radius:10px}
+.setgrp .stxt b{font-size:16px}
+.setlegal{margin-top:22px}
+.libacct{gap:14px}
+.libacct .libacct-ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,71,87,.12);color:var(--accent)}
+.libacct .stxt b{font-size:16px}
+.libacct .stxt small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libacct .stxt{flex:1}
+#intSheet .intscroll{overflow-y:auto;min-height:0;flex:1 1 auto;margin:0 -2px;padding:0 2px 4px}
+#intSheet .intscroll .intgrid{overflow:visible}
+#intSheet .intq{font-size:15px;font-weight:700;color:var(--head);margin:4px 0 8px}
+#intSheet .intaud{margin:0 0 18px}
+#intSheet .intaud button{font-weight:600;font-size:15px}
+</style>
 </head>
 <body>
 <div id="splash" aria-label="Jewdio">
@@ -976,7 +1025,7 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 </script>
 <header class="top">
   <div class="brand">
-    <h1 class="wm"><a href="./" class="wmlink" data-gohome="1" aria-label="Jewdio, go to Home"><img class="wm-d" src="wordmark-dark.png" alt="" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></a><span class="wmtm" aria-label="trademark">™</span></h1><button type="button" class="betatag" data-beta="1" aria-label="Jewdio is in beta. Tap to send feedback">Beta</button><button type="button" class="topgear" data-libsettings="1" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <h1 class="wm"><a href="./" class="wmlink" data-gohome="1" aria-label="Jewdio, go to Home"><img class="wm-d" src="wordmark-dark.png" alt="" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></a><span class="wmtm" aria-label="trademark">™</span></h1><button type="button" class="betatag" data-beta="1" aria-label="Jewdio is in beta. Tap to send feedback">Beta</button><button type="button" class="topgear" data-libsettings="1" aria-label="Account and settings"><span class="topav" id="topAv" hidden></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><circle cx="12" cy="9.8" r="3.3"/><path d="M5.9 18.6c1.4-2.3 3.5-3.4 6.1-3.4s4.7 1.1 6.1 3.4"/></svg></button>
   </div>
   <div class="searchrow"><input id="search" type="search" placeholder="Search podcasts, speakers, episodes…" aria-label="Search"></div>
 </header>
@@ -1174,9 +1223,14 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 <div id="intSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="intH">
   <div class="intbox">
     <div class="inttop"><span></span><button type="button" class="intskip" id="intSkip">Skip</button></div>
-    <h2 id="intH">What do you like to listen to?</h2>
-    <p class="inthint">You can change this later.</p>
-    <div class="intgrid" id="intGrid"></div>
+    <h2 id="intH">Set up your Home</h2>
+    <p class="inthint">You can change this anytime in Account and settings.</p>
+    <div class="intscroll">
+    <p class="intq" id="intAudQ">Who do you want to hear?</p>
+    <div class="seg intaud" id="intAud" role="radiogroup" aria-labelledby="intAudQ"><button type="button" role="radio" data-intaud="men">Men</button><button type="button" role="radio" data-intaud="women">Women</button><button type="button" role="radio" data-intaud="both">Everyone</button></div>
+    <p class="intq" id="intTopQ">What do you like to listen to?</p>
+    <div class="intgrid" id="intGrid" aria-labelledby="intTopQ"></div>
+    </div>
     <button type="button" class="bigbtn intgo" id="intGo">Use the default Home</button>
   </div>
 </div>
@@ -1864,7 +1918,16 @@ function paintInterests(){
   $("#intGrid").innerHTML = interestList().map(t=>`<button type="button" data-intk="${t.k}" class="${intPick.includes(t.k)?"on":""}" aria-pressed="${intPick.includes(t.k)}"><span>${esc(t.label)}</span>${intCk}</button>`).join("");
   const go = $("#intGo"); go.disabled = false; go.textContent = intPick.length ? "Continue" : "Use the default Home";
 }
+let intAud = null;
+function paintIntAud(){ document.querySelectorAll("#intAud [data-intaud]").forEach(b=>{ const on = b.dataset.intaud === (intAud || section); b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); }); }
+function applySection(next){
+  if(!next || next === section) return;
+  section = next; stagedSection = null; try{ localStorage.setItem("kaSection", section); }catch(err){} browseShown = 18;
+  purgeSavedQueue(true);
+  if(cur && !visibleEp(cur.show, cur.ep)){ try{audio.pause();}catch(e){} cur = null; $("#player").classList.add("hidden"); document.body.classList.remove("has-player"); $("#fp").classList.remove("show"); setHash(""); }
+}
 function openInterests(){
+  intAud = null; paintIntAud();
   intPick = myInterests().slice();
   paintInterests();
   const sh = $("#intSheet"); sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
@@ -2116,6 +2179,27 @@ function settingsAccountName(){
   const name=u.displayName.trim().split(/\s+/u)[0]||"";
   return name.includes("@")?"":Array.from(name).slice(0,40).join("");
 }
+function acctHeadHTML(){
+  const u = window.KASYNC && window.KASYNC.user;
+  if(!u) return `<span class="accav out" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><circle cx="12" cy="9.8" r="3.3"/><path d="M5.9 18.6c1.4-2.3 3.5-3.4 6.1-3.4s4.7 1.1 6.1 3.4"/></svg></span><span class="acctxt"><b>Not signed in</b><small>Sign in to keep your podcasts and place on all your devices.</small></span>`;
+  const name = (window.KA_profileName || u.displayName || "").trim();
+  const ini = esc(((name || u.email || "?").trim()[0] || "?").toUpperCase());
+  const pic = u.photoURL && /^https:\/\//.test(u.photoURL) ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+  return `<span class="accav" aria-hidden="true">${ini}${pic}</span><span class="acctxt"><b>${esc(name || "Signed in")}</b><small>${esc(u.email || "")}</small><span class="accok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4L19 7"/></svg>Synced on your devices</span></span><button type="button" class="gbtn accout" data-acctsignout="1">Sign out</button>`;
+}
+function paintAcctTop(){
+  const u = window.KASYNC && window.KASYNC.user;
+  const head = document.getElementById("kaAcctHead"); if(head){ head.innerHTML = acctHeadHTML(); head.parentNode.classList.toggle("out", !u); }
+  const sum = document.getElementById("kaAcctSum"); if(sum) sum.textContent = u ? "Manage account" : "Sign in or create account";
+  const av = document.getElementById("topAv"), btn = av && av.parentNode;
+  if(av){
+    const name = u ? (window.KA_profileName || u.displayName || u.email || "").trim() : "";
+    av.hidden = !u; av.textContent = u ? ((name[0] || "?").toUpperCase()) : "";
+    btn.classList.toggle("signed", !!u);
+    btn.setAttribute("aria-label", u ? "Account and settings, signed in" + (name ? " as " + name : "") : "Account and settings, not signed in");
+  }
+  const lr = document.getElementById("libAcctSub"); if(lr) lr.textContent = u ? "Signed in" + (u.email ? " as " + u.email : "") : "Not signed in";
+}
 function updateSettingsGreeting(){
   const title=document.getElementById("setGreet"); if(!title)return;
   const name=savedSetName()||settingsAccountName();
@@ -2144,29 +2228,33 @@ function renderMenu(){
     return;
   }
   let h = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${window.__setOrigin==="home"?"Home":"Library"}</button>`;
-  h += `<section class="set-hero" aria-labelledby="setGreet"><p class="kicker">Settings</p><h1 id="setGreet">${greeting()}</h1></section>`;
+  h += `<section class="set-hero" aria-labelledby="setGreet"><p class="kicker">Account and settings</p><h1 id="setGreet">${greeting()}</h1></section>`;
+  h += `<section class="acctop${window.KA_signedIn ? "" : " out"}" aria-label="Account"><div class="acchead" id="kaAcctHead">${acctHeadHTML()}</div><details class="acctmore" data-set="acct"${openSet==="acct"?" open":""}><summary class="acctsum" id="kaAcctSum">${window.KA_signedIn ? "Manage account" : "Sign in or create account"}</summary><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></details></section>`;
+  const G = [];
 
-  h += acc("who","Who do you want?", `<div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`);
-  h += acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`);
-  h += acc("open","When Jewdio opens", `<div class="seg col" id="openSeg">` + oopt("first","Landing the first time only") + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`);
+  G.push(["listen", acc("who","Who do you want?", `<div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`)]);
+  G.push(["look", acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`)]);
+  G.push(["look", acc("open","When Jewdio opens", `<div class="seg col" id="openSeg">` + oopt("first","Landing the first time only") + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`)]);
   const scShow = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
   if(!kidsMode()){
     const ints = myInterests();
-    h += acc("topics","Your topics", `<div class="setchips">` + interestList().map(t=>`<button type="button" data-settopic="${t.k}" class="${ints.includes(t.k)?"on":""}" aria-pressed="${ints.includes(t.k)}">${esc(t.label)}</button>`).join("") + `</div>`);
+    G.push(["listen", acc("topics","Your topics", `<div class="setchips">` + interestList().map(t=>`<button type="button" data-settopic="${t.k}" class="${ints.includes(t.k)?"on":""}" aria-pressed="${ints.includes(t.k)}">${esc(t.label)}</button>`).join("") + `</div>`)]);
     const lOn = !!lib.prefs.learnOn, lItems = Array.isArray(lib.prefs.learnItems) && lib.prefs.learnItems.length ? lib.prefs.learnItems : LEARN.map(c=>c.k);
-    h += acc("learn","Today's Learning", `<div class="seg"><button type="button" data-learnon="0" class="${lOn?"":"on"}">Off</button><button type="button" data-learnon="1" class="${lOn?"on":""}">On</button></div>` + (lOn ? `<p class="sethint" style="margin-top:12px">Show:</p><div class="setchips">` + LEARN.map(c=>`<button type="button" data-learnitem="${c.k}" class="${lItems.includes(c.k)?"on":""}" aria-pressed="${lItems.includes(c.k)}">${esc(c.label)}</button>`).join("") + `</div>` : ""));
+    G.push(["listen", acc("learn","Today's Learning", `<div class="seg"><button type="button" data-learnon="0" class="${lOn?"":"on"}">Off</button><button type="button" data-learnon="1" class="${lOn?"on":""}">On</button></div>` + (lOn ? `<p class="sethint" style="margin-top:12px">Show:</p><div class="setchips">` + LEARN.map(c=>`<button type="button" data-learnitem="${c.k}" class="${lItems.includes(c.k)?"on":""}" aria-pressed="${lItems.includes(c.k)}">${esc(c.label)}</button>`).join("") + `</div>` : ""))]);
   }
-  h += acc("home","Home screen", `<p class="sethint">The newest episode of one podcast, at the top of Home.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`);
-  h += acc("mix","Daily Mix", mixBody());
-  if(KA_VAPID) h += acc("alerts","New-episode alerts", alertsBody());
-  h += acc("kids","Kids mode", `<p class="sethint">Only Kids podcasts. A parent PIN turns it off.</p><div class="kidsbox"><input id="kidsPinOn" type="password" inputmode="numeric" maxlength="8" placeholder="Choose a 4-digit PIN" aria-label="Choose a parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidson="1">Turn on Kids mode</button></div>`);
-  h += acc("dl","Downloads", `<p class="sethint">Download the newest episode of each podcast you follow, to play offline.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`);
+  G.push(["listen", acc("home","Home screen", `<p class="sethint">The newest episode of one podcast, at the top of Home.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`)]);
+  G.push(["listen", acc("mix","Daily Mix", mixBody())]);
+  if(KA_VAPID) G.push(["dl", acc("alerts","New-episode alerts", alertsBody())]);
+  G.push(["family", acc("kids","Kids mode", `<p class="sethint">Only Kids podcasts. A parent PIN turns it off.</p><div class="kidsbox"><input id="kidsPinOn" type="password" inputmode="numeric" maxlength="8" placeholder="Choose a 4-digit PIN" aria-label="Choose a parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidson="1">Turn on Kids mode</button></div>`)]);
+  G.push(["dl", acc("dl","Downloads", `<p class="sethint">Download the newest episode of each podcast you follow, to play offline.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`)]);
   
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
-  if(/Android/i.test(navigator.userAgent) && !inApp) h += acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Installing again updates it.</p><a class="bigbtn" href="dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`);
-  if(!noSponsor()) h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
-  h += acc("fb","Feedback", `<p class="acctnote">Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`);
+  if(/Android/i.test(navigator.userAgent) && !inApp) G.push(["help", acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Installing again updates it.</p><a class="bigbtn" href="dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`)]);
+  if(!noSponsor()) G.push(["help", acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`)]);
+  G.push(["help", acc("fb","Feedback", `<p class="acctnote">Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`)]);
+  const GROUPS = [["listen","Listening"],["look","Look and feel"],["dl","Downloads and alerts"],["family","Family"],["help","Help and info"]];
+  for(const [k,label] of GROUPS){ const items = G.filter(g=>g[0]===k).map(g=>g[1]); if(items.length) h += `<h2 class="setgrp-h">${label}</h2><div class="setgrp">${items.join("")}</div>`; }
   h += `<p class="setlegal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms of use</a><a href="copyright.html" target="_blank" rel="noopener">Copyright</a></p>`;
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled style="display:none">Save</button>`;
   main.innerHTML = h;
@@ -2253,8 +2341,7 @@ function renderLibrary(){
     "Recently Played":'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>'};
   const sec = (title, body, open) => { const key = Object.keys(LICONS).find(k=>title.startsWith(k)) || "";
     return `<details class="libsec"${open?" open":""}><summary><span class="lic">${LICONS[key]||""}</span><span>${title}</span><span class="lchev" aria-hidden="true">\u203a</span></summary><div class="libbody">${body}</div></details>`; };
-  let h = `<div class="greet" style="margin-top:10px">Library</div><button type="button" class="libsettings" data-libsettings="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.51a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.83 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings<span class="chev" aria-hidden="true">\u203a</span></button>`;
-  if(!kidsMode()) h += `<details class="libsec setacc" style="margin:0 0 12px"><summary><span class="sico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg></span><span class="stxt"><b>${window.KA_signedIn ? "Account" : "Sign in"}</b><small>Sync your follows and place</small></span></summary><div class="libbody"><div id="kaAcctSlot2"><p class="empty">Loading account...</p></div></div></details><button type="button" class="libsettings" data-signinrow="1" style="display:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/></svg>Sign in<span class="chev" aria-hidden="true">\u203a</span></button>`;
+  let h = `<div class="greet" style="margin-top:10px">Library</div><button type="button" class="libsettings libacct" data-libsettings="1"><span class="libacct-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><circle cx="12" cy="9.8" r="3.3"/><path d="M5.9 18.6c1.4-2.3 3.5-3.4 6.1-3.4s4.7 1.1 6.1 3.4"/></svg></span><span class="stxt"><b>Account and settings</b><small id="libAcctSub">${window.KA_signedIn ? "Signed in" + (window.KASYNC && window.KASYNC.user && window.KASYNC.user.email ? " as " + esc(window.KASYNC.user.email) : "") : "Not signed in"}</small></span><span class="chev" aria-hidden="true">\u203a</span></button>`;
   const sy = siyumSection();
   if(sy) h += sec("My Siyumim <span class=\"cnt\">(" + (lib.siyumim||[]).filter(y=>!y.fin).length + " going)</span>", sy, true);
   const lst = learningStats();
@@ -3611,8 +3698,9 @@ document.addEventListener("click", e=>{ var sb=e.target.closest("#sortBtn"); var
 document.addEventListener("click", e=>{
   if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
+  if(e.target.closest("[data-acctsignout]")){ const so = document.getElementById("kaSignOut"); if(so) so.click(); return; }
   if(e.target.closest("[data-signinrow]") && kidsMode()) return;
-  if(e.target.closest("[data-signinrow]")){ menuOpen = true; openSet = "acct"; openShowId = null; openPlaylistId = null; query = ""; render(); setTimeout(()=>{ var a=document.querySelector('[data-set="acct"]'); if(a) a.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
+  if(e.target.closest("[data-signinrow]")){ menuOpen = true; openSet = "acct"; openShowId = null; openPlaylistId = null; query = ""; render(); setTimeout(()=>{ var a=document.querySelector('[data-set="acct"]'); if(a) a.open=true; if(a) a.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
   if(e.target.closest("[data-libsettings]")){ window.__setOrigin = tab; menuOpen = true; openSet = ""; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-setback]")){ menuOpen = false; tab = window.__setOrigin || "library"; stagedTheme=null; stagedSection=null; stagedOpen=null; window.scrollTo(0,0); render(); return; }
   if(e.target.closest("[data-gonew]")){ switchTab("new", 0); return; }
@@ -3717,7 +3805,8 @@ document.addEventListener("click", e=>{
     stagedTheme = stagedSection = stagedOpen = null;
     kaToast("Saved."); render(); return; }
   const ik = e.target.closest("[data-intk]"); if(ik){ const k = ik.dataset.intk; intPick = intPick.includes(k) ? intPick.filter(x=>x!==k) : [...intPick, k]; paintInterests(); return; }
-  if(e.target.closest("#intGo")){ saveInterests(intPick.slice()); return; }
+  const ia = e.target.closest("[data-intaud]"); if(ia){ intAud = ia.dataset.intaud; paintIntAud(); return; }
+  if(e.target.closest("#intGo")){ if(intAud) applySection(intAud); saveInterests(intPick.slice()); return; }
   if(e.target.closest("#intSkip")){ saveInterests(myInterests()); return; }
   if(e.target.closest("[data-intopen]")){ openInterests(); return; }
   const stp = e.target.closest("[data-settopic]"); if(stp){ const k = stp.dataset.settopic, cur0 = myInterests(); lib.prefs.interests = cur0.includes(k) ? cur0.filter(x=>x!==k) : [...cur0, k]; store.set(lib); tabCache.home = null; openSet = "topics"; render(); return; }
@@ -4737,7 +4826,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (slot3) slot3.innerHTML = '<p class="acctnote">Reports could not load.</p>';
     });
   }
-  function paintAcct() { if(document.activeElement && ["kaEmail","kaPass","kaName"].includes(document.activeElement.id)) return;
+  function paintAcct() { if (window.paintAcctTop) paintAcctTop(); if(document.activeElement && ["kaEmail","kaPass","kaName"].includes(document.activeElement.id)) return;
     var slot = document.getElementById("kaAcctSlot2") || document.getElementById("kaAcctSlot");
     if (!slot) { paintedFor = null; return; }
     var u = window.KASYNC.user;
@@ -4745,13 +4834,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     if (paintedFor === key + slot.id && slot.querySelector(".acctcard")) return;
     paintedFor = key + slot.id;
     if (u) {
-      slot.innerHTML = '<div class="acctcard"><p class="acctwho">Signed in as <b>' +
-        escH(u.displayName ? u.displayName + " · " : "") + escH(u.email || "") + '</b></p>' +
-        
+      slot.innerHTML = '<div class="acctcard">' +
         '<label class="acctnote" for="kaProfileName">Your name in Jewdio</label>' +
         '<input id="kaProfileName" type="text" maxlength="40" autocomplete="off" placeholder="Leave blank to use your account name" value="' + escH(window.KA_profileName || "") + '">' +
         '<div class="acctrow"><button type="button" class="gbtn" id="kaSaveName">Save name</button>' +
-        '<button type="button" class="gbtn" id="kaSignOut">Sign out</button></div>' +
+        '<button type="button" class="gbtn" id="kaSignOut" hidden>Sign out</button></div>' +
         '<details style="margin-top:14px"><summary style="color:var(--muted);font-size:13px;cursor:pointer">More</summary><button type="button" id="kaDeleteAcct" style="background:none;border:none;color:var(--muted);font-size:13px;padding:10px 0;cursor:pointer">Delete my account</button></details>' +
         '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div>" +
         "" + "</div>";
