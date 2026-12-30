@@ -1,0 +1,84 @@
+# Daily catalog refresh with safety checks. Reads podcast feeds, rebuilds
+# episodes.json + archives (newest five kept in each archive with full text and
+# pictures), and saves the result only if no podcast disappeared and the totals
+# did not drop. Never deploys. Every attempt is also saved to the branch
+# refresh-attempt so it can be inspected.
+name: Catalog refresh
+on:
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Also follow older feed pages for podcasts with missing episodes"
+        default: "yes"
+  push:
+    branches: [sync-live-v309]
+    paths: ['.github/workflows/catalog-refresh.yml']
+concurrency:
+  group: catalog-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Save the starting point
+        run: |
+          mkdir -p "$RUNNER_TEMP/base"
+          cp episodes.json catalog-totals.json "$RUNNER_TEMP/base/"
+          cat catalog-totals.json
+      - name: Follow older feed pages for podcasts with missing episodes
+        if: github.event_name == 'push' || inputs.backfill == 'yes'
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          eps = {s["id"]: s for s in json.load(open("episodes.json"))["shows"]}
+          cat = json.load(open("catalog.json"))
+          short = []
+          for c in cat["shows"]:
+              s = eps.get(c["id"]); p = Path("archives") / (c["id"] + ".json")
+              have = {e["id"] for e in (json.loads(p.read_text()) if p.exists() else [])} | {e["id"] for e in (s or {}).get("episodes", [])}
+              if s and len(have) < s.get("episode_count", len(s["episodes"])) or not p.exists():
+                  short.append(c)
+          Path("catalog.full.json").write_text(open("catalog.json").read())
+          json.dump({"shows": short}, open("catalog.json", "w"))
+          print(len(short), "podcasts to follow")
+          PY
+          cd tools && timeout 150m python3 census_archives.py --output "$RUNNER_TEMP/census" > "$RUNNER_TEMP/census.log" 2>&1 || true
+          cd .. && mv catalog.full.json catalog.json
+          tail -3 "$RUNNER_TEMP/census.log"; ls "$RUNNER_TEMP/census" | wc -l
+          python3 tools/build_episodes.py --backfill-dir "$RUNNER_TEMP/census" > "$RUNNER_TEMP/backfill.log" 2>&1
+          tail -3 "$RUNNER_TEMP/backfill.log"
+      - name: Refresh from feeds
+        run: |
+          python3 tools/build_episodes.py > "$RUNNER_TEMP/refresh.log" 2>&1 || { tail -40 "$RUNNER_TEMP/refresh.log"; exit 1; }
+          grep -E "^Wrote|^Reconciled|Safety" "$RUNNER_TEMP/refresh.log"; grep -c "^FAIL" "$RUNNER_TEMP/refresh.log" || true
+      - name: Safety check
+        id: guard
+        run: |
+          set +e
+          python3 tools/refresh_guard.py "$RUNNER_TEMP/base/episodes.json" "$RUNNER_TEMP/base/catalog-totals.json" | tee "$RUNNER_TEMP/guard.log"
+          echo "ok=$([ ${PIPESTATUS[0]} = 0 ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+          cp episodes.json catalog-totals.json public/
+      - name: Save attempt to refresh-attempt
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          mkdir -p reports; cp "$RUNNER_TEMP"/*.log reports/ 2>/dev/null || true
+          git checkout -q -B refresh-attempt
+          git add -A episodes.json catalog-totals.json public/episodes.json public/catalog-totals.json archives deletions_state.json reports
+          git commit -qm "Refresh attempt $(date -u +%F)" && git push -qf origin refresh-attempt || true
+      - name: Save to the branch (only if safe)
+        if: steps.guard.outputs.ok == 'yes'
+        run: |
+          git checkout -q "${GITHUB_REF_NAME}"
+          git checkout refresh-attempt -- episodes.json catalog-totals.json public/episodes.json public/catalog-totals.json archives deletions_state.json reports/removed-episodes.md
+          git commit -qm "Daily refresh: feeds read, archives updated (newest five kept), totals checked" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Stop if unsafe
+        if: steps.guard.outputs.ok != 'yes'
+        run: { echo "Refresh not saved: see reports/guard.log on branch refresh-attempt"; exit 1; }

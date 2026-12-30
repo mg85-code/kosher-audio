@@ -242,7 +242,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role=button]:focu
 #fp .fp-ctl{margin-top:14px !important; padding-bottom:22px !important}
 /* bottom row: quieter */
 #fp .fp-acts{border-top:none !important; padding-top:6px !important}
-#fp .fp-acts button svg{background:rgba(255,255,255,.07) !important}
+#fp .fp-acts button svg{background:transparent !important}
 #fp .fp-acts button small{opacity:.7 !important; font-weight:600 !important}
 @media (prefers-reduced-motion: reduce){ #fp #fpImg, #fp button{transition:none} }
 /* speed and sleep panels line up with the rest of the player, not the full screen width */
@@ -1576,10 +1576,10 @@ function loadArchive(id, force){
       if(have){ // newest episodes: the archive has the full description and the episode's own picture
         const d = catalogText(ep.description);
         if(d && d.length > (have.description || '').length) have.description = d;
-        if(ep.image && (!have.image || have.image === show.image)) have.image = ep.image;
+        if(ep.image && id !== "jewish-money-matters" && (!have.image || have.image === show.image)) have.image = ep.image;
         continue;
       }
-      const normalized = {...ep, title:catalogText(ep.title), description:catalogText(ep.description)};
+      const normalized = {...ep, title:catalogText(ep.title), description:catalogText(ep.description), image:(id === "jewish-money-matters" ? show.image : ep.image)};
       eps.set(ep.id, normalized); archiveIndex.set(ep.id, {show,ep:normalized});
     }
     archiveLists.set(id, [...eps.values()].sort((a,b)=>(b.date||'').localeCompare(a.date||'')));
@@ -2558,9 +2558,28 @@ function renderSearch(){
   }
   const showsAll = res.shows, epsAll = res.eps;
   const shows = showsAll.slice(0, searchShowsShown), eps = epsAll.slice(0, searchEpsShown);
+  let sectionNote = "";
+  if((section === "men" || section === "women") && !kidsMode() && qWords.length >= 2){
+    const other = section === "men" ? "women" : "men";
+    const phrase = qWords.join(" ");
+    const match = DATA.shows.find(show=>{
+      if(show.hidden || KA_BLOCK_SHOWS.has(show.id) || kaSeedHidden(show.id) || (window.KA_hidden && window.KA_hidden.shows.has(show.id))) return false;
+      const aud = (typeof KA_WOMEN_SHOWS !== "undefined" && KA_WOMEN_SHOWS[show.id]) ? "women" : show.audience;
+      if(aud !== other) return false;
+      const title = searchWords(catalogText(show.title)).join(" ");
+      const author = searchWords(catalogText(show.author)).join(" ");
+      return title === phrase || author === phrase || (" " + title + " ").includes(" " + phrase + " ") || (" " + author + " ").includes(" " + phrase + " ");
+    });
+    if(match){
+      const otherLabel = other === "women" ? "Women" : "Men";
+      const hereLabel = section === "men" ? "Men" : "Women";
+      sectionNote = `<div class="empty" role="status"><p style="margin:0"><b>${esc(catalogText(match.title))}</b> is in ${otherLabel}, so it does not show in ${hereLabel}.</p><button type="button" class="bigbtn" data-searchsection="${other}">Switch to ${otherLabel}</button></div>`;
+    }
+  }
   let h = "";
   try{ var hist = JSON.parse(localStorage.getItem("kaSearchHist")||"[]").filter(x=>x.toLowerCase()!==query.toLowerCase());
     if(hist.length) h += `<div class="chips">` + hist.map(x=>`<button type="button" data-hist="${esc(x)}">${esc(x)}</button>`).join("") + `<button type="button" data-histclear="1">Clear</button></div>`; }catch(err){}
+  if(sectionNote) h += sectionNote;
   if(fallbackNote) h += fallbackNote;
   else if(showsAll.length || epsAll.length)
     h += `<p class="cntline">${showsAll.length} show${showsAll.length === 1 ? "" : "s"} \u00B7 ${epsAll.length} episode${epsAll.length === 1 ? "" : "s"} match \u201C${esc(query)}\u201D</p>`;
@@ -3724,6 +3743,7 @@ document.addEventListener("click", e=>{
     store.set(lib); render(); return; }
   if(e.target.closest("[data-back]")){ backFromShow(); return; }
   const hc = e.target.closest("[data-histclear]"); if(hc){ try{ localStorage.removeItem("kaSearchHist"); }catch(err){} if(!query && document.activeElement && document.activeElement.id === "search") main.innerHTML = searchStartPanel(); else render(); return; }
+  const ssb = e.target.closest("[data-searchsection]"); if(ssb){ const next = ssb.dataset.searchsection; if(next === "men" || next === "women"){ section = next; stagedSection = null; try{ localStorage.setItem("kaSection", section); }catch(err){} browseShown = 18; purgeSavedQueue(true); if(cur && !visibleEp(cur.show, cur.ep)){ try{audio.pause();}catch(err){} cur = null; $("#player").classList.add("hidden"); document.body.classList.remove("has-player"); $("#fp").classList.remove("show"); setHash(""); } kaToast("Now showing " + (section === "women" ? "Women" : "Men") + "."); render(); } return; }
   const pa = e.target.closest("[data-searchplay]"); if(pa){ searchPlay(pa.dataset.searchplay === "shuffle"); return; }
   const pr = e.target.closest("[data-person]"); if(pr && !pr.closest("#epSheet")){ searchFor(pr.dataset.person); return; }
   const hb = e.target.closest("[data-hist]"); if(hb){ query = hb.dataset.hist; const si2 = document.getElementById("search"); if(si2) si2.value = query; render(); return; }
@@ -4032,6 +4052,12 @@ async function loadCatalog(){
     const d = await response.json();
     if(!Array.isArray(d.shows) || !d.shows.length) throw Error("catalog");
     DATA=d; for(const s of d.shows){ s.title=catalogText(s.title); s.author=catalogText(s.author); s.description=catalogText(s.description); for(const e of s.episodes){ e.title=catalogText(e.title); e.description=catalogText(e.description); } }
+    /* Outreach-show fixes (Dec 30 audit): proper cover / author / category even if a refresh reverts the catalog data. */
+    for(const s of d.shows){
+      if(s.id === "jewish-money-matters"){ s.image = "https://yaeltrusch.com/wp-content/uploads/2023/07/JMM-Podcast-Cover-Art.png"; for(const e of s.episodes) e.image = s.image; }
+      else if(s.id === "rabbi-rosner-on-nach"){ s.author = "Rabbi Shalom Rosner"; if(!s.image){ const parsha = d.shows.find(x=>x.id === "rabbi-shalom-rosner-on-the-parsha"); if(parsha) s.image = parsha.image; } for(const e of s.episodes) if(!e.image) e.image = s.image; }
+      else if(s.id === "tehillim-150"){ s.author = "OU Women's Initiative"; s.category = "Inspiration"; }
+    }
     window.KA_catalog = { shows: DATA.shows.length, episodes: DATA.shows.reduce((t,s)=>t+(s.episode_count||s.episodes.length),0), titles: Object.fromEntries(DATA.shows.map(s=>[s.id,s.title])) };
     for(const show of DATA.shows){ show.episodes=show.episodes.filter(ep=>!epBlocked(ep,show)); for(const ep of show.episodes) recentIndex.set(ep.id,{show,ep}); }
     catalogState = "ready";
@@ -4270,7 +4296,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
    account doc is first created, and a true recount when the admin signs in. */
 (function () {
   "use strict";
-  var CFG = {apiKey:"AIzaSyCOf7YXC2Zi10BxPcRpS0zZ8Q1uPuqmCAc",authDomain:"learning-tracker-ca12f.firebaseapp.com",projectId:"learning-tracker-ca12f",storageBucket:"learning-tracker-ca12f.firebasestorage.app",messagingSenderId:"823203705737",appId:"1:823203705737:web:0fa13036537fd34521a758"};
+  var CFG = {apiKey:"AIzaSyBJjCZcFEtLb2XbntweJBIxOs2kgQFA0uU",authDomain:"learning-tracker-ca12f.firebaseapp.com",projectId:"learning-tracker-ca12f",storageBucket:"learning-tracker-ca12f.firebasestorage.app",messagingSenderId:"823203705737",appId:"1:823203705737:web:cc0d22715fc4159321a758"};
   var ADMIN_UID = "r8JNkCKeq5c5bSquMuyVwbJasgI3";
   window.KASYNC = { on: true, user: null, status: "" };
   window.KA_profileName = "";
@@ -4295,7 +4321,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       "auth/operation-not-allowed": "That sign-in method is not ready yet. Please use email for now.",
       "auth/operation-not-supported-in-this-environment": "Google sign-in is not ready yet. Please use email for now.",
       "auth/admin-restricted-operation": "Google sign-in is not ready yet. Please use email for now.",
-      "auth/unauthorized-domain": "This site is not approved for sign-in yet."
+      "auth/unauthorized-domain": "This site is not approved for sign-in yet.",
+      "auth/permission-denied-on-the-service": "Sign-in is blocked on this address. Please open kosher-audio.web.app and try again."
     };
     if (map[code]) return map[code];
     return (e && e.message ? e.message : String(e)).replace("Firebase: ", "");
