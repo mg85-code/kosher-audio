@@ -45,8 +45,8 @@ jobs:
       - name: Check the catalog is not smaller than live
         if: inputs.catalog == 'yes'
         run: |
-          curl -sf https://kosher-audio.web.app/catalog-totals.json -o live-totals.json || { echo "ABORT: could not read live totals"; exit 1; }
-          python3 -c "import json,sys; l=json.load(open('live-totals.json')); g=json.load(open('catalog-totals.json')); print('live',l,'github',g); sys.exit(0 if g['shows']>=l['shows'] and g['episodes']>=l['episodes'] else 1)" || { echo "ABORT: GitHub catalog is smaller than live"; exit 1; }
+          curl -sf https://kosher-audio.web.app/catalog-totals.json -o live-totals.json && curl -sf https://kosher-audio.web.app/episodes.json -o live-episodes.json || { echo "ABORT: could not read the live catalog"; exit 1; }
+          python3 tools/catalog_not_smaller.py live-totals.json live-episodes.json || { echo "ABORT: GitHub catalog is smaller than live"; exit 1; }
 
       - name: Deploy
         env:
