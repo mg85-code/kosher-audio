@@ -1468,7 +1468,13 @@ function inAndroidApp(){
     return sessionStorage.getItem("kaInApp") === "1";
   }catch(e){ return false; }
 }
-function noSponsor(){ return kidsMode() || inAndroidApp(); }
+/* ===== SPONSORING ON/OFF SWITCH =====
+   false = paused everywhere (website and Android app): no buttons, links, pop-ups or "Sponsored by" line,
+   and no new sponsor requests or payments. Change to true to bring everything back exactly as before.
+   Nothing is deleted: the code, the sponsor records and the owner dashboard stay as they are. */
+const KA_SPONSOR_ON = false;
+const KA_SPONSOR_PAUSED_MSG = "Sponsoring is paused right now.";
+function noSponsor(){ return !KA_SPONSOR_ON || kidsMode() || inAndroidApp(); }
 function kidsMode(){ try{ return !!localStorage.getItem("kaKidsPin"); }catch(e){ return false; } }
 function showById(id){ return DATA.shows.find(s=>s.id===id); }
 const recentIndex = new Map(), archiveIndex = new Map(), archiveLists = new Map(), archiveRequests = new Map(), archiveErrors = new Set();
@@ -2000,7 +2006,7 @@ function renderHome(){
   const nfy = homeNewFromShows();
   const shows = DATA.shows.filter(inSection);
   let h = `<div class="greet">${greeting()}</div>`;
-  if(window.KA_sponsor) h += (noSponsor() ? `<div class="sponsorline">` : `<div class="sponsorline" data-sponsoropen="1" role="button" tabindex="0" style="cursor:pointer" title="Sponsor a day or week">`) + `<div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
+  if(window.KA_sponsor && KA_SPONSOR_ON) h += (noSponsor() ? `<div class="sponsorline">` : `<div class="sponsorline" data-sponsoropen="1" role="button" tabindex="0" style="cursor:pointer" title="Sponsor a day or week">`) + `<div class="sl">${window.KA_sponsorKind === "week" ? "This week is sponsored by" : "Today is sponsored by"}</div><div class="st">${esc(window.KA_sponsor)}</div>${window.KA_sponsorDed ? `<div class="sd">${esc(window.KA_sponsorDed)}</div>` : ""}</div>`;
   const byCat = {}; shows.forEach(s=>{ (byCat[s.category] = byCat[s.category] || []).push(s); });
   const ints = myInterests();
   h += learnRow();
@@ -2159,7 +2165,7 @@ function renderMenu(){
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
   if(/Android/i.test(navigator.userAgent) && !inApp) h += acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Installing again updates it.</p><a class="bigbtn" href="dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`);
-  if(!inAndroidApp()) h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
+  if(!noSponsor()) h += acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`);
   h += acc("fb","Feedback", `<p class="acctnote">Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`);
   h += `<p class="setlegal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms of use</a><a href="copyright.html" target="_blank" rel="noopener">Copyright</a></p>`;
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled style="display:none">Save</button>`;
@@ -3922,6 +3928,7 @@ document.addEventListener("touchend", endTabSwipe, {passive:true});
 document.addEventListener("touchcancel", ()=>{ if(tabSwipe && tabSwipe.raf) cancelAnimationFrame(tabSwipe.raf); tabSwipe = null; main.style.transition=""; main.style.transform=""; main.style.willChange=""; }, {passive:true});
 let spKind = "day", spAmount = 36;
 function openSponsor(){
+  if(!KA_SPONSOR_ON){ kaToast(KA_SPONSOR_PAUSED_MSG); return; }
   if(noSponsor()) return;
   const sh = document.getElementById("sponsorSheet");
   const d = document.getElementById("spDate");
@@ -3958,6 +3965,7 @@ document.addEventListener("click", ()=>setTimeout(kaFixScrollLock, 350), true);
 addEventListener("popstate", ()=>setTimeout(kaFixScrollLock, 350));
 document.addEventListener("keydown", e=>{ if(e.key === "Escape") setTimeout(kaFixScrollLock, 350); });;
 function sendSponsor(){
+  if(!KA_SPONSOR_ON){ kaToast(KA_SPONSOR_PAUSED_MSG); closeSponsor(); return; }
   const date = document.getElementById("spDate").value;
   const text = document.getElementById("spText").value.trim();
   const name = document.getElementById("spName").value.trim();
@@ -5043,6 +5051,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         });
       };
       window.KA_sponsorRequest = function (req) {
+        if (typeof KA_SPONSOR_ON !== "undefined" && !KA_SPONSOR_ON) return Promise.reject(new Error("paused"));
         try { var lastSp = +localStorage.getItem("kaSpAt") || 0; if (Date.now() - lastSp < 60000) return Promise.reject(new Error("cooldown")); } catch (e) {}
         return F.addDoc(F.collection(db, "kosherSponsorRequests"), {
           kind: req.kind, amount: req.amount, date: req.date,
