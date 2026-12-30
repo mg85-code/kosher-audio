@@ -1,0 +1,24 @@
+# Read-only: checks that Google sign-in is allowed on each Jewdio address.
+name: Sign-in check
+on:
+  push:
+    branches: [signin-check]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          KEY=AIzaSyBJjCZcFEtLb2XbntweJBIxOs2kgQFA0uU
+          echo "== authorized domains (learning-tracker-ca12f) =="
+          curl -s "https://identitytoolkit.googleapis.com/v1/projects?key=$KEY" -H "Referer: https://jewdio.app/" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('authorizedDomains') or d)"
+          for O in https://jewdio.app https://www.jewdio.app https://kosher-audio.web.app; do
+            echo "== $O =="
+            curl -s "https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key=$KEY" -H "Referer: $O/" -H "Origin: $O" -H 'Content-Type: application/json' \
+              -d "{\"providerId\":\"google.com\",\"continueUri\":\"$O/__/auth/handler\"}" | python3 -c "import json,sys;d=json.load(sys.stdin);print('OK: Google sign-in page ready' if d.get('authUri') else d.get('error',d))"
+          done
+          echo "== assetlinks =="
+          for H in jewdio.app kosher-audio.web.app; do echo $H; curl -s https://$H/.well-known/assetlinks.json | python3 -c "import json,sys;[print(' ',x['target']['package_name'],x['target']['sha256_cert_fingerprints']) for x in json.load(sys.stdin)]"; done
+          echo "== jewdio.app version and /downloader =="
+          curl -s https://jewdio.app/sw.js | grep -o 'ka-shell-v[0-9]*'
+          curl -s -o /dev/null -w "downloader: %{http_code} -> %{redirect_url}\n" https://jewdio.app/downloader
+          curl -s -o /dev/null -w "old apk: %{http_code}\n" https://jewdio.app/dl/kosher-audio.apk
