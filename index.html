@@ -731,7 +731,8 @@ nav.tabs button{position:relative}
 /* polish: settings + sign-in + eye */
 .passwrap{margin-bottom:10px}
 .passwrap input{margin-bottom:0!important}
-.eyebtn{top:50%!important; height:44px!important; min-height:0!important; transform:translateY(-50%)}
+.eyebtn{top:0!important; bottom:0; margin:auto 0; height:44px!important; min-height:0!important; transform:none!important; transition:color .15s, opacity .15s}
+.eyebtn:active{transform:none!important; opacity:.6}
 .libsec:not(.setacc){background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;margin:0}
 .libsec.setacc{border-radius:14px; margin:12px 0}
 .libsec.setacc>summary{min-height:64px; padding:10px 16px; justify-content:flex-start}
@@ -4845,7 +4846,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (slot3) slot3.innerHTML = '<p class="acctnote">Reports could not load.</p>';
     });
   }
-  function paintAcct() { if (window.paintAcctTop) paintAcctTop(); if(document.activeElement && ["kaEmail","kaPass","kaName"].includes(document.activeElement.id)) return;
+  function paintAcct() { if (window.paintAcctTop) paintAcctTop(); if(document.activeElement && ["kaEmail","kaPass","kaName","kaEye"].includes(document.activeElement.id)) return;
     var slot = document.getElementById("kaAcctSlot2") || document.getElementById("kaAcctSlot");
     if (!slot) { paintedFor = null; return; }
     var u = window.KASYNC.user;
@@ -4969,11 +4970,25 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     document.getElementById("kaName").addEventListener("input", function (e) { draft.name = e.target.value; });
     document.getElementById("kaEmail").addEventListener("input", function (e) { draft.email = e.target.value; });
     document.getElementById("kaPass").addEventListener("input", function (e) { draft.pass = e.target.value; });
-    document.getElementById("kaEye").addEventListener("click", function () {
-      var pi = document.getElementById("kaPass"), show = pi.type === "password";
+    function paintEye(show) {
+      var pi = document.getElementById("kaPass"), eb = document.getElementById("kaEye");
+      if (!pi || !eb) return;
       pi.type = show ? "text" : "password";
-      this.setAttribute("aria-label", show ? "Hide password" : "Show password");
-      this.querySelector(".slash").style.display = show ? "" : "none";
+      eb.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      eb.setAttribute("aria-pressed", show ? "true" : "false");
+      eb.querySelector(".slash").style.display = show ? "" : "none";
+    }
+    paintEye(!!draft.showPass);
+    var eyeBtn = document.getElementById("kaEye");
+    // Keep the typing place: tapping the eye must not close the keyboard or move the page.
+    eyeBtn.addEventListener("pointerdown", function (e) { if (document.activeElement && document.activeElement.id === "kaPass") e.preventDefault(); });
+    eyeBtn.addEventListener("mousedown", function (e) { if (document.activeElement && document.activeElement.id === "kaPass") e.preventDefault(); });
+    eyeBtn.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var pi = document.getElementById("kaPass"), had = document.activeElement === pi;
+      var a = pi.selectionStart, b = pi.selectionEnd;
+      draft.showPass = !draft.showPass; paintEye(draft.showPass);
+      if (had) { try { pi.focus({ preventScroll: true }); pi.setSelectionRange(a, b); } catch (err) {} }
     });
     document.getElementById("kaPass").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById(draft.mode === "up" ? "kaSignUp" : "kaSignIn").click(); } });
     document.getElementById("kaEmail").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById("kaPass").focus(); } });
