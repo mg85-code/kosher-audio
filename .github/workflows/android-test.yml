@@ -4,7 +4,7 @@ name: Android app test
 
 on:
   push:
-    branches: [apk-test]
+    branches: [apk7-test]
   workflow_dispatch:
 
 permissions:
@@ -44,7 +44,7 @@ jobs:
             mkdir -p out
             sleep 1; curl -sSL -o live.apk "https://kosher-audio.web.app/dl/jewdio.apk?t=$(date +%s)"; sha1sum live.apk > out/live-sha1.txt
             adb install live.apk > out/install-old.txt 2>&1 || true
-            adb install -r dl/jewdio-v4.apk > out/install-update.txt 2>&1 || true
+            adb install -r dl/jewdio-v7-from-aab.apk > out/install-update.txt 2>&1 || true
             adb shell dumpsys package app.jewdio.twa | grep -E "versionCode|versionName" > out/version.txt || true
             adb root || true; sleep 3
             adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line' || true
@@ -61,7 +61,7 @@ jobs:
             adb exec-out screencap -p > out/3b-opened.png || true
             python3 tools/ui_tap.py '^Skip$' >> out/steps.txt 2>&1 || true
             sleep 3; adb exec-out screencap -p > out/4-home.png || true
-            python3 tools/ui_tap.py '^Settings$' >> out/steps.txt 2>&1 || true
+            python3 tools/ui_tap.py '^Account and settings' >> out/steps.txt 2>&1 || true
             sleep 3; adb exec-out screencap -p > out/5-settings.png || true
             python3 tools/ui_tap.py '^Sign in' >> out/steps.txt 2>&1 || true
             sleep 2; python3 tools/ui_tap.py '^Sign in$' >> out/steps.txt 2>&1 || true
@@ -72,6 +72,8 @@ jobs:
             adb shell am force-stop app.jewdio.twa; adb shell am force-stop com.android.chrome; sleep 2
             adb shell am start -W -n app.jewdio.twa/.LauncherActivity > out/start-second.txt 2>&1 || true
             sleep 10; adb exec-out screencap -p > out/8-reopen.png || true
+            adb shell pm get-app-links app.jewdio.twa > out/applinks.txt 2>&1 || true
+            adb shell dumpsys package d > out/domain-verify.txt 2>&1 || true
             adb logcat -d -v brief > out/logcat-all.txt || true
             adb logcat -d -b crash > out/crash.txt || true
 
