@@ -1,0 +1,1868 @@
+{
+ "releases": [
+  {
+   "name": "sites/kosher-audio/releases/1798647353070000",
+   "version": {
+    "name": "sites/kosher-audio/versions/1aa3d6730df8cc2b",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "createTime": "2026-12-30T16:15:48.597048Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-30T16:15:52.994497Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7364409"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-30T16:15:53.070Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798647080342000",
+   "version": {
+    "name": "sites/kosher-audio/versions/18c76c85d307258e",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "createTime": "2026-12-30T16:11:13.555841Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-30T16:11:20.026253Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7364411"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-30T16:11:20.342Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798646884883000",
+   "version": {
+    "name": "sites/kosher-audio/versions/a1a0ba319915e15d",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "createTime": "2026-12-30T16:07:59.782177Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-30T16:08:04.556645Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7320039"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-30T16:08:04.883Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798603348685000",
+   "version": {
+    "name": "sites/kosher-audio/versions/04435bf56a88035d",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "createTime": "2026-12-30T04:02:23.127670Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-30T04:02:28.143721Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7319558"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-30T04:02:28.685Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798602938221000",
+   "version": {
+    "name": "sites/kosher-audio/versions/4c8df4195c840762",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "labels": {
+     "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-12-30T03:55:36.804379Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-30T03:55:38.514129Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7319917"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-30T03:55:38.221Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798602604739000",
+   "version": {
+    "name": "sites/kosher-audio/versions/30a6468f9847a12f",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "labels": {
+     "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-12-30T03:50:03.102314Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-30T03:50:04.925275Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7319627"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-30T03:50:04.739Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798581971773000",
+   "version": {
+    "name": "sites/kosher-audio/versions/d8f478c7bad82f95",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "labels": {
+     "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-12-29T22:06:08.943386Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T22:06:11.556096Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7319341"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T22:06:11.773Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798581927403000",
+   "version": {
+    "name": "sites/kosher-audio/versions/2936f31b274c737e",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "labels": {
+     "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-12-29T22:05:25.722840Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T22:05:27.674731Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7318833"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T22:05:27.403Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798579003683000",
+   "version": {
+    "name": "sites/kosher-audio/versions/391ae02b1f8000d0",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "labels": {
+     "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-12-29T21:16:42.142721Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T21:16:43.943623Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7318361"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T21:16:43.683Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798576106629000",
+   "version": {
+    "name": "sites/kosher-audio/versions/461d0a07db1efef9",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "labels": {
+     "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-12-29T20:28:24.669677Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T20:28:26.745554Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7318153"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T20:28:26.629Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798576061346000",
+   "version": {
+    "name": "sites/kosher-audio/versions/fad74837bf6ea850",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "labels": {
+     "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-12-29T20:27:39.120620Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T20:27:41.494605Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7318048"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T20:27:41.346Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798576015653000",
+   "version": {
+    "name": "sites/kosher-audio/versions/9b67a97078ceb960",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "labels": {
+     "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-12-29T20:26:53.343840Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T20:26:55.797153Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7316658"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T20:26:55.653Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798575075846000",
+   "version": {
+    "name": "sites/kosher-audio/versions/db236515438aa418",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "labels": {
+     "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-12-29T20:11:12.894276Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T20:11:15.887957Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7315518"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T20:11:15.846Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798573327664000",
+   "version": {
+    "name": "sites/kosher-audio/versions/50ab19c7e6c0f1b0",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "labels": {
+     "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-12-29T19:42:06.260081Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T19:42:07.993043Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7315340"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T19:42:07.664Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798573279408000",
+   "version": {
+    "name": "sites/kosher-audio/versions/4c01de7b65185367",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ],
+     "redirects": [
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader"
+      },
+      {
+       "statusCode": 301,
+       "location": "/",
+       "glob": "/downloader/**"
+      }
+     ]
+    },
+    "labels": {
+     "deployment-tool": "cli-firebase"
+    },
+    "createTime": "2026-12-29T19:41:17.491533Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T19:41:19.713195Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7315197"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T19:41:19.408Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798573063746000",
+   "version": {
+    "name": "sites/kosher-audio/versions/24f357d09333b02b",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ]
+    },
+    "createTime": "2026-12-29T19:37:41.122620Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T19:37:43.498162Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "23",
+    "versionBytes": "7421537"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T19:37:43.746Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798572756615000",
+   "version": {
+    "name": "sites/kosher-audio/versions/04cf734302c4f287",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ]
+    },
+    "createTime": "2026-12-29T19:32:29.306950Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T19:32:35.406793Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "23",
+    "versionBytes": "7384797"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T19:32:36.615Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798515657682000",
+   "version": {
+    "name": "sites/kosher-audio/versions/1ee8738c8f078e44",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ]
+    },
+    "createTime": "2026-12-29T03:40:53.027760Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T03:40:57.640002Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "22",
+    "versionBytes": "7351684"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T03:40:57.682Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798513647202000",
+   "version": {
+    "name": "sites/kosher-audio/versions/e142d88be774acc5",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ]
+    },
+    "createTime": "2026-12-29T03:07:20.442312Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T03:07:27.211169Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "22",
+    "versionBytes": "7351125"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T03:07:27.202Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798513223931000",
+   "version": {
+    "name": "sites/kosher-audio/versions/d9cca5daa932e948",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ]
+    },
+    "createTime": "2026-12-29T03:00:19.614161Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T03:00:23.967598Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "22",
+    "versionBytes": "7308655"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T03:00:23.931Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798513005780000",
+   "version": {
+    "name": "sites/kosher-audio/versions/e18fe15bbaae1bbc",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ]
+    },
+    "createTime": "2026-12-29T02:56:40.819386Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T02:56:44.575395Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "22",
+    "versionBytes": "7307592"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T02:56:45.780Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798512753487000",
+   "version": {
+    "name": "sites/kosher-audio/versions/e17a85cc81fc0fc4",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ]
+    },
+    "createTime": "2026-12-29T02:52:27.788644Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T02:52:33.491845Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "22",
+    "versionBytes": "7307569"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T02:52:33.487Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798505835155000",
+   "version": {
+    "name": "sites/kosher-audio/versions/79c1ff7cc6526d47",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ]
+    },
+    "createTime": "2026-12-29T00:57:10.221882Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T00:57:14.700464Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7273342"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T00:57:15.155Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798505354819000",
+   "version": {
+    "name": "sites/kosher-audio/versions/ff9a93b1ba4c44ad",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ]
+    },
+    "createTime": "2026-12-29T00:49:09.893782Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T00:49:14.432867Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7273328"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T00:49:14.819Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  },
+  {
+   "name": "sites/kosher-audio/releases/1798505274105000",
+   "version": {
+    "name": "sites/kosher-audio/versions/12676a1aae67acf4",
+    "status": "FINALIZED",
+    "config": {
+     "headers": [
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/sw.js"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/index.html"
+      },
+      {
+       "headers": {
+        "Content-Type": "application/json"
+       },
+       "glob": "/.well-known/assetlinks.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*"
+       },
+       "glob": "/episodes.json"
+      },
+      {
+       "headers": {
+        "Cache-Control": "no-cache"
+       },
+       "glob": "/catalog-totals.json"
+      }
+     ]
+    },
+    "createTime": "2026-12-29T00:47:49.813673Z",
+    "createUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "finalizeTime": "2026-12-29T00:47:53.781580Z",
+    "finalizeUser": {
+     "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+     "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+    },
+    "fileCount": "21",
+    "versionBytes": "7273433"
+   },
+   "type": "DEPLOY",
+   "releaseTime": "2026-12-29T00:47:54.105Z",
+   "releaseUser": {
+    "email": "firebase-adminsdk-fbsvc@map-for-rabbi-goldstein.iam.gserviceaccount.com",
+    "imageUrl": "https://lh3.googleusercontent.com/a/ACg8ocLQPnNCKZmcaqQBZbIxIlvkDWs8vq5blKyDYHIsC7A6tFKVAgQ=mo"
+   }
+  }
+ ],
+ "nextPageToken": "Cgxrb3NoZXItYXVkaW8QqLn1n7L3mAM"
+}
