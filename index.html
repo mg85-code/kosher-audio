@@ -870,9 +870,11 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 #player{position:fixed} #pClose{position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center;align-self:center;padding:0} #pClose svg{width:11px;height:11px} :root{color-scheme:light} [data-theme="dark"]{color-scheme:dark}
 #player .ctl #pClose{position:absolute;top:6px;right:8px;width:22px;height:22px;min-width:22px;min-height:22px;padding:0;border-radius:50%;border:none;background:transparent;color:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;z-index:2} #player .ctl .main{min-width:44px;flex:none;display:flex;align-items:center;justify-content:center;padding:0} #player .ctl .main svg{margin:0 auto}
 /* Account and settings (v310) */
-.topgear{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;padding:0!important;transition:transform .12s}
+.topgear{position:relative;width:40px;height:40px;margin-right:2px;display:grid;place-items:center;border-radius:50%;padding:0!important;background:rgba(255,71,87,.1)!important;color:var(--accent)!important;transition:transform .12s, background .2s}
+:root[data-theme="dark"] .topgear{background:rgba(255,71,87,.16)!important}
 .topgear:active{transform:scale(.94)}
-.topav{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:15px;line-height:1;display:grid;place-items:center}
+.topav{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:16px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.topgear.signed{background:none!important}
 .topav[hidden]{display:none}
 .topgear.signed svg{display:none}
 .acctop{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 6px;overflow:hidden}
@@ -898,7 +900,10 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 .acctop.out .acctmore:not([open])>.acctsum::after{display:none}
 .acctmore #kaAcctSlot{padding:0 16px 16px}
 .acctmore #kaAcctSlot>.acctcard>*:first-child{margin-top:0}
-.setgrp-h{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 6px 8px}
+.setgrp-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.setgrp{margin-top:16px}
+.setgrp .stxt small{display:none}
+.setgrp .libsec.setacc>summary{min-height:56px!important}
 .setgrp{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .setgrp>.libsec.setacc{margin:0;border:0;border-radius:0;background:none}
 .setgrp>.libsec.setacc+.libsec.setacc{border-top:1px solid var(--line)}
@@ -916,6 +921,18 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 #intSheet .intq{font-size:15px;font-weight:700;color:var(--head);margin:4px 0 8px}
 #intSheet .intaud{margin:0 0 18px}
 #intSheet .intaud button{font-weight:600;font-size:15px}
+
+/* Feedback sheet (v311) */
+.fscrim{position:fixed;inset:0;z-index:129;background:rgba(0,0,0,.45);display:none;animation:kafade .2s ease}
+body.fb-open .fscrim{display:block}
+@media (max-width:699px){
+  .fchat{inset:auto 0 0 0!important;height:min(78dvh,620px);border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.22);animation:intUp .26s ease}
+  .fchat .fch{padding-top:18px!important;position:relative;border-bottom:none}
+  .fchat .fch::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:var(--line)}
+}
+@media (min-width:700px){ .fchat{border:1px solid var(--line)!important;box-shadow:0 16px 48px rgba(0,0,0,.18)!important} }
+.fchat .fcx{width:36px;height:36px;font-size:14px;background:none;border-color:transparent}
+.fchat .fch small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -1025,7 +1042,7 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
 </script>
 <header class="top">
   <div class="brand">
-    <h1 class="wm"><a href="./" class="wmlink" data-gohome="1" aria-label="Jewdio, go to Home"><img class="wm-d" src="wordmark-dark.png" alt="" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></a><span class="wmtm" aria-label="trademark">™</span></h1><button type="button" class="betatag" data-beta="1" aria-label="Jewdio is in beta. Tap to send feedback">Beta</button><button type="button" class="topgear" data-libsettings="1" aria-label="Account and settings"><span class="topav" id="topAv" hidden></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><circle cx="12" cy="9.8" r="3.3"/><path d="M5.9 18.6c1.4-2.3 3.5-3.4 6.1-3.4s4.7 1.1 6.1 3.4"/></svg></button>
+    <h1 class="wm"><a href="./" class="wmlink" data-gohome="1" aria-label="Jewdio, go to Home"><img class="wm-d" src="wordmark-dark.png" alt="" width="129" height="46"><img class="wm-l" src="wordmark-light.png" alt="" width="129" height="46"></a><span class="wmtm" aria-label="trademark">™</span></h1><button type="button" class="betatag" data-beta="1" aria-label="Jewdio is in beta. Tap to send feedback">Beta</button><button type="button" class="topgear" data-libsettings="1" aria-label="Account and settings"><span class="topav" id="topAv" hidden></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 20c1.2-3.5 3.9-5.3 7.2-5.3s6 1.8 7.2 5.3"/></svg></button>
   </div>
   <div class="searchrow"><input id="search" type="search" placeholder="Search podcasts, speakers, episodes…" aria-label="Search"></div>
 </header>
@@ -1104,7 +1121,8 @@ html{overscroll-behavior-y:none} body{-webkit-overflow-scrolling:touch}
   <div class="qv-body" id="qvBody"></div>
 </div>
 <button id="miniFloat" type="button" aria-label="Open player" style="display:none;position:fixed;left:16px;bottom:92px;z-index:55;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.25);align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button><div id="toast" class="hidden" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastAct" type="button" class="hidden">Undo</button></div>
-<div class="fchat" id="fchat" role="dialog" aria-label="Feedback">
+<div class="fscrim" id="fscrim" aria-hidden="true"></div>
+<div class="fchat" id="fchat" role="dialog" aria-modal="true" aria-label="Feedback">
   <div class="fch"><div><b>Feedback</b><small>Goes straight to the developer</small></div><button type="button" class="fcx" id="fx" aria-label="Close feedback">✕</button></div>
   <div class="fmsgs" id="chat"><div class="bub bot">Hi! Tell me what you think of Jewdio, or what you wish it had. Tap the mic to leave a voice note.</div></div>
   <div class="fcomposer"><div class="recbar" id="recbar"></div><input class="hp" id="fh" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -3838,7 +3856,7 @@ document.addEventListener("click", e=>{
   const hb = e.target.closest("[data-hist]"); if(hb){ query = hb.dataset.hist; const si2 = document.getElementById("search"); if(si2) si2.value = query; render(); return; }
   if(e.target.closest("[data-sponsoropen]")){ openSponsor(); return; }
   if(e.target.closest("[data-gohome]")){ e.preventDefault(); goHome(); return; }
-  if(e.target.closest("[data-beta]")){ if(kidsMode()) kaToast("Jewdio is in beta."); else { kaToast("Jewdio is in beta. Tell us what to improve."); setTimeout(()=>document.querySelector("[data-feedback]")?.click(), 900); } return; }
+  if(e.target.closest("[data-beta]")){ if(kidsMode()) kaToast("Jewdio is in beta."); else document.querySelector("[data-feedback]")?.click(); return; }
   if(e.target.closest("[data-sponsorclose]") || e.target.closest("#spCancel")){ closeSponsor(); return; }
   const sk = e.target.closest("[data-spkind]"); if(sk){ spKind = sk.dataset.spkind;
     document.querySelectorAll("[data-spkind]").forEach(b=>b.classList.toggle("on", b===sk));
@@ -4323,11 +4341,12 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   function openFb() {
     if (window.kidsMode && kidsMode()) return;
     $("fchat").classList.add("show"); document.body.classList.add("fb-open");
-    recUI(); $("ft").focus();
+    recUI(); if (!matchMedia("(pointer:coarse)").matches) $("ft").focus();
   }
   function addBub(cls, html) { var ch = $("chat"); ch.insertAdjacentHTML("beforeend", '<div class="bub ' + cls + '">' + html + "</div>"); ch.scrollTop = ch.scrollHeight; }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-feedback]")) openFb(); });
   $("fx").addEventListener("click", closeFb);
+  $("fscrim").addEventListener("click", closeFb);
   var ft = $("ft");
   ft.addEventListener("input", function () { syncBtns(); ft.style.height = "auto"; ft.style.height = Math.min(ft.scrollHeight, 110) + "px"; });
   ft.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("fs").click(); } });
