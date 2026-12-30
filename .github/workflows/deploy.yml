@@ -52,7 +52,7 @@ jobs:
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
           FIREBASE_BIN: firebase
-          KEEP_LIVE_CATALOG: ${{ inputs.catalog == 'yes' && '' || '1' }}   # default: app changes only, live catalog kept
+          KEEP_LIVE_CATALOG: ${{ inputs.catalog != 'yes' && '1' || '' }}   # default: app changes only, live catalog kept
         run: bash tools/deploy_site.sh
 
       - name: Check the live site
