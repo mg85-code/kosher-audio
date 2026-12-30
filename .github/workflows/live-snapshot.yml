@@ -1,0 +1,56 @@
+# Read-only: copies every file of the live Firebase site into the branch
+# live-snapshot-files so GitHub can be brought up to date. Changes nothing live.
+name: Live snapshot
+on:
+  push:
+    branches: [live-snapshot]
+  workflow_dispatch:
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Write credentials
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+      - name: List live files
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+        run: |
+          pip install -q google-auth requests
+          python3 - <<'PY'
+          import json, google.auth, google.auth.transport.requests as tr, requests
+          creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/firebase.hosting.readonly"])
+          creds.refresh(tr.Request())
+          H = {"Authorization": "Bearer " + creds.token}
+          B = "https://firebasehosting.googleapis.com/v1beta1/"
+          rel = requests.get(B + "sites/kosher-audio/releases?pageSize=25", headers=H).json()
+          json.dump(rel, open("releases.json", "w"), indent=1)
+          ver = rel["releases"][0]["version"]["name"]
+          files, tok = [], ""
+          while True:
+              r = requests.get(B + ver + "/files?pageSize=1000" + ("&pageToken=" + tok if tok else ""), headers=H).json()
+              files += [f["path"] for f in r.get("files", [])]
+              tok = r.get("nextPageToken")
+              if not tok: break
+          open("paths.txt", "w").write("\n".join(sorted(files)) + "\n")
+          print(ver, len(files), "files")
+          PY
+          rm -f "$RUNNER_TEMP/sa.json"
+      - name: Download live files
+        run: |
+          mkdir -p snap
+          cat paths.txt | xargs -P 24 -I{} sh -c 'mkdir -p "snap$(dirname "{}")" && curl -sf --retry 3 "https://kosher-audio.web.app{}" -o "snap{}" || echo "FAILED {}" >> failed.txt'
+          touch failed.txt; echo "failed: $(wc -l < failed.txt)"
+          cp releases.json paths.txt failed.txt snap/
+          du -sh snap; find snap -type f | wc -l
+      - name: Commit to live-snapshot-files
+        run: |
+          cd snap
+          git init -q -b live-snapshot-files
+          git config user.name "github-actions[bot]"; git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Live site snapshot $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live-snapshot-files
