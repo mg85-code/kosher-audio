@@ -1,7 +1,8 @@
 # Daily catalog refresh with safety checks. Reads podcast feeds, rebuilds
 # episodes.json + archives (newest five kept in each archive with full text and
 # pictures), and saves the result only if no podcast disappeared and the totals
-# did not drop. Never deploys. Every attempt is also saved to the branch
+# did not drop. When safe, it then publishes the catalog (deploy with catalog=yes,
+# which refuses to publish anything smaller than live). Every attempt is also saved to the branch
 # refresh-attempt so it can be inspected.
 name: Catalog refresh
 on:
@@ -10,9 +11,9 @@ on:
       backfill:
         description: "Also follow older feed pages for podcasts with missing episodes"
         default: "yes"
-  push:
-    branches: [sync-live-v309]
-    paths: ['.github/workflows/catalog-refresh.yml']
+  schedule:
+    - cron: '41 9 * * 1-5'   # Monday to Friday, early morning
+    - cron: '41 9 * * 0'     # Sunday: also fills in older episodes
 concurrency:
   group: catalog-refresh
   cancel-in-progress: false
@@ -22,6 +23,7 @@ jobs:
     timeout-minutes: 300
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,7 +34,7 @@ jobs:
           cp episodes.json catalog-totals.json "$RUNNER_TEMP/base/"
           cat catalog-totals.json
       - name: Follow older feed pages for podcasts with missing episodes
-        if: github.event_name == 'push' || inputs.backfill == 'yes'
+        if: inputs.backfill == 'yes' || (github.event_name == 'schedule' && github.event.schedule == '41 9 * * 0')
         run: |
           python3 - <<'PY'
           import json
@@ -78,7 +80,13 @@ jobs:
         run: |
           git checkout -q "${GITHUB_REF_NAME}"
           git checkout refresh-attempt -- episodes.json catalog-totals.json public/episodes.json public/catalog-totals.json archives deletions_state.json reports/removed-episodes.md
-          git commit -qm "Daily refresh: feeds read, archives updated (newest five kept), totals checked" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+          git commit -qm "Daily refresh: feeds read, archives updated (newest five kept), totals checked"
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Publish the catalog
+        if: steps.guard.outputs.ok == 'yes' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main -f catalog=yes
       - name: Stop if unsafe
         if: steps.guard.outputs.ok != 'yes'
         run: |
