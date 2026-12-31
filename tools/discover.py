@@ -52,7 +52,8 @@ BLOCK = [
 BLOCK_RX = re.compile("|".join(BLOCK), re.I)
 # Checked against episodes: only words that mean Christian / Messianic teaching.
 EP_BLOCK_RX = re.compile(r"\bmessianic (?:jew|congregation|believer|faith|movement)|\bin yeshua\b|\byeshua (?:is|said|the messiah)\b|\bnew testament\b|\bbrit hadash|\bgospel of\b|\bpastor\b|\b(?:romans|hebrews|galatians|colossians|ephesians|corinthians) \d|"
-                         r"\bborn again\b|\blord and savior\b|\bholy spirit\b|\bhebrew roots\b|\bjesus (?:is|was|said|christ)\b|\bour messiah\b|\bthe apostle\b", re.I)
+                         r"\bborn again\b|\blord and savior\b|\bholy spirit\b|\bhebrew roots\b|\bjesus (?:is|was|said|christ)\b|\bour messiah\b|\bthe apostle\b|"
+                         r"\banticrist\w*|\bcristo\b|\bjesucristo\b|\biglesia\b|\bigreja\b|\bel rapto\b|\besp[ií]ritu santo\b|\besp[ií]rito santo\b|\bevangeli\w*|\bpastora?\b|\bap[oó]stol\w*", re.I)
 
 FRUM = [
     (r"\b(?:rabbi|rav|harav|hagaon|r')\s+[A-Z]", 2), (r"\bshiur(?:im)?\b", 3), (r"\bdaf yomi\b", 3), (r"\bhalach(?:a|os|ot|ic)\b", 2),
