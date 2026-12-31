@@ -44,7 +44,7 @@ jobs:
             mkdir -p out
             sleep 1; curl -sSL -o live.apk "https://kosher-audio.web.app/dl/jewdio.apk?t=$(date +%s)"; sha1sum live.apk > out/live-sha1.txt
             adb install live.apk > out/install-old.txt 2>&1 || true
-            adb install -r dl/jewdio-v7-from-aab.apk > out/install-update.txt 2>&1 || true
+            adb install -r dl/jewdio-v8-from-aab.apk > out/install-update.txt 2>&1 || true
             adb shell dumpsys package app.jewdio.twa | grep -E "versionCode|versionName" > out/version.txt || true
             adb root || true; sleep 3
             adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line' || true
@@ -73,6 +73,7 @@ jobs:
             adb shell am start -W -n app.jewdio.twa/.LauncherActivity > out/start-second.txt 2>&1 || true
             sleep 10; adb exec-out screencap -p > out/8-reopen.png || true
             adb shell pm get-app-links app.jewdio.twa > out/applinks.txt 2>&1 || true
+            adb shell cmd uimode night yes || true; sleep 2; adb shell am force-stop app.jewdio.twa; adb shell monkey -p app.jewdio.twa -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 12; adb exec-out screencap -p > out/9-night.png || true
             adb shell dumpsys package d > out/domain-verify.txt 2>&1 || true
             adb logcat -d -v brief > out/logcat-all.txt || true
             adb logcat -d -b crash > out/crash.txt || true
