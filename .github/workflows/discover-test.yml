@@ -1,0 +1,18 @@
+name: Discover test (read-only)
+on:
+  push:
+    branches: [discover-test]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 tools/discover.py && cat reports/new-podcasts.md | head -80
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add reports/new-podcasts.md && git commit -qm "discover test report" && git push -q origin HEAD:discover-test
