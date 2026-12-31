@@ -1,0 +1,530 @@
+# New podcasts found (2026-12-31)
+
+Searched Apple Podcasts for 48 frum topics. 579 podcasts were not in Jewdio yet.
+**118 passed the strict frum check**, 461 were left out.
+
+## Passed
+
+- **Chassidus Parsha Adventures** by Awtsmoos Radio (125 episodes). Signs 12, frum episodes 62%. Awtsmoos Radio adventures through the weekly parsha, taught through Chassidus: Mendel, Nochum and the studio crew meet a new puzzle in every episode and learn t
+- **Study Talmud with Rabbi Zajac** by Chabad.org: Avraham Meyer Zajac (300 episodes). Signs 11, frum episodes 100%. Learn a daily class on a Daf of Gemara, the perfect Daf Yomi class; clear and engaging shiurim from Rabbi Avraham Meyer Zajac. Or browse the series for classes 
+- **Weekly Parsha Shiur** by Shalom Tyberg (273 episodes). Signs 10, frum episodes 97%. In this podcast we explore the weekly Parsha through the lens of Sifrei Mussar and Chassidus with practical ideas and lessons for our daily life. Please email w
+- **Parsha Shiur** by KMH - Khal Mevakshei Hashem (11 episodes). Signs 10, frum episodes 100%. Harav Yussie Zakutinsky Shlita
+- **Shiurim From Rabbi Dovid Regensberg** by Rabbi Dovid Regensberg (58 episodes). Signs 10, frum episodes 68%. Rabbi Dovid Regensberg is a Alumni of Telz Chicago and Torah Ohr in Yerushalayim. He currently is a beloved Rebbe in Yeshivas Matisyahu under Rabbi Fischer Shli
+- **Kitzur Yomi: Yom Tov** by Rabbi Ya'akov Trump (10 episodes). Signs 10, frum episodes 100%. Kitzur Yomi with Rabbi Yaakov Trump - a daily shiur through the Kitzur Shulchan Aruch, one siman at a time, with clear explanation and practical halacha. This s
+- **Yismach Yisroel Shiurim (Rabbi Shlomo Karmely)** by Yismach Yisroel (14 episodes). Signs 9, frum episodes 93%. Shiurim from Rabbi Shlomo Karmely at K'hal Yismach Yisroel of Boca Raton. Learn the weekly parsha through the Torah of the Chassidic masters, and explore Likute
+- **Walking With Hashem (Likutei Halachos with Rabbi Yaakov Klein)** by WalkingWithHashem (22 episodes). Signs 8, frum episodes 100%. In these brief 7-10 minute recordings, we will be exploring the inner dimension of Halacha based on the teachings of Reb Nosson of Breslov zy”a. These intention
+- **Weekly Shmuessim (Season 3)** by Rabbi Zakheim (9 episodes). Signs 8, frum episodes 67%. Rabbi Zakheim Shlita's Weekly Shmuessim in Yeshiva on that week's Parsha
+- **The Bar Mitzvah Maamar | מאמר הבר מצוה** by The Mitzvah Club - Rabbi Levi Lipinski (3 episodes). Signs 8, frum episodes 100%. Learn the Bar Mitzvah Maamar, איתא במדרש תהלים, read aloud in Hebrew. The Rebbe Maharash wrote this Maamar for the bar mitzvah of his son, the Rebbe Rashab, in 
+- **The AIMeM Torah Podcast** by Yosef Segal (94 episodes). Signs 8, frum episodes 93%. The long-running "Ancient Ideas for the Modern Mind" Dvar Torah blog is now a podcast! Listen as Yosef Segal gives his weekly Dvar Torah and also discusses a va
+- **Connecting to the Parsha with Rabbi Rubin** by JewishPodcasts.fm (60 episodes). Signs 7, frum episodes 97%. Rabbi Rubin is a Chavrusa and mentor for teenagers and up. He has many years of experience helping people in their learning and giving over Hashkafa and life le
+- **TorahApp: Parsha Pictures (Torah Leining by Rabbi Chaim Fessel)** by TorahApp (14 episodes). Signs 7, frum episodes 100%. Follow the weekly parsha with TorahApp, one Aliyah at a time. Each episode pairs Torah leining by Rabbi Chaim Fessel with illustrated scenes, Hebrew text, and E
+- **Rav Yaakov Klein | RBS Morning Kollel** by Eretz Yisrael Yidden (7 episodes). Signs 7, frum episodes 86%. The collection of Torah shiurim delivered by Rav Yaakov Klein at the RBS Morning Kollel in Ramat Beit Shemesh, Israel, part of Eretz Yisrael Yidden. Explore in-
+- **Daf Yomi with Rabbanit Dasi Fruchter** by Rabbanit Dasi Fruchter (184 episodes, Women). Signs 6, frum episodes 100%. Join Rabbanit Dasi Fruchter of the South Philadelphia Shtiebel for a daily daf yomi shiur.&nbsp; For updates/sponsorships: https://chat.whatsapp.com/GVCNQ6nGbcV
+- **Parsha Perspectives** by Rabbi Eli Reingold (325 episodes). Signs 6, frum episodes 93%. Embedded in the parshiyos every week are priceless lessons for life. Join Rabbi Eli Reingold, a widely respected posek and rosh kollel, on a weekly journey thro
+- **Ethics, Medicine and Money in Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (9 episodes). Signs 6, frum episodes 100%. Dayan Daniel Kada's Shiurim on ethics, medicine and money in Halacha: truth, saving life, fair prices, abortion, wills, visiting the sick and Torah partnerships
+- **Rambam With Rabbi Gordon** by Chabad.org: Yehoshua B. Gordon (21 episodes). Signs 6, frum episodes 100%. Rabbi Gordon studies one chapter a day from Maimonides’ classic legal work of Mishneh Torah. The original Hebrew text is read and then translated and clearly ex
+- **Rambam with Rabbi Yossi Lipskier** by Chabad.org: Yossi Lipskier (21 episodes). Signs 6, frum episodes 100%. Learn the daily portion of Rambam’s Mishneh Torah, 1 chapter a day, with Rabbi Yossi Lipskier, for a clear and easy to follow class—with occasional visuals to a
+- **Learn Rambam in English: One Chapter a Day** by Chabad.org: Raleigh Resnick (21 episodes). Signs 6, frum episodes 100%. Rabbi Resnick offers clear and to-the-point classes in plain English on the daily portion of Rambam’s Mishneh Torah for the 1 chapter a day cycle.
+- **Learn Rambam in English** by Chabad.org: Raleigh Resnick (21 episodes). Signs 6, frum episodes 100%. Rabbi Resnick offers clear and to-the-point classes in plain English on the daily portion of Rambam’s Mishneh Torah for the 3 chapters a day cycle.
+- **Daf Yomi - Rabbi Chaim Wolosow** by Rabbi Chaim Wolosow (300 episodes). Signs 5, frum episodes 78%. Classes in Talmud by Rabbi Chaim Wolosow for Daf Yomi
+- **Pardes Parsha Podcast** by Pardes Institute of Jewish Studies (373 episodes). Signs 5, frum episodes 80%. The Pardes Parsha Podcast (formerly Pardes from Jerusalem) brings you weekly insights into the Torah portion through engaging discussions rooted in Torah, Talmu
+- **Life Talks on the Parsha** by Rabbi Chanoch Bistritzky (23 episodes). Signs 5, frum episodes 100%. Weekly thoughts on the Parsha, based on the teachings of the Lubavitcher Rebbe. http://www.youtube.com/@lifetalksontheparsha./
+- **Di Parsha mit Shabsi** by R' Shabsi Goldberger (11 episodes). Signs 5, frum episodes 82%. A weekly Yiddish shiur on the parsha with R' Shabsi Goldberger.
+- **Festival Halacha – Pesaḥ — Dayan Daniel Kada** by Dayan Daniel Kada (23 episodes). Signs 5, frum episodes 100%. Dayan Daniel Kada's Halacha Shiurim on Pesaḥ, from the Festival Halacha series: preparing for Pesaḥ without the stress, cleaning and shopping, Hekhsherim and me
+- **Conversion in Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (18 episodes). Signs 5, frum episodes 94%. Dayan Daniel Kada's classes on conversion: the Montefiore Semikhah course (2021) on Kabbalat Miṣvot, the Beth Din and converting children, and a 2022 Tuesday-ni
+- **Festival Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (29 episodes). Signs 5, frum episodes 100%. Dayan Daniel Kada's Halacha Shiurim on the festivals, through the year from Pesaḥ: Pesaḥ, the Omer, Tisha BeAv, Yom Kippur and Sukkot.
+- **Likutei Halachos - Avodas HaSimcha** by Kovi Fleischmann (4 episodes). Signs 5, frum episodes 100%. Likutei Halachos - Avodas HaSimcha. Shiur by Rav Moshe Weinberger.
+- **Daily Halachos** by Tzuriel Kastel (25 episodes). Signs 5, frum episodes 100%. Daily Halachos starting with Shulchan Aruch HaRav from the beginning. Come along for the journey!!
+- **Tanya With Rabbi Gordon** by Chabad.org: Yehoshua B. Gordon (21 episodes). Signs 5, frum episodes 100%. Textual study of the daily section of Tanya, the foundational text of Chassidic philosophy.
+- **Mishna Berura** by Jacobo Fasja (86 episodes). Signs 5, frum episodes 100%. Una página por podcast de Mishna Berura.
+- **Daily Rambam** by JewishPodcasts.fm (8 episodes). Signs 5, frum episodes 100%. Rambam Project - As is known one the projects that the Rebbe instituted that was of great importance and very much valued by the Rebbe, was the daily learning o
+- **Miscellaneous Shiurim on Rambam — Dayan Daniel Kada** by Dayan Daniel Kada (5 episodes). Signs 5, frum episodes 100%. Dayan Daniel Kada's single Shiurim on the Rambam: the Katlanit, superstitions, Pirkei Avot chapter 3, counting the 613 Miṣvot, and living in the Land of Israel.
+- **Rambam's Introduction to the Mishnah — Dayan Daniel Kada** by Dayan Daniel Kada (10 episodes). Signs 5, frum episodes 100%. Dayan Daniel Kada's Tuesday-night series on the Rambam's Introduction to the Mishnah, concluding with Rambam's Introduction to the Mishneh Torah.
+- **Reflections on the Daily "Hayom Yom"** by Chabad.org: With Moshe Steiner (21 episodes). Signs 5, frum episodes 100%. Study the daily entries of "Hayom Yom," a book of short daily insights which was compiled by the Rebbe, Rabbi Menachem M. Schneerson, of righteous memory, in 19
+- **Sichos Haran** by R' Yanky Klein (5 episodes). Signs 5, frum episodes 100%. Shiurim by R' Yanky Klein based on R' Itche Meir Morgenstern
+- **Maamar Ani L'Dodi V'Dodi Li by Orah** by Malkah and Luna (8 episodes). Signs 5, frum episodes 100%. Deep Chassidus, made a little more accessible to you.
+- **Nach Yomi Kohelles** by Rabbi Ya'akov Trump (12 episodes). Signs 5, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Kohe
+- **Nach Yomi Chabakuk** by Rabbi Ya'akov Trump (3 episodes). Signs 5, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Chab
+- **Nach Yomi Micha** by Rabbi Ya'akov Trump (7 episodes). Signs 5, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Mich
+- **Nach Yomi Zephaniah** by Rabbi Ya'akov Trump (3 episodes). Signs 5, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Zeph
+- **Gemaras on the Parsha** by Rabbi Shlomo & Yair Gemara (26 episodes). Signs 4, frum episodes 100%. Father-son conversation with a refreshing angle on the weekly parsha.
+- **Rabbi Nissim Yagen Shiur Torah - רב ניסים יגן זצ"ל Netivei Ohr** by רב ניסים יגן זצ"ל (331 episodes). Signs 4, frum episodes 100%. Welcome to Netivei Ohr, where we delve into the profound wisdom and timeless teachings of Rabbi Nissim Yagen, זצ"ל. Known for his inspiring shiurim
+- **Shiurim Lectures Podcasts of Hayye Torah Ins.** by JewishPodcasts.fm (7 episodes). Signs 4, frum episodes 57%. Incredible Shiurim Torah Classes from Great Rabbis. For dedication opportunities contact info@hayyetora.com. Www.hayyetora.com
+- **Hakhnasat Orḥim, Welcoming Guests — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (4 episodes). Signs 4, frum episodes 100%. Dayan Daniel Kada on Hakhnasat Orḥim, the Miṣvah of welcoming guests: the Miṣvah nowadays, doing it genuinely, guests on Yom Tov, and the Miṣvah of accompanying
+- **Truth and Deception — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (8 episodes). Signs 4, frum episodes 100%. Dayan Daniel Kada on Truth and Deception in Halacha: when one is allowed to distort or deviate from the truth, deceiving without lying, stories from the Talmud,
+- **Purim — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (35 episodes). Signs 4, frum episodes 60%. Dayan Daniel Kada's Daily Halacha for Purim: happiness in Adar, Maḥaṣit HaShekel, Parashat Zakhor, the Fast of Esther, reading the Megillah, Mishloaḥ Manot, the
+- **Moadim — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (78 episodes). Signs 4, frum episodes 100%. Dayan Daniel Kada's Daily Halacha on the laws of the festivals: rejoicing on Yom Tov, cooking, fire and electricity, the second day and travellers to and from I
+- **שואלים ודורשים 30 יום: A daily study of Mishna for the Jewish holidays** by Mr. Ari Katz (81 episodes). Signs 4, frum episodes 95%. Based off of the Gemara in Pesachim (6b) which states: ‏‏30 יום קודם החג שואלים ודורשים בהלכות החג(thirty days prior to the holiday you should learn and teach t
+- **Pirkei Avot MUSSAR Series  with Rabbi Yaron Reuven** by ? (10 episodes). Signs 4, frum episodes 90%. Pirkei Avot MUSSAR Series with Rabbi Yaron Reuven When someone G-d forbid dies earlier it's due to the fact that he came to this world to complete a tikkun and 
+- **Bitachon in Action** by Yocheved Levin (3 episodes). Signs 4, frum episodes 67%. Welcome to Bitachon in Action, a series to help you strengthen your bitachon, deepen your relationship with Hashem and bring Him into every part of your life. E
+- **Commentaries on the Torah** by Chabad.org: Moishe New (227 episodes). Signs 4, frum episodes 50%. This class analyzes an aspect of the weekly Torah portion or upcoming holiday. While providing a basic understanding of the subject matter, the lesson delves in
+- **Social Justice in the Parsha** by Valley Beit Midrash (152 episodes). Signs 3, frum episodes 100%. In this class series, Valley Beit Midrash's President and Dean – Rabbi Dr. Shmuly Yanklowitz – explores how Torah, Judaism, and Jewish texts can inspire us to l
+- **Torah Sax Studio: The Parsha Podcast** by Torah Sax Studio (13 episodes). Signs 3, frum episodes 100%. Weekly Torah portion (parsha) podcast for teens and anyone who wants Torah in plain, fun language. Each short episode (about nine minutes) walks through one par
+- **Rav Dov Kahan Weekly Chovos Halevavos Shiur** by JewishPodcasts.fm (23 episodes). Signs 3, frum episodes 96%. Rav Dov Kahan Weekly Chovos Halevavos Shiur
+- **Amcha Girls 2026 Shiurim** by Amcha Girls (9 episodes). Signs 3, frum episodes 100%. All shiurim from Amcha girls 2026!
+- **Visiting and Praying for the Sick — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (10 episodes). Signs 3, frum episodes 90%. Dayan Daniel Kada on the Miṣvah of Bikkur Ḥolim, visiting the sick, and on praying for the sick: whether visiting is a Torah or Rabbinic Miṣvah, not doing it me
+- **Tanya For Teens Series with Rabbi Manis Friedman** by Rabbi Manis Friedman (13 episodes). Signs 3, frum episodes 92%. Tanya For Teens Series with Rabbi Manis Friedman Centuries before society realized the importance of the mind to healthy living, chapter 26 of Tanya had already
+- **Famous Gemaras with Rabbi Rosner** by Rabbi Rosner (482 episodes). Signs 3, frum episodes 100%. Welcome to "Famous Gemaras" a series where famous gemaras are sent out, as chizuk for Am Yisrael during these difficult times. Through this Torah learning, may 
+- **The Rambam on Pirkei Avot — Dayan Daniel Kada** by Dayan Daniel Kada (7 episodes). Signs 3, frum episodes 100%. Dayan Daniel Kada's Tuesday-night series on the Rambam's commentary to Pirkei Avot, May to July 2024: the chain of tradition, friendship, the reward of Miṣvot, 
+- **5 Minutos de Torá con la Yeshivá Aish Chile** by Yeshiva Aish Chile (62 episodes). Signs 3, frum episodes 100%. Un podcast creado por los alumnos de la Yeshivá de Aish Chile con halajot diarias y dos cortitas enseñanzas de la parashá a la semana.
+- **קער א וועלט** by chabad show (4 episodes). Signs 3, frum episodes 100%. "קער א וועלט" – הסיפורים האישיים של השלוחים, בגובה העיניים. מה קורה כשיוצאים להפוך את העולם? הפודקאסט שמביא את הסיפורים הכי מעניינים, האנושיים והמיוחדים מהחיים 
+- **TorahCast con Rav Shalom** by Chabad Monteverde - Kolel Torà Roma (4 episodes). Signs 3, frum episodes 100%. Pensieri & Lezioni con Rav Shalom
+- **Torah 4 Beauties** by Project Likkutei Sichos (37 episodes). Signs 3, frum episodes 97%. Torah 4 Beauties is a weekly 30-minute class on Likkutei Sichos for JYN alumni and young professionals, offering something real and meaningful in the middle of 
+- **Nach Yomi Ruth** by Rabbi Ya'akov Trump (4 episodes). Signs 3, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Megillas R
+- **Nach Yomi Esther** by Rabbi Ya'akov Trump (10 episodes). Signs 3, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Megillas E
+- **Nach Yomi Yonah** by Rabbi Ya'akov Trump (4 episodes). Signs 3, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Yona
+- **Nach Yomi Eicha** by Rabbi Ya'akov Trump (5 episodes). Signs 3, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Megillas E
+- **Nach Yomi Ezra** by Rabbi Ya'akov Trump (10 episodes). Signs 3, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Ezra
+- **Nach Yomi Nechemiah** by Rabbi Ya'akov Trump (13 episodes). Signs 3, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Nech
+- **Nach Yomi Yoel** by Rabbi Ya'akov Trump (4 episodes). Signs 3, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Yoel
+- **Nach Yomi Zecharya** by Rabbi Ya'akov Trump (14 episodes). Signs 3, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Zech
+- **Nach Yomi Daniel** by Rabbi Ya'akov Trump (12 episodes). Signs 3, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Dani
+- **Nach Yomi Malachi** by Rabbi Ya'akov Trump (3 episodes). Signs 3, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Mala
+- **Nach Yomi Nachum** by Rabbi Ya'akov Trump (3 episodes). Signs 3, frum episodes 100%. Nach Yomi with Rabbi Yaakov Trump - a daily shiur through Nach, one perek at a time, with clear explanation and practical takeaways. This show covers Sefer Nach
+- **The David Frum Show** by The Atlantic (105 episodes). Signs 3, frum episodes 97%. To defend democracy, one has to believe in it. To believe in democracy, one has to understand it. Where it came from. How it works. What’s true. What’s not. Wha
+- **Halacha Headlines** by Halacha Headlines (75 episodes). Signs 2, frum episodes 100%. Halachic Debates of Current Events
+- **Carpool Halacha** by Rabbi S Greenwald (24 episodes). Signs 2, frum episodes 100%. Daily Halacha
+- **Weddings in Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (6 episodes). Signs 2, frum episodes 100%. Daily Halacha by Dayan Daniel Kada: weddings and Sheva Berakhot, women and Sheva Berakhot, a younger sibling marrying first, night weddings, and two happy occas
+- **Interpersonal Relationships — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (86 episodes). Signs 2, frum episodes 97%. Dayan Daniel Kada's Daily Halacha between one person and another: visiting the sick, guests, truth and deception, jealousy, Lashon HaRa, distressing others, jud
+- **Ṣiṣit and Tefillin — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (15 episodes). Signs 2, frum episodes 93%. Dayan Daniel Kada's Daily Halacha on Ṣiṣit and Tefillin: the reasons for Ṣiṣit, women and Tekhelet, children and women wearing Tefillin, and Tefillin on Ḥol HaM
+- **Loving and Respecting Others — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (6 episodes). Signs 2, frum episodes 100%. Dayan Daniel Kada on how we treat other people: judging people favourably, loving others like yourself, and not distressing others. Judging People Favourably, P
+- **Lashon HaRa — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (15 episodes). Signs 2, frum episodes 100%. Dayan Daniel Kada's Daily Halacha on Lashon HaRa, in 14 parts: damages, constructive negative speech, therapy, marriages, accepting and believing Lashon HaRa, s
+- **Rainbows, Thunder & Lightning — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (6 episodes). Signs 2, frum episodes 100%. Dayan Daniel Kada's Daily Halacha on rainbows, thunder and lightning: whether rainbows always existed, looking at them and telling others, photos and reflection
+- **Birkat Kohanim & Prayer — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (26 episodes). Signs 2, frum episodes 81%. Dayan Daniel Kada's Daily Halacha on Birkat Kohanim and prayer: how often Birkat Kohanim is said, its customs among Sepharadim, shoes and covering the face, the
+- **Bar and Bat Miṣvah Celebrations — Daily Halacha — Dayan Daniel Kada** by Dayan Daniel Kada (4 episodes). Signs 2, frum episodes 100%. Daily Halacha by Dayan Daniel Kada: Bar Miṣvah and Bat Miṣvah celebrations and the blessing Barukh ShePetarani, for sons and daughters. Short practical Halachot
+- **SCP Chazara - Business Halachos** by The SCP team REG (16 episodes). Signs 2, frum episodes 100%. SCP Chazara - Business Halachos Winter 24-25
+- **Likutei Halachos** by Mordys Shtiebel (7 episodes). Signs 2, frum episodes 100%. Likutei Halachos Series by R' Binyomin Weinrib
+- **Likutei Halachos Women’s Series** by LikuteiHalachosWomensSeries (8 episodes). Signs 2, frum episodes 100%. Source sheets: https://drive.google.com/file/d/1k8jNJaiXEDP_wyXfXqx6Ywe6rKulY4WC/view?usp=drive_link For all of DorShav: https://linktr.ee/dorshav
+- **Tanya Tate Presents ... Skinfluencer Success** by Tanya Tate (58 episodes). Signs 2, frum episodes 97%. From an award-winning adult star to a popular content creator, British-born Tanya Tate has successfully redefined herself for the emergence of premium social me
+- **Scrubbing In with Becca Tilley & Tanya Rad** by iHeartPodcasts (693 episodes). Signs 2, frum episodes 85%. We need a crash cart! Scrub in each week with Becca Tilley and her BFF Tanya Rad as they fangirl over their favorite shows, work through boy troubles, and hang 
+- **Beyond the Sale with Tanya Barrans and Greg Collins** by Tanya Barrans (7 episodes). Signs 2, frum episodes 86%. Beyond the Sale isn't really about sales. It's about the stories behind the stories. Hosted by Tanya Barrans and Greg Collins, this podcast dives into the conve
+- **Travel Secrets** by Tanya Rose (103 episodes). Signs 2, frum episodes 100%. Welcome to Travel Secrets with Tanya Rose – the podcast sharing wisdom for fellow travellers.&nbsp; Tanya will be joined by an ensemble of well-travelled guests
+- **Tóm tắt sách cùng Tanya** by Tóm tắt sách cùng Tanya (67 episodes). Signs 2, frum episodes 90%. Kênh YouTube: Tóm tắt sách cùng Tanya Link: https://www.youtube.com/c/TómtắtsáchcùngTanya Email: thanhtam.hgci@gmail.com Fanpage: Tóm tắt sách cùng Tanya Chat c
+- **On The Town with Tanya** by Tanya Rochester Cooper (193 episodes). Signs 2, frum episodes 95%. On The Town WIth Tanya is a variety show with a friendly vibe where viewers walk away learning about someone or something new. Host Tanya Cooper chats with a va
+- **The Scoop with Tanya Flanagan** by Tanya Flanagan (137 episodes). Signs 2, frum episodes 88%. Life, joy, funny moments, trending topics, and so much more. We promise to keep you in the know and find out what you know.
+- **Tanya Class** by Tanya Class (22 episodes). Signs 2, frum episodes 86%. The Mystical Journey of the Soul Embark on a profound spiritual journey with Rabbi Baruch Epstein as he delves into the depths of the Tanya, a seminal work of C
+- **The Tanya Barnett Show** by Tanya Barnett (4 episodes). Signs 2, frum episodes 100%. Disabled Air Force Veteran, Tanya Barnett is a healthy relationship expert and lifestyle empowerment speaker. She is the Award-Winning and Best Selling Author o
+- **Tanya du jour - Un café pour l'âme** by Rav Yehuda Israelievitch (107 episodes). Signs 2, frum episodes 100%. Tanya du jour, un cours journalier de tanya et hassidout en Français par Rav Yehuda Israelievitch. Faites un don, dédicacez le prochain cours sur https://toraha
+- **Legacy, Her Way with Tanya Hendrix** by Tanya Hendrix (63 episodes, Women). Signs 2, frum episodes 88%. This podcast explores how women are building legacy, so that, others can be inspired through stories of women creating powerful, personal legacies through faith
+- **Music Teacher Coffee Talk** by Carrie Nicholas and Tanya LeJeune (212 episodes). Signs 2, frum episodes 97%. We are Kodály inspired elementary music teachers who love to share songs, activities, lessons, and ideas for the music room. Show notes at https://musicteacherc
+- **Estudo diario do Tanya Com Rabino Michaan** by Centro Judaico Bait (2170 episodes). Signs 2, frum episodes 100%. Acompanhe diariamente o estudo de Tanya diario em português por Rabino Michaan
+- **DevSec Station** by Tanya Janca | SheHacksPurple (21 episodes). Signs 2, frum episodes 86%. DevSec Station is a security focused podcast for software developers who want to create amazing applications. Hosted by Tanya Janca, also known as SheHacksPurpl
+- **Mishna Outlined** by Rabbi Moshe Rothman (107 episodes). Signs 2, frum episodes 100%. Mishna Outlined offers a structured approach to learning Mishna, helping listeners see the bigger picture of each Masechta. We begin by mapping out the Masechta
+- **Mishnayos - משניות לעילוי נשמת משה יצחק בן דב** by Rabbi Bentzy Rosenberg (225 episodes). Signs 2, frum episodes 100%. Learn Mishnayos at the pace of approximately 2 Mishnos per day.
+- **Rambam - Mishne Torá** by Rabino Tuvia Serber (92 episodes). Signs 2, frum episodes 100%. En esta serie encontrarás todos los capítulos del libro Mishne Torá del rambam en español
+- **Rambam's Introduction to Ḥelek — Dayan Daniel Kada** by Dayan Daniel Kada (19 episodes). Signs 2, frum episodes 100%. Dayan Daniel Kada's Tuesday-night series on the Rambam's introduction to Perek Ḥelek (Sanhedrin Chapter 10): Reward, Olam HaBa, Mashiaḥ and the 13 Principles of
+- **Rambam's Laws of Repentance: Hilchot Teshuvah — Dayan Daniel Kada** by Dayan Daniel Kada (12 episodes). Signs 2, frum episodes 100%. Dayan Daniel Kada's Tuesday-night series on the Rambam's Hilchot Teshuvah, Laws of Repentance.
+- **Rambam's Hilchot Deot — Dayan Daniel Kada** by Dayan Daniel Kada (5 episodes). Signs 2, frum episodes 100%. Dayan Daniel Kada's Tuesday-night classes on the Rambam's Laws of Character, 2020-21: the middle path, health, speech and conduct.
+- **The Rambam's Eight Chapters — Dayan Daniel Kada** by Dayan Daniel Kada (11 episodes). Signs 2, frum episodes 100%. Dayan Daniel Kada's Tuesday-night series on the Rambam's Shemonah Perakim, his introduction to Pirkei Avot: the powers of the soul, its illnesses and their cure
+- **Mussar with Rabbi Aryeh Wolbe** by Rabbi Aryeh Wolbe (3 episodes). Signs 2, frum episodes 100%. Mussar with Rabbi Aryeh Wolbe A weekly class on character development thought the teachings of our sages. The purpose of this series is to empower its participa
+- **Mussar Mindfulness with Rabbi Chasya of The Institute for Holiness: Kehilat Mussar** by Rabbi Chasya Uriel Steinbauer (הרבה חסיה אוריאל שטיינבאואר) (216 episodes). Signs 2, frum episodes 100%. Rabbi Chasya Uriel Steinbauer, Founder and Director of The Institute for Holiness: Kehilat Mussar and long time faculty member of The Mussar Institute, engages 
+- **Maamar Veata Tetsave** by Centro Judaico Bait (13 episodes). Signs 2, frum episodes 100%. Maamar Veata Tetsave em Portugues com Rabino Michaan
+- **Chumash Rashi** by Rabbi Moshe Rothman (336 episodes). Signs 2, frum episodes 97%. Join our as we learn Chumash Rashi. Each episode focuses on a specific aliya, offering a clear and understandable presentation of each passuk and Rashi's insigh
+- **Chumash with Rashi - Rabbi Chaim Wolosow** by Rabbi Chaim Wolosow (300 episodes). Signs 2, frum episodes 100%. Classes on the daily portion of Chumash by Rabbi Chaim Wolosow
+- **Erev Shabbos Show** by Mark Zomick (458 episodes). Signs 2, frum episodes 100%. Join Mark Zomick as he plays music to get you in the mood for Shabbat.
+- **הלכות שבת יומי - Daily Hilchos Shabbos** by Empire Shteibel (101 episodes). Signs 2, frum episodes 100%. Daily Hilchos Shabbos By Rabbi Tuvia Kasimov
+
+## Left out
+
+- Voyage of Emunah (Chithra Maria Alexander): blocked word: Christ
+- Torah School Podcast (Torah School Podcast): blocked word: Christ
+- The Christian Clinician: Faith-Based Functional Medicine for Christian Women in Midlife (Dr. Tanya Paynter - Perimenopause and Anxiety Relief): blocked word: Christian
+- 5-Minute Videos | PragerU (PragerU): blocked word: Christian
+- Let God Podcast (Let God Podcast): blocked word: Christian
+- Christian's with Torah - The BeitTehila Podcast | Pastor Nick Plummer & Ryan Cabrera (Beit Tehila Community): blocked word: Christian
+- Torah for Christians (Rabbi Jordan Parr): blocked word: Christian
+- HISnearness Church, Navi Mumbai (HISnearness Navi Mumbai): blocked word: Church
+- The Potomac Rebbe (Rabbi Stuart Weinblatt): blocked word: Conservative synagogue
+- Hebrew Roots 101 by Living Torah Fellowship (Living Torah Fellowship): blocked word: Hebrew Roots
+- הפודקאסט הבין דתי | The Interfaith Podcast (מכון בליקלה לשיח בין דתי - אור תורה סטון | Blickle Institute - OHR TORAH STONE): blocked word: Interfaith
+- Emunah (Walk By Faith) (EMUNAH Walk by Faith): blocked word: Jesus
+- Emunah (Hebrew for faith, belief) (Tamara M. Cooke Henry, Ph.D.): blocked word: Jesus
+- The Torah Guide Podcast (The Torah Guide): blocked word: Jesus
+- The Lord of Spirits (Fr. Andrew Stephen Damick, Fr. Stephen De Young, and Ancient Faith Ministries): blocked word: Ministries
+- Torah Life Ministries Podcast (Paul Nison): blocked word: Ministries
+- Tetze Torah Ministries - Live Internet Studies (Torah Teacher Ariel ben-Lyman HaNaviy): blocked word: Ministries
+- The Whole Counsel of God (Fr. Stephen De Young, and Ancient Faith Ministries): blocked word: Ministries
+- Emunah in Exertion | The Moon Restoration Ministry (Gabrielle Naomi): blocked word: Ministry
+- BibleProject (BibleProject Podcast): blocked word: New Testament
+- Torah with You - Weekly Podcast (Roy Zuniga): blocked word: New Testament
+- Pastor Ricardo Mourão (EMUNAH TV): blocked word: Pastor
+- Glimpse of Grace: Sermons from Navy Hill with Pastor Mike Rodgers (Rev. Michael D. Rodgers, Jr): blocked word: Pastor
+- Parsha in Progress (Tablet Magazine): blocked word: Reform Jew
+- OTC Podcasts (Torah_for_Today) (Olive Tree Congregation): blocked word: Romans 6
+- 夏達華研道中心 - 聖經教導平台，聖經文物館，聖經花國 | HaDavar Yeshiva - Bible Teaching Platform (夏達華研道中心 HaDavar Yeshiva): blocked word: Romans 8
+- 💥 YESHUA HAMASHIACH ( eng., JESUS THE MESSIAH ) (Navi Ben YAHWEH): blocked word: YESHUA
+- The Letters of the Rambam — Dayan Daniel Kada (Dayan Daniel Kada): blocked word: astrolog
+- Cult of Conspiracy (The Cajun Knight & Raven Lee): blocked word: astrolog
+- The Timeless Torah Podcast (Crystal Gardner): blocked word: believers
+- Men of Torah (Men of Torah): blocked word: believers
+- Leadership Spot Check: Two Old Friends (Who Happen to Be Navy Chaplains) (Chapses): blocked word: ministry
+- Emunáh (Samantha Salazar Serrano): blocked word: tarot
+- Parsha Podcast with Ari Goldwag (Ari Goldwag): feed could not be read
+- Weekly Shiur for Women by Rabbi Aaron Cohen (Unknown): feed could not be read
+- Rabbi Cohen's Sunday Morning Hilchos Shabbos Shiur (Unknown): feed could not be read
+- Harmonious Mind by Tanya MacIntyre (Tanya MacIntyre): feed could not be read
+- The Mussar Center ❦ Jewish Torah-Based Inner Work (mussar.org): feed could not be read
+- The Bitachon Podcast (Ari Goldwag): feed could not be read
+- Sharei Bitachon with Ari Goldwag (Ari Goldwag): feed could not be read
+- Bitachon Unplugged (Bitachon Unplugged): feed could not be read
+- Rabbi Patrick Podcast (Darshan Yeshiva): feed could not be read
+- Les 30 ans du Chabada (CHABADA): feed could not be read
+- Les podcasts du Elles Festival #3 (Le Chabada): feed could not be read
+- Decks and Diapers (Rashi): feed could not be read
+- Jack Neel Podcast (Jack Neel): feed could not be read
+- Saturday To Shabbos (Jeff Cohen): feed could not be read
+- Bible-Curious Podcast (Amber-Lee Lyons): feed could not be read
+- Navy Insider (Scott Wykoff): feed could not be read
+- The Rule of Law Brief (Nathan M. F. Charles — Former federal prosecutor and Navy SEAL officer; Managing Partner at Charles International Law.): feed could not be read
+- Re.Ra.Ku presents NAVI CARS CAFE (Re.Ra.Ku presents NAVI CARS CAFE): feed could not be read
+- Tefillah Shiur by R' Chaim Ozer Geldzahler (R' Chaim Ozer Geldzahler): fewer than 3 episodes
+- Yerushalmi Shiur (Rafi Leigh): fewer than 3 episodes
+- Shiurei Chassidus (Chaim Meisels): fewer than 3 episodes
+- Tanya classes – Rabbi Krasnianski: The Book of the Intermediates (Likutei Amarim) ch. 21-30 (Tanya classes – Rabbi Krasnianski: The Book of the Intermediates (Likutei Amarim) ch. 21-30): fewer than 3 episodes
+- 4 🎉 Learn With Tanya | Fun AI Tutorials, Creativity Hacks & More! 🚀 (Tanya Memme): fewer than 3 episodes
+- Gerutu Syahdu (Gemara Shatwika): fewer than 3 episodes
+- Mishnayos Eruvin (Rabbi Shlomo Agishtein): fewer than 3 episodes
+- Rambam Yomi (rambamyomi123): fewer than 3 episodes
+- "EMUNAH". (nairladiana. a. barroso diana): fewer than 3 episodes
+- ✡️REFLEXIONES DE EMUNAH (FÉ OBEDIENTE)✡️ (Jhonny González): fewer than 3 episodes
+- Chocolate Burnout: Part 1 (Emunah La-Paz): fewer than 3 episodes
+- Charla inteligente (Emunah Ejad): fewer than 3 episodes
+- The Inclusive Economy (Emunah Investments): fewer than 3 episodes
+- Yeshivá para Todos (Iniciativa de los Bajurim de Jabad Costa Rica): fewer than 3 episodes
+- Rebbe (Yossel Teitlebaum): fewer than 3 episodes
+- Karen rebbe meme (Karen Rebbe): fewer than 3 episodes
+- Bok med Rebbestad og Vo (Bok med Rebbestad og Vo): fewer than 3 episodes
+- Resumen Sicha, Espanol (Project Likkutei Sichos): fewer than 3 episodes
+- Sicho (Sicho): fewer than 3 episodes
+- Nach Yomi Chaggai (Rabbi Ya'akov Trump): fewer than 3 episodes
+- Nach Yomi Ovadya (Rabbi Ya'akov Trump): fewer than 3 episodes
+- 5 minutes a day Shulchan Aruch Harav (Yosef Muchnik): fewer than 3 episodes
+- Chumash Rashi In Yiddish (JewishPodcasts.fm): fewer than 3 episodes
+- Chumash Schma Kolenu (Jewishatheart): fewer than 3 episodes
+- Art of conversation (Rashi Goyal): fewer than 3 episodes
+- Stories by Rashi Gupta (Rashi Gupta): fewer than 3 episodes
+- Social Media Buzz with Rashi (Rashi Modi): fewer than 3 episodes
+- The Awakened Health Coach with Rashi Nayar (Rashi Nayar): fewer than 3 episodes
+- Rashi Pandya (Rashi Pandya): fewer than 3 episodes
+- rashi books (rashi books): fewer than 3 episodes
+- मेष राशि 2022 राशिफल mesh rashi 2022 | mesh rashi 2022 rashifal | Aries horoscope 2022 in hindi | (Abhishek Bhatnagar): fewer than 3 episodes
+- ReflectioN (Rashi): fewer than 3 episodes
+- Meena Rashi Mantra Japam (Vinay Kumar): fewer than 3 episodes
+- RealRapWithRashi (Rausheda Clemons Moore): fewer than 3 episodes
+- कम-unity waali Community (Rashi Talesara): fewer than 3 episodes
+- Stable Chase (Rashi Bhardwaj): fewer than 3 episodes
+- Leaving Pain And Rising (Rashi Gautam): fewer than 3 episodes
+- Mental Health (RASHI KHANDELWAL): fewer than 3 episodes
+- Talmud Torah Podcast (TT Podcast): fewer than 3 episodes
+- 2 minutes of torah's Podcast (2 minutes of torah): fewer than 3 episodes
+- Beit Ha Zohar בית הזהר (Beit Ha Zohar, étude du Zohar de la Kabbale): fewer than 3 episodes
+- Zohar Talks (Beit HaZohar): fewer than 3 episodes
+- Kabbalah Zohar Study with Rabbi Yaakov Cohen (Rabbi Yaakov Cohen): fewer than 3 episodes
+- El Mundo mágico Del Zohar (Zohar Silva): fewer than 3 episodes
+- ״מתנת קצב וריקוד״ הפודקאסט של זוהר שלום-לראות את הפרעת הקשב כמתנה. אני והח׳ברה הטובים פותחים הכל (zohar shalom): fewer than 3 episodes
+- Zohar Fords Podcast (Zohar Ford): fewer than 3 episodes
+- PodwithZohar (Ayinor Miracle): fewer than 3 episodes
+- הקלטה1 (Zohar Gormes): fewer than 3 episodes
+- Escuela Profética Navi More (Julio Cesar Deffer Franco): fewer than 3 episodes
+- Southside Tony: From Homelessness to the Navy, Building His Name in Camden & Staying Independent (Pharron Fields): fewer than 3 episodes
+- U.S. Navy Build Most Deadliest Sixth-Generation Stealth Fighter (Axel Swaniawski): fewer than 3 episodes
+- Guide to join the navy (Mateo Urrego): fewer than 3 episodes
+- NAVI (NAVI): fewer than 3 episodes
+- NAVI (NAVI Impulsando El Conocimiento): fewer than 3 episodes
+- Navy's Analysis Podcast (Navy Smith): fewer than 3 episodes
+- 事業用操縦士 過去問 聞き流し｜過去問NAVI (過去問NAVI): fewer than 3 episodes
+- Bavarian Navy - Der deutsche World of Warships Kanal (Bavarian Navy - World of Warships Kanal): fewer than 3 episodes
+- 潜水士 過去問 聞き流し｜過去問NAVI (過去問NAVI): fewer than 3 episodes
+- Hai Nav! (Ulfah Navya): fewer than 3 episodes
+- שיעור מולדת - Shi'ur Moledet (Ofer Stein and Reuven Gafni): not clearly frum (signs 0, episodes 0%)
+- תנן התם — משנה ליום (MishnaDaily): not clearly frum (signs 0, episodes 0%)
+- ישיבה של השמחות (yeshiva_masmahut): not clearly frum (signs 0, episodes 0%)
+- Zion's Lion Podcast (Commentary by a Rebbe & his daughter.): not clearly frum (signs 0, episodes 0%)
+- Vedtatt? (Lise Hagen Rebbestad og Anette Solli): not clearly frum (signs 0, episodes 0%)
+- Nach Yomi (Rabbi Ya'akov Trump): not clearly frum (signs 0, episodes 0%)
+- Nach Yomi (Rabbi Tzvi Benoff): not clearly frum (signs 0, episodes 0%)
+- Caroline & Rashi (FOX-26 Houston): not clearly frum (signs 0, episodes 0%)
+- The "33": Methamphetamine: A Love Story (David Nelson, Ed.D., and Rashi Shukla, Ph.D.): not clearly frum (signs 0, episodes 0%)
+- Catwalk Through Life (Rashi Stephens): not clearly frum (signs 0, episodes 0%)
+- radioplasma podcast (iohann rashi vega): not clearly frum (signs 0, episodes 0%)
+- Manifest your quest by Rashi (Rashi Roop Laxami): not clearly frum (signs 0, episodes 0%)
+- सुनो कुछ अच्छा with Rashi (Rashi K): not clearly frum (signs 0, episodes 0%)
+- rashi mohla’s First Podcast (rashi mohla): not clearly frum (signs 0, episodes 0%)
+- deep diving (rashi): not clearly frum (signs 0, episodes 0%)
+- Meera and Rabaab (Rashi): not clearly frum (signs 0, episodes 0%)
+- The Heads Up For Tails podcast (Rashi Narang): not clearly frum (signs 0, episodes 0%)
+- Nach with Rashi (Rabbi Chaim Wolosow): not clearly frum (signs 0, episodes 0%)
+- Unfiltered. Always. (Rashi Dubey): not clearly frum (signs 0, episodes 0%)
+- Woman Up (Rashi Mal): not clearly frum (signs 0, episodes 0%)
+- No Title (Radio Rashy): not clearly frum (signs 0, episodes 0%)
+- The Other 40 Percent (Rashi Dildy): not clearly frum (signs 0, episodes 0%)
+- Future Finance Freedom (Rashi Mittal): not clearly frum (signs 0, episodes 0%)
+- Lost In Labyrinth (Rashi Chaturvedi): not clearly frum (signs 0, episodes 0%)
+- Teri Meri Kahani By Ra (Rashi Khanna): not clearly frum (signs 0, episodes 0%)
+- Borderline Brilliant (Mandeep & Rashi): not clearly frum (signs 0, episodes 0%)
+- Loveyourself (rashi wahal): not clearly frum (signs 0, episodes 0%)
+- Serendipity (Rashi Chadha): not clearly frum (signs 0, episodes 0%)
+- Raashi Aa (rashi A): not clearly frum (signs 0, episodes 0%)
+- The Falling Into Place (Rashi Sanghavi): not clearly frum (signs 0, episodes 0%)
+- The Rashnatics Experience (Rashi Gupta): not clearly frum (signs 0, episodes 0%)
+- Kid Friend (Rashi sharma): not clearly frum (signs 0, episodes 0%)
+- Learn to Receive (Rashi Kaur): not clearly frum (signs 0, episodes 0%)
+- Raashi (am_rashi Srivastava): not clearly frum (signs 0, episodes 0%)
+- The overthinking mind (Rashi chhabra): not clearly frum (signs 0, episodes 0%)
+- Illume Podcast (Rashi Jain): not clearly frum (signs 0, episodes 0%)
+- bun maska (vama and rashi): not clearly frum (signs 0, episodes 0%)
+- Cultish (Andrew Soncrant, Jeremiah Roberts): not clearly frum (signs 0, episodes 0%)
+- THE PRATHER POINT (Jeffrey Prather): not clearly frum (signs 0, episodes 0%)
+- Pulling The Thread with Elise Loehnen (Elise Loehnen): not clearly frum (signs 0, episodes 0%)
+- The Delingpod: The James Delingpole Podcast (James Delingpole): not clearly frum (signs 0, episodes 0%)
+- The Pete Quiñones Show (Peter R Quiñones): not clearly frum (signs 0, episodes 0%)
+- שלום בית לגברים / Shalom Bayis L’gvarim (הרב ארי קלפר, Rabbi Ari Klapper): not clearly frum (signs 0, episodes 0%)
+- בדרך לחתונה (Dj Ofek Yomtov): not clearly frum (signs 0, episodes 0%)
+- The Martyr Made Podcast (Darryl Cooper): not clearly frum (signs 0, episodes 0%)
+- Boring History for Sleep (Velvet): not clearly frum (signs 0, episodes 0%)
+- The Bible Study Podcast (The Bible Study Podcast): not clearly frum (signs 0, episodes 0%)
+- The Pirate History Podcast (Matt Albers): not clearly frum (signs 0, episodes 0%)
+- OTC Podcasts (A_Taste_of_Torah) (Olive Tree Congregation): not clearly frum (signs 0, episodes 0%)
+- Bible Talk — A podcast by 9Marks & Southern Seminary (9Marks): not clearly frum (signs 0, episodes 0%)
+- תובנה ליום (Zohar Peretz): not clearly frum (signs 0, episodes 0%)
+- טריפ של חמלה (Zoey Zohar Reuveni): not clearly frum (signs 0, episodes 0%)
+- The Sabrina Zohar Show (The Sabrina Zohar Show): not clearly frum (signs 0, episodes 0%)
+- לבחור לחיות בטוב (ZoharGal): not clearly frum (signs 0, episodes 0%)
+- Biotech Hangout (Daphne Zohar, Josh Schimmer, Brad Loncar, Tim Opler and more): not clearly frum (signs 0, episodes 0%)
+- חשיפה ארוכה (Zohar Filo): not clearly frum (signs 0, episodes 0%)
+- סיפורו של עסק (Keren Mesilati. Yeal Zohar): not clearly frum (signs 0, episodes 0%)
+- מועדון ה-27 | ניב ותמיר (Niv Desheh N' Tamir Zohar): not clearly frum (signs 0, episodes 0%)
+- יפן ב15 דקות (KerenZohar): not clearly frum (signs 0, episodes 0%)
+- איך מציירים משפחה? (Rozalin Zohar | רוזלין זוהר): not clearly frum (signs 0, episodes 0%)
+- Cultura del Cuidado (Donovan Zohar Martinez Carmona): not clearly frum (signs 0, episodes 0%)
+- הגרידליין - פורמולה 1 וספורט מוטורי כחול לבן (Liam Zohar | Mori Grinberg): not clearly frum (signs 0, episodes 0%)
+- צימוקים (Leenatan Zohar & Maria Sunroyse): not clearly frum (signs 0, episodes 0%)
+- מזור וזהר (Mazor and Zohar): not clearly frum (signs 0, episodes 0%)
+- Mahanet (Zohar Tsalik): not clearly frum (signs 0, episodes 0%)
+- משכיר לעצמאי עם זוהר חסן (Zohar Hasan): not clearly frum (signs 0, episodes 0%)
+- אהבה אחרונה | Last Love (זוהר פנחסי | Zohar Pinhasi): not clearly frum (signs 0, episodes 0%)
+- The Navi Podcast (Rabbi Nosson Spero): not clearly frum (signs 0, episodes 0%)
+- The Navi Podcast (Jonathan Livi): not clearly frum (signs 0, episodes 0%)
+- Navi Nurses Podcast (Navi Nurses): not clearly frum (signs 0, episodes 0%)
+- Scuttlebutt: Official Podcast of the National Museum of the Surface Navy (National Museum of the Surface Navy): not clearly frum (signs 0, episodes 0%)
+- Navy Football Podcast (Anchors Aweigh): not clearly frum (signs 0, episodes 0%)
+- Navy SEAL Mindset (William Branum): not clearly frum (signs 0, episodes 0%)
+- MakingCents with Navy Federal (Navy Federal Credit Union): not clearly frum (signs 0, episodes 0%)
+- Navy Medicine Stories (U.S. Navy Bureau of Medicine and Surgery): not clearly frum (signs 0, episodes 0%)
+- Navi Maraj, CPA: Taxes in Plain English (Navi Maraj, CPA): not clearly frum (signs 0, episodes 0%)
+- The Pacific Century (Hoover Institution): not clearly frum (signs 0, episodes 0%)
+- Sergeant Shepherd (Navy SEAL Stories) (Anthony): not clearly frum (signs 0, episodes 0%)
+- Continuing the Conversation | The Surface Navy Association Podcast (Surface Navy Association): not clearly frum (signs 0, episodes 0%)
+- The U.S. Navy History Podcast (Dale Robertson): not clearly frum (signs 0, episodes 0%)
+- Wes Bracken Navy SEAL Stories (ARajic): not clearly frum (signs 0, episodes 0%)
+- The Navy Black Podcast (Navy Black Podcast): not clearly frum (signs 0, episodes 0%)
+- Anchored in History - Stories of America's Navy (Naval History and Heritage Command): not clearly frum (signs 0, episodes 0%)
+- Peace Through Strength, America’s Navy (LCDR Steve Rogers USN (Ret)): not clearly frum (signs 0, episodes 0%)
+- A History of the Navy in 100 Objects (Unknown): not clearly frum (signs 0, episodes 0%)
+- Our Navy Life (Naval Services FamilyLine): not clearly frum (signs 0, episodes 0%)
+- GSMC Classics: The Navy Lark (GSMC Comedy & Family Network): not clearly frum (signs 0, episodes 0%)
+- FashionNavi｜今日のファッションニュース (ツキパパ（TSUKI TV）): not clearly frum (signs 0, episodes 0%)
+- 第一種衛生管理者 過去問 聞き流し｜過去問NAVI (過去問NAVI): not clearly frum (signs 0, episodes 0%)
+- Epstein, The Prince  & The Pervert (JT): not clearly frum (signs 0, episodes 0%)
+- Tachibana Navi — AI News (Tachibana Navi): not clearly frum (signs 0, episodes 0%)
+- Navi Tales (Navi Tales): not clearly frum (signs 0, episodes 0%)
+- That Salty Girl: Confidence, Reinvention, And Figuring Out What's Next (Holly Taylor: Navy Veteran, Entrepreneur, Mentor): not clearly frum (signs 0, episodes 0%)
+- Selections from The Army and Navy Hymnal, Volume 2 (Various): not clearly frum (signs 0, episodes 0%)
+- Navi Monsey 5777 (Rabbi Yosef Viener): not clearly frum (signs 0, episodes 0%)
+- MIL2VET Veteran Podcast (Chris Elder, Navy Veteran, and Yogi Hernandez, Active Duty Navy Chief, Mil2Vet): not clearly frum (signs 0, episodes 0%)
+- Threads of Thought (Navi): not clearly frum (signs 0, episodes 0%)
+- Navy Sports Central (Karl Darden): not clearly frum (signs 0, episodes 0%)
+- The Base Line With Thom Shea (Thom Shea, Navy SEAL,Author): not clearly frum (signs 0, episodes 0%)
+- isolated (Navi Carpenter): not clearly frum (signs 0, episodes 0%)
+- The Unauthorized History of the Pacific War (Seth Paridon, Jon Parshall, William Toti): not clearly frum (signs 0, episodes 0%)
+- SEA STORY (America's Navy): not clearly frum (signs 0, episodes 0%)
+- The Navy Football Brotherhood Podcast (Navy Football Brotherhood): not clearly frum (signs 0, episodes 0%)
+- Inside Navy Supply (Naval Supply Systems Command): not clearly frum (signs 0, episodes 0%)
+- JAG Talk (Navy JAG Corps): not clearly frum (signs 0, episodes 0%)
+- Cali Navi (CALI NAVI): not clearly frum (signs 0, episodes 0%)
+- The Lost Submarine (Navis Studios): not clearly frum (signs 0, episodes 0%)
+- Z 2 A TAMIL PODCAST (navi navi): not clearly frum (signs 0, episodes 0%)
+- THE EXPERTS podcast (Jonathan T Gilliam: US Navy SEAL and FBI Special Agent): not clearly frum (signs 0, episodes 0%)
+- In Ship and Prison: A Story of Five Years in the Continental Navy with Captain Samuel Tucker (William P. Chipman): not clearly frum (signs 0, episodes 0%)
+- Whatcha Doin? (Felipe & Will & Navi): not clearly frum (signs 0, episodes 0%)
+- Fat Leonard (Brazen): not clearly frum (signs 0, episodes 0%)
+- Another Fine Navy Day (Cleve Hardman): not clearly frum (signs 0, episodes 0%)
+- Car Insurance Chronicles (Insurance Navy Brokers): not clearly frum (signs 0, episodes 0%)
+- Navy Stories (OBOMEDIA ENTERTAINMENT): not clearly frum (signs 0, episodes 0%)
+- Voices of the Sea (Navy League of the United States): not clearly frum (signs 0, episodes 0%)
+- Rīta mikriņš satiksmē - Brīvu vietu nav! (Rīta mikriņš satiksmē - Brīvu vietu nav''): not clearly frum (signs 0, episodes 0%)
+- 介護福祉士 国家試験 過去問 聞き流し｜過去問NAVI (過去問NAVI): not clearly frum (signs 0, episodes 0%)
+- NAVI TALK (Navi Matulaian): not clearly frum (signs 0, episodes 0%)
+- Navy (Navy): not clearly frum (signs 0, episodes 0%)
+- NaviFerozpurwala (Navi Ferozpurwala): not clearly frum (signs 0, episodes 0%)
+- 第二種衛生管理者 過去問 聞き流し｜過去問NAVI (過去問NAVI): not clearly frum (signs 0, episodes 0%)
+- Navy Yard Notes Podcast (Navy Yard Notes Podcast): not clearly frum (signs 0, episodes 0%)
+- Baatein with AIESEC in Navi Mumbai (Baatein with AIESEC in Navi Mumbai): not clearly frum (signs 0, episodes 0%)
+- NaviPodcast (NaviGames): not clearly frum (signs 0, episodes 0%)
+- Navy by Nature (Navy by Nature): not clearly frum (signs 0, episodes 0%)
+- Changing Up with Navi Jacobs (Navi Jacobs): not clearly frum (signs 0, episodes 0%)
+- InvestingNavi Podcast – Klarheit für Deinen Vermögensaufbau (InvestingNavi GmbH): not clearly frum (signs 0, episodes 0%)
+- Navy Comics Presents! “The Amazing Adventures Of..." (Navy Comics): not clearly frum (signs 0, episodes 0%)
+- NaviDisha Trust (NaviDisha): not clearly frum (signs 0, episodes 0%)
+- Klein Collins Navy & Gold Podcast (Klein Collins Navy & Gold Podcast): not clearly frum (signs 0, episodes 0%)
+- Group 3SS-Leakhena-Navy (Yem Navy): not clearly frum (signs 0, episodes 0%)
+- Yoniverse by NaviGoddess (Navi Goddess): not clearly frum (signs 0, episodes 0%)
+- Navi Umed (Navi Umed): not clearly frum (signs 0, episodes 0%)
+- 看護師 国家試験 過去問 聞き流し｜過去問NAVI (過去問NAVI): not clearly frum (signs 0, episodes 0%)
+- 社会福祉士 過去問 聞き流し｜過去問NAVI (過去問NAVI): not clearly frum (signs 0, episodes 0%)
+- Lost and Found by Navi (Lost and Found by Navi): not clearly frum (signs 0, episodes 0%)
+- 刈川くるみのJob NAVI! (文化放送PodcastQR): not clearly frum (signs 0, episodes 0%)
+- フィナンシャルクリエイト 「MONEY NAVI」 (ZIP-FM Podcast): not clearly frum (signs 0, episodes 0%)
+- Pirkei Avos - Rav Yosef Chaim Hadad (Rav Yosef Chaim Hadad): not clearly frum (signs 0, episodes 0%)
+- Rebbe Drive (RebbeDrive): not clearly frum (signs 0, episodes 10%)
+- Ra by Rashi (Ra by rashi Podcast): not clearly frum (signs 0, episodes 3%)
+- Today In Jewish History (Rabbi Pinchas Landis): not clearly frum (signs 0, episodes 3%)
+- PopTorah (PopTorah): not clearly frum (signs 0, episodes 3%)
+- Meditations with Zohar (Zohar Atkins): not clearly frum (signs 0, episodes 3%)
+- Navi, Sefer Shoftim, Monsey 5780 (Rabbi Yosef Viener): not clearly frum (signs 0, episodes 3%)
+- Directions in Rashi (Yochanon Joseph): not clearly frum (signs 0, episodes 45%)
+- Fight Back with Jake Shields (Jake Shields): not clearly frum (signs 0, episodes 5%)
+- Zohar with Rabbi Avraham ben Yaakov (Rabbi Avraham ben Yaakov): not clearly frum (signs 0, episodes 5%)
+- ZOHAR Weekly Study with Rina Perkel (Rina Perkel): not clearly frum (signs 0, episodes 50%)
+- セキュリティコンプライアンスラジオ (SecureNavi Inc.): not clearly frum (signs 0, episodes 6%)
+- Voices from Exile: Delving into Jewish Theology, History, and Folklore (Rabbi Dr. Juan Marcos Bejarano Gutierrez): not clearly frum (signs 0, episodes 8%)
+- EMUNAH MINISTERIO (EMUNAH MINISTERIO): not clearly frum (signs 1, episodes 0%)
+- GBI Emunah Solo (GBI Emunah Solo Baru): not clearly frum (signs 1, episodes 0%)
+- Emunah La-Paz (Emunah La-Paz): not clearly frum (signs 1, episodes 0%)
+- Daniel Franklin EMUNAH (DANIEL FRANKLIN BARBOSA): not clearly frum (signs 1, episodes 0%)
+- Emunah Podcast (Silvana Fouchard e Angélica Bomm): not clearly frum (signs 1, episodes 0%)
+- Two Rabbis and... (The Synagogue | Congregation B'nai Emunah): not clearly frum (signs 1, episodes 0%)
+- The Kingdomcubs LLC. (Emunah La-Paz): not clearly frum (signs 1, episodes 0%)
+- Tehillim - תהלים Daily Read Along (Yakov Telsner): not clearly frum (signs 1, episodes 0%)
+- Sefer Tehillim in Egyptian Taamim - ספר תהילים בטעמי יוצאי מצרים (Rabbi Shaul Chamoula): not clearly frum (signs 1, episodes 0%)
+- The Total Torah Podcast ((Re)Discover Judaism): not clearly frum (signs 1, episodes 0%)
+- Torah Podcast (Terrance Talbert): not clearly frum (signs 1, episodes 0%)
+- Smite Me: A Torah Podcast (Smite Me): not clearly frum (signs 1, episodes 0%)
+- Torah für Kids (Wiederum steht geschrieben...): not clearly frum (signs 1, episodes 0%)
+- Walking In Torah (Walking In Torah - Constance Smith): not clearly frum (signs 1, episodes 0%)
+- Torah-Box Entre Femmes (Torah-Box.com): not clearly frum (signs 1, episodes 0%)
+- Torah Talk (Torah Talk): not clearly frum (signs 1, episodes 0%)
+- Lessons Archive - Torah Class (Tom Bradford): not clearly frum (signs 1, episodes 0%)
+- Dvar Torah par le Rabbin Daniel Knafo (ACJBB Maguen Avraham): not clearly frum (signs 1, episodes 0%)
+- The Megillah Trainer: Megillat Esther for Purim | תיקון קוראים – מגילת אסתר (The Mitzvah Club - Rabbi Levi Lipinski): not clearly frum (signs 1, episodes 0%)
+- Rabbenu Avraham ben HaRambam on the Parashah — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 1, episodes 100%)
+- The Torah Podcast - Video - Judaism (Rabbi Mitterhoff): not clearly frum (signs 1, episodes 100%)
+- Emunah Todo Dia (Emunah Todo Dia): not clearly frum (signs 1, episodes 12%)
+- Quick Dvar Torah of the week (Sruli Schochet): not clearly frum (signs 1, episodes 25%)
+- Torah Mitsion - Yéshiva Francophone près de Jérusalem (Guivat Zéev) (Torah Mitsion - Yéshiva Francophone près de Jérusalem (Guivat Zéev)): not clearly frum (signs 1, episodes 3%)
+- Sabedoria Judaica em 5 minutos- Divrei Torah Podcast Jewish Torah Wisdom in 5 Minutes (David Dahis - Sabedoria Judaica da Torah em 5 minutos - Jewish Torah Wisdom 5min): not clearly frum (signs 1, episodes 3%)
+- The Podcast of Jewish Ideas (Torah in Motion): not clearly frum (signs 1, episodes 3%)
+- Torah Smash! The Podcast for Nerdy Jews (Barak Malkin, Ethan Lane-Miller, Rabbi David Young): not clearly frum (signs 1, episodes 3%)
+- Navigating Navi (Yitzhak Grossman): not clearly frum (signs 1, episodes 3%)
+- ZOHAR Sessions (HaRav's ARMY): not clearly frum (signs 1, episodes 33%)
+- Torah Learning Podcast w/ Yaakov (Yaakov Menachem): not clearly frum (signs 1, episodes 42%)
+- Rav Chaim Soloveitchik - Chidushei HaRambam (Elisha Friedman): not clearly frum (signs 1, episodes 47%)
+- Torah of Awakening Jewish Meditation Podcast (Rabbi Brian Yosef Schachter-Brooks): not clearly frum (signs 1, episodes 59%)
+- Esperando Tiempos Mesiánicos (Emunah´spodcast70): not clearly frum (signs 1, episodes 6%)
+- Daily Torah: Morning Reflection & Prayer (Daily Torah: Morning Reflection & Prayer): not clearly frum (signs 1, episodes 68%)
+- Torah-Box.com (Torah-Box.com): not clearly frum (signs 1, episodes 8%)
+- "Estudios Judíos Virtuales Torah y Jasidut" (torah y jasidut): not clearly frum (signs 1, episodes 82%)
+- Ma’amar Hayeled: Igniting the Inner Child with Rav Shlomo Katz (Rav Shlomo Katz): not clearly frum (signs 1, episodes 83%)
+- שיעורי הלכה רב בגנו Rav Bagno Halacha Shiurim (רב דוד בגנו): not clearly frum (signs 12, episodes 0%)
+- Tobi's Parsha Podcast (JewishPodcasts.fm): not clearly frum (signs 2, episodes 0%)
+- Likutei Halachos - Rav Yosef Chaim Hadad (Rav Yosef Chaim Hadad): not clearly frum (signs 2, episodes 0%)
+- Hope & Humanity with Tanya Holloway (Tanya Holloway): not clearly frum (signs 2, episodes 0%)
+- Tanya Gomez (Tanya Gómez): not clearly frum (signs 2, episodes 0%)
+- Core 10:31 Fitness with Tanya Burton (Tanya Burton): not clearly frum (signs 2, episodes 0%)
+- Tanya M AshaTara's Guided Meditations (Extraordinary Media): not clearly frum (signs 2, episodes 0%)
+- FOREVER 30: Raised Independent. Living Free. GenX Mental Health - Self Love - Relationships w/ Tanya Tecce (Tanya Tecce): not clearly frum (signs 2, episodes 0%)
+- Experience Italy With Friends (Tanya and Davide Raso): not clearly frum (signs 2, episodes 0%)
+- Tanya to Transform (Levi Avtzon): not clearly frum (signs 2, episodes 0%)
+- My Fertology (Mary Wong, R.TCMP &amp; Dr. Tanya Wylde, ND): not clearly frum (signs 2, episodes 0%)
+- Her Healing Path (Tanya Ellie): not clearly frum (signs 2, episodes 0%)
+- “When Faith Meets Feelings: Tune In. Tap In. Transform. Where EI meets spiritual growth.” (When Faith Meets Feelings with Tanya Brown): not clearly frum (signs 2, episodes 0%)
+- Mishna Brura Amud Yomi - משנה ברורה עמוד יומי (JewishPodcasts.fm): not clearly frum (signs 2, episodes 0%)
+- La Mishna En Español (Rey Rodriguez(Yehoshua)): not clearly frum (signs 2, episodes 0%)
+- el Taller de Emunah (el Taller de Emunah): not clearly frum (signs 2, episodes 0%)
+- shomeah V'oneh: Tehillim And Other Hebrew Texts (Nisa Harris): not clearly frum (signs 2, episodes 0%)
+- שיעור 10 דקות, הרב מנחם דוברוסקין (Project Likkutei Sichos): not clearly frum (signs 2, episodes 0%)
+- השיחה, הרב מנחם דוברוסקין (Project Likkutei Sichos): not clearly frum (signs 2, episodes 0%)
+- שיעור בעיון עברית (Project Likkutei Sichos): not clearly frum (signs 2, episodes 0%)
+- Sichos Kodesh (Hatomim MS): not clearly frum (signs 2, episodes 0%)
+- Resumo da Sichá em Português (Project Likkutei Sichos): not clearly frum (signs 2, episodes 0%)
+- השיחה, הרב זלמן קפלן (Project Likkutei Sichos): not clearly frum (signs 2, episodes 0%)
+- השיחה, הרב מאיר אריה שמערלינג (Project Likkutei Sichos): not clearly frum (signs 2, episodes 0%)
+- שיעור 10 דקות, הרב זלמן קפלן (Project Likkutei Sichos): not clearly frum (signs 2, episodes 0%)
+- Sichos (Tzvi Hirsh Gurary): not clearly frum (signs 2, episodes 0%)
+- The Ma'amar Summary (Pesach Zirkind): not clearly frum (signs 2, episodes 0%)
+- The Secrets of Chumash with Rabbi Shnayor Burton (Shnayor Burton): not clearly frum (signs 2, episodes 0%)
+- KMS Daily Rashi With Rabbi Weinberg (Kemp Mill Synagogue): not clearly frum (signs 2, episodes 0%)
+- Contemporary Kashrus Topics 5776 (Rabbi Yosef Viener): not clearly frum (signs 2, episodes 0%)
+- Published by Greenleaf Book Group (Tanya Hall, CEO of Greenleaf Book Group): not clearly frum (signs 2, episodes 10%)
+- Make It Count ™ with Tanya Waymire (Tanya Waymire): not clearly frum (signs 2, episodes 12%)
+- Rambam 3 Chapters Fast (simchafisch1): not clearly frum (signs 2, episodes 12%)
+- Rambam summary ג׳ פרקים (Pesach Zirkind): not clearly frum (signs 2, episodes 15%)
+- Through the Bible Podcast with Tanya Yaremkiv (Tanya Yaremkiv): not clearly frum (signs 2, episodes 20%)
+- Avery Adventures (Ryan & Tanya Avery): not clearly frum (signs 2, episodes 20%)
+- Leaving Hillsong (tanya levin): not clearly frum (signs 2, episodes 23%)
+- The Regulars (The Regulars with Cody Decker & Tanya Ray Fox): not clearly frum (signs 2, episodes 25%)
+- Death, et seq. (Tanya D. Marsh): not clearly frum (signs 2, episodes 25%)
+- Menopause Made Easy with Tanya (Tanya Willis): not clearly frum (signs 2, episodes 28%)
+- Find Om in Mom with Tanya Milano (Tanya Milano Snell): not clearly frum (signs 2, episodes 28%)
+- Forgotten Halachos with Gavriel Rosen (JewishPodcasts.fm): not clearly frum (signs 2, episodes 3%)
+- Lyme and Beyond with Tanya (Tanya Hoebel): not clearly frum (signs 2, episodes 3%)
+- Intentional Living with Tanya Hale (Tanya Hale:  Certified Life Coach): not clearly frum (signs 2, episodes 3%)
+- Battletested with Tanya Acker (Tanya Acker): not clearly frum (signs 2, episodes 30%)
+- Shemittah & Prozbol — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 33%)
+- Pesaḥ — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 33%)
+- I saw this . . . (Tanya): not clearly frum (signs 2, episodes 33%)
+- Ḥanukkah — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 40%)
+- Yom Kippur — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 40%)
+- Mama Tanya After Dark (Tanya Fields): not clearly frum (signs 2, episodes 40%)
+- Talking with Tanya (Tanya Villalobos): not clearly frum (signs 2, episodes 40%)
+- The Three Weeks — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 42%)
+- On The Town With Tanya (On The Town With Tanya): not clearly frum (signs 2, episodes 42%)
+- Honouring Parents — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 47%)
+- Tea With Tanya: Transforming. Every. Aspect. (Tanya Ambrose): not clearly frum (signs 2, episodes 47%)
+- Praying for Rain — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 50%)
+- The Art of Healing with Tanya Master (Tanya Master): not clearly frum (signs 2, episodes 50%)
+- Mishna Accomplished (Rabba Aliza Libman Baronofsky): not clearly frum (signs 2, episodes 53%)
+- Minḥah and Arvit — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 56%)
+- Rosh HaShanah — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 56%)
+- Ḥallah — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 56%)
+- Birkat HaGomel — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 56%)
+- Berakhot — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 57%)
+- Peculiar Berakhot — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 57%)
+- Ṣedakah & Maaser — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 59%)
+- Birkat HaLevanah — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 60%)
+- Purim Katan & Adar Rishon — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 60%)
+- The Nourish to Thrive Podcast (Tanya Pennington-Miller, MS): not clearly frum (signs 2, episodes 60%)
+- Kashrut — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 62%)
+- Shabbat — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 63%)
+- Elul — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 67%)
+- Even HaEzer — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 68%)
+- Wired To Crush It With Tanya Aliza (Tanya Aliza): not clearly frum (signs 2, episodes 68%)
+- Word on the Reef (Tanya Murphy): not clearly frum (signs 2, episodes 7%)
+- Apresentação em PowerPoint Áudio / Vídeo (Project Likkutei Sichos): not clearly frum (signs 2, episodes 7%)
+- A story and a song: musical stories for children (Tanya Batt and Peter Forster): not clearly frum (signs 2, episodes 70%)
+- Berit Milah and Pidyon HaBen — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 71%)
+- Tricks My Dog Taught Me with Tanya H. Franklin : Life Lessons from Zack the Toy Poodle (Tanya H. Franklin): not clearly frum (signs 2, episodes 72%)
+- Tu BiShvat — Daily Halacha — Dayan Daniel Kada (Dayan Daniel Kada): not clearly frum (signs 2, episodes 75%)
+- Girl...Call Me with Tanya and Jessica (podcastgirlcallme): not clearly frum (signs 2, episodes 78%)
+- Sintesi Italiano, Rav Yisrael Piha (Project Likkutei Sichos): not clearly frum (signs 2, episodes 78%)
+- Jewish History in Daf Yomi (Dr. Henry Abramson): not clearly frum (signs 3, episodes 0%)
+- Marco Kassab - Daf Yomi (Alfonso Naftali): not clearly frum (signs 3, episodes 0%)
+- דף יומי ב 20 דק בממוצע daf yomi
+
+השיעור מלווה בהנחייה ברורה בתוך דף הגמרא ובפירוש רש"י (יוני גוטמן): not clearly frum (signs 3, episodes 0%)
+- The Parsha with Rabbi Hillel Odem - Rothkoff (HaYeshiva HaGvohah Bnei - Netzarim): not clearly frum (signs 3, episodes 0%)
+- Shiur Moledet (Motty Erlich): not clearly frum (signs 3, episodes 0%)
+- Rav Kluger Shiurim (Rav Avraham Tzvi Kluger): not clearly frum (signs 3, episodes 0%)
+- Rav Goldenberg Shiurim (Rav Dovid Mordechai Goldenberg): not clearly frum (signs 3, episodes 0%)
+- Emunah in Hashem - Faith in G-d (Rav Dror): not clearly frum (signs 3, episodes 0%)
+- Emunah con Rab. Moshe Ruegsegger (Moshe Ruegsegge): not clearly frum (signs 3, episodes 0%)
+- Our 613 (Chabad.org: Chana Margulies): not clearly frum (signs 3, episodes 0%)
+- Sefer HaMitzvot with Rabbi Kaplan (Chabad.org: Mendel Kaplan): not clearly frum (signs 3, episodes 0%)
+- ציפורי לילה מ770 (chabad show): not clearly frum (signs 3, episodes 0%)
+- Maimonidész Misné Torá törvénykönyve – egy nap, egy fejezet (EMIH, Chabad Hungary, EMIH-Chábád Hungary): not clearly frum (signs 3, episodes 0%)
+- Shalom Bayis - Rav Kluger | שלום בית - הרב קלוגר (Rav Avraham Tzvi Kluger): not clearly frum (signs 3, episodes 0%)
+- The Frum View on Israeli Politics and Culture (JewishPodcasts.fm): not clearly frum (signs 3, episodes 0%)
+- Shiurim de Torá (Shiurim de Torá): not clearly frum (signs 3, episodes 10%)
+- Yeshiva League Sports Update (Unknown): not clearly frum (signs 3, episodes 10%)
+- Magazine Articles Reader (Chabad.org: Narrated By Yisroel Beenstock and Chaya Evers): not clearly frum (signs 3, episodes 20%)
+- Zohar with Yamine (Yamine): not clearly frum (signs 3, episodes 23%)
