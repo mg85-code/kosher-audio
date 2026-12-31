@@ -829,9 +829,7 @@ nav.tabs button{position:relative}
 /* smooth polish v168 */
 button,.showcard,.libsettings,.chips button{transition:transform .12s ease}
 button:active,.showcard:active{transform:scale(.97)}
-.showcard img,.eplist img{animation:kafade .35s ease both}
 @keyframes kafade{from{opacity:0}to{opacity:1}}
-html{scroll-behavior:smooth}
 .libsec .libbody{animation:kafade .25s ease both}
 nav.tabs button svg{transition:transform .18s ease}
 nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
@@ -934,6 +932,26 @@ body.fb-open .fscrim{display:block}
 @media (min-width:700px){ .fchat{border:1px solid var(--line)!important;box-shadow:0 16px 48px rgba(0,0,0,.18)!important} }
 .fchat .fcx{width:36px;height:36px;font-size:14px;background:none;border-color:transparent}
 .fchat .fch small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+
+/* Polish (v315) */
+nav.tabs{background:var(--bg)!important}
+.set-hero{background:none!important;border:none!important;padding:4px 2px 2px!important;margin:6px 0 14px!important}
+.set-hero h1{font-size:28px!important;font-weight:800!important;letter-spacing:-.01em}
+.setwrap{max-width:640px;margin:0 auto}
+.fchat .fcx{width:34px!important;height:34px!important;border-radius:50%!important;border:none!important;background:var(--tile,rgba(127,127,127,.12))!important;color:var(--muted)!important;display:grid;place-items:center}
+.fchat .fcx:active{opacity:.6}
+@media (max-width:699px){ .fchat{height:min(60dvh,520px)!important} }
+@media (min-width:700px){ .fchat{height:min(560px,calc(100dvh - 120px))!important} }
+/* First-time setup: compact sheet, topics as small chips */
+#intSheet .intbox{max-height:min(80dvh,640px)!important}
+#intSheet .intscroll .intgrid{display:flex;flex-wrap:wrap;gap:8px}
+#intSheet .intscroll .intgrid button{min-height:40px;padding:8px 14px;border-radius:999px;font-size:14.5px;gap:6px;flex:0 0 auto}
+#intSheet .intscroll .intgrid button .ck{display:none}
+#intSheet .intscroll .intgrid button.on{background:var(--head);color:var(--bg);border-color:var(--head)}
+#intSheet h2{font-size:21px!important;margin-top:2px!important}
+#intSheet .inthint{margin-bottom:12px!important}
+/* Smooth scrolling: skip drawing rows that are off screen */
+#main .eplist{content-visibility:auto;contain-intrinsic-size:auto 96px}
 </style>
 </head>
 <body>
@@ -1049,7 +1067,7 @@ body.fb-open .fscrim{display:block}
 </header>
 <div id="offlineBar" class="offlinebar" hidden>You are offline. Downloaded episodes still play.</div>
 <main id="main" aria-busy="true"><div class="catalog-wait" role="status"><span class="sr-only">Loading podcasts</span><div class="skeleton-title" aria-hidden="true"></div><div class="grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></main>
-<footer>Jewdio<span class="tm">™</span> is free. New episodes are added every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button><div class="footlinks"><a href="copyright.html">Copyright and removal</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div></footer>
+<footer>Jewdio<span class="tm">™</span> is free. New episodes are added every day.<br><button type="button" class="fblink" data-feedback="1">Send feedback</button></footer>
 
 <nav class="tabs" id="tabs">
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Home</button>
@@ -1124,7 +1142,7 @@ body.fb-open .fscrim{display:block}
 <button id="miniFloat" type="button" aria-label="Open player" style="display:none;position:fixed;left:16px;bottom:92px;z-index:55;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.25);align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button><div id="toast" class="hidden" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastAct" type="button" class="hidden">Undo</button></div>
 <div class="fscrim" id="fscrim" aria-hidden="true"></div>
 <div class="fchat" id="fchat" role="dialog" aria-modal="true" aria-label="Feedback">
-  <div class="fch"><div><b>Feedback</b><small>Goes straight to the developer</small></div><button type="button" class="fcx" id="fx" aria-label="Close feedback">✕</button></div>
+  <div class="fch"><div><b>Feedback</b></div><button type="button" class="fcx" id="fx" aria-label="Close feedback"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="fmsgs" id="chat"><div class="bub bot">Hi! Tell me what you think of Jewdio, or what you wish it had. Tap the mic to leave a voice note.</div></div>
   <div class="fcomposer"><div class="recbar" id="recbar"></div><input class="hp" id="fh" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="finput"><textarea id="ft" rows="1" maxlength="900" placeholder="Type your feedback" aria-label="Your feedback"></textarea>
@@ -2250,7 +2268,7 @@ function renderMenu(){
     return;
   }
   let h = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${window.__setOrigin==="home"?"Home":"Library"}</button>`;
-  h += `<section class="set-hero" aria-labelledby="setGreet"><p class="kicker">Account and settings</p><h1 id="setGreet">${greeting()}</h1></section>`;
+  h += `<section class="set-hero" aria-labelledby="setGreet"><h1 id="setGreet">${greeting()}</h1></section>`;
   h += `<section class="acctop${window.KA_signedIn ? "" : " out"}" aria-label="Account"><div class="acchead" id="kaAcctHead">${acctHeadHTML()}</div><details class="acctmore" data-set="acct"${openSet==="acct"?" open":""}><summary class="acctsum" id="kaAcctSum">${window.KA_signedIn ? "Manage account" : "Sign in or create account"}</summary><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></details></section>`;
   const G = [];
 
@@ -2279,7 +2297,7 @@ function renderMenu(){
   for(const [k,label] of GROUPS){ const items = G.filter(g=>g[0]===k).map(g=>g[1]); if(items.length) h += `<h2 class="setgrp-h">${label}</h2><div class="setgrp">${items.join("")}</div>`; }
   h += `<p class="setlegal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms of use</a><a href="copyright.html" target="_blank" rel="noopener">Copyright</a></p>`;
   h += `<button type="button" class="savebtn setsaveall" id="setSaveAll" data-setsaveall="1" disabled style="display:none">Save</button>`;
-  main.innerHTML = h;
+  main.innerHTML = `<div class="setwrap">${h}</div>`;
   const scIn = document.getElementById("shortcutSearch");
   if(scIn) scIn.addEventListener("input", function(){
     const q = scIn.value.trim().toLowerCase();
@@ -3723,8 +3741,8 @@ document.addEventListener("click", e=>{
   if(e.target.closest("[data-acctsignout]")){ const so = document.getElementById("kaSignOut"); if(so) so.click(); return; }
   if(e.target.closest("[data-signinrow]") && kidsMode()) return;
   if(e.target.closest("[data-signinrow]")){ menuOpen = true; openSet = "acct"; openShowId = null; openPlaylistId = null; query = ""; render(); setTimeout(()=>{ var a=document.querySelector('[data-set="acct"]'); if(a) a.open=true; if(a) a.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
-  if(e.target.closest("[data-libsettings]")){ window.__setOrigin = tab; menuOpen = true; openSet = ""; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
-  if(e.target.closest("[data-setback]")){ menuOpen = false; tab = window.__setOrigin || "library"; stagedTheme=null; stagedSection=null; stagedOpen=null; window.scrollTo(0,0); render(); return; }
+  if(e.target.closest("[data-libsettings]")){ window.__kaSetScroll = (!menuOpen && !query && !openShowId) ? window.scrollY : 0; window.__setOrigin = tab; menuOpen = true; openSet = ""; openShowId = null; showOrigin = null; openPlaylistId = null; query = ""; setHash(cur ? "#/ep/" + cur.ep.id : ""); const si = document.getElementById("search"); if(si) si.value = ""; window.scrollTo(0,0); render(); return; }
+  if(e.target.closest("[data-setback]")){ menuOpen = false; tab = window.__setOrigin || "library"; stagedTheme=null; stagedSection=null; stagedOpen=null; window.__kaNoFx = true; render(); window.__kaNoFx = false; window.scrollTo(0, window.__kaSetScroll || 0); return; }
   if(e.target.closest("[data-gonew]")){ switchTab("new", 0); return; }
   const lt = e.target.closest("[data-learn]"); if(lt){ const k = lt.dataset.learn, sid = learnPicks()[k], s = sid && showById(sid);
     const ep = s && inSection(s) ? latestEpOf(s) : null; if(ep){ playEp(ep.id); return; } openLearnPick(k); return; }
@@ -3928,7 +3946,7 @@ function kaCloseTop(){
   else if(L === "epPage") slideCloseEpPage();
   else if(L === "fp") motionClosePlayer();
   else if(L === "car") closeCar();
-  else if(L === "menu"){ menuOpen = false; render(); window.scrollTo(0,0); }
+  else if(L === "menu"){ menuOpen = false; if(window.__setOrigin) tab = window.__setOrigin; stagedTheme=null; stagedSection=null; stagedOpen=null; window.__kaNoFx = true; render(); window.__kaNoFx = false; window.scrollTo(0, window.__kaSetScroll || 0); }
   else if(L === "playlist"){ openPlaylistId = null; render(); }
   else if(L === "show") backFromShow();
   else if(L === "search"){ query = ""; const si = document.getElementById("search"); if(si){ si.value = ""; si.blur(); } render(); }
@@ -3939,13 +3957,14 @@ document.addEventListener("load", e=>{ const t = e.target; if(t && t.tagName ===
 document.addEventListener("error", e=>{ const t = e.target; if(t && t.tagName === "IMG") setTimeout(()=>t.classList.add("ld"), 600); }, true);
 function kaMarkLoaded(){ document.querySelectorAll("main img:not(.ld)").forEach(i=>{ if(i.complete && i.naturalWidth) i.classList.add("ld"); }); }
 function kaViewFx(){ const m = document.getElementById("main"); if(!m) return; m.classList.remove("kafx"); void m.offsetWidth; m.classList.add("kafx"); }
+try{ history.scrollRestoration = "manual"; }catch(e){} // the app puts you back in place itself
 // Keep one Back step in history while anything is open.
 ["render","openFP","closeFP","openSheet","closeSheet","openQueue","closeQueue","openSponsor","closeSponsor","openReport","closeReport",
  "openClaim","closeClaim","openPlSheet","closePlSheet","closeShare","openLearnPick","closeLearnPick","openSiyumStart","closeSiyumStart",
  "showSiyumDone","openCar","closeCar","openEpPage","closeEpPage","switchTab","enterShow","backFromShow"].forEach(name=>{
   const fn = window[name]; if(typeof fn !== "function" || fn.__kaBack) return;
   const fx = ["switchTab","enterShow","backFromShow"].includes(name);
-  const w = function(){ const r = fn.apply(this, arguments); try{ kaSyncBack(); kaMarkLoaded(); if(fx) kaViewFx(); }catch(e){} return r; };
+  const w = function(){ const r = fn.apply(this, arguments); try{ kaSyncBack(); kaMarkLoaded(); if(fx && !window.__kaNoFx) kaViewFx(); }catch(e){} return r; };
   w.__kaBack = true; window[name] = w;
 });
 document.addEventListener("click", ()=>{ setTimeout(kaSyncBack, 0); }, true);
@@ -3962,6 +3981,10 @@ function goHome(){
 }
 function switchTab(name, dir, fromX){
   if(!tabOrder().includes(name)) return;
+  if(menuOpen && name === (window.__setOrigin || "")){ // leaving Settings to where you came from: instant, same place
+    menuOpen = false; stagedTheme=null; stagedSection=null; stagedOpen=null; query = ""; $("#search").value = "";
+    window.__kaNoFx = true; render(); window.__kaNoFx = false; window.scrollTo(0, window.__kaSetScroll || 0); return;
+  }
   clearTimeout(searchTimer);
   if(!query && !openShowId && !openPlaylistId && !menuOpen) tabScroll[tab] = window.scrollY;
   else if(showOrigin && !showOrigin.query) tabScroll[showOrigin.tab] = showOrigin.y;
