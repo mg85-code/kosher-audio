@@ -29,6 +29,13 @@ def fetch(url, timeout=30):
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
+def unent(s):
+    for _ in range(3):
+        u = html.unescape(s or "")
+        if u == s: break
+        s = u
+    return re.sub(r"\s+", " ", s or "").strip()
+
 def clean(text, limit):
     if not text:
         return ""
@@ -72,8 +79,9 @@ def parse_feed(data, show, limit=MAX_EPISODES):
     ch = root.find("channel")
     if ch is None:
         raise ValueError("no channel element")
-    title = txt(ch, "title") or show.get("title", "")
-    author = txt(ch, IT + "author") or show.get("author", "")
+    # Some feeds encode twice ("&amp;amp;"): decode until the text stops changing.
+    title = unent(txt(ch, "title") or show.get("title", ""))
+    author = unent(txt(ch, IT + "author") or show.get("author", ""))
     desc = clean(txt(ch, "description") or txt(ch, IT + "summary") or show.get("description", ""), 600)
     image = show.get("image", "")
     if not image:

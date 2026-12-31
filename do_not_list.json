@@ -1,6 +1,7 @@
 {
  "_how": "Owner asked us never to list it. Add the podcast id to shows, or the episode id to episodes. This overrides the feed, the saved archive and backfill. Never remove an entry without the owner asking.",
  "shows": [
+  "halal-kosher-y-reglas-reglas-de-alimentaci-n-mus",
   "otc-podcasts-a-taste-of-torah",
   "otc-podcasts-torah-for-today"
  ],
