@@ -1,0 +1,6 @@
+NOT FOUND Swipe up to open|Open Jewdio
+tapped 'Skip'
+tapped 'Account and settings, not signed in'
+tapped 'Sign in to keep your podcasts and place on all your devices.'
+NOT FOUND ^Sign in$
+NOT FOUND Continue with Google
