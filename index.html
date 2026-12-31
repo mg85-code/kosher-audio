@@ -1008,6 +1008,11 @@ nav.tabs{background:var(--bg)!important}
 .scpinned{margin:2px 0 10px}
 .scpinned .scrow{cursor:default}
 .scpin{flex:none;font-size:13.5px;font-weight:700;color:var(--accent);padding:6px 12px;border-radius:999px;background:rgba(255,71,87,.1)}
+
+.pinmask{-webkit-text-security:disc;text-security:disc;letter-spacing:.12em}
+.pinmask.pinshow{-webkit-text-security:none;text-security:none}
+.pinmask::placeholder{letter-spacing:normal}
+.pinwrap input{padding-right:52px!important}
 </style>
 </head>
 <body>
@@ -2356,7 +2361,7 @@ function renderMenu(){
   if(kidsMode()){
     main.innerHTML = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
       <section class="set-hero"><p class="kicker">Settings</p><h1>Kids mode is on</h1><p class="tagline">Only the Kids podcasts show. A parent can turn it off with the PIN.</p></section>
-      <div class="kidsbox"><input id="kidsPinOff" type="password" inputmode="numeric" maxlength="8" placeholder="Parent PIN" aria-label="Parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidsoff="1">Turn off Kids mode</button></div>`;
+      <div class="kidsbox"><div class="passwrap pinwrap"><input id="kidsPinOff" class="pinmask" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" name="jd-kidsPinOff" placeholder="Parent PIN" aria-label="Parent PIN" autocomplete="one-time-code" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore><button type="button" class="eyebtn" data-pineye="1" aria-label="Show PIN"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18" style="display:none"/></svg></button></div><button type="button" class="bigbtn" data-kidsoff="1">Turn off Kids mode</button></div>`;
     return;
   }
   let h = `<button type="button" class="backbtn" data-setback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${window.__setOrigin==="home"?"Home":"Library"}</button>`;
@@ -2377,14 +2382,14 @@ function renderMenu(){
   G.push(["listen", acc("home","Home screen", `<p class="sethint">Pin one podcast to the top of Home.</p>${scShow ? `<div class="scres scpinned"><div class="scrow"><span class="scart">${scShow.image ? `<img src="${esc(thumb(scShow.image,160))}" alt="" decoding="async" onerror="this.remove()">` : ""}<b>${esc((scShow.title||"?").trim()[0].toUpperCase())}</b></span><span class="sctxt"><b>${esc(catalogText(scShow.title))}</b><small>Pinned to Home</small></span><button type="button" class="scoff" data-shortcut="off" aria-label="Unpin"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>` : ""}<input id="shortcutSearch" type="search" name="jd-podcast-find" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="Search a podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`)]);
   G.push(["listen", acc("mix","Daily Mix", mixBody())]);
   if(KA_VAPID) G.push(["dl", acc("alerts","New-episode alerts", alertsBody())]);
-  G.push(["family", acc("kids","Kids mode", `<p class="sethint">Only Kids podcasts. A parent PIN turns it off.</p><div class="kidsbox"><input id="kidsPinOn" type="password" inputmode="numeric" maxlength="8" placeholder="Choose a 4-digit PIN" aria-label="Choose a parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidson="1">Turn on Kids mode</button></div>`)]);
+  G.push(["family", acc("kids","Kids mode", `<p class="sethint">Only Kids podcasts. A parent PIN turns it off.</p><div class="kidsbox"><div class="passwrap pinwrap"><input id="kidsPinOn" class="pinmask" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" name="jd-kidsPinOn" placeholder="Choose a 4-digit PIN" aria-label="Choose a parent PIN" autocomplete="one-time-code" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore><button type="button" class="eyebtn" data-pineye="1" aria-label="Show PIN"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18" style="display:none"/></svg></button></div><button type="button" class="bigbtn" data-kidson="1">Turn on Kids mode</button></div>`)]);
   G.push(["dl", acc("dl","Auto-download", `<p class="sethint">Saves new episodes from podcasts you follow.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`)]);
   
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
   if(/Android/i.test(navigator.userAgent) && !inApp) G.push(["help", acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app.</p><a class="bigbtn" href="dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`)]);
   if(!noSponsor()) G.push(["help", acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`)]);
-  G.push(["help", acc("fb","Feedback", `<p class="acctnote">Send a message or voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`)]);
+  G.push(["help", acc("fb","Feedback", `<button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`)]);
   const GROUPS = [["listen","Listening"],["look","Look and feel"],["dl","Downloads and alerts"],["family","Family"],["help","Help and info"]];
   for(const [k,label] of GROUPS){ const items = G.filter(g=>g[0]===k).map(g=>g[1]); if(items.length) h += `<h2 class="setgrp-h">${label}</h2><div class="setgrp">${items.join("")}</div>`; }
   h += `<p class="setlegal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms of use</a><a href="copyright.html" target="_blank" rel="noopener">Copyright</a></p>`;
@@ -3830,6 +3835,7 @@ document.addEventListener("click", e=>{ var sb=e.target.closest("#sortBtn"); var
 document.addEventListener("click", e=>{
   if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
+  const pe = e.target.closest("[data-pineye]"); if(pe){ const inp = pe.parentNode.querySelector("input"); const show = inp.classList.toggle("pinshow"); pe.setAttribute("aria-label", show ? "Hide PIN" : "Show PIN"); pe.querySelector(".slash").style.display = show ? "" : "none"; return; }
   if(e.target.closest("[data-parshaall]")){ openPlaylistId = "__parsha"; openShowId = null; query = ""; render(); window.scrollTo(0,0); return; }
   if(e.target.closest("[data-acctsignout]")){ const so = document.getElementById("kaSignOut"); if(so) so.click(); return; }
   if(e.target.closest("[data-signinrow]") && kidsMode()) return;
