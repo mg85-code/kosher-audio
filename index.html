@@ -974,6 +974,24 @@ nav.tabs{background:var(--bg)!important}
 #intSheet .intscroll .intgrid button{min-height:48px!important;padding:11px 13px!important;border-radius:14px!important;font-size:15px!important;justify-content:space-between}
 #intSheet .intscroll .intgrid button .ck{display:grid!important}
 #intSheet .intscroll .intgrid button.on{background:var(--card)!important;color:var(--head)!important;border-color:var(--head)!important}
+
+/* v318 */
+.set-hero{background:#fff1f2!important;border:1px solid #f7dce0!important;padding:16px 16px 17px!important;margin:8px 0 12px!important;border-radius:16px}
+:root[data-theme="dark"] .set-hero{background:#291e21!important;border-color:#433039!important}
+.set-hero h1{font-size:22px!important;font-weight:700!important}
+.backbtn{line-height:1;gap:4px!important}
+.backbtn svg{width:20px!important;height:20px!important;margin-top:0!important;position:relative;top:0}
+.backbtn span,.backbtn{vertical-align:middle}
+.acctman{display:flex;flex-direction:column;gap:0}
+.acctman .acctlbl{font-size:13px;font-weight:600;color:var(--muted);margin:2px 0 8px}
+.acctnamerow{display:flex;gap:8px;align-items:center}
+.acctnamerow input{flex:1;min-width:0;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--head);font:inherit;font-size:15.5px;box-sizing:border-box;margin:0!important}
+.acctnamerow input:focus{border-color:var(--accent);outline:none}
+.acctsave{flex:none;height:46px;padding:0 18px;border-radius:12px;border:none;background:var(--head);color:var(--bg);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.acctsave:active{opacity:.7}
+.acctman .acctmsg{font-size:13px;color:var(--muted);margin:8px 0 0}
+.acctman .acctmsg:empty{display:none}
+.acctdel{align-self:flex-start;margin-top:18px;padding:12px 0 2px;border:none;border-top:1px solid var(--line);width:100%;text-align:left;background:none;color:#d9363e;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1537,7 +1555,7 @@ function mixBody(){
   const fol = lib.follows.map(showById).filter(s=>s && inSection(s));
   const on = !!(lib.prefs.mix && lib.prefs.mix.on);
   const pick = lib.prefs.mix && Array.isArray(lib.prefs.mix.shows) ? lib.prefs.mix.shows : null;
-  let h = `<p class="sethint">A short playlist on Home, made fresh each day from new episodes of the podcasts you pick. Off unless you turn it on.</p>`;
+  let h = `<p class="sethint">A daily playlist from podcasts you pick.</p>`;
   if(!fol.length) return h + `<p class="sethint">Follow a few podcasts first, then come back here.</p>`;
   h += `<div class="seg"><button type="button" class="${on?"":"on"}" data-mixset="off">Off</button><button type="button" class="${on?"on":""}" data-mixset="on">On</button></div>`;
   if(on) h += `<p class="sethint" style="margin-top:12px">Podcasts in your mix:</p><div class="mixpick">` + fol.map(s=>`<label><input type="checkbox" data-mixshow="${s.id}"${!pick || pick.includes(s.id) ? " checked" : ""}><span>${esc(s.title)}</span></label>`).join("") + `</div>`;
@@ -1551,9 +1569,9 @@ function pushOnHere(){ const t = (lib.prefs.pushTokens || {})[deviceId()]; retur
 function alertsBody(){
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   if(!pushSupported()) return `<p class="sethint">${ios && !standalone ? "On iPhone, first add Jewdio to your Home Screen (tap Share, then Add to Home Screen), open it from there, and turn alerts on." : "This browser can't receive alerts."}</p>`;
-  if(!window.KA_signedIn) return `<p class="sethint">Sign in first, so Jewdio knows which podcasts you follow. Then turn alerts on here.</p><button type="button" class="gbtn" data-signinrow="1">Sign in</button>`;
-  if(pushOnHere()) return `<p class="sethint">Alerts are on for this device. One alert a day at most, only for podcasts you follow, and never on Shabbos or Yom Tov.</p><button type="button" class="gbtn" data-pushoff="1">Turn off alerts</button>`;
-  return `<p class="sethint">Get one alert a day when podcasts you follow have new episodes. Never on Shabbos or Yom Tov. Off unless you turn it on.</p><button type="button" class="bigbtn" data-pushon="1">Turn on alerts</button>`;
+  if(!window.KA_signedIn) return `<p class="sethint">Sign in to turn on alerts.</p><button type="button" class="gbtn" data-signinrow="1">Sign in</button>`;
+  if(pushOnHere()) return `<p class="sethint">Alerts are on for this device.</p><button type="button" class="gbtn" data-pushoff="1">Turn off alerts</button>`;
+  return `<p class="sethint">One alert a day for podcasts you follow. Never on Shabbos.</p><button type="button" class="bigbtn" data-pushon="1">Turn on alerts</button>`;
 }
 async function pushTurnOn(){
   try{
@@ -2304,7 +2322,7 @@ function renderMenu(){
   h += `<section class="acctop${window.KA_signedIn ? "" : " out"}" aria-label="Account"><div class="acchead" id="kaAcctHead">${acctHeadHTML()}</div><details class="acctmore" data-set="acct"${openSet==="acct"?" open":""}><summary class="acctsum" id="kaAcctSum">${window.KA_signedIn ? "Manage account" : "Sign in or create account"}</summary><div id="kaAcctSlot"><p class="empty">Loading account...</p></div></details></section>`;
   const G = [];
 
-  G.push(["listen", acc("who","Who do you want?", `<div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`)]);
+  G.push(["listen", acc("who","Who do you want to hear?", `<div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`)]);
   G.push(["look", acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`)]);
   G.push(["look", acc("open","When Jewdio opens", `<div class="seg col" id="openSeg">` + oopt("first","Landing the first time only") + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`)]);
   const scShow = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
@@ -2314,17 +2332,17 @@ function renderMenu(){
     const lOn = !!lib.prefs.learnOn, lItems = Array.isArray(lib.prefs.learnItems) && lib.prefs.learnItems.length ? lib.prefs.learnItems : LEARN.map(c=>c.k);
     G.push(["listen", acc("learn","Today's Learning", `<div class="seg"><button type="button" data-learnon="0" class="${lOn?"":"on"}">Off</button><button type="button" data-learnon="1" class="${lOn?"on":""}">On</button></div>` + (lOn ? `<p class="sethint" style="margin-top:12px">Show:</p><div class="setchips">` + LEARN.map(c=>`<button type="button" data-learnitem="${c.k}" class="${lItems.includes(c.k)?"on":""}" aria-pressed="${lItems.includes(c.k)}">${esc(c.label)}</button>`).join("") + `</div>` : ""))]);
   }
-  G.push(["listen", acc("home","Home screen", `<p class="sethint">The newest episode of one podcast, at the top of Home.</p><p class="acctnote">Now: <b>${scShow ? esc(scShow.title) : "Off"}</b></p><div class="seg" id="sichaSeg"><button type="button" data-shortcut="off" class="${scShow ? "" : "on"}">Off</button><button type="button" data-shortcut="the-daily-sicha" class="${lib.prefs.homeShortcut === "the-daily-sicha" ? "on" : ""}">Daily Sicha</button></div><input id="shortcutSearch" type="search" placeholder="Or search any podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`)]);
+  G.push(["listen", acc("home","Home screen", `<p class="sethint">Pin one podcast to the top of Home.</p>${scShow ? `<p class="acctnote">Now: <b>${esc(scShow.title)}</b></p>` : ""}${scShow ? `<button type="button" class="gbtn" data-shortcut="off" style="margin-top:6px">Turn off</button>` : ""}<input id="shortcutSearch" type="search" name="jd-podcast-find" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="Search a podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`)]);
   G.push(["listen", acc("mix","Daily Mix", mixBody())]);
   if(KA_VAPID) G.push(["dl", acc("alerts","New-episode alerts", alertsBody())]);
   G.push(["family", acc("kids","Kids mode", `<p class="sethint">Only Kids podcasts. A parent PIN turns it off.</p><div class="kidsbox"><input id="kidsPinOn" type="password" inputmode="numeric" maxlength="8" placeholder="Choose a 4-digit PIN" aria-label="Choose a parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidson="1">Turn on Kids mode</button></div>`)]);
-  G.push(["dl", acc("dl","Downloads", `<p class="sethint">Download the newest episode of each podcast you follow, to play offline.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`)]);
+  G.push(["dl", acc("dl","Auto-download", `<p class="sethint">Saves new episodes from podcasts you follow.</p><div class="seg" id="autoDlSeg"><button type="button" data-autodl="off" class="${lib.prefs.autoDownload ? "" : "on"}">Off</button><button type="button" data-autodl="on" class="${lib.prefs.autoDownload ? "on" : ""}">On</button></div>`)]);
   
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
-  if(/Android/i.test(navigator.userAgent) && !inApp) G.push(["help", acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app. Installing again updates it.</p><a class="bigbtn" href="dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`)]);
+  if(/Android/i.test(navigator.userAgent) && !inApp) G.push(["help", acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app.</p><a class="bigbtn" href="dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`)]);
   if(!noSponsor()) G.push(["help", acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`)]);
-  G.push(["help", acc("fb","Feedback", `<p class="acctnote">Type a message or leave a voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`)]);
+  G.push(["help", acc("fb","Feedback", `<p class="acctnote">Send a message or voice note.</p><button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`)]);
   const GROUPS = [["listen","Listening"],["look","Look and feel"],["dl","Downloads and alerts"],["family","Family"],["help","Help and info"]];
   for(const [k,label] of GROUPS){ const items = G.filter(g=>g[0]===k).map(g=>g[1]); if(items.length) h += `<h2 class="setgrp-h">${label}</h2><div class="setgrp">${items.join("")}</div>`; }
   h += `<p class="setlegal"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Terms of use</a><a href="copyright.html" target="_blank" rel="noopener">Copyright</a></p>`;
@@ -4920,13 +4938,13 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     if (paintedFor === key + slot.id && slot.querySelector(".acctcard")) return;
     paintedFor = key + slot.id;
     if (u) {
-      slot.innerHTML = '<div class="acctcard">' +
-        '<label class="acctnote" for="kaProfileName">Your name in Jewdio</label>' +
-        '<input id="kaProfileName" type="text" maxlength="40" autocomplete="off" placeholder="Leave blank to use your account name" value="' + escH(window.KA_profileName || "") + '">' +
-        '<div class="acctrow"><button type="button" class="gbtn" id="kaSaveName">Save name</button>' +
-        '<button type="button" class="gbtn" id="kaSignOut" hidden>Sign out</button></div>' +
-        '<details style="margin-top:14px"><summary style="color:var(--muted);font-size:13px;cursor:pointer">More</summary><button type="button" id="kaDeleteAcct" style="background:none;border:none;color:var(--muted);font-size:13px;padding:10px 0;cursor:pointer">Delete my account</button></details>' +
-        '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div>" +
+      slot.innerHTML = '<div class="acctcard acctman">' +
+        '<label class="acctlbl" for="kaProfileName">Your name in Jewdio</label>' +
+        '<div class="acctnamerow"><input id="kaProfileName" type="text" maxlength="40" autocomplete="off" placeholder="' + escH((u.displayName || "Your name").split(" ")[0]) + '" value="' + escH(window.KA_profileName || "") + '"><button type="button" class="acctsave" id="kaSaveName">Save</button></div>' +
+        '<div class="acctmsg" id="kaAcctMsg">' + escH(acctMsg) + '</div>' +
+        '<button type="button" class="gbtn" id="kaSignOut" hidden>Sign out</button>' +
+        '<button type="button" class="acctdel" id="kaDeleteAcct">Delete account</button>' +
+        '<div class="acctmsg" id="kaAcctStatus" hidden>' + escH(acctStatus) + "</div>" +
         "" + "</div>";
       var dt = document.getElementById("dashTab"); if (dt) dt.style.display = (u.uid === ADMIN_UID || KA_isAdminEmail(u.email)) ? "" : "none";
       if ((u.uid === ADMIN_UID || KA_isAdminEmail(u.email)) && window.KA_refreshBadge) window.KA_refreshBadge();
