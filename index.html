@@ -992,6 +992,22 @@ nav.tabs{background:var(--bg)!important}
 .acctman .acctmsg{font-size:13px;color:var(--muted);margin:8px 0 0}
 .acctman .acctmsg:empty{display:none}
 .acctdel{align-self:flex-start;margin-top:18px;padding:12px 0 2px;border:none;border-top:1px solid var(--line);width:100%;text-align:left;background:none;color:#d9363e;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+
+/* Home pin search results (v319) */
+.scres{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.scrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;background:none;border:none;border-top:1px solid var(--line);color:var(--head);font:inherit;text-align:left;cursor:pointer}
+.scrow:first-child{border-top:none}
+.scrow:active{background:var(--tile,rgba(127,127,127,.08))}
+.scart{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;position:relative;background:#3d5a80;display:grid;place-items:center}
+.scart b{color:#fff;font-size:18px}
+.scart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important}
+.sctxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sctxt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sctxt small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scoff{flex:none;width:34px;height:34px;border-radius:50%;border:none;background:var(--tile,rgba(127,127,127,.12));color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.scpinned{margin:2px 0 10px}
+.scpinned .scrow{cursor:default}
+.scpin{flex:none;font-size:13.5px;font-weight:700;color:var(--accent);padding:6px 12px;border-radius:999px;background:rgba(255,71,87,.1)}
 </style>
 </head>
 <body>
@@ -1914,6 +1930,7 @@ function render(){ document.body.classList.toggle("kids", kidsMode()); document.
   updateNewBadge();
   var sr=document.querySelector(".searchrow"); if(sr) sr.style.display=(tab==="library"||tab==="dashboard"||menuOpen)?"none":"";
   if(menuOpen){ main.removeAttribute("aria-busy"); renderMenu(); return; }
+  if(openPlaylistId === "__parsha"){ renderParshaAll(); return; }
   if(openPlaylistId){ renderPlaylist(openPlaylistId); return; }
   if(openShowId){ renderShow(openShowId); return; }
   if(catalogState!=="ready"){ renderCatalogStatus(); return; }
@@ -2057,6 +2074,31 @@ function learnRow(){
   return `<div class="hrowh"><h2 class="sec">Today's Learning</h2>${Object.keys(learnPicks()).length ? `<button type="button" class="seeall" data-learnedit="1">Change</button>` : ""}</div><div class="hrow lrnrow" data-noswipe>${tiles}</div>`;
 }
 function parshaKey(t){ return String(t||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z\u05d0-\u05ea]/g,"").replace(/sh/g,"s").replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1"); }
+function parshaMatches(onePerShow, max){
+  const hc = hebcalToday(); if(!hc || !hc.parsha) return [];
+  const names = hc.parsha.t.split("-").map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const parts = names.map(parshaKey).filter(x=>x.length >= 3);
+  const heb = hc.parsha.h;
+  const since = new Date(); since.setDate(since.getDate() - 10); const sinceK = dayKey(since);
+  const seen = {}, out = [];
+  for(const x of allEpisodes()){
+    if((x.ep.date || "") < sinceK || (onePerShow && seen[x.show.id])) continue;
+    const words = String(x.ep.title||"").split(/[\s,:;()\[\]|\-–—'"’]+/).map(parshaKey);
+    const raw = String(x.ep.title||"").toLowerCase().split(/[^a-z\u05d0-\u05ea]+/);
+    const hit = parts.some(p=>words.includes(p)) || names.some(n=>raw.includes(n)) || (heb && String(x.ep.title||"").includes(heb));
+    if(!hit) continue;
+    seen[x.show.id] = 1; out.push(x); if(out.length >= max) break;
+  }
+  return out;
+}
+function renderParshaAll(){
+  const hc = hebcalToday();
+  const eps = parshaMatches(false, 200);
+  let h = `<button type="button" class="backbtn" data-plback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>`;
+  h += `<h1 class="greet">This Week: ${esc(hc && hc.parsha ? hc.parsha.t.replace(/-/g," - ") : "Parsha")}</h1>`;
+  h += eps.length ? `<p class="cntline">${eps.length} episode${eps.length===1?"":"s"}</p><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>` : `<p class="empty">No episodes on this week's parsha yet.</p>`;
+  main.innerHTML = h;
+}
 function parshaRow(){
   const hc = hebcalToday(); if(!hc || !hc.parsha) return "";
   const names = hc.parsha.t.split("-").map(x=>x.trim().toLowerCase()).filter(Boolean);
@@ -2073,7 +2115,7 @@ function parshaRow(){
     seen[x.show.id] = 1; out.push(x); if(out.length >= 12) break;
   }
   if(out.length < 3) return "";
-  return `<div class="hrowh"><h2 class="sec">This Week: ${esc(hc.parsha.t.replace(/-/g," - "))}</h2></div><div class="hrow" data-noswipe>` + out.map(x=>{ const art = x.ep.image || x.show.image;
+  return `<div class="hrowh"><h2 class="sec">This Week: ${esc(hc.parsha.t.replace(/-/g," - "))}</h2><button type="button" class="seeall" data-parshaall="1">See all</button></div><div class="hrow" data-noswipe>` + out.map(x=>{ const art = x.ep.image || x.show.image;
     return `<button type="button" class="showcard eptile" data-play="${x.ep.id}"><img loading="lazy" decoding="async" src="${esc(thumb(art,300))}" data-fb="${esc(art)}" alt="" data-name="${esc(x.show.title)}" onerror="imgErr(this)"><div class="t">${esc(x.ep.title)}</div><div class="a">${esc(x.show.title)}</div></button>`; }).join("") + `</div>`;
 }
 /* Upcoming Yom Tov / fast day shelf (Hebcal, diaspora). Wrong data is worse than none: if anything fails, no shelf. */
@@ -2332,7 +2374,7 @@ function renderMenu(){
     const lOn = !!lib.prefs.learnOn, lItems = Array.isArray(lib.prefs.learnItems) && lib.prefs.learnItems.length ? lib.prefs.learnItems : LEARN.map(c=>c.k);
     G.push(["listen", acc("learn","Today's Learning", `<div class="seg"><button type="button" data-learnon="0" class="${lOn?"":"on"}">Off</button><button type="button" data-learnon="1" class="${lOn?"on":""}">On</button></div>` + (lOn ? `<p class="sethint" style="margin-top:12px">Show:</p><div class="setchips">` + LEARN.map(c=>`<button type="button" data-learnitem="${c.k}" class="${lItems.includes(c.k)?"on":""}" aria-pressed="${lItems.includes(c.k)}">${esc(c.label)}</button>`).join("") + `</div>` : ""))]);
   }
-  G.push(["listen", acc("home","Home screen", `<p class="sethint">Pin one podcast to the top of Home.</p>${scShow ? `<p class="acctnote">Now: <b>${esc(scShow.title)}</b></p>` : ""}${scShow ? `<button type="button" class="gbtn" data-shortcut="off" style="margin-top:6px">Turn off</button>` : ""}<input id="shortcutSearch" type="search" name="jd-podcast-find" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="Search a podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`)]);
+  G.push(["listen", acc("home","Home screen", `<p class="sethint">Pin one podcast to the top of Home.</p>${scShow ? `<div class="scres scpinned"><div class="scrow"><span class="scart">${scShow.image ? `<img src="${esc(thumb(scShow.image,160))}" alt="" decoding="async" onerror="this.remove()">` : ""}<b>${esc((scShow.title||"?").trim()[0].toUpperCase())}</b></span><span class="sctxt"><b>${esc(catalogText(scShow.title))}</b><small>Pinned to Home</small></span><button type="button" class="scoff" data-shortcut="off" aria-label="Unpin"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>` : ""}<input id="shortcutSearch" type="search" name="jd-podcast-find" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="Search a podcast" aria-label="Search podcast for shortcut" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:inherit;margin-top:10px"><div id="shortcutResults"></div>`)]);
   G.push(["listen", acc("mix","Daily Mix", mixBody())]);
   if(KA_VAPID) G.push(["dl", acc("alerts","New-episode alerts", alertsBody())]);
   G.push(["family", acc("kids","Kids mode", `<p class="sethint">Only Kids podcasts. A parent PIN turns it off.</p><div class="kidsbox"><input id="kidsPinOn" type="password" inputmode="numeric" maxlength="8" placeholder="Choose a 4-digit PIN" aria-label="Choose a parent PIN" autocomplete="off"><button type="button" class="bigbtn" data-kidson="1">Turn on Kids mode</button></div>`)]);
@@ -2355,9 +2397,9 @@ function renderMenu(){
     if(!box) return;
     if(q.length < 2){ box.innerHTML = ""; return; }
     const hits = (typeof DATA !== "undefined" && DATA.shows ? DATA.shows : [])
-      .filter(s=> inSection(s) && (s.title||"").toLowerCase().includes(q)).slice(0,8);
-    box.innerHTML = hits.map(s=> `<button type="button" class="gbtn" data-shortcut="${esc(s.id)}" style="display:block;width:100%;text-align:left;margin-top:8px">${esc(s.title)}</button>`).join("") ||
-      '<p class="acctnote" style="margin-top:8px">No podcast matches.</p>';
+      .filter(s=> inSection(s) && ((s.title||"").toLowerCase().includes(q) || (s.author||"").toLowerCase().includes(q))).slice(0,6);
+    box.innerHTML = hits.length ? `<div class="scres">` + hits.map(s=> `<button type="button" class="scrow" data-shortcut="${esc(s.id)}"><span class="scart">${s.image ? `<img src="${esc(thumb(s.image,160))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<b>${esc((s.title||"?").trim()[0].toUpperCase())}</b></span><span class="sctxt"><b>${esc(catalogText(s.title))}</b><small>${esc(catalogText(s.author||""))}</small></span><span class="scpin">Pin</span></button>`).join("") + `</div>` :
+      '<p class="acctnote" style="margin-top:10px">No podcast matches.</p>';
   });
   updateSettingsGreeting();
   updateSetSaveAll();
@@ -3788,6 +3830,7 @@ document.addEventListener("click", e=>{ var sb=e.target.closest("#sortBtn"); var
 document.addEventListener("click", e=>{
   if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
+  if(e.target.closest("[data-parshaall]")){ openPlaylistId = "__parsha"; openShowId = null; query = ""; render(); window.scrollTo(0,0); return; }
   if(e.target.closest("[data-acctsignout]")){ const so = document.getElementById("kaSignOut"); if(so) so.click(); return; }
   if(e.target.closest("[data-signinrow]") && kidsMode()) return;
   if(e.target.closest("[data-signinrow]")){ menuOpen = true; openSet = "acct"; openShowId = null; openPlaylistId = null; query = ""; render(); setTimeout(()=>{ var a=document.querySelector('[data-set="acct"]'); if(a) a.open=true; if(a) a.scrollIntoView({behavior:"smooth",block:"start"}); },60); return; }
