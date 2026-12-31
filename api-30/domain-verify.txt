@@ -1,0 +1,73 @@
+
+App verification status:
+
+  Package: com.google.android.youtube
+  Domains: youtu.be m.youtube.com youtube.com www.youtube.com
+  Status:  undefined
+
+  Package: com.google.android.apps.docs
+  Domains: * docs.google.com drive.google.com icing.drive.google.com spreadsheets.google.com
+  Status:  undefined
+
+  Package: com.google.android.apps.maps
+  Domains: mapy.google.pl www.google.com.ag www.google.com.ai www.google.com.ar www.google.com.au www.google.com.bd www.google.com.bh www.google.com.bn www.google.com.bo www.google.com.br www.google.com.bz www.google.com.co www.google.com.cu www.google.com.do www.google.com.ec www.google.com.eg www.google.com.et www.google.com.fj www.google.com.gh www.google.com.gi www.google.com.gt www.google.com.hk www.google.com.iq www.google.com.jm www.google.com.kh www.google.com.kw www.google.com.lb www.google.com.ly www.google.com.mm www.google.com.mt www.google.com.mx www.google.com.my www.google.com.na www.google.com.ng www.google.com.ni www.google.com.np www.google.com.om www.google.com.pa www.google.com.pe www.google.com.pg www.google.com.ph www.google.com.pr www.google.com.py www.google.com.qa www.google.com.sa www.google.com.sb www.google.com.sg www.google.com.sl www.google.com.sv www.google.com.tr www.google.com.tw www.google.com.ua www.google.com.uy www.google.com.vc search.google.com google.com maps.google.co.ao maps.google.co.bw maps.google.co.ck maps.google.co.cr maps.google.co.id maps.google.co.il maps.google.co.in maps.google.co.jp maps.google.co.ke maps.google.co.kr maps.google.co.ls maps.google.co.ma maps.google.co.mz maps.google.co.nz maps.google.co.th maps.google.co.tz maps.google.co.ug maps.google.co.uk maps.google.co.ve maps.google.co.vi maps.google.co.za maps.google.co.zm maps.google.co.zw maps.google.it.ao goo.gl www.google.co.ao www.google.co.bw www.google.co.ck www.google.co.cr www.google.co.id www.google.co.il www.google.co.in www.google.co.jp www.google.co.ke www.google.co.kr www.google.co.ls www.google.co.ma www.google.co.mz www.google.co.nz www.google.co.th www.google.co.tz www.google.co.ug www.google.co.uk www.google.co.ve www.google.co.vi www.google.co.za www.google.co.zm www.google.co.zw ditu.google.com www.google.it.ao maps.google.com.ag maps.google.com.ai maps.google.com.ar maps.google.com.au maps.google.com.bd maps.google.com.bh maps.google.com.bn maps.google.com.bo maps.google.com.br maps.google.com.bz maps.google.com.co maps.google.com.cu maps.google.com.do maps.google.com.ec maps.google.com.eg maps.google.com.et maps.google.com.fj maps.google.com.gh maps.google.com.gi maps.google.com.gt maps.google.com.hk maps.google.com.iq maps.google.com.jm maps.google.com.kh maps.google.com.kw maps.google.com.lb maps.google.com.ly maps.google.com.mm maps.google.com.mt maps.google.com.mx maps.google.com.my maps.google.com.na maps.google.com.ng maps.google.com.ni maps.google.com.np maps.google.com.om maps.google.com.pa maps.google.com.pe maps.google.com.pg maps.google.com.ph maps.google.com.pr maps.google.com.py maps.google.com.qa maps.google.com.sa maps.google.com.sb maps.google.com.sg maps.google.com.sl maps.google.com.sv maps.google.com.tr maps.google.com.tw maps.google.com.ua maps.google.com.uy maps.google.com.vc ditu.google.cn www.google.cat www.google.com mapsengine.google.com www.google.ad www.google.ae www.google.as www.google.at www.google.ba www.google.be www.google.bf www.google.bg www.google.bi www.google.bj www.google.bs www.google.bt www.google.by www.google.ca www.google.cd www.google.cf www.google.cg www.google.ch www.google.ci www.google.cl www.google.cm www.google.cn www.google.cv www.google.cz www.google.de www.google.dj www.google.dk www.google.dm www.google.dz www.google.ee www.google.es www.google.fi www.google.fm www.google.fr www.google.ga www.google.ge www.google.gg www.google.gl www.google.gm www.google.gp www.google.gr www.google.gy www.google.hn www.google.hr www.google.ht www.google.hu www.google.ie www.google.im www.google.iq www.google.is www.google.it www.google.je www.google.jo www.google.kg www.google.ki www.google.kz www.google.la www.google.li www.google.lk www.google.lt www.google.lu www.google.lv www.google.mg www.google.mk www.google.ml www.google.mn www.google.ms www.google.mu www.google.mv www.google.mw www.google.ne www.google.ng www.google.nl www.google.no www.google.nr www.google.nu www.google.pl www.google.pn www.google.pt www.google.ro www.google.rs www.google.ru www.google.rw www.google.sc www.google.se www.google.sh www.google.si www.google.sk www.google.sm www.google.sn www.google.so www.google.st www.google.td www.google.tg www.google.tk www.google.tl www.google.tn www.google.to www.google.tt www.google.vg www.google.vu www.google.ws gmm-settings plus.codes g.co maps.google.ad maps.google.ae maps.google.as maps.google.at maps.google.ba maps.google.be maps.google.bf maps.google.bg maps.google.bi maps.google.bj maps.google.bs maps.google.bt maps.google.by maps.google.ca maps.google.cd maps.google.cf maps.google.cg maps.google.ch maps.google.ci maps.google.cl maps.google.cm maps.google.cn maps.google.cv maps.google.cz maps.google.de maps.google.dj maps.google.dk maps.google.dm maps.google.dz maps.google.ee maps.google.es maps.google.fi maps.google.fm maps.google.fr maps.google.ga maps.google.ge maps.google.gg maps.google.gl maps.google.gm maps.google.gp maps.google.gr maps.google.gy maps.google.hn maps.google.hr maps.google.ht maps.google.hu maps.google.ie maps.google.im maps.google.iq maps.google.is maps.google.it maps.google.je maps.google.jo maps.google.kg maps.google.ki maps.google.kz maps.google.la maps.google.li maps.google.lk maps.google.lt maps.google.lu maps.google.lv maps.google.mg maps.google.mk maps.google.ml maps.google.mn maps.google.ms maps.google.mu maps.google.mv maps.google.mw maps.google.ne maps.google.ng maps.google.nl maps.google.no maps.google.nr maps.google.nu maps.google.pl maps.google.pn maps.google.pt maps.google.ro maps.google.rs maps.google.ru maps.google.rw maps.google.sc maps.google.se maps.google.sh maps.google.si maps.google.sk maps.google.sm maps.google.sn maps.google.so maps.google.st maps.google.td maps.google.tg maps.google.tk maps.google.tl maps.google.tn maps.google.to maps.google.tt maps.google.vg maps.google.vu maps.google.ws business.google.com maps.google.cat maps.google.com local.google.com
+  Status:  undefined
+
+  Package: com.google.android.videos
+  Domains: youtube.com play.google.com *.youtube.com
+  Status:  undefined
+
+  Package: com.android.carrierdefaultapp
+  Domains: *
+  Status:  undefined
+
+  Package: com.google.android.apps.photos
+  Domains: photos.google.com goo.gl photos.app.goo.gl
+  Status:  undefined
+
+  Package: com.google.android.calendar
+  Domains: www.google.com calendar.google.com
+  Status:  undefined
+
+  Package: app.jewdio.twa
+  Domains: jewdio.app
+  Status:  always : 200000000
+
+  Package: com.google.android.apps.youtube.music
+  Domains: music.youtu.be music.youtube m.music.youtube.com yt.be music.youtube.com www.music.youtube.com
+  Status:  undefined
+
+App linkages for user 0:
+
+  Package: com.google.android.youtube
+  Domains: youtu.be m.youtube.com youtube.com www.youtube.com
+  Status:  always : 200000001
+
+  Package: com.google.android.apps.docs
+  Domains: * docs.google.com drive.google.com icing.drive.google.com spreadsheets.google.com
+  Status:  always : 200000002
+
+  Package: com.google.android.apps.maps
+  Domains: mapy.google.pl www.google.com.ag www.google.com.ai www.google.com.ar www.google.com.au www.google.com.bd www.google.com.bh www.google.com.bn www.google.com.bo www.google.com.br www.google.com.bz www.google.com.co www.google.com.cu www.google.com.do www.google.com.ec www.google.com.eg www.google.com.et www.google.com.fj www.google.com.gh www.google.com.gi www.google.com.gt www.google.com.hk www.google.com.iq www.google.com.jm www.google.com.kh www.google.com.kw www.google.com.lb www.google.com.ly www.google.com.mm www.google.com.mt www.google.com.mx www.google.com.my www.google.com.na www.google.com.ng www.google.com.ni www.google.com.np www.google.com.om www.google.com.pa www.google.com.pe www.google.com.pg www.google.com.ph www.google.com.pr www.google.com.py www.google.com.qa www.google.com.sa www.google.com.sb www.google.com.sg www.google.com.sl www.google.com.sv www.google.com.tr www.google.com.tw www.google.com.ua www.google.com.uy www.google.com.vc search.google.com google.com maps.google.co.ao maps.google.co.bw maps.google.co.ck maps.google.co.cr maps.google.co.id maps.google.co.il maps.google.co.in maps.google.co.jp maps.google.co.ke maps.google.co.kr maps.google.co.ls maps.google.co.ma maps.google.co.mz maps.google.co.nz maps.google.co.th maps.google.co.tz maps.google.co.ug maps.google.co.uk maps.google.co.ve maps.google.co.vi maps.google.co.za maps.google.co.zm maps.google.co.zw maps.google.it.ao goo.gl www.google.co.ao www.google.co.bw www.google.co.ck www.google.co.cr www.google.co.id www.google.co.il www.google.co.in www.google.co.jp www.google.co.ke www.google.co.kr www.google.co.ls www.google.co.ma www.google.co.mz www.google.co.nz www.google.co.th www.google.co.tz www.google.co.ug www.google.co.uk www.google.co.ve www.google.co.vi www.google.co.za www.google.co.zm www.google.co.zw ditu.google.com www.google.it.ao maps.google.com.ag maps.google.com.ai maps.google.com.ar maps.google.com.au maps.google.com.bd maps.google.com.bh maps.google.com.bn maps.google.com.bo maps.google.com.br maps.google.com.bz maps.google.com.co maps.google.com.cu maps.google.com.do maps.google.com.ec maps.google.com.eg maps.google.com.et maps.google.com.fj maps.google.com.gh maps.google.com.gi maps.google.com.gt maps.google.com.hk maps.google.com.iq maps.google.com.jm maps.google.com.kh maps.google.com.kw maps.google.com.lb maps.google.com.ly maps.google.com.mm maps.google.com.mt maps.google.com.mx maps.google.com.my maps.google.com.na maps.google.com.ng maps.google.com.ni maps.google.com.np maps.google.com.om maps.google.com.pa maps.google.com.pe maps.google.com.pg maps.google.com.ph maps.google.com.pr maps.google.com.py maps.google.com.qa maps.google.com.sa maps.google.com.sb maps.google.com.sg maps.google.com.sl maps.google.com.sv maps.google.com.tr maps.google.com.tw maps.google.com.ua maps.google.com.uy maps.google.com.vc ditu.google.cn www.google.cat www.google.com mapsengine.google.com www.google.ad www.google.ae www.google.as www.google.at www.google.ba www.google.be www.google.bf www.google.bg www.google.bi www.google.bj www.google.bs www.google.bt www.google.by www.google.ca www.google.cd www.google.cf www.google.cg www.google.ch www.google.ci www.google.cl www.google.cm www.google.cn www.google.cv www.google.cz www.google.de www.google.dj www.google.dk www.google.dm www.google.dz www.google.ee www.google.es www.google.fi www.google.fm www.google.fr www.google.ga www.google.ge www.google.gg www.google.gl www.google.gm www.google.gp www.google.gr www.google.gy www.google.hn www.google.hr www.google.ht www.google.hu www.google.ie www.google.im www.google.iq www.google.is www.google.it www.google.je www.google.jo www.google.kg www.google.ki www.google.kz www.google.la www.google.li www.google.lk www.google.lt www.google.lu www.google.lv www.google.mg www.google.mk www.google.ml www.google.mn www.google.ms www.google.mu www.google.mv www.google.mw www.google.ne www.google.ng www.google.nl www.google.no www.google.nr www.google.nu www.google.pl www.google.pn www.google.pt www.google.ro www.google.rs www.google.ru www.google.rw www.google.sc www.google.se www.google.sh www.google.si www.google.sk www.google.sm www.google.sn www.google.so www.google.st www.google.td www.google.tg www.google.tk www.google.tl www.google.tn www.google.to www.google.tt www.google.vg www.google.vu www.google.ws gmm-settings plus.codes g.co maps.google.ad maps.google.ae maps.google.as maps.google.at maps.google.ba maps.google.be maps.google.bf maps.google.bg maps.google.bi maps.google.bj maps.google.bs maps.google.bt maps.google.by maps.google.ca maps.google.cd maps.google.cf maps.google.cg maps.google.ch maps.google.ci maps.google.cl maps.google.cm maps.google.cn maps.google.cv maps.google.cz maps.google.de maps.google.dj maps.google.dk maps.google.dm maps.google.dz maps.google.ee maps.google.es maps.google.fi maps.google.fm maps.google.fr maps.google.ga maps.google.ge maps.google.gg maps.google.gl maps.google.gm maps.google.gp maps.google.gr maps.google.gy maps.google.hn maps.google.hr maps.google.ht maps.google.hu maps.google.ie maps.google.im maps.google.iq maps.google.is maps.google.it maps.google.je maps.google.jo maps.google.kg maps.google.ki maps.google.kz maps.google.la maps.google.li maps.google.lk maps.google.lt maps.google.lu maps.google.lv maps.google.mg maps.google.mk maps.google.ml maps.google.mn maps.google.ms maps.google.mu maps.google.mv maps.google.mw maps.google.ne maps.google.ng maps.google.nl maps.google.no maps.google.nr maps.google.nu maps.google.pl maps.google.pn maps.google.pt maps.google.ro maps.google.rs maps.google.ru maps.google.rw maps.google.sc maps.google.se maps.google.sh maps.google.si maps.google.sk maps.google.sm maps.google.sn maps.google.so maps.google.st maps.google.td maps.google.tg maps.google.tk maps.google.tl maps.google.tn maps.google.to maps.google.tt maps.google.vg maps.google.vu maps.google.ws business.google.com maps.google.cat maps.google.com local.google.com
+  Status:  always : 200000003
+
+  Package: com.google.android.videos
+  Domains: youtube.com play.google.com *.youtube.com
+  Status:  always : 200000004
+
+  Package: com.android.carrierdefaultapp
+  Domains: *
+  Status:  always : 200000005
+
+  Package: com.google.android.apps.photos
+  Domains: photos.google.com goo.gl photos.app.goo.gl
+  Status:  always : 200000006
+
+  Package: com.google.android.calendar
+  Domains: www.google.com calendar.google.com
+  Status:  always : 200000007
+
+  Package: com.google.android.apps.youtube.music
+  Domains: music.youtu.be music.youtube m.music.youtube.com yt.be music.youtube.com www.music.youtube.com
+  Status:  always : 200000008
+

@@ -1,0 +1,270 @@
+W/YouTubeMusic( 5154): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5154): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/ConnectionTracker( 5154): Exception thrown while unbinding
+W/ConnectionTracker( 5154): java.lang.IllegalArgumentException: Service not registered: lbw@db115cc
+I/ActivityTaskManager(  493): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} from uid 0
+I/ActivityManager(  493): Start proc 5451:app.jewdio.twa/u0a167 for pre-top-activity {app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+W/app.jewdio.twa( 5451): Unexpected CPU variant for X86 using defaults: x86_64
+D/TWALauncherActivity( 5451): Using url from Manifest: https://jewdio.app/
+D/ArtManagerInternalImpl(  493): /data/misc/iorapd/app.jewdio.twa/8/app.jewdio.twa.LauncherActivity/compiled_traces/compiled_trace.pb doesn't exist
+I/ActivityTaskManager(  493): Displayed app.jewdio.twa/.LauncherActivity: +471ms
+I/ActivityTaskManager(  493): START u0 {act=android.intent.action.VIEW dat=https://jewdio.app/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} from uid 10167
+I/ActivityTaskManager(  493): START u0 {act=android.intent.action.VIEW dat=https://jewdio.app/... flg=0x810000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity (has extras)} from uid 10131
+W/YouTube ( 4584): abwi: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+W/YouTube ( 4584): Caused by: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+E/cr_ResourceBundle( 5475): Error while loading asset assets/stored-locales/en-US.pak: java.io.FileNotFoundException: assets/stored-locales/en-US.pak
+E/cr_ResourceBundle( 5475): java.io.FileNotFoundException: assets/stored-locales/en-US.pak
+E/TypefaceCompatApi26Impl( 5475): Unable to collect necessary methods for class java.lang.NoSuchMethodException
+E/TypefaceCompatApi26Impl( 5475): java.lang.NoSuchMethodException: android.graphics.FontFamily.<init> []
+W/chromium( 5475): [WARNING:digital_asset_links_handler.cc(114)] Digital Asset Links connection failed.
+I/cr_OriginVerifier( 5475): Device is offline, checking saved verification result.
+E/AsyncOperation( 1153): OperationException[Status{statusCode=No config packages for log source, or config package not registered, resolution=null}]
+W/YouTubeMusic( 5154): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5154): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+I/iorapd  (  424): Perfetto TraceBuffer saved to file: /data/misc/iorapd/app.jewdio.twa/8/app.jewdio.twa.LauncherActivity/raw_traces/1798689506405609039.perfetto_trace.pb
+D/ProfileInstaller( 5451): Installing profile for app.jewdio.twa
+W/YouTubeMusic( 5154): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5154): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+D/AvrcpMediaPlayerList(  690): Name of package changed: app.jewdio.twa
+I/Fitness ( 1153): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:app.jewdio.twa flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+W/YouTube ( 4584): abwi: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+W/YouTube ( 4584): Caused by: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+W/GH.DelegateICarSupplier( 4416): java.lang.IllegalArgumentException: Service not registered: bdx@b38173f
+D/AndroidRuntime( 5720): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5720): Using default boot image
+I/AndroidRuntime( 5720): Leaving lock profiling enabled
+D/AndroidRuntime( 5720): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 5720): Shutting down VM
+I/dex2oat32( 5765): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --classpath-dir=/apex/com.android.os.statsd/javalib --class-loader-context=PCL[];PCL[/system/framework/com.android.location.provider.jar:/system/framework/services.jar:/system/framework/ethernet-service.jar:/apex/com.android.permission/javalib/service-permission.jar:/apex/com.android.wifi/javalib/service-wifi.jar:/apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+D/AndroidRuntime( 5769): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5769): Using default boot image
+I/AndroidRuntime( 5769): Leaving lock profiling enabled
+D/AndroidRuntime( 5769): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 5769): Shutting down VM
+E/AwarenessRouterSyncMgr( 5787): Exception while syncing fences
+E/AwarenessRouterSyncMgr( 5787): java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Account associated with identity was null
+E/AwarenessRouterSyncMgr( 5787): Caused by: java.lang.IllegalStateException: Account associated with identity was null
+D/AndroidRuntime( 5908): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5908): Using default boot image
+I/AndroidRuntime( 5908): Leaving lock profiling enabled
+D/AndroidRuntime( 5908): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 5908): Shutting down VM
+W/YouTubeMusic( 5787): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5787): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5787): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5787): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/ConnectionTracker( 5787): Exception thrown while unbinding
+W/ConnectionTracker( 5787): java.lang.IllegalArgumentException: Service not registered: lbw@45cb885
+D/AndroidRuntime( 5930): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5930): Using default boot image
+I/AndroidRuntime( 5930): Leaving lock profiling enabled
+D/AndroidRuntime( 5930): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 5930): Shutting down VM
+W/YouTubeMusic( 5787): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5787): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+D/AndroidRuntime( 5949): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5949): Using default boot image
+I/AndroidRuntime( 5949): Leaving lock profiling enabled
+D/AndroidRuntime( 5949): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 5949): Shutting down VM
+W/YouTubeMusic( 5787): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5787): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+D/AndroidRuntime( 5968): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5968): Using default boot image
+I/AndroidRuntime( 5968): Leaving lock profiling enabled
+D/AndroidRuntime( 5968): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 5968): Shutting down VM
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@90bc99e} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@2f6d44c} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@b7960e4} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@83acd49} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@daa336f} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@6e6e1aa} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@bd9f505} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@4d0978b} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@b7f1068} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@aaf2167} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@8026d03} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@4549ab9} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@266c41d} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@655f863} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@9308519} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@4a5b7bf} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@13b59d5} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@c0810db} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@de4be51} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+E/com.google.common.v.a.d( 1845): RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@26cdfb7} with executor MoreExecutors.directExecutor()
+E/com.google.common.v.a.d( 1845): java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+D/StrictMode( 1845): 	at android.os.Parcel.readExceptionCode(Parcel.java:2318)
+D/StrictMode( 1845): 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
+D/AndroidRuntime( 6084): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6084): Using default boot image
+I/AndroidRuntime( 6084): Leaving lock profiling enabled
+D/AndroidRuntime( 6084): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6084): Shutting down VM
+W/GLSUser ( 1153): java.io.IOException: Invalid scope
+W/Conscrypt( 1153): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1153): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/GLSUser ( 1153): [AppCertManager] IOException while requesting key: 
+W/GLSUser ( 1153): java.io.IOException: Invalid device key response.
+W/Conscrypt( 1153): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1153): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/YouTubeMusic( 5787): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5787): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/Conscrypt( 1153): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/AndroidRuntime( 6158): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6158): Using default boot image
+I/AndroidRuntime( 6158): Leaving lock profiling enabled
+D/AndroidRuntime( 6158): Calling main entry com.android.commands.uiautomator.Launcher
+W/Conscrypt( 1153): Could not set socket write timeout: java.net.SocketException: Socket closed
+D/AndroidRuntime( 6158): Shutting down VM
+D/AndroidRuntime( 6176): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6176): Using default boot image
+I/AndroidRuntime( 6176): Leaving lock profiling enabled
+D/AndroidRuntime( 6176): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 6176): Shutting down VM
+W/CrUtilityMain( 6197): type=1400 audit(0.0:63): avc: denied { setattr } for name="verified_contents.json" dev="dm-5" ino=131435 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c131,c256,c512,c768 tclass=file permissive=0
+W/CrUtilityMain( 6307): type=1400 audit(0.0:79): avc: denied { setattr } for name="verified_contents.json" dev="dm-5" ino=131730 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c131,c256,c512,c768 tclass=file permissive=0
+D/AndroidRuntime( 6333): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6333): Using default boot image
+I/AndroidRuntime( 6333): Leaving lock profiling enabled
+D/AndroidRuntime( 6333): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6333): Shutting down VM
+D/AndroidRuntime( 6374): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6374): Using default boot image
+I/AndroidRuntime( 6374): Leaving lock profiling enabled
+D/AndroidRuntime( 6374): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 6374): Shutting down VM
+D/AndroidRuntime( 6394): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6394): Using default boot image
+I/AndroidRuntime( 6394): Leaving lock profiling enabled
+D/AndroidRuntime( 6394): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6394): Shutting down VM
+D/AndroidRuntime( 6411): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6411): Using default boot image
+I/AndroidRuntime( 6411): Leaving lock profiling enabled
+D/AndroidRuntime( 6411): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 6411): Shutting down VM
+D/AndroidRuntime( 6424): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6424): Using default boot image
+I/AndroidRuntime( 6424): Leaving lock profiling enabled
+D/AndroidRuntime( 6424): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6424): Shutting down VM
+W/YouTubeMusic( 5787): rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+W/YouTubeMusic( 5787): Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+D/AndroidRuntime( 6444): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6444): Using default boot image
+I/AndroidRuntime( 6444): Leaving lock profiling enabled
+D/AndroidRuntime( 6444): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6444): Shutting down VM
+D/AndroidRuntime( 6461): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6461): Using default boot image
+I/AndroidRuntime( 6461): Leaving lock profiling enabled
+D/AndroidRuntime( 6461): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6461): Shutting down VM
+D/AndroidRuntime( 6479): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6479): Using default boot image
+I/AndroidRuntime( 6479): Leaving lock profiling enabled
+D/AndroidRuntime( 6479): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6479): Shutting down VM
+W/BugleDataModel( 2219): java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{559a9b1 u0a146 CEM  bg:+1m55s336ms idle change:idle procs:1 seq(0,0,0)}
+D/AndroidRuntime( 6502): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6502): Using default boot image
+I/AndroidRuntime( 6502): Leaving lock profiling enabled
+D/AndroidRuntime( 6502): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6502): Shutting down VM
+D/AndroidRuntime( 6520): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6520): Using default boot image
+I/AndroidRuntime( 6520): Leaving lock profiling enabled
+D/AndroidRuntime( 6520): Calling main entry com.android.commands.uiautomator.Launcher
+W/OpaSSRequestSender( 1845): Failed to get ZeroStateResponse from AssistantClientSyncWorker with error java.util.concurrent.TimeoutException
+D/AndroidRuntime( 6520): Shutting down VM
+D/AndroidRuntime( 6544): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6544): Using default boot image
+I/AndroidRuntime( 6544): Leaving lock profiling enabled
+D/AndroidRuntime( 6544): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6544): Shutting down VM
+D/AndroidRuntime( 6562): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6562): Using default boot image
+I/AndroidRuntime( 6562): Leaving lock profiling enabled
+D/AndroidRuntime( 6562): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6562): Shutting down VM
+D/AndroidRuntime( 6582): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6582): Using default boot image
+I/AndroidRuntime( 6582): Leaving lock profiling enabled
+D/AndroidRuntime( 6582): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6582): Shutting down VM
+D/AndroidRuntime( 6600): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6600): Using default boot image
+I/AndroidRuntime( 6600): Leaving lock profiling enabled
+D/AndroidRuntime( 6600): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6600): Shutting down VM
+D/AndroidRuntime( 6620): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6620): Using default boot image
+I/AndroidRuntime( 6620): Leaving lock profiling enabled
+D/AndroidRuntime( 6620): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6620): Shutting down VM
+D/AndroidRuntime( 6638): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6638): Using default boot image
+I/AndroidRuntime( 6638): Leaving lock profiling enabled
+D/AndroidRuntime( 6638): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 6638): Shutting down VM
+I/ActivityManager(  493): Force stopping app.jewdio.twa appid=10167 user=0: from pid 6667
+I/ActivityManager(  493): Killing 5451:app.jewdio.twa/u0a167 (adj 965): stop app.jewdio.twa due to from pid 6667
+W/UsageStatsService(  493): java.lang.IllegalArgumentException: Unable to stop usage for com.android.chrome, not in use
+I/ActivityTaskManager(  493): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} from uid 0
+I/ActivityManager(  493): Start proc 6694:app.jewdio.twa/u0a167 for pre-top-activity {app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+W/app.jewdio.twa( 6694): Unexpected CPU variant for X86 using defaults: x86_64
+D/TWALauncherActivity( 6694): Using url from Manifest: https://jewdio.app/
+D/ArtManagerInternalImpl(  493): /data/misc/iorapd/app.jewdio.twa/8/app.jewdio.twa.LauncherActivity/compiled_traces/compiled_trace.pb doesn't exist
+I/ActivityTaskManager(  493): Displayed app.jewdio.twa/.LauncherActivity: +329ms
+I/ActivityTaskManager(  493): START u0 {act=android.intent.action.VIEW dat=https://jewdio.app/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} from uid 10167
+I/ActivityTaskManager(  493): START u0 {act=android.intent.action.VIEW dat=https://jewdio.app/... flg=0x810000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity (has extras)} from uid 10131
+E/cr_ResourceBundle( 6718): Error while loading asset assets/stored-locales/en-US.pak: java.io.FileNotFoundException: assets/stored-locales/en-US.pak
+E/cr_ResourceBundle( 6718): java.io.FileNotFoundException: assets/stored-locales/en-US.pak
+E/TypefaceCompatApi26Impl( 6718): Unable to collect necessary methods for class java.lang.NoSuchMethodException
+E/TypefaceCompatApi26Impl( 6718): java.lang.NoSuchMethodException: android.graphics.FontFamily.<init> []
+E/AsyncOperation( 1153): OperationException[Status{statusCode=No config packages for log source, or config package not registered, resolution=null}]
+I/TWAConnectionPool( 6718): Found app.jewdio.twa.DelegationService to handle request for https://jewdio.app
+W/GLSUser ( 1153): java.io.IOException: Invalid scope
+W/GLSUser ( 1153): [AppCertManager] IOException while requesting key: 
+W/GLSUser ( 1153): java.io.IOException: Invalid device key response.
+D/ProfileInstaller( 6694): Installing profile for app.jewdio.twa
+I/ActivityManager(  493): Force stopping app.jewdio.twa appid=10167 user=0: from pid 6941
+I/ActivityManager(  493): Killing 6694:app.jewdio.twa/u0a167 (adj 100): stop app.jewdio.twa due to from pid 6941
+D/AndroidRuntime( 6944): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6944): Using default boot image
+I/AndroidRuntime( 6944): Leaving lock profiling enabled
+D/AndroidRuntime( 6944): Calling main entry com.android.commands.monkey.Monkey
+W/Monkey  ( 6944): args: [-p, app.jewdio.twa, -c, android.intent.category.LAUNCHER, 1]
+W/Monkey  ( 6944):  arg: "app.jewdio.twa"
+W/Monkey  ( 6944): data="app.jewdio.twa"
+I/ActivityTaskManager(  493): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.jewdio.twa/.LauncherActivity} from uid 0
+I/AndroidRuntime( 6944): VM exiting with result code 0.
+I/ActivityManager(  493): Start proc 6963:app.jewdio.twa/u0a167 for pre-top-activity {app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+W/app.jewdio.twa( 6963): Unexpected CPU variant for X86 using defaults: x86_64
+D/TWALauncherActivity( 6963): Using url from Manifest: https://jewdio.app/
+I/ActivityTaskManager(  493): START u0 {act=android.intent.action.VIEW dat=https://jewdio.app/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} from uid 10167
+D/ArtManagerInternalImpl(  493): /data/misc/iorapd/app.jewdio.twa/8/app.jewdio.twa.LauncherActivity/compiled_traces/compiled_trace.pb doesn't exist
+I/ActivityTaskManager(  493): Displayed app.jewdio.twa/.LauncherActivity: +311ms
+I/ActivityTaskManager(  493): START u0 {act=android.intent.action.VIEW dat=https://jewdio.app/... flg=0x24800000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity (has extras)} from uid 10131
+D/ProfileInstaller( 6963): Installing profile for app.jewdio.twa
