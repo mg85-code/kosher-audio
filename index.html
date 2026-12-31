@@ -7,7 +7,7 @@
 <link rel="dns-prefetch" href="https://www.hebcal.com">
 <link rel="preload" href="episodes.json" as="fetch" crossorigin>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Jewdio: Frum Podcasts and Shiurim</title>
 <meta name="description" content="The only free Frum podcasts app. 2,100+ frum podcasts and 500,000+ episodes: shiurim, Chassidus, halacha, history and interviews, with men's and women's sections.">
 <meta property="og:title" content="Jewdio">
@@ -952,6 +952,28 @@ nav.tabs{background:var(--bg)!important}
 #intSheet .inthint{margin-bottom:12px!important}
 /* Smooth scrolling: skip drawing rows that are off screen */
 #main .eplist{content-visibility:auto;contain-intrinsic-size:auto 96px}
+
+/* First-time setup in two steps (v317) */
+#intSheet .intbox{max-height:min(78dvh,620px)!important}
+#intSheet .inttop{min-height:40px}
+.intback{background:none;border:none;color:var(--head);padding:6px;margin-left:-6px;display:grid;place-items:center;cursor:pointer}
+.intdots{display:flex;gap:6px;margin:0 auto}
+.intback[hidden]{display:grid!important;visibility:hidden}
+.intdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.intdots i.on{background:var(--accent)}
+.intstep{display:flex;flex-direction:column;min-height:0}
+.intstep[hidden]{display:none}
+#intSheet h2{font-size:22px!important;margin:8px 0 16px!important}
+.intaudlist{display:flex;flex-direction:column;gap:10px}
+.intaudlist button{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--head);font:inherit;font-size:16.5px;font-weight:600;cursor:pointer;transition:border-color .15s}
+.intaudlist .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
+.intaudlist button.on{border-color:var(--head)}
+.intaudlist button.on .ck{background:var(--head);border-color:var(--head);box-shadow:inset 0 0 0 4px var(--card)}
+#intStep2 .intscroll{overflow-y:auto;min-height:0;flex:1 1 auto;margin:0 -2px;padding:2px}
+#intSheet .intscroll .intgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#intSheet .intscroll .intgrid button{min-height:48px!important;padding:11px 13px!important;border-radius:14px!important;font-size:15px!important;justify-content:space-between}
+#intSheet .intscroll .intgrid button .ck{display:grid!important}
+#intSheet .intscroll .intgrid button.on{background:var(--card)!important;color:var(--head)!important;border-color:var(--head)!important}
 </style>
 </head>
 <body>
@@ -1259,16 +1281,21 @@ nav.tabs{background:var(--bg)!important}
 </div>
 <div id="intSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="intH">
   <div class="intbox">
-    <div class="inttop"><span></span><button type="button" class="intskip" id="intSkip">Skip</button></div>
-    <h2 id="intH">Set up your Home</h2>
-    <p class="inthint">You can change this anytime in Account and settings.</p>
-    <div class="intscroll">
-    <p class="intq" id="intAudQ">Who do you want to hear?</p>
-    <div class="seg intaud" id="intAud" role="radiogroup" aria-labelledby="intAudQ"><button type="button" role="radio" data-intaud="men">Men</button><button type="button" role="radio" data-intaud="women">Women</button><button type="button" role="radio" data-intaud="both">Everyone</button></div>
-    <p class="intq" id="intTopQ">What do you like to listen to?</p>
-    <div class="intgrid" id="intGrid" aria-labelledby="intTopQ"></div>
+    <div class="inttop"><button type="button" class="intback" id="intBack" aria-label="Back" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="intdots" aria-hidden="true"><i class="on"></i><i></i></span><button type="button" class="intskip" id="intSkip">Skip</button></div>
+    <div class="intstep" id="intStep1">
+      <h2 id="intH">Who do you want to hear?</h2>
+      <div class="intaudlist" id="intAud" role="radiogroup" aria-labelledby="intH">
+        <button type="button" role="radio" data-intaud="men"><span>Men</span><i class="ck" aria-hidden="true"></i></button>
+        <button type="button" role="radio" data-intaud="women"><span>Women</span><i class="ck" aria-hidden="true"></i></button>
+        <button type="button" role="radio" data-intaud="both"><span>Everyone</span><i class="ck" aria-hidden="true"></i></button>
+      </div>
+      <button type="button" class="bigbtn intgo" id="intNext">Continue</button>
     </div>
-    <button type="button" class="bigbtn intgo" id="intGo">Use the default Home</button>
+    <div class="intstep" id="intStep2" hidden>
+      <h2 id="intTopQ">What do you like to listen to?</h2>
+      <div class="intscroll"><div class="intgrid" id="intGrid" aria-labelledby="intTopQ"></div></div>
+      <button type="button" class="bigbtn intgo" id="intGo">Use the default Home</button>
+    </div>
   </div>
 </div>
 <div id="siySheet" role="dialog" aria-modal="true" aria-hidden="true">
@@ -1966,8 +1993,13 @@ function applySection(next){
   purgeSavedQueue(true);
   if(cur && !visibleEp(cur.show, cur.ep)){ try{audio.pause();}catch(e){} cur = null; $("#player").classList.add("hidden"); document.body.classList.remove("has-player"); $("#fp").classList.remove("show"); setHash(""); }
 }
+function intStep(n){
+  $("#intStep1").hidden = n !== 1; $("#intStep2").hidden = n !== 2; $("#intBack").hidden = n !== 2;
+  document.querySelectorAll(".intdots i").forEach((d,i)=>d.classList.toggle("on", i === n-1));
+  const f = n === 1 ? document.querySelector("#intAud .on") : $("#intGo"); if(f && !matchMedia("(pointer:coarse)").matches) f.focus();
+}
 function openInterests(){
-  intAud = null; paintIntAud();
+  intAud = null; paintIntAud(); intStep(1);
   intPick = myInterests().slice();
   paintInterests();
   const sh = $("#intSheet"); sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
@@ -3846,6 +3878,8 @@ document.addEventListener("click", e=>{
     kaToast("Saved."); render(); return; }
   const ik = e.target.closest("[data-intk]"); if(ik){ const k = ik.dataset.intk; intPick = intPick.includes(k) ? intPick.filter(x=>x!==k) : [...intPick, k]; paintInterests(); return; }
   const ia = e.target.closest("[data-intaud]"); if(ia){ intAud = ia.dataset.intaud; paintIntAud(); return; }
+  if(e.target.closest("#intNext")){ intStep(2); return; }
+  if(e.target.closest("#intBack")){ intStep(1); return; }
   if(e.target.closest("#intGo")){ if(intAud) applySection(intAud); saveInterests(intPick.slice()); return; }
   if(e.target.closest("#intSkip")){ saveInterests(myInterests()); return; }
   if(e.target.closest("[data-intopen]")){ openInterests(); return; }
@@ -4375,6 +4409,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-feedback]")) openFb(); });
   $("fx").addEventListener("click", closeFb);
   $("fscrim").addEventListener("click", closeFb);
+  if (window.visualViewport) {
+    var kbFix = function () { var vv = window.visualViewport, kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      var fc = document.getElementById("fchat"); if (kb > 60) { fc.style.setProperty("bottom", kb + "px", "important"); fc.style.setProperty("height", "min(60dvh, " + Math.max(260, vv.height - 40) + "px)", "important"); } else { fc.style.removeProperty("bottom"); fc.style.removeProperty("height"); } };
+    visualViewport.addEventListener("resize", kbFix); visualViewport.addEventListener("scroll", kbFix);
+  }
   var ft = $("ft");
   ft.addEventListener("input", function () { syncBtns(); ft.style.height = "auto"; ft.style.height = Math.min(ft.scrollHeight, 110) + "px"; });
   ft.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("fs").click(); } });
