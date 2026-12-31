@@ -1,0 +1,42 @@
+# Weekly: look for brand-new frum podcasts with a very strict filter.
+# Nothing goes live on its own: good ones are opened as a pull request
+# (catalog.json + reports/new-podcasts.md) for the owner to approve.
+name: New podcasts (weekly)
+on:
+  schedule:
+    - cron: '23 15 * * 0'   # Sundays, never on Shabbos
+  workflow_dispatch:
+concurrency:
+  group: new-podcasts
+  cancel-in-progress: false
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Find new podcasts
+        id: find
+        run: |
+          python3 tools/discover.py --write | tee result.json
+          echo "added=$(python3 -c "import json;print(json.load(open('result.json'))['added'])")" >> "$GITHUB_OUTPUT"
+      - name: Open a pull request for review
+        if: steps.find.outputs.added != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          b="new-podcasts-$(date -u +%F)"
+          git config user.name "github-actions[bot]"; git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$b"
+          git add catalog.json reports/new-podcasts.md
+          git commit -qm "New podcasts found this week (${{ steps.find.outputs.added }}), for review"
+          git push -q origin "$b"
+          gh pr create --base main --head "$b" --title "New podcasts this week: ${{ steps.find.outputs.added }} to review" --body-file reports/new-podcasts.md
+      - name: Save the report when nothing new passed
+        if: steps.find.outputs.added == '0'
+        run: cat reports/new-podcasts.md | head -40

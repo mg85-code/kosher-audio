@@ -1,9 +1,15 @@
 {
  "_how": "Owner asked us never to list it. Add the podcast id to shows, or the episode id to episodes. This overrides the feed, the saved archive and backfill. Never remove an entry without the owner asking.",
  "shows": [
+  "daily-life-of-a-jewish-mystic",
+  "from-the-bimah-jewish-lessons-for-life",
   "halal-kosher-y-reglas-reglas-de-alimentaci-n-mus",
+  "in-such-a-time-conversations-on-jewish-life-lead",
   "otc-podcasts-a-taste-of-torah",
-  "otc-podcasts-torah-for-today"
+  "otc-podcasts-torah-for-today",
+  "thriving-amp-surviving-whispers-of-hope-with-tan",
+  "torah-talk",
+  "torah-to-the-people"
  ],
  "episodes": []
 }
