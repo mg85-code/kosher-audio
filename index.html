@@ -1666,7 +1666,12 @@ function visibleEpId(id){ const x = epById(id); if(x) return visibleEp(x.show, x
   const s = showById(episodeShowId(id)); return s ? visibleEp(s, {id}) : !(section==="men" && epForWomen({id}, null)); }
 /* Blocked episodes (non-frum/Christian guests): seed keeps archive/search/queue clean even before Pages archives update. */
 const KA_BLOCKED={"naaseh-a-parsha-podcast": ["Murray Watson"], "echoes-of-jewish-history": ["George Deek", "Rick Jacobs", "David Wolpe", "Conrad Black", "Hussain Abdul-Hussain"], "straight-from-the-pulpit-and-heart": ["Pastor David Larmour", "Abdullah Antepli"], "rabbi-in-the-hot-seat-with-rabbi-dov-ber-cohen": ["Nate Buzz", "Imam, a Monk and a Pastor"], "beacon-lights-of-history-jewish-heroes-and-proph": ["Early Church Collection"], "good-faith-effort": ["Pastor Sam Rodriguez", "Pastor Michael Fisher", "Nate Buzz", "Mariam Wahba", "Gordon Robertson", "Sam Rodriguez - A Time To Build", "David French", "Tara Leigh Cobble", "Jon Collins - The Bible Project", "Nick Hall - Talking Religion", "Karen Swallow Prior", "Os Guinness", "Alastair Roberts", "Matthew L. Anderson", "Dru Johnson", "Rainn Wilson", "Enes Kanter", "Sohrab Ahmari", "Rabbi Noa Kushner"], "judaism-demystified-a-guide-for-today-s-perplexe": ["Pastor Dumisani Washington", "Brian Crawford", "Paul Copan", "William Lane Craig", "Abdullah Antepli"], "talking-point-jewish-tv-channel": ["Pastor Dumisani Washington"], "talkline-with-zev-brenner-podcast-on-the-talklin": ["Pastor William Devlon", "Ammiel Hirsch"], "the-jewish-living-podcast": ["Pastor George and Cheryl Morrison", "Pastor Gil Monrose"], "from-the-bimah-jewish-lessons-for-life": ["Pastor Jeremy Battle", "AJ Helman", "Michelle Robinson", "Qwin Mbabazi"], "the-rabbi-s-husband": ["Pastor ", "Bishop Robert Stearns", "Dwayne Hardin", "Steven Schaick", "Max Wilkins", "Dumisani Washington", "Rick Jacobs", "Jonah Dov Pesner", "Mohamad Jebara"], "the-yishai-fleisher-israel-podcast": ["How One Young Pastor", "Nate Buzz"], "excuse-the-interruption-with-dr-tanya-berfield-i": ["Reverend Christine Davies"], "uri-l-tzedek-orthodox-social-justice": ["Reverend Aaron Dunn", "Jonah Pesner", "Rachel Gollay", "Angela Hughey"], "j-tv-podcasts": ["Christian Pastor:", "Zionist BISHOP"], "sparks-of-history": ["Reverend Johnnie Moore"], "jm-in-the-am-interviews": ["Bishop Robert Stearns"], "jm-rewind": ["Bishop Robert Stearns", "Pastor Bob Roberts"], "torah-to-the-people": ["Reverend Dr. Rosalyn Nichols"], "can-jew-believe": ["Richard Liverance", "Brianna Wu", "Benji Rosenzweig", "Sarah Bunin Benor", "Andrew Rehfeld", "John Ondrasik", "Saeed Ibrahim"], "congregation-kins-presents-daytime-dialogues": ["Abdullah Antpeli"], "the-jewish-experience": ["Abdullah Antepli", "Yuval David"], "madlik-podcast-disruptive-torah-thoughts-on-juda": ["Pastor Dumisani Washington", "Kosher Queer"], "valley-beit-midrash": ["Terri Hobart", "Liz Theoharis", "Abby Stein", "Jonah Pesner", "David Saperstein", "Susan Silverman", "Ethan Felson", "Ysoscher Katz"], "back-of-the-shul": ["We Interview A Priest"], "jroot-live": ["THE RABBI, THE PRIEST, AND THE ATHEIST"], "the-shema-podcast-for-the-perplexed": ["Rod Bryant"], "https-www-spreaker-com-show-4344730-episodes-fee": ["Diana Fersko", "Ammiel Hirsch", "Eric Yoffie"], "jew-in-the-city-speaks": ["Robyn Frisch"], "jewish-people-ideas-conversations-with-jewish-th": ["Eric Yoffie"], "schmoozing-time": ["Benji Rosenzweig"], "let-s-talk-the-jewish-chronicle-podcast": ["David Baddiel"], "exit-strategy": ["Living, and Dying"], "open-my-heart-living-jewish-prayer": ["Mishkan Ga'avah"], "the-orthonomics-podcast": ["Steven Greenberg"], "chosen-people-problems": ["Mary Katharine Ham"], "hidabroot": ["מוחמד מסאד"]};
-function epBlocked(ep,show){ const sid=show?show.id:episodeShowId(ep&&ep.id); const ks=[...(KA_BLOCKED[sid]||[]),...((show&&show.block_episodes)||[])]; const t=(String((ep&&ep.title)||"")+" "+String((ep&&ep.description)||"")).toLowerCase(); return ks.some(k=>t.includes(String(k).toLowerCase())); }
+/* Old http audio: these hosts also serve https, so play over https (works on every phone). */
+const KA_HTTPS_OK=/^http:\/\/(download\.yutorah\.org|www\.podtrac\.com|www\.arigoldwag\.com|media\.blubrry\.com|www\.puresoulband\.com|awscdn\.podcasts\.com|media\.ou\.org|media\.chabad\.org|www\.archive\.org|audio\.torahrecordings\.com|storage\.googleapis\.com|webyeshivamedia\.s3\.amazonaws\.com)\//;
+function kaSecureAudio(u){ return (typeof u==="string" && KA_HTTPS_OK.test(u)) ? "https://" + u.slice(7) : u; }
+/* Episodes whose audio is gone for good (checked Dec 31 2026). */
+const KA_DEAD_AUDIO=/^https?:\/\/(web\.mac\.com|cdn\.divineinformation\.com|thefamousabba\.com|www\.savoyresourcescorp\.com|www\.googledrive\.com|www\.torontotorah\.com|audio\.ou\.org\.s3\.amazonaws\.com)\/|^http:\/\/dts\.podtrac\.com\//;
+function epBlocked(ep,show){ if(ep && typeof ep.audio==="string" && KA_DEAD_AUDIO.test(ep.audio)) return true; const sid=show?show.id:episodeShowId(ep&&ep.id); const ks=[...(KA_BLOCKED[sid]||[]),...((show&&show.block_episodes)||[])]; const t=(String((ep&&ep.title)||"")+" "+String((ep&&ep.description)||"")).toLowerCase(); return ks.some(k=>t.includes(String(k).toLowerCase())); }
 function latestEpOf(show){ return allShowEpisodes(show).reduce((best,e)=> (!best || (e.date||"") > (best.date||"")) ? e : best, null); }
 function allShowEpisodes(show){ if(!inSection(show)) return []; let eps = (archiveLists.get(show.id) || show.episodes).filter(e=>!epBlocked(e,show)); if(section==="men") eps = eps.filter(e=>!epForWomen(e,show)); return window.KA_hidden && window.KA_hidden.eps.size ? eps.filter(e=>!window.KA_hidden.eps.has(e.id)) : eps; }
 
@@ -1779,11 +1784,11 @@ function downloadEp(id){
     kaToast("Downloaded. It will play offline.");
     return true;
   };
-  return fetch(x.ep.audio).then(r=>{ if(!r.ok) throw new Error("http " + r.status); return r.blob(); })
+  return fetch(kaSecureAudio(x.ep.audio)).then(r=>{ if(!r.ok) throw new Error("http " + r.status); return r.blob(); })
     .then(blob=> caches.open(DL_CACHE)
       .then(c=> c.put(x.ep.audio, new Response(blob, {headers: {"Content-Type": blob.type || "audio/mpeg"}})))
       .then(()=> blob.size))
-    .catch(()=> fetch(x.ep.audio, {mode: "no-cors"})
+    .catch(()=> fetch(kaSecureAudio(x.ep.audio), {mode: "no-cors"})
       .then(r=> caches.open(DL_CACHE).then(c=> c.put(x.ep.audio, r)))
       .then(()=> 0))
     .then(done)
@@ -3010,7 +3015,7 @@ function playEp(id, auto){
   const pos = lib.progress[id];
   dlResolveSrc(x.ep).then(src=>{
     if(myLoad !== loadSeq) return;
-    audio.src = src; audio.playbackRate = curSpeed;
+    audio.src = kaSecureAudio(src); audio.playbackRate = curSpeed;
     audio.play().then(()=>{
       if(pendingSeek && pendingSeek.id === id){ try{ audio.currentTime = pendingSeek.t; }catch(e){} pendingSeek = null; }
       else if(pos && pos.t > 10 && (!pos.d || pos.d - pos.t > 30)){ try{ audio.currentTime = pos.t; }catch(e){} }
