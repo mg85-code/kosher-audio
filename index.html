@@ -162,7 +162,7 @@ main>h2.sec:first-child{margin-top:14px}
 .lrnday.rest .lrnbar{background:none; border:1.5px dashed var(--line)}
 .lrnnote{font-size:13px; color:var(--muted); margin:8px 0 0}
 .linkbtn{background:none; border:none; padding:0; color:var(--accent); font:inherit; font-weight:600; cursor:pointer}
-.showcard img, .ep img, .showhead img, .lrntile img{opacity:0; transition:opacity .28s ease}
+.showcard img, .ep img, .showhead img, .lrntile img{opacity:0; transition:opacity .15s ease}
 .showcard img.ld, .ep img.ld, .showhead img.ld, .lrntile img.ld{opacity:1}
 main.kafx{animation:kaview .2s ease-out both}
 @keyframes kaview{from{opacity:.35; transform:translateY(5px)} to{opacity:1; transform:none}}
@@ -1880,7 +1880,7 @@ function epRow(show, ep, opts={}){
   const dClean = opts.nodesc ? "" : cleanText(ep.description);
   const art = ep.image || show.image;
   return `<div class="ep${opts.noart ? " noart" : ""}"${opts.removable ? ` data-lp="${ep.id}"` : ""}>
-    ${opts.noart ? "" : `<img loading="lazy" decoding="async" src="${esc(thumb(art,160))}" data-fb="${esc(art)}" alt="${esc(show.title)}" onerror="imgErr(this)">`}
+    ${opts.noart ? "" : `<img loading="lazy" decoding="async" src="${esc(thumb(art,opts.big ? 300 : 160))}" data-fb="${esc(art)}" alt="${esc(show.title)}" onerror="imgErr(this)">`}
     <div class="b"><div class="t">${esc(ep.title)}${opts.markNew && isNew(ep) ? '<span class="newdot">NEW</span>' : ''}</div>
     ${openShowId ? "" : `<div class="sn">${esc(show.title)}</div>`}<div class="m">${(opts.fullDate ? fmtDate(ep.date) : fmtDate(ep.date).replace(/, \d{4}$/,""))}${ep.duration? " · "+fmtT(ep.duration):""}${played? ' · <span class="pld">Played</span>' : inProg? " · "+fmtLeft(dur - pos.t) : ""}${dlMeta[ep.id] ? ' · <span class="pld">Downloaded</span>' : ""}</div>
     ${dClean? `<div class="d">${esc(dClean)}</div>`:""}${inProg? `<div class="pbar"><i style="width:${pct}%"></i></div>`:""}</div>
@@ -2096,13 +2096,19 @@ function parshaMatches(onePerShow, max){
   }
   return out;
 }
+// Parsha list is worked out once per day and audience, so See all opens at once.
+let kaParshaMemo = null;
+function kaParshaAll(){ let n = 0; for(const sh of DATA.shows) n += sh.episodes.length; const k = dayKey(new Date()) + section + n; if(kaParshaMemo && kaParshaMemo.k === k) return kaParshaMemo.v;
+  const v = parshaMatches(false, 200); kaParshaMemo = {k, v}; return v; }
+// The first pictures on a new page load before anything further down.
+function kaBoostImgs(n){ const ims = document.querySelectorAll("#main img"); for(let i = 0; i < ims.length && i < n; i++){ ims[i].loading = "eager"; try{ ims[i].fetchPriority = "high"; }catch(e){} } }
 function renderParshaAll(){
   const hc = hebcalToday();
-  const eps = parshaMatches(false, 200);
+  const eps = kaParshaAll();
   let h = `<button type="button" class="backbtn" data-plback="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>`;
   h += `<h1 class="greet">This Week: ${esc(hc && hc.parsha ? hc.parsha.t.replace(/-/g," - ") : "Parsha")}</h1>`;
-  h += eps.length ? `<p class="cntline">${eps.length} episode${eps.length===1?"":"s"}</p><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>` : `<p class="empty">No episodes on this week's parsha yet.</p>`;
-  main.innerHTML = h;
+  h += eps.length ? `<p class="cntline">${eps.length} episode${eps.length===1?"":"s"}</p><div class="eplist">` + eps.map(x=>epRow(x.show,x.ep,{nodesc:true,big:true})).join("") + `</div>` : `<p class="empty">No episodes on this week's parsha yet.</p>`;
+  main.innerHTML = h; kaBoostImgs(10);
 }
 function parshaRow(){
   const hc = hebcalToday(); if(!hc || !hc.parsha) return "";
@@ -2285,6 +2291,7 @@ function renderBrowse(){
     `<div class="grid">` + vis.map(s=>showCard(s)).join("") + `</div>` +
     (shows.length > vis.length ? `<div class="morewrap"><button class="bigbtn" data-more="browse">Show more (${shows.length - vis.length} more)</button></div>` : "") +
     (shows.length? "" : `<p class="empty">No podcasts in this category yet.</p>`);
+  kaBoostImgs(12);
 }
 function groupedRows(list, opts){
   // One row per podcast; the rest of that podcast's episodes fold under "+N more".
@@ -3308,6 +3315,9 @@ function kaWarmHost(url){ try{ const o = new URL(url).origin; if(kaWarmHosts.has
   const l = document.createElement("link"); l.rel = "preconnect"; l.href = o; l.crossOrigin = "anonymous"; document.head.appendChild(l); }catch(e){} }
 document.addEventListener("pointerdown", e=>{
   const t = e.target; if(!t || !t.closest) return;
+  if(t.closest("[data-parshaall]")){ try{ kaParshaAll().slice(0,10).forEach(x=>kaWarmImg(thumb(x.ep.image || x.show.image, 300), true)); }catch(err){} return; }
+  const gcw = t.closest("[data-gocat]"); if(gcw){ try{ let sh = DATA.shows.filter(s=> inSection(s) && s.category===gcw.dataset.gocat); if(browseSort==="popular") sh = byPopularity(sh);
+    sh.slice(0,12).forEach(s=>{ const src=(window.KA_edits && window.KA_edits[s.id.replace(/\//g,"_")] && window.KA_edits[s.id.replace(/\//g,"_")].image) || s.image; if(src) kaWarmImg(thumb(src,300), true); }); }catch(err){} return; }
   const op = t.closest("[data-open]"); if(op){ loadArchive(op.dataset.open); return; }
   const er = t.closest(".ep, .eptile, [data-play]"); if(er){ const pb = er.matches("[data-play]") ? er : er.querySelector("[data-play]"); const x = pb && epById(pb.dataset.play); if(x && x.ep.audio) kaWarmHost(x.ep.audio); if(x){ const a = x.ep.image || x.show.image; if(a) (new Image()).src = thumb(a, 600); } }
 }, {passive:true, capture:true});
