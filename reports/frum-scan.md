@@ -1,4 +1,4 @@
-# Jewdio safety scan — 2026-12-30
+# Jewdio safety scan — 2026-12-31
 
 Automatic list of podcasts to check. Nothing was changed. Decide each one: block it, move it to Women, or mark it fine in tools/frum_reviewed.json.
 
