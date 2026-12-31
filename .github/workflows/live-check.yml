@@ -29,6 +29,8 @@ jobs:
             });
             await p.evaluate(()=>document.querySelector('.topgear').click()); await p.waitForTimeout(1500);
             await p.evaluate(()=>{const s=document.querySelector('#kaAcctSum'); s&&s.click();}); await p.waitForTimeout(1500);
+            r.blocked=await p.evaluate(()=>['otc-podcasts-torah-for-today','otc-podcasts-a-taste-of-torah','halal-kosher-y-reglas-reglas-de-alimentaci-n-mus'].map(id=>{const s=DATA.shows.find(x=>x.id===id); return id.slice(0,14)+':'+(!s?'gone':(inSection(s)?'VISIBLE':'hidden'))}));
+            r.menWomenShows=await p.evaluate(()=>{ section='men'; return DATA.shows.filter(s=>inSection(s)&&(s.audience==='women'||KA_WOMEN_SHOWS[s.id])).length; });
             r.googleButton=!!(await p.$('#kaGoogle')); r.acctHead=await p.evaluate(()=>document.querySelector('#kaAcctHead')?.innerText.slice(0,60));
             r.errors=errs; console.log(site, JSON.stringify(r)); await c.close(); }
           await b.close(); })();
