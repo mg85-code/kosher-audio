@@ -2850,6 +2850,7 @@ function renderEpisodeMutation(){
 }
 function renderShow(id, keepScroll){
   const s = showById(id); if(!s || !inSection(s)){ openShowId=null; render(); return; }
+  if(s.image) setTimeout(()=>kaWarmImg(thumb(s.image, 600)), 400); // most episodes use the podcast picture: ready before you tap
   if(!countedViews.has(id)){ countedViews.add(id); if(window.__kaCountView){ try{ window.__kaCountView(id); }catch(e){} } }
   const following = lib.follows.includes(s.id);
   const pendingArchive = hasArchive(s) && !archiveLists.has(id) && !archiveErrors.has(id);
@@ -3294,6 +3295,14 @@ $("#shPlayNext").addEventListener("click", ()=>{ const id = sheetEpId; closeShee
 $("#shQueue").addEventListener("click", ()=>{ const id = sheetEpId; closeSheet(); if(id) addToQueue(id, false); });
 
 /* ---------- Load ahead: start fetching the moment a finger touches ---------- */
+const kaImgWarm = new Map();
+function kaWarmImg(src, high){ if(!src || kaImgWarm.has(src) || kaImgWarm.size > 300) return; const im = new Image(); im.decoding = "async"; try{ im.fetchPriority = high ? "high" : "low"; }catch(e){} im.src = src; kaImgWarm.set(src, im); }
+function kaImgReady(src){ const im = kaImgWarm.get(src); return !!(im && im.complete && im.naturalWidth); }
+// Computer: start the big episode picture while the mouse rests on an episode.
+document.addEventListener("pointerover", e=>{
+  if(e.pointerType !== "mouse") return; const er = e.target.closest && e.target.closest(".ep, .eptile"); if(!er) return;
+  const pb = er.querySelector("[data-play]"); const x = pb && epById(pb.dataset.play); if(x) kaWarmImg(thumb(x.ep.image || x.show.image, 600));
+}, {passive:true});
 const kaWarmHosts = new Set();
 function kaWarmHost(url){ try{ const o = new URL(url).origin; if(kaWarmHosts.has(o) || kaWarmHosts.size > 40) return; kaWarmHosts.add(o);
   const l = document.createElement("link"); l.rel = "preconnect"; l.href = o; l.crossOrigin = "anonymous"; document.head.appendChild(l); }catch(e){} }
@@ -3332,8 +3341,15 @@ function openEpPage(id){
   epPageId = id;
   const art = x.ep.image || x.show.image;
   const im = $("#epPImg"); im.alt = x.show.title; im.dataset.name = x.show.title; im.onerror = function(){ imgErr(this); };
-  im.dataset.fb = art; im.src = thumb(art, 160); // already on the phone from the list: appears instantly
-  const big = new Image(); big.decoding = "async"; big.onload = ()=>{ if(epPageId === id) im.src = big.src; }; big.src = thumb(art, 600);
+  im.dataset.fb = art;
+  const bigSrc = thumb(art, 600);
+  if(kaImgReady(bigSrc)) im.src = bigSrc; // loaded ahead: sharp at once
+  else {
+    im.src = thumb(art, 160); // already on the phone from the list: appears instantly
+    kaWarmImg(bigSrc, true); const big = kaImgWarm.get(bigSrc);
+    const swap = ()=>{ if(epPageId === id) im.src = bigSrc; };
+    if(big.complete && big.naturalWidth) swap(); else big.addEventListener("load", swap, {once:true});
+  }
   $("#epPT").textContent = x.ep.title; $("#epPShow").textContent = x.show.title;
   const d = cleanText(x.ep.description || "");
   // The daily episode list keeps only a few words for the newest episodes; a cut-off sentence looks broken, so hide it.
