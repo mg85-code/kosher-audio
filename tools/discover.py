@@ -45,6 +45,8 @@ BLOCK = [
     r"\bkabbalah centre\b", r"\bkabbalah center\b", r"\batheis", r"\blgbt", r"\bqueer\b", r"\bwomen rabbis?\b",
     r"\brabbi (?:sarah|rachel|amy|jill|lisa|susan|deborah|debra|laura|julie|jennifer|elana|naomi|ruth|miriam|rebecca|hannah|abby|leah|dina|shira|tamar)\b",
     r"\btemple (?:beth|emanu|israel|sinai|shalom|judea)", r"\bmuslim\b", r"\bislam", r"\bhalal\b", r"\bbuddh", r"\bhindu",
+    r"\bpardes institute\b", r"\bmaharat\b", r"\bopen orthodox", r"\byeshivat hadar\b", r"\begalitarian\b", r"\bpartnership minyan\b",
+    r"\blimmud\b", r"\bhillel international\b", r"\bjewish federation\b", r"\bshtiebel of south philadelphia\b", r"\bsouth philadelphia shtiebel\b",
     r"\btarot\b", r"\bastrolog",
 ]
 BLOCK_RX = re.compile("|".join(BLOCK), re.I)
