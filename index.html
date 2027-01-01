@@ -291,7 +291,7 @@ body.nosponsor [data-sponsoropen], body.kids .fblink, body.kids [data-feedback],
 .chips button{white-space:nowrap; padding:6px 12px; min-height:34px; font-size:13.5px; border-radius:999px; border:1px solid var(--line);
   background:var(--card); color:var(--head); font-size:14px}
 .chips button.on{background:var(--deep); color:var(--ondeep)}
-.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:18px 14px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(132px,calc(50% - 7px)),1fr)); gap:18px 14px}
 .showcard{content-visibility:auto; contain-intrinsic-size:150px 210px; position:relative; background:none; border:none; border-radius:0; padding:0; text-align:left; width:100%; color:var(--ink); display:flex; flex-direction:column; align-items:stretch}
 .showcard img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:16px; background:var(--tile);
   box-shadow:none}
@@ -1013,6 +1013,27 @@ nav.tabs{background:var(--bg)!important}
 .pinmask.pinshow{-webkit-text-security:none;text-security:none}
 .pinmask::placeholder{letter-spacing:normal}
 .pinwrap input{padding-right:52px!important}
+
+/* Sizes that fit the phone: smaller top on narrow or zoomed-in screens. */
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+header.top{padding-top:14px}
+.brand h1.wm img{height:42px}
+.searchrow{margin-top:8px}
+.searchrow input{min-height:46px; padding-top:10px; padding-bottom:10px}
+.greet{font-size:clamp(22px, 6.6vw, 27px); margin:14px 0 10px}
+@media (max-width:380px){
+  header.top{padding:10px 14px 2px}
+  .brand h1.wm img{height:36px}
+  .menubtn,.themebtn,.topav{width:40px!important; height:40px!important}
+  .searchrow input{min-height:42px; font-size:14px; padding-left:38px; background-position:14px center}
+  #main{padding-left:14px; padding-right:14px}
+  .greet{margin:10px 0 8px}
+  .grid{gap:14px 10px}
+  .hrow{margin:0 -14px; padding:0 14px 6px; scroll-padding:0 14px}
+  .hrow .showcard{width:clamp(108px, 36vw, 136px)}
+  .hrow .showcard img{width:clamp(108px, 36vw, 136px); height:clamp(108px, 36vw, 136px)}
+  .sec{font-size:17px}
+}
 </style>
 </head>
 <body>
