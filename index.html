@@ -393,7 +393,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .ownhero .ownnum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center}
 .ownhero .ownnum span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
 .ownrow span:last-child{color:var(--muted);white-space:nowrap}
-.newpill{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;border-radius:999px;padding:2px 8px;margin-right:8px;vertical-align:2px}
+.newpill{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;box-sizing:border-box;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1;border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:middle;flex:none}
 .newline{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:8px 0 4px;color:var(--accent);font-weight:700;font-size:15px;cursor:pointer}
 .backbtn{background:none; border:none; color:var(--head); font-size:16px; padding:0 14px 0 0; min-height:44px; font-weight:bold; display:inline-flex; align-items:center; gap:2px; margin-left:-4px}
 .backbtn svg{display:block; flex:none}
@@ -835,16 +835,20 @@ nav.tabs button svg{transition:transform .18s ease}
 nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
 @media(prefers-reduced-motion:reduce){button,.showcard{transition:none}.showcard img{animation:none}html{scroll-behavior:auto}}
 
-.dashsec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
-.dashsec>summary{padding:16px;font-weight:800;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.dashsec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+.dashsec>summary{padding:15px 16px;font-weight:700;font-size:15.5px;color:var(--head);cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:24px}
 .dashsec>summary::-webkit-details-marker{display:none}
-.dashsec>summary::after{content:"›";color:var(--muted);font-size:20px}
+.dashsec>summary .newpill{margin:0 0 0 auto}
+.dashsec>summary::after{content:"›";color:var(--muted);font-size:19px;line-height:1;width:24px;height:24px;display:grid;place-items:center;flex:none;transition:transform .2s}
+.dashsec>summary:not(:has(.newpill))::after{margin-left:auto}
 .dashsec[open]>summary::after{transform:rotate(90deg)}
 .dashsec .owncard{border:none;margin:0;border-radius:0}
-.needs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.needs button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;font:inherit;cursor:pointer}
-.needs b{display:block;font-size:26px;color:var(--accent)}
-.needs span{color:var(--muted);font-size:13px}
+.needs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.needs button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px 10px;text-align:center;font:inherit;cursor:pointer;color:var(--head)}
+.needs b{display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 auto 6px;border-radius:999px;background:var(--line);color:var(--muted);font-size:15px;font-weight:800;line-height:1}
+.needs button.hasnew b{background:var(--accent);color:#fff}
+.needs span{display:block;color:var(--muted);font-size:11.5px;line-height:1.25;font-weight:600}
+@media(max-width:360px){.needs span{font-size:11px}}
 
 .whocard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 18px}
 .whocard b{display:block;font-size:17px;color:var(--head);margin:0 0 4px}
@@ -4977,7 +4981,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var titles = cat.titles || {};
       var num = function (n, label) { return '<div class="ownnum"><b>' + Number(n || 0).toLocaleString() + '</b><span>' + label + '</span></div>'; };
       var statRow = function (label, n) { return '<div class="ownrow"><span>' + label + '</span><span><b>' + Number(n || 0).toLocaleString() + '</b></span></div>'; };
-      var h = '<p class="ownh">Needs you</p><div class="needs"><button type="button" data-dashjump="kaReports"><b>' + newReports + '</b><span>Reports</span></button><button type="button" data-dashjump="kaSponsorReqs"><b>' + newSponsor + '</b><span>Sponsor requests</span></button><button type="button" data-dashjump="kaClaims"><b>' + newClaims + '</b><span>Producer claims</span></button><button type="button" data-dashjump="kaFeedbackCard"><b>' + feedbackCount + '</b><span>Feedback</span></button><button type="button" data-dashjump="kaHiddenSec"><b>'+hiddenNew+'</b><span>Hidden</span></button><button type="button" data-dashjump="kaAccountsCard"><b id="kaAcctNewN">0</b><span>New accounts</span></button></div>' + '<div class="ownhero">' + num(plays, "plays") + num(counts.visits, "visits") + num(counts.accounts, "accounts") + '</div>' +
+      var h = '<p class="ownh">Needs you</p><div class="needs"><button type="button" class="'+(newReports?'hasnew':'')+'" data-dashjump="kaReports"><b>' + newReports + '</b><span>Reports</span></button><button type="button" class="'+(newSponsor?'hasnew':'')+'" data-dashjump="kaSponsorReqs"><b>' + newSponsor + '</b><span>Sponsor requests</span></button><button type="button" class="'+(newClaims?'hasnew':'')+'" data-dashjump="kaClaims"><b>' + newClaims + '</b><span>Producer claims</span></button><button type="button" class="'+(feedbackCount?'hasnew':'')+'" data-dashjump="kaFeedbackCard"><b>' + feedbackCount + '</b><span>Feedback</span></button><button type="button" class="'+(hiddenNew?'hasnew':'')+'" data-dashjump="kaHiddenSec"><b>'+hiddenNew+'</b><span>Hidden</span></button><button type="button" data-dashjump="kaAccountsCard"><b id="kaAcctNewN">0</b><span>New accounts</span></button></div>' + '<div class="ownhero">' + num(plays, "plays") + num(counts.visits, "visits") + num(counts.accounts, "accounts") + '</div>' +
         '<div class="owncard"><p class="ownh">Catalog</p>' +
         statRow("Shows", cat.shows) + statRow("Episodes", cat.episodes) +
         statRow("Show views", views) + statRow("New reports", newReports) +
@@ -5058,7 +5062,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var s=document.createElement('summary'); s.textContent=t.textContent; t.remove();
         c.parentNode.insertBefore(d,c); d.appendChild(s); d.appendChild(c);
       });
-      var acctN=document.getElementById("kaAcctNewN"); if(acctN) acctN.textContent=accountsNew;
+      var acctN=document.getElementById("kaAcctNewN"); if(acctN){acctN.textContent=accountsNew; if(accountsNew>0&&acctN.parentElement)acctN.parentElement.classList.add("hasnew");}
       el.querySelectorAll('details.dashsec>summary').forEach(function(sm){
         var t=sm.textContent, n=0;
         if(t.indexOf('Feedback')===0)n=feedbackCount; else if(t.indexOf('Accounts')===0)n=accountsNew; else if(t.indexOf('Sponsor line')===0)n=newSponsor;
@@ -5242,7 +5246,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var slot2 = document.getElementById("kaReports"); if (!slot2) return;
       var open = data.reports.filter(function (r) { return r.status === "new"; });
       var repWasOpen = !!(slot2.querySelector('#kaReportsSec') && slot2.querySelector('#kaReportsSec').open);
-      var h = '<details class="dashsec" id="kaReportsSec"' + (repWasOpen ? ' open' : '') + '><summary>Reports (' + open.length + ' new)' + (open.length ? '<span class="newpill">' + open.length + ' NEW</span>' : '') + '</summary><div class="owncard">';
+      var h = '<details class="dashsec" id="kaReportsSec"' + (repWasOpen ? ' open' : '') + '><summary>Reports' + (open.length ? '<span class="newpill">' + open.length + ' NEW</span>' : '') + '</summary><div class="owncard">';
       if (!open.length) h += '<p class="acctnote">No new reports.</p>';
       open.forEach(function (r) {
         h += '<div class="acctcard"><p class="acctwho"><span class="newpill">NEW</span>' + escH(r.type === "show" ? "Show" : "Episode") + ': <b>' + escH(r.targetTitle || r.targetId) + '</b></p>' +
@@ -5266,7 +5270,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (window.KA_ownerClaims) window.KA_ownerClaims().then(function (claims) {
         var cs = document.getElementById("kaClaims"); if (!cs) return;
         var openC = claims.filter(function (c) { return c.status === "new"; });
-        var ch = '<details class="dashsec" id="kaClaimsSec"><summary>Producer claims (' + openC.length + ' new)' + (openC.length ? '<span class="newpill">' + openC.length + ' NEW</span>' : '') + '</summary><div class="owncard">';
+        var ch = '<details class="dashsec" id="kaClaimsSec"><summary>Producer claims' + (openC.length ? '<span class="newpill">' + openC.length + ' NEW</span>' : '') + '</summary><div class="owncard">';
         if (!openC.length) ch += '<p class="acctnote">No new claims.</p>';
         openC.forEach(function (c) {
           ch += '<div class="acctcard"><p class="acctwho"><span class="newpill">NEW</span>Show: <b>' + escH(c.showTitle || c.showId) + '</b></p>' +
