@@ -5962,7 +5962,10 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   // Status bar icons follow Day/Night.
   try{ var SB = window.Capacitor.Plugins.SystemBars; if(SB){ var setBars = function(){ SB.setStyle({style: document.documentElement.dataset.theme === "dark" ? "DARK" : "LIGHT"}).catch(function(){}); };
     setBars(); new MutationObserver(setBars).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]}); } }catch(e){}
-  try{ if(sessionStorage.getItem("kaMovedNow")){ sessionStorage.removeItem("kaMovedNow"); setTimeout(function(){ if(window.kaToast) kaToast("Everything from the old app is here."); }, 1500); } }catch(e){}
+  try{ if(sessionStorage.getItem("kaMovedNow")){ sessionStorage.removeItem("kaMovedNow"); setTimeout(function(){ if(window.kaToast) kaToast("Everything from the old app is here.");
+    // Had new-episode alerts in the old app: move them to the app, so the same phone never gets them twice.
+    try{ var t = (lib.prefs.pushTokens || {})[deviceId()]; if(t && String(t).indexOf("android:") !== 0 && typeof pushTurnOnNative === "function") setTimeout(function(){ pushTurnOnNative().catch(function(){}); }, 2500); }catch(e){}
+  }, 1500); } }catch(e){}
   var A = window.Capacitor.Plugins.JewdioApp;
   function importMove(code){
     return token().then(function(t){

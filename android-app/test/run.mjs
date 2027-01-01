@@ -2,6 +2,7 @@
 // Usage: node run.mjs <host> <out dir> <scenario>
 import { execSync, execFileSync } from "node:child_process";
 import { writeFileSync, mkdirSync, appendFileSync } from "node:fs";
+import { createSign } from "node:crypto";
 
 const HOST = process.argv[2], OUT = process.argv[3] || "out", SCEN = process.argv[4] || "full";
 mkdirSync(OUT, { recursive: true });
@@ -82,6 +83,16 @@ async function longPlay(p) {
   adb("shell input keyevent 26"); adb("shell input keyevent 82"); await sleep(3000);
   let fin = {}; try { const w = await webview(); fin = await w.p.evaluate((id) => ({ played: !!(lib.played && lib.played[id]), prog: (lib.progress || {})[id] || 0 }), e.id); } catch (x) { fin.err = x.message; }
   res("Whole long episode played to the end with the phone locked (real speed)", (fin.played || maxPos / 1000 > e.dur - 90) && stalls < 3, JSON.stringify({ end: last.state, reached: Math.round(maxPos / 1000), dur: e.dur, stalls, ...fin }));
+}
+async function sendPush(token) {
+  const sa = JSON.parse(process.env.FCM_SA || "{}"); if (!sa.private_key) return "no key";
+  const now = Math.floor(Date.now() / 1000), b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const head = b64({ alg: "RS256", typ: "JWT" }), body = b64({ iss: sa.client_email, scope: "https://www.googleapis.com/auth/firebase.messaging", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3000 });
+  const sig = createSign("RSA-SHA256").update(head + "." + body).sign(sa.private_key, "base64url");
+  const tok = await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=" + head + "." + body + "." + sig })).json();
+  const r = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, { method: "POST", headers: { Authorization: "Bearer " + tok.access_token, "Content-Type": "application/json" },
+    body: JSON.stringify({ message: { token, notification: { title: "Robot test alert", body: "New episode test" }, data: { url: "./#/new" }, android: { priority: "normal", notification: { channel_id: "new_episodes", color: "#FF4757", icon: "ic_notification_icon" } } } }) });
+  return r.status + " " + (await r.text()).slice(0, 120);
 }
 async function main() {
   log(`host ${HOST}, scenario ${SCEN}, android ${adb("shell getprop ro.build.version.release").trim()}`);
@@ -219,8 +230,25 @@ async function main() {
   res("Voice note records and stops", vn.rec && vn.ready, JSON.stringify(vn));
 
   // 11. Alerts: phone registers for notifications
-  const tok = await p.evaluate(async () => { try { await pushTurnOnNative(); } catch (e) {} const t = (lib.prefs.pushTokens || {})[deviceId()]; return t ? String(t).slice(0, 12) : ""; });
-  res("Alerts: phone gets a notification token", tok.startsWith("android:"), tok);
+  const fullTok = await p.evaluate(async () => { try { await pushTurnOnNative(); } catch (e) {} const t = (lib.prefs.pushTokens || {})[deviceId()]; return t ? String(t) : ""; });
+  res("Alerts: phone gets a notification token", fullTok.startsWith("android:"), fullTok.slice(0, 12));
+  if (fullTok.startsWith("android:")) {
+    adb("shell input keyevent 3"); await sleep(1500);
+    log("push send: " + await sendPush(fullTok.slice(8)).catch((e) => e.message));
+    let got = false; for (let i = 0; i < 20 && !got; i++) { await sleep(3000); got = /Robot test alert/.test(adb("shell dumpsys notification --noredact")); }
+    res("Alert arrives on the phone (app in background)", got); await shot("11-alert");
+    adb("shell cmd statusbar expand-notifications"); await sleep(2000); await shot("11b-alert-shade"); adb("shell cmd statusbar collapse");
+    await launch(); ({ b, p } = await webview());
+  }
+  // Shared link opens inside the app
+  adb(`shell pm set-app-links-user-selection --user 0 --package ${PKG} true ${HOST}`);
+  adb("shell input keyevent 3"); await sleep(1000);
+  const sid = await p.evaluate(() => DATA.shows.find((s) => inSection(s)).id).catch(() => "");
+  adb(`shell am start -a android.intent.action.VIEW -d 'https://${HOST}/#/show/${sid}'`); await sleep(6000);
+  const topA = adb("shell dumpsys activity activities | grep -E 'topResumedActivity'");
+  let linkOk = /app\.jewdio\.twa/.test(topA);
+  try { ({ b, p } = await webview()); const h = await p.evaluate(() => location.hash); linkOk = linkOk && h.includes(sid); log("link hash " + h); } catch (e) { linkOk = false; }
+  res("Shared Jewdio link opens inside the app", linkOk, topA.trim()); await shot("11c-link");
 
   // 12a. Slow internet (EDGE speed)
   adb("shell input keyevent 127"); sh("adb emu network speed edge"); sh("adb emu network delay gprs");
