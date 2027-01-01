@@ -2,7 +2,6 @@
 // Usage: node run.mjs <host> <out dir> <scenario>
 import { execSync, execFileSync } from "node:child_process";
 import { writeFileSync, mkdirSync, appendFileSync } from "node:fs";
-import { chromium } from "playwright";
 
 const HOST = process.argv[2], OUT = process.argv[3] || "out", SCEN = process.argv[4] || "full";
 mkdirSync(OUT, { recursive: true });
@@ -15,25 +14,50 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const shot = async (n) => { try { execSync(`adb exec-out screencap -p > ${OUT}/${n}.png`); } catch (e) {} };
 const PKG = "app.jewdio.twa";
 
+// Minimal DevTools client (works with Android WebView and Chrome; no Playwright needed).
+class Page {
+  constructor(ws, url) { this.ws = ws; this._url = url; this.n = 0; this.wait = new Map();
+    ws.onmessage = (m) => { const d = JSON.parse(m.data); const w = this.wait.get(d.id); if (w) { this.wait.delete(d.id); w(d); } }; }
+  url() { return this._url; }
+  send(method, params = {}) { const id = ++this.n; return new Promise((r, j) => { const t = setTimeout(() => { this.wait.delete(id); j(new Error("timeout " + method)); }, 400000); this.wait.set(id, (d) => { clearTimeout(t); r(d); }); this.ws.send(JSON.stringify({ id, method, params })); }); }
+  async evaluate(fn, arg) {
+    const d = await this.send("Runtime.evaluate", { expression: `(${fn})(${arg === undefined ? "" : JSON.stringify(arg)})`, awaitPromise: true, returnByValue: true });
+    if (d.error) throw new Error(d.error.message);
+    if (d.result.exceptionDetails) throw new Error("page: " + (d.result.exceptionDetails.exception && d.result.exceptionDetails.exception.description || d.result.exceptionDetails.text));
+    return d.result.result.value;
+  }
+  click(sel) { return this.evaluate((s) => { const e = document.querySelector(s); if (!e) throw new Error("no " + s); e.click(); }, sel); }
+  close() { try { this.ws.close(); } catch (e) {} }
+}
+async function attach(port, pick) {
+  const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+  const t = list.filter((x) => x.type === "page" && x.webSocketDebuggerUrl).find(pick);
+  if (!t) return null;
+  const ws = new WebSocket(t.webSocketDebuggerUrl);
+  await new Promise((r, j) => { ws.onopen = r; ws.onerror = () => j(new Error("ws")); });
+  return new Page(ws, t.url);
+}
+let lastWv = null;
 async function webview() {
-  for (let i = 0; i < 30; i++) {
-    const sock = (adb("shell cat /proc/net/unix").match(/webview_devtools_remote_\d+/g) || []).pop();
-    if (sock) {
-      adb(`forward --remove-all`); adb(`forward tcp:9333 localabstract:${sock}`);
-      try {
-        const b = await chromium.connectOverCDP("http://127.0.0.1:9333", { timeout: 10000 });
-        const pages = b.contexts().flatMap((c) => c.pages());
-        const p = pages.find((x) => x.url().includes(HOST)) || pages[0];
-        if (p) return { b, p };
-      } catch (e) {}
+  if (lastWv) lastWv.close();
+  for (let i = 0; i < 40; i++) {
+    const pid = adb(`shell pidof ${PKG}`).trim().split(/\s+/)[0];
+    if (pid) {
+      adb("forward --remove tcp:9333"); adb(`forward tcp:9333 localabstract:webview_devtools_remote_${pid}`);
+      try { const p = await attach(9333, (x) => x.url.startsWith("http")); if (p) { lastWv = p; return { b: null, p }; } } catch (e) {}
     }
     await sleep(2000);
   }
   throw new Error("no webview");
 }
-async function chrome() {
-  adb("forward tcp:9222 localabstract:chrome_devtools_remote");
-  return chromium.connectOverCDP("http://127.0.0.1:9222", { timeout: 15000 });
+async function chromePage(url) {
+  adb(`shell am start -a android.intent.action.VIEW -d '${url}' -p com.android.chrome`); await sleep(8000);
+  for (let i = 0; i < 20; i++) {
+    adb("forward --remove tcp:9222"); adb("forward tcp:9222 localabstract:chrome_devtools_remote");
+    try { const p = await attach(9222, (x) => x.url.includes(HOST)); if (p) return p; } catch (e) {}
+    await sleep(3000);
+  }
+  throw new Error("no chrome page");
 }
 const mediaState = () => { const d = adb("shell dumpsys media_session"); const m = d.match(/package=app\.jewdio\.twa[\s\S]*?state=PlaybackState \{state=(\w+)\((\d+)\), position=(\d+)/); return m ? { state: m[1], pos: +m[3] } : { state: "none", pos: 0 }; };
 const launch = async () => { adb(`shell am start -W -n ${PKG}/.MainActivity`); await sleep(6000); };
@@ -68,17 +92,15 @@ async function main() {
   // 1. Old app (version 9) with some data in it
   if (SCEN === "full") {
     log(adb("install -r v9-test.apk"));
-    adb(`shell am start -W -n ${PKG}/.LauncherActivity`); await sleep(8000); await shot("01-v9-open");
+    adb(`shell am start -W -n ${PKG}/.LauncherActivity`); await sleep(20000); await shot("01-v9-open");
     let seeded = false;
     try {
-      const cb = await chrome();
-      const ctx = cb.contexts()[0];
-      const pg = await ctx.newPage();
-      await pg.goto(`https://${HOST}/`, { waitUntil: "domcontentloaded", timeout: 45000 });
+      const pg = await chromePage(`https://${HOST}/`);
+      for (let i = 0; i < 20 && !(await pg.evaluate(() => !!(typeof DATA !== "undefined" && DATA.shows && DATA.shows.length)).catch(() => false)); i++) await sleep(2000);
       await pg.evaluate(() => {
         const lib = JSON.parse(localStorage.getItem("kosherAudioLib") || "{}");
-        const shows = (window.DATA && DATA.shows || []).slice(0, 3).map((s) => s.id);
-        const ep = window.DATA && DATA.shows[0] && DATA.shows[0].episodes[0];
+        const shows = (typeof DATA !== "undefined" && DATA.shows || []).slice(0, 3).map((s) => s.id);
+        const ep = typeof DATA !== "undefined" && DATA.shows[0] && DATA.shows[0].episodes[0];
         Object.assign(lib, { follows: shows, bookmarks: ep ? [{ id: ep.id, t: 42, note: "test" }] : [], saved: ep ? [ep.id] : [], playlists: [{ id: "p1", name: "Robot list", items: ep ? [ep.id] : [] }], progress: ep ? { [ep.id]: 123 } : {} });
         lib.prefs = Object.assign({}, lib.prefs, { interests: ["daf", "parsha"], sort: "old" });
         localStorage.setItem("kosherAudioLib", JSON.stringify(lib));
@@ -88,7 +110,7 @@ async function main() {
         localStorage.setItem("kaDeviceId", "robotdevice1");
         if (ep) localStorage.setItem("kosherAudioDownloads", JSON.stringify({ [ep.id]: { size: 1, title: ep.title, audio: ep.audio } }));
       });
-      seeded = true; await pg.close(); await cb.close();
+      seeded = true; pg.close(); adb("shell am force-stop com.android.chrome");
     } catch (e) { log("seed error " + e.message); }
     res("Old app data prepared in Chrome", seeded);
     kill();
@@ -197,7 +219,7 @@ async function main() {
   // 12a. Slow internet (EDGE speed)
   adb("shell input keyevent 127"); sh("adb emu network speed edge"); sh("adb emu network delay gprs");
   kill(); await sleep(1500); const ts = Date.now(); await launch();
-  try { ({ b, p } = await webview()); for (let i = 0; i < 40 && !(await p.evaluate(() => !!document.querySelector("nav.tabs") && !!(window.DATA && DATA.shows && DATA.shows.length)).catch(() => false)); i++) await sleep(1500);
+  try { ({ b, p } = await webview()); for (let i = 0; i < 40 && !(await p.evaluate(() => !!document.querySelector("nav.tabs") && !!(typeof DATA !== "undefined" && DATA.shows && DATA.shows.length)).catch(() => false)); i++) await sleep(1500);
     const secs = Math.round((Date.now() - ts) / 1000); res("Opens on slow internet", secs < 75, secs + "s");
     const other = await p.evaluate((id) => { const ok = (e) => /^https:/.test(e.audio) && e.id !== id; for (const s of DATA.shows) { if (!inSection(s)) continue; const e = (s.episodes || []).find(ok); if (e) { playEp(e.id); return e.id; } } }, pick.id);
     let started = false; for (let i = 0; i < 30; i++) { await sleep(2000); if (mediaState().state === "PLAYING") { started = true; break; } }
@@ -210,7 +232,7 @@ async function main() {
   adb(`shell dd if=/dev/zero of=/data/local/tmp/fill bs=1048576 count=${Math.max(1, Math.floor(free / 1024) - 5)}`, 300000);
   log("storage after fill: " + adb("shell df -h /data | tail -1").trim());
   try {
-    const r = await p.evaluate(async () => { const ok = (e) => /^https:/.test(e.audio) && !dlMeta[e.id] && (e.duration || 0) > 1800; let id; for (const s of DATA.shows) { if (!inSection(s)) continue; const e = (s.episodes || []).find(ok); if (e) { id = e.id; break; } } try { await downloadEp(id); } catch (e) {} await new Promise((r) => setTimeout(r, 4000)); const h = await Capacitor.Plugins.JewdioDownloads.has({ id }); const l = await Capacitor.Plugins.JewdioDownloads.list(); return { has: h.exists, files: (l.files || l.ids || []).length, meta: !!dlMeta[id], toast: (document.querySelector(".toast") || {}).innerText || "" }; });
+    const r = await p.evaluate(async () => { const ok = (e) => /^https:/.test(e.audio) && !dlMeta[e.id] && (e.duration || 0) > 1800; let id; for (const s of DATA.shows) { if (!inSection(s)) continue; const e = (s.episodes || []).find(ok); if (e) { id = e.id; break; } } try { await downloadEp(id); } catch (e) {} await new Promise((r) => setTimeout(r, 4000)); const h = await Capacitor.Plugins.JewdioDownloads.has({ id }); const l = await Capacitor.Plugins.JewdioDownloads.list(); return { has: h.exists, files: (l.items || []).length, meta: !!dlMeta[id], toast: (document.querySelector(".toast") || {}).innerText || "" }; });
     res("Full storage: download fails cleanly (no broken file, app fine)", !r.has && !r.meta, JSON.stringify(r)); await shot("12b-full-storage");
   } catch (e) { res("Full storage: download fails cleanly (no broken file, app fine)", false, e.message); }
   adb("shell rm -f /data/local/tmp/fill");
