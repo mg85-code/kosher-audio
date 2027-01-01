@@ -5944,7 +5944,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if(json.length > 850000){ delete data.kaSearchHist; json = JSON.stringify({v:1, at:Date.now(), data:data}); }
       token().then(function(t){
         return fetch(docUrl(code) + "?currentDocument.exists=false", {method:"PATCH", headers:{"Content-Type":"application/json", Authorization:"Bearer " + t},
-          body: JSON.stringify({fields:{data:{stringValue:json}, at:{integerValue:String(Date.now())}}})});
+          body: JSON.stringify({fields:{data:{stringValue:json}, at:{integerValue:String(Date.now())}, expireAt:{timestampValue:new Date(Date.now() + 86400000).toISOString()}}})});
       }).then(function(r){ if(!r.ok) throw new Error("save " + r.status);
         screen("Done", "Going back to the Jewdio app\u2026", '<button type="button" class="kamv-b" id="kaMvBack">Back to the app</button>');
         document.getElementById("kaMvBack").onclick = back; setTimeout(back, 700);
