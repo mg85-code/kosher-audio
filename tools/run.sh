@@ -17,7 +17,7 @@ adb exec-out screencap -p > $O/3-home.png
 W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); WW=${W%x*}; HH=${W#*x}
 adb shell input tap $(( WW * 105 / 400 )) $(( HH * 425 / 800 )); echo tapped-first-tile >> $O/steps.txt; sleep 6
 adb exec-out screencap -p > $O/3b-episode.png
-python3 tools/ui_tap.py '^(Play|Listen|Resume|Play episode)' $O >> $O/steps.txt 2>&1
+python3 tools/ui_tap.py '^Resume$|^Listen$' $O >> $O/steps.txt 2>&1
 adb shell uiautomator dump /sdcard/u2.xml >/dev/null 2>&1; adb shell cat /sdcard/u2.xml > $O/ui-after-play.xml
 sleep 20; adb exec-out screencap -p > $O/4-playing.png
 adb shell dumpsys media_session > $O/media-full.txt; grep -iE "state=PlaybackState" $O/media-full.txt | grep -c "PLAYING" > $O/media.txt
