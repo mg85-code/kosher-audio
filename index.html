@@ -1021,6 +1021,145 @@ header.top{padding-top:14px}
 .searchrow{margin-top:8px}
 .searchrow input{min-height:46px; padding-top:10px; padding-bottom:10px}
 .greet{font-size:clamp(22px, 6.6vw, 27px); margin:14px 0 10px}
+/* Polish, Jan 2027: sizes in line with Spotify / Apple Podcasts. */
+/* Voice note bar (WhatsApp style) */
+.fchat.recmode .finput{display:none!important}
+.recbar.show{display:flex; align-items:center; gap:8px; margin:0; padding:5px 5px 5px 6px; border:1.5px solid var(--accent); border-radius:26px; background:var(--bg); min-height:54px; box-sizing:border-box}
+.recbar .rtrash{flex:none; width:40px; height:40px; border-radius:50%; border:0; background:none; color:var(--muted); display:grid; place-items:center; padding:0}
+.recbar .rtime{flex:1; font-size:15px; font-weight:600; color:var(--head); font-variant-numeric:tabular-nums}
+.recbar .dot{width:10px; height:10px; border-radius:50%}
+.recbar .rstop{flex:none; width:40px; height:40px; border-radius:50%; border:1.5px solid var(--accent); background:none; color:var(--accent); display:grid; place-items:center; padding:0}
+.recbar .rsend{flex:none; width:42px; height:42px; border-radius:50%; border:0; background:var(--accent); color:#fff; display:grid; place-items:center; padding:0}
+.recbar.ready audio{flex:1; min-width:0; max-width:none; height:36px}
+/* Car mode: real circles at every width, clear exit button */
+#carExit{display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:8px 16px 8px 12px; border:1px solid #34343d!important; border-radius:999px; font-size:15px; font-weight:600; color:#e9e1c9}
+#carExit svg{flex:none}
+.car-ctl{justify-content:space-evenly; gap:10px}
+.car-skip{flex:none; width:clamp(64px,19vw,80px); height:auto; aspect-ratio:1/1; font-size:clamp(17px,4.8vw,20px); letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.car-play{flex:none; width:clamp(92px,27vw,112px); height:auto; aspect-ratio:1/1}
+.car-play svg{width:42%; height:42%}
+.car-big{min-height:58px; font-size:16px; border-radius:14px}
+#carTitle{font-size:clamp(19px,5.6vw,23px)}
+#carShow{font-size:15px}
+/* Round buttons never squeeze into ovals */
+.iconbtn, #player .ctl .main, #fp button.round, .topgear, .menubtn{flex:none; aspect-ratio:1/1}
+/* Mini player: slim bar like Spotify */
+@media (max-width:999px){
+  #player{left:8px; right:8px; bottom:calc(56px + env(safe-area-inset-bottom)); border-radius:12px; padding:7px 8px 6px 8px; box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  #player .row{gap:10px}
+  #player img{width:40px; height:40px; border-radius:7px}
+  #player .pt{font-size:13.5px; font-weight:600}
+  #player .ps{font-size:12px}
+  #player .ctl .main{width:36px; height:36px}
+  #player .ctl .main svg{width:16px; height:16px}
+  #player .ctl button{min-height:40px}
+  #player .seekrow{margin-top:5px}
+  #player input[type=range]{height:8px}
+  #player input[type=range]::-webkit-slider-runnable-track{height:2px}
+  #player input[type=range]::-webkit-slider-thumb{width:8px; height:8px; margin-top:-3px}
+}
+/* Podcast page */
+.backbtn{font-size:15px; min-height:40px}
+.backbtn svg{width:18px!important; height:18px!important}
+.showhead{gap:14px; margin-top:8px}
+.showhead img{width:96px; height:96px; border-radius:12px}
+.showhead .t{font-size:19px; line-height:1.22}
+.showhead .a{font-size:14px; font-weight:600}
+.showhead .cat{font-size:12.5px; margin-top:6px}
+.showhead>.followrow{justify-content:flex-start; gap:8px; margin-top:14px}
+.showhead>.followrow .bigbtn{flex:none; min-height:38px!important; height:38px; padding:0 18px; font-size:14px; max-width:none}
+.showhead>.followrow .bigbtn svg{width:13px; height:13px}
+.showdesc{font-size:14px; line-height:1.5}
+.ctlrow button{font-size:14.5px; min-height:40px; padding:8px 0}
+.ctlrow button[data-hideplayed]{font-size:13.5px}
+.ctlrow .bx{width:16px; height:16px}
+.showsearch{min-height:42px!important; font-size:16px}
+/* Episode page */
+#epPImg{touch-action:pan-y!important; width:min(56vw,28dvh,260px); height:min(56vw,28dvh,260px); margin:4px auto 16px}
+#epPage .ept-top button svg{width:22px; height:22px}
+#epPage .ept-t{font-size:clamp(19px,5.2vw,23px)}
+#epPage .ept-s{font-size:14px}
+#epPage .ept-m{font-size:13px}
+#epPage .ept-play{min-height:46px; padding:11px; font-size:15.5px; margin:16px 0 10px; border-radius:12px}
+#epPage .ept-play svg{width:17px; height:17px}
+#epPage .ept-acts button{min-height:50px; font-size:11.5px; gap:5px}
+#epPage .ept-acts svg{width:20px; height:20px}
+#epPage .ept-d{font-size:14.5px}
+/* Full player: actions sit at the bottom */
+#fp .fp-ctl{padding-bottom:10px!important}
+.fp-acts{padding:8px 2px calc(10px + env(safe-area-inset-bottom))!important}
+
+/* Controls sized for a phone (inputs keep 16px text so iPhones don't zoom in). */
+.empty{font-size:13.5px; line-height:1.5}
+.bigbtn{min-height:44px; padding:10px 20px; font-size:14.5px}
+.gbtn{min-height:42px; font-size:14.5px}
+.seg button{min-height:40px; font-size:14px}
+.setacc .seg button{font-size:14px}
+.acctcard input, .plnewrow input, .acctnamerow input{min-height:44px!important; height:44px; font-size:16px}
+.acctcard .acctrow .bigbtn, .acctcard .acctrow .gbtn, .acctcard .gbtn.gfull{min-height:44px!important; font-size:14.5px}
+.acctsave{height:44px; font-size:14.5px}
+.plnewrow .gbtn, .plnewrow button{min-height:44px; font-size:14.5px}
+.setchips button{min-height:34px; font-size:13.5px; padding:5px 12px}
+.sethint, .setacc .libbody>p{font-size:13.5px}
+.showhead>.followrow .bigbtn{min-height:42px}
+/* Bottom bar: soft pill behind the open tab (phones), same color as the phone's own bar. */
+@media (max-width:999px){
+  nav.tabs{border-top:1px solid var(--line); box-shadow:0 -4px 16px rgba(0,0,0,.035)}
+  nav.tabs button svg{position:relative; z-index:1}
+  nav.tabs button::before{content:""; position:absolute; top:5px; left:50%; width:52px; height:28px; margin-left:-26px; border-radius:999px; background:rgba(255,71,87,.12); opacity:0; transform:scaleX(.6); transition:opacity .2s, transform .2s}
+  nav.tabs button.on::before{opacity:1; transform:none}
+  :root[data-theme="dark"] nav.tabs button.on::before{background:rgba(255,71,87,.2)}
+  nav.tabs button.on svg{transform:none!important}
+  .tabbadge{z-index:2}
+  nav.tabs button{padding-top:8px!important}
+}
+.setgrp .stxt b, .stxt b{font-size:15.5px; font-weight:600}
+.finput{align-items:center}
+.finput textarea{box-sizing:border-box; line-height:24px; padding:10px 0; min-height:44px; font-size:15.5px}
+.finput textarea::placeholder{line-height:24px}
+.accav{width:44px; height:44px; font-size:18px; font-weight:600}
+.acctxt b{font-size:16px; font-weight:600}
+.acctxt small{font-size:13px}
+.accok{font-size:12px; margin-top:2px; white-space:nowrap}
+.acctout{margin-top:18px; padding:12px 0 2px; border:none; border-top:1px solid var(--line); width:100%; text-align:left; background:none; color:var(--head); font:inherit; font-size:15px; font-weight:600; cursor:pointer}
+.acctout+.acctdel{margin-top:0}
+.setgrp .libsec.setacc>summary{min-height:52px!important; padding:8px 14px!important; font-size:15.5px; font-weight:600}
+.libsec>summary::after{border-color:var(--muted)!important; width:8px; height:8px; border-right-width:2px; border-bottom-width:2px}
+.set-hero h1{font-size:clamp(21px, 6vw, 24px)!important}
+header.top{padding-top:calc(env(safe-area-inset-top, 0px) + 18px)}
+.brand h1.wm img{height:36px}
+.betatag{margin-left:4px!important; transform:translateY(-5px); font-size:9.5px; padding:2px 7px 1px; letter-spacing:.08em}
+.topav{width:36px; height:36px; font-size:15px; font-weight:700; line-height:36px; letter-spacing:0; box-shadow:none; background:rgba(255,71,87,.14); color:var(--accent); font-family:inherit}
+.topgear.signed{width:36px; height:36px}
+.searchrow{margin-top:14px}
+.searchrow input{min-height:42px; font-size:14.5px; border-width:1px; box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.greet{font-size:clamp(21px, 6vw, 24px); font-weight:800; margin:22px 0 10px; letter-spacing:-.4px}
+#main .sec{font-size:17.5px}
+.seeall{font-size:13.5px}
+.hrow .showcard{width:128px} .hrow .showcard img{width:128px; height:128px}
+.showcard b{font-size:13.5px; line-height:1.3} .showcard small{font-size:12px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100px,calc(50% - 6px)),1fr)); gap:16px 12px}
+.grid .showcard b{font-size:13px} .grid .showcard small{font-size:11.5px}
+.chips{gap:6px; padding:4px 0 8px}
+.chips button{min-height:30px; padding:4px 12px; font-size:13px}
+.bcount{font-size:13px; margin:2px 0 10px}
+#sortBtn{height:30px!important; font-size:13px!important; font-weight:500!important; gap:4px!important}
+#sortBtn svg{width:14px; height:14px}
+nav.tabs button{min-height:50px; padding:6px 2px 5px; font-size:10.5px; font-weight:500; gap:3px}
+nav.tabs button.on{font-weight:600}
+nav.tabs button svg{width:22px; height:22px}
+.ep{padding:10px 0; gap:12px}
+.ep img{width:52px; height:52px; border-radius:10px}
+.ep .t{font-size:14.5px; font-weight:600}
+.iconbtn{width:40px; height:40px}
+.iconbtn.play{width:34px; height:34px; font-size:13px}
+.iconbtn.play svg{width:14px; height:14px}
+.libsec>summary{min-height:50px; padding-top:8px; padding-bottom:8px; font-size:15.5px; font-weight:600; gap:12px}
+.libsec>summary .lic{width:36px; height:36px; border-radius:10px}
+.libsec>summary .lic svg{width:19px; height:19px}
+.libacct{padding:11px 14px!important}
+.libacct .libacct-ic{width:36px; height:36px}
+.libacct .stxt b{font-size:15px}
 @media (max-width:380px){
   header.top{padding:10px 14px 2px}
   .brand h1.wm img{height:36px}
@@ -1266,16 +1405,16 @@ header.top{padding-top:14px}
   </div></div>
 </div>
 <div id="carMode" aria-hidden="true">
-  <div class="car-top"><button type="button" id="carExit">✕ Exit car mode</button></div>
+  <div class="car-top"><button type="button" id="carExit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Exit car mode</span></button></div>
   <img id="carImg" alt="">
   <h1 id="carTitle"></h1>
   <p id="carShow"></p>
   <div class="car-bar"><i id="carBarFill"></i></div>
   <div class="car-times"><span id="carPos">0:00</span><span id="carLeft"></span></div>
   <div class="car-ctl">
-    <button type="button" class="car-skip" id="carBack">-15</button>
+    <button type="button" class="car-skip" id="carBack" aria-label="Back 15 seconds">−15</button>
     <button type="button" class="car-play" id="carPlay" aria-label="Play or pause"></button>
-    <button type="button" class="car-skip" id="carFwd">+30</button>
+    <button type="button" class="car-skip" id="carFwd" aria-label="Forward 30 seconds">+30</button>
   </div>
   <div class="car-bottom">
     <button type="button" class="car-big" id="carNext">Next episode</button>
@@ -2059,13 +2198,20 @@ function applySection(next){
   purgeSavedQueue(true);
   if(cur && !visibleEp(cur.show, cur.ep)){ try{audio.pause();}catch(e){} cur = null; $("#player").classList.add("hidden"); document.body.classList.remove("has-player"); $("#fp").classList.remove("show"); setHash(""); }
 }
+let intFirst = false;
+/* Text size (Settings > Appearance): the whole app a little smaller or larger. */
+function kaTextSize(){ try{ const v = localStorage.getItem("kaTextSize"); return v === "s" || v === "l" ? v : "m"; }catch(e){ return "m"; } }
+function kaApplyTextSize(){ const z = {s:0.9, m:1, l:1.1}[kaTextSize()]; document.documentElement.style.zoom = z === 1 ? "" : String(z); }
+kaApplyTextSize();
 function intStep(n){
-  $("#intStep1").hidden = n !== 1; $("#intStep2").hidden = n !== 2; $("#intBack").hidden = n !== 2;
+  $("#intStep1").hidden = n !== 1; $("#intStep2").hidden = n !== 2; $("#intBack").hidden = n !== 2 || !intFirst;
+  const dots = document.querySelector(".intdots"); if(dots) dots.style.visibility = intFirst ? "" : "hidden";
   document.querySelectorAll(".intdots i").forEach((d,i)=>d.classList.toggle("on", i === n-1));
   const f = n === 1 ? document.querySelector("#intAud .on") : $("#intGo"); if(f && !matchMedia("(pointer:coarse)").matches) f.focus();
 }
-function openInterests(){
-  intAud = null; paintIntAud(); intStep(1);
+/* First open: Men/Women/Everyone, then topics. From "Choose your topics": topics only. */
+function openInterests(first){
+  intFirst = !!first; intAud = null; paintIntAud(); intStep(intFirst ? 1 : 2);
   intPick = myInterests().slice();
   paintInterests();
   const sh = $("#intSheet"); sh.classList.add("show"); sh.setAttribute("aria-hidden","false");
@@ -2085,7 +2231,7 @@ function maybeAskInterests(){
   intAskTimer = setTimeout(()=>{
     if(Array.isArray(lib.prefs.interests) || document.getElementById("splash") && getComputedStyle(document.getElementById("splash")).display !== "none") { if(!Array.isArray(lib.prefs.interests)) maybeAskInterests(); return; }
     if(tab !== "home" || menuOpen || openShowId || query || kaOpenLayer() !== "") return;
-    openInterests();
+    openInterests(true);
   }, 900);
 }
 function learnShows(c){ return DATA.shows.filter(s=> inSection(s) && c.rx.test(s.title) && !(c.not && c.not.test(s.title)) && latestEpOf(s)); }
@@ -2355,7 +2501,7 @@ function acctHeadHTML(){
   const name = (window.KA_profileName || u.displayName || "").trim();
   const ini = esc(((name || u.email || "?").trim()[0] || "?").toUpperCase());
   const pic = u.photoURL && /^https:\/\//.test(u.photoURL) ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
-  return `<span class="accav" aria-hidden="true">${ini}${pic}</span><span class="acctxt"><b>${esc(name || "Signed in")}</b><small>${esc(u.email || "")}</small><span class="accok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4L19 7"/></svg>Synced on your devices</span></span><button type="button" class="gbtn accout" data-acctsignout="1">Sign out</button>`;
+  return `<span class="accav" aria-hidden="true">${ini}${pic}</span><span class="acctxt"><b>${esc(name || "Signed in")}</b><small>${esc(u.email || "")}</small><span class="accok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4L19 7"/></svg>Synced</span></span>`;
 }
 function paintAcctTop(){
   const u = window.KASYNC && window.KASYNC.user;
@@ -2403,7 +2549,10 @@ function renderMenu(){
   const G = [];
 
   G.push(["listen", acc("who","Who do you want to hear?", `<div class="seg">` + sopt("men","Men") + sopt("women","Women") + sopt("both","Everyone") + `</div>`)]);
-  G.push(["look", acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>`)]);
+  const tsz = kaTextSize();
+  const topt = (v,l)=>`<button type="button" data-textsize="${v}" class="${tsz===v?"on":""}" aria-pressed="${tsz===v}">${l}</button>`;
+  G.push(["look", acc("look","Appearance", `<div class="seg" id="themeSeg">` + opt("light","Day") + opt("dark","Night") + opt("auto","Auto") + `</div>` +
+    `<p class="setlbl" style="margin:14px 0 6px;font-size:13px;color:var(--muted);font-weight:600">Text size</p><div class="seg" id="textSeg">` + topt("s","Small") + topt("m","Standard") + topt("l","Large") + `</div>`)]);
   G.push(["look", acc("open","When Jewdio opens", `<div class="seg col" id="openSeg">` + oopt("first","Landing the first time only") + oopt("daily","Landing once a day") + oopt("landing","Landing every time") + oopt("app","Straight to the app") + `</div>`)]);
   const scShow = lib.prefs.homeShortcut ? showById(lib.prefs.homeShortcut) : null;
   if(!kidsMode()){
@@ -3202,7 +3351,6 @@ speedSlider.addEventListener("change", ()=> applySpeed(curSpeed, true));
 $("#speedTicks").addEventListener("click", e=>{
   const b = e.target.closest("[data-speed]"); if(!b) return;
   applySpeed(parseFloat(b.dataset.speed), true);
-  setTimeout(()=>$("#speedSheet").classList.add("hidden"), 350);
 });
 $("#speedDone").addEventListener("click", ()=>$("#speedSheet").classList.add("hidden"));
 // tapping the big speed number goes straight back to normal speed
@@ -3974,6 +4122,9 @@ document.addEventListener("click", e=>{
     lib.prefs.hidePlayed = !lib.prefs.hidePlayed;
     showShown = 20; store.set(lib); render(); return; }
   const rm = e.target.closest("[data-remove]"); if(rm){ removeFromRecent(rm.dataset.remove); return; }
+  const tsb = e.target.closest("[data-textsize]"); if(tsb){
+    try{ localStorage.setItem("kaTextSize", tsb.dataset.textsize); }catch(err){} kaApplyTextSize();
+    document.querySelectorAll("#textSeg button").forEach(x=>{ x.classList.toggle("on", x===tsb); x.setAttribute("aria-pressed", x===tsb); }); return; }
   const tpick = e.target.closest("[data-theme-pick]"); if(tpick){
     stagedTheme = tpick.dataset.themePick;
     document.querySelectorAll("#themeSeg button").forEach(x=>x.classList.toggle("on", x===tpick));
@@ -4005,10 +4156,10 @@ document.addEventListener("click", e=>{
     kaToast("Saved."); render(); return; }
   const ik = e.target.closest("[data-intk]"); if(ik){ const k = ik.dataset.intk; intPick = intPick.includes(k) ? intPick.filter(x=>x!==k) : [...intPick, k]; paintInterests(); return; }
   const ia = e.target.closest("[data-intaud]"); if(ia){ intAud = ia.dataset.intaud; paintIntAud(); return; }
-  if(e.target.closest("#intNext")){ intStep(2); return; }
+  if(e.target.closest("#intNext")){ if(intAud) applySection(intAud); intStep(2); return; }
   if(e.target.closest("#intBack")){ intStep(1); return; }
   if(e.target.closest("#intGo")){ if(intAud) applySection(intAud); saveInterests(intPick.slice()); return; }
-  if(e.target.closest("#intSkip")){ saveInterests(myInterests()); return; }
+  if(e.target.closest("#intSkip")){ if(intAud) applySection(intAud); saveInterests(myInterests()); return; }
   if(e.target.closest("[data-intopen]")){ openInterests(); return; }
   const stp = e.target.closest("[data-settopic]"); if(stp){ const k = stp.dataset.settopic, cur0 = myInterests(); lib.prefs.interests = cur0.includes(k) ? cur0.filter(x=>x!==k) : [...cur0, k]; store.set(lib); tabCache.home = null; openSet = "topics"; render(); return; }
   const lon = e.target.closest("[data-learnon]"); if(lon){ lib.prefs.learnOn = lon.dataset.learnon === "1"; store.set(lib); tabCache.home = null; openSet = "learn"; render(); return; }
@@ -4481,17 +4632,25 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     });
   }
   window.__kaFbTest = { payload: fbPayload, FLAG_RE: FLAG_RE };
+  var IC_TRASH = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+  var IC_STOP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
+  var IC_SEND = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>';
+  /* Voice note, like WhatsApp: while recording: delete, timer, stop, send. After stop: delete, listen, send. */
   function recUI() {
-    var bar = $("recbar"), mic = $("fm"); if (!bar) return;
+    var bar = $("recbar"), mic = $("fm"), fc = $("fchat"); if (!bar) return;
     if (fbRec) {
-      bar.className = "recbar show";
-      bar.innerHTML = '<span class="dot"></span><span id="recl">Recording\u2026 0:00</span><button type="button" class="cx" id="rcx">Cancel</button>';
+      bar.className = "recbar show rec";
+      bar.innerHTML = '<button type="button" class="rtrash" id="rcx" aria-label="Delete voice note">' + IC_TRASH + '</button><span class="dot" aria-hidden="true"></span><span id="recl" class="rtime" aria-live="polite">Recording 0:00</span><button type="button" class="rstop" id="rstop" aria-label="Stop recording">' + IC_STOP + '</button><button type="button" class="rsend" id="rsend" aria-label="Send voice note">' + IC_SEND + '</button>';
       $("rcx").onclick = function () { recStop(true); };
+      $("rstop").onclick = function () { recStop(false); };
+      $("rsend").onclick = function () { $("fs").click(); };
     } else if (fbBlob) {
-      bar.className = "recbar show";
-      bar.innerHTML = '<b>Voice note ready</b><audio controls src="' + URL.createObjectURL(fbBlob) + '"></audio><button type="button" class="cx" id="rcx">Remove</button>';
+      bar.className = "recbar show ready";
+      bar.innerHTML = '<button type="button" class="rtrash" id="rcx" aria-label="Delete voice note">' + IC_TRASH + '</button><audio controls src="' + URL.createObjectURL(fbBlob) + '"></audio><button type="button" class="rsend" id="rsend" aria-label="Send voice note">' + IC_SEND + '</button>';
       $("rcx").onclick = function () { fbBlob = null; recUI(); syncBtns(); };
+      $("rsend").onclick = function () { $("fs").click(); };
     } else { bar.className = "recbar"; bar.innerHTML = ""; }
+    if (fc) fc.classList.toggle("recmode", !!fbRec || !!fbBlob);
     if (mic) mic.classList.toggle("rec", !!fbRec);
     syncBtns();
   }
@@ -4516,7 +4675,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       fbRec._keep = true; fbRec.start(); recUI();
       fbTimer = setInterval(function () {
         fbSec++; var e = $("recl");
-        if (e) e.textContent = "Recording\u2026 " + Math.floor(fbSec / 60) + ":" + String(fbSec % 60).padStart(2, "0");
+        if (e) e.textContent = "Recording " + Math.floor(fbSec / 60) + ":" + String(fbSec % 60).padStart(2, "0");
         if (fbSec >= 90) recStop(false);
       }, 1000);
     }).catch(function () { fbRec = null; recUI(); addBub("bot", "Could not use the microphone."); });
@@ -5051,7 +5210,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<label class="acctlbl" for="kaProfileName">Your name in Jewdio</label>' +
         '<div class="acctnamerow"><input id="kaProfileName" type="text" maxlength="40" autocomplete="off" placeholder="' + escH((u.displayName || "Your name").split(" ")[0]) + '" value="' + escH(window.KA_profileName || "") + '"><button type="button" class="acctsave" id="kaSaveName">Save</button></div>' +
         '<div class="acctmsg" id="kaAcctMsg">' + escH(acctMsg) + '</div>' +
-        '<button type="button" class="gbtn" id="kaSignOut" hidden>Sign out</button>' +
+        '<button type="button" class="acctout" id="kaSignOut">Sign out</button>' +
         '<button type="button" class="acctdel" id="kaDeleteAcct">Delete account</button>' +
         '<div class="acctmsg" id="kaAcctStatus" hidden>' + escH(acctStatus) + "</div>" +
         "" + "</div>";
