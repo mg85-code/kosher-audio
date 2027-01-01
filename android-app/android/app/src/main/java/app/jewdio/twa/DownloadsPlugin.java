@@ -68,6 +68,7 @@ public class DownloadsPlugin extends Plugin {
                     }
                 }
                 if (got < 1024) throw new RuntimeException("empty");
+                if (total > 0 && got < total) throw new RuntimeException("incomplete");
                 if (!part.renameTo(out)) throw new RuntimeException("rename");
                 JSObject r = new JSObject(); r.put("id", id); r.put("size", got); call.resolve(r);
             } catch (Exception e) {
