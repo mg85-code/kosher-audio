@@ -7,6 +7,17 @@ on:
 permissions:
   contents: write
 jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: mkdir -p out/rules && node t/rules-test.mjs | tee out/rules/log.txt
+      - name: Save results
+        if: always()
+        run: |
+          cd out && git init -q && git config user.name bot && git config user.email bot@users.noreply.github.com && git checkout -q -b r && git add -A && git commit -qm rules && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:native-test-results-rules
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -14,8 +25,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: small-a29, api: 29, scen: basic, profile: Nexus One }
           - { name: full-a35, api: 35, scen: full, profile: pixel_7 }
+          - { name: long-a35, api: 35, scen: long, profile: pixel_7 }
+          - { name: small-a29, api: 29, scen: basic, profile: Nexus One }
+          - { name: basic-a36, api: 36, scen: basic, profile: pixel_7 }
+          - { name: nobrowser-a34, api: 34, scen: nobrowser, profile: pixel_4 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
