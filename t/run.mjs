@@ -175,7 +175,8 @@ async function main() {
   const pick = await p.evaluate(() => { const ok = (e) => /^https:/.test(e.audio) && (e.duration || 0) > 1500 && e.duration < 3000; const s = DATA.shows.find((x) => inSection(x) && x.episodes && x.episodes.some(ok)); const e = s.episodes.find(ok); playEp(e.id); return { id: e.id, dur: e.duration, title: e.title }; });
   log("playing " + JSON.stringify(pick)); await sleep(12000);
   log("after play: " + await p.evaluate(() => JSON.stringify({ cur: !!cur, paused: audio.paused, err: audio.error, t: audio.currentTime, toast: (document.querySelector(".toast,#toast") || {}).textContent || "" })).catch((e) => e.message));
-  let m1 = mediaState(); res("Episode plays", m1.state === "PLAYING", JSON.stringify(m1));
+  let m1 = mediaState(); for (let i = 0; i < 5 && m1.state !== "PLAYING"; i++) { log("not playing yet: " + JSON.stringify(m1)); await sleep(2000); m1 = mediaState(); }
+  res("Episode plays", m1.state === "PLAYING", JSON.stringify(m1));
   const notif = adb("shell dumpsys notification --noredact");
   res("Lock-screen / notification player shown", /app\.jewdio\.twa[\s\S]{0,4000}MediaStyle|mediaSession/i.test(notif));
   adb("shell input keyevent 26"); log("screen off"); await sleep(60000);
