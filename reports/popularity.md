@@ -1,7 +1,7 @@
-# Podcast popularity (Apple Podcasts ratings), 2026-12-31
+# Podcast popularity (Apple Podcasts ratings), 2027-01-01
 
-- Looked up so far: 2400 of 2468 podcasts; found on Apple: 2354; with ratings: 1523
-- This run: 800 searches (782 found), 784 pages read, 2 errors
+- Looked up so far: 2467 of 2467 podcasts; found on Apple: 2421; with ratings: 1566
+- This run: 68 searches (68 found), 70 pages read, 0 errors
 
 ## Most popular
 
@@ -35,8 +35,3 @@
 28. This Jewish Life - With Rabbi Yaakov Wolbe: 179 ratings
 29. How to Glow: The Jewish Woman's Marriage Boost: 177 ratings
 30. The Rabbi Orlofsky Show: 176 ratings
-
-## Errors (first 10)
-
-- page sha-ar-hagan: IncompleteRead(423602 bytes read)
-- page yutorah-r-benzion-halberstam-recent-shiurim: HTTP Error 500: Internal Server Error

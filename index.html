@@ -396,7 +396,7 @@ a.bigbtn{display:inline-flex; align-items:center; justify-content:center; text-d
 .ownhero .ownnum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center}
 .ownhero .ownnum span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
 .ownrow span:last-child{color:var(--muted);white-space:nowrap}
-.newpill{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;border-radius:999px;padding:2px 8px;margin-right:8px;vertical-align:2px}
+.newpill{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;box-sizing:border-box;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1;border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:middle;flex:none}
 .newline{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:8px 0 4px;color:var(--accent);font-weight:700;font-size:15px;cursor:pointer}
 .backbtn{background:none; border:none; color:var(--head); font-size:16px; padding:0 14px 0 0; min-height:44px; font-weight:bold; display:inline-flex; align-items:center; gap:2px; margin-left:-4px}
 .backbtn svg{display:block; flex:none}
@@ -838,16 +838,20 @@ nav.tabs button svg{transition:transform .18s ease}
 nav.tabs button.on svg{transform:translateY(-1px) scale(1.08)}
 @media(prefers-reduced-motion:reduce){button,.showcard{transition:none}.showcard img{animation:none}html{scroll-behavior:auto}}
 
-.dashsec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
-.dashsec>summary{padding:16px;font-weight:800;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.dashsec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+.dashsec>summary{padding:15px 16px;font-weight:700;font-size:15.5px;color:var(--head);cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:24px}
 .dashsec>summary::-webkit-details-marker{display:none}
-.dashsec>summary::after{content:"›";color:var(--muted);font-size:20px}
+.dashsec>summary .newpill{margin:0 0 0 auto}
+.dashsec>summary::after{content:"›";color:var(--muted);font-size:19px;line-height:1;width:24px;height:24px;display:grid;place-items:center;flex:none;transition:transform .2s}
+.dashsec>summary:not(:has(.newpill))::after{margin-left:auto}
 .dashsec[open]>summary::after{transform:rotate(90deg)}
 .dashsec .owncard{border:none;margin:0;border-radius:0}
-.needs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.needs button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;font:inherit;cursor:pointer}
-.needs b{display:block;font-size:26px;color:var(--accent)}
-.needs span{color:var(--muted);font-size:13px}
+.needs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.needs button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px 10px;text-align:center;font:inherit;cursor:pointer;color:var(--head)}
+.needs b{display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 auto 6px;border-radius:999px;background:var(--line);color:var(--muted);font-size:15px;font-weight:800;line-height:1}
+.needs button.hasnew b{background:var(--accent);color:#fff}
+.needs span{display:block;color:var(--muted);font-size:11.5px;line-height:1.25;font-weight:600}
+@media(max-width:360px){.needs span{font-size:11px}}
 
 .whocard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 18px}
 .whocard b{display:block;font-size:17px;color:var(--head);margin:0 0 4px}
@@ -1039,6 +1043,8 @@ html.ka-moving body>*:not(#kaMoveScreen){visibility:hidden}
 #kaMoveScreen .kamv-i{font-size:21px; font-weight:800; color:var(--head); margin-bottom:8px}
 #kaMoveScreen p{color:var(--muted); font-size:14.5px; line-height:1.5; margin:0 0 20px}
 #kaMoveScreen .kamv-b{display:block; width:100%; min-height:46px; border:0; border-radius:999px; background:var(--accent); color:#fff; font:inherit; font-size:15px; font-weight:600; margin:0 0 8px}
+#kaMoveScreen p b{color:var(--head)}
+#kaMoveScreen .kamv-warn{color:var(--accent); font-weight:600}
 #kaMoveScreen .kamv-l{display:block; width:100%; min-height:42px; border:0; background:none; color:var(--muted); font:inherit; font-size:14.5px}
 /* Sort menu */
 #sortMenu{top:34px!important; min-width:176px!important; padding:5px!important; border-radius:12px!important; box-shadow:0 10px 30px rgba(0,0,0,.14)!important}
@@ -4745,7 +4751,7 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
   var CFG = {"projectId":"my-apps-33331","appId":"1:894812263925:web:2eadad69b340f4141efcbc","apiKey":"AIzaSyBOGMesB7arLJa3SxAsqnMeVs1LjyZmBsI","authDomain":"ai-finds.web.app"};
   function $(id) { return document.getElementById(id); }
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var fbRec = null, fbBlob = null, fbTimer = null, fbStream = null, fbChunks = [], fbSec = 0, fbSending = false;
+  var fbRec = null, fbBlob = null, fbTimer = null, fbStream = null, fbChunks = [], fbSec = 0, fbSending = false, fbSR = null, fbTranscript = "", fbTrBase = "", fbSRWant = false;
   var fbp = null;
   function fbInit() {
     if (fbp) return fbp;
@@ -4757,25 +4763,26 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
     fbp.catch(function () { fbp = null; });
     return fbp;
   }
-  function fbFields(text, audio) {
+  function fbFields(text, audio, transcript) {
     var dc = { text: String(text).slice(0, 1000), app: "kosher-audio", page: (location.pathname + location.hash).slice(0, 120) };
     var u = window.KASYNC && window.KASYNC.user, nm = u && (u.displayName || u.email || "");
     nm = String(nm || "").trim().slice(0, 40);
     if (nm) dc.name = nm; if (u && u.email) dc.email = u.email; if (u && u.uid) dc.uid = u.uid;
     if (audio) dc.audio = audio;
+    if (transcript) dc.transcript = String(transcript).slice(0, 2000);
     if (FLAG_RE.test(text)) dc.flagged = true;
     return dc;
   }
-  function fbPayload(x, text, audio) {
-    var dc = fbFields(text, audio);
+  function fbPayload(x, text, audio, transcript) {
+    var dc = fbFields(text, audio, transcript);
     dc.createdAt = x.F.serverTimestamp(); dc.ts = x.F.serverTimestamp();
     return dc;
   }
   /* The Firestore SDK write stream stalls silently in some browsers, so the
      feedback doc goes through the plain REST commit API (same rules, same
      doc shape, server timestamps) and reports a real success or failure. */
-  function fbRest(x, text, audio) {
-    var f = fbFields(text, audio), fields = {};
+  function fbRest(x, text, audio, transcript) {
+    var f = fbFields(text, audio, transcript), fields = {};
     Object.keys(f).forEach(function (k) {
       fields[k] = typeof f[k] === "boolean" ? { booleanValue: f[k] } : { stringValue: f[k] };
     });
@@ -4812,7 +4819,7 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
     } else if (fbBlob) {
       bar.className = "recbar show ready";
       bar.innerHTML = '<button type="button" class="rtrash" id="rcx" aria-label="Delete voice note">' + IC_TRASH + '</button><audio controls src="' + URL.createObjectURL(fbBlob) + '"></audio><button type="button" class="rsend" id="rsend" aria-label="Send voice note">' + IC_SEND + '</button>';
-      $("rcx").onclick = function () { fbBlob = null; recUI(); syncBtns(); };
+      $("rcx").onclick = function () { fbBlob = null; fbTranscript = ""; recUI(); syncBtns(); };
       $("rsend").onclick = function () { $("fs").click(); };
     } else { bar.className = "recbar"; bar.innerHTML = ""; }
     if (fc) fc.classList.toggle("recmode", !!fbRec || !!fbBlob);
@@ -4827,7 +4834,26 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
   }
   function recStart() {
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      fbStream = stream; fbChunks = []; fbSec = 0;
+      fbStream = stream; fbChunks = []; fbSec = 0; fbTranscript = ""; fbTrBase = "";
+      /* Free live transcription where the browser supports it (Chrome/Android).
+         If unavailable, the voice note still sends with its audio. */
+      /* Android Chrome ends recognition after each phrase even with
+         continuous=true, and resets e.results on every restart, so keep a
+         running base and restart while still recording. */
+      try { var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SR) { fbSRWant = true;
+          var srStart = function () {
+            if (!fbSRWant) return;
+            try { fbSR = new SR(); fbSR.continuous = true; fbSR.interimResults = true; fbSR.lang = navigator.language || "en-US";
+              fbSR.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + " ";
+                fbTranscript = (fbTrBase + " " + t).trim().slice(0, 2000); };
+              fbSR.onerror = function () {};
+              fbSR.onend = function () { fbTrBase = fbTranscript; if (fbSRWant) setTimeout(srStart, 250); };
+              fbSR.start();
+            } catch (e) { if (fbSRWant) setTimeout(srStart, 600); }
+          };
+          srStart(); }
+      } catch (e) { fbSR = null; fbSRWant = false; }
       fbRec = new MediaRecorder(stream, { audioBitsPerSecond: 24000 });
       fbRec.ondataavailable = function (e) { if (e.data && e.data.size) fbChunks.push(e.data); };
       fbRec.onstop = function () {
@@ -4846,6 +4872,11 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
     }).catch(function () { fbRec = null; recUI(); addBub("bot", "Could not use the microphone."); });
   }
   function recStop(discard) {
+    fbSRWant = false;
+    if (fbSR) { var sr = fbSR; try { sr.stop(); } catch (e) {}
+      /* Keep the handler alive briefly so the final words still land. */
+      setTimeout(function () { if (fbSR === sr) fbSR = null; }, 1200); }
+    if (discard) { fbTranscript = ""; fbTrBase = ""; }
     if (fbRec && fbRec.state !== "inactive") { fbRec._keep = !discard; try { fbRec.stop(); } catch (e) {} }
     else { clearInterval(fbTimer); if (discard && fbStream) { fbStream.getTracks().forEach(function (x) { x.stop(); }); fbStream = null; } fbRec = null; if (discard) recUI(); }
   }
@@ -4874,19 +4905,19 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
     if (fbSending) return;
     if ($("fh").value) { closeFb(); return; }
     fbSending = true;
-    Promise.resolve().then(function () { if (fbRec) { recStop(false); return new Promise(function (r) { setTimeout(r, 450); }); } }).then(function () {
+    Promise.resolve().then(function () { if (fbRec) { recStop(false); return new Promise(function (r) { setTimeout(r, 1000); }); } }).then(function () {
       var text = ft.value.trim().slice(0, 900);
       if (!text && !fbBlob) { addBub("bot", "Write a message or record a voice note first."); fbSending = false; return; }
       var audio = null, tooBig = false;
       return (fbBlob ? blobUrl(fbBlob).then(function (u) { if (u.length <= 700000) audio = u; else tooBig = true; }, function () {}) : Promise.resolve()).then(function () {
         if (tooBig && !text) text = "[A voice note was too long to send]";
-        ft.value = ""; ft.style.height = "auto"; fbBlob = null; recUI();
+        var transcript = fbTranscript; ft.value = ""; ft.style.height = "auto"; fbBlob = null; fbTranscript = ""; recUI();
         addBub("me", (text ? esc(text) : "\uD83C\uDFA4 Voice note") + (audio ? '<audio controls src="' + audio + '"></audio>' : ""));
         return fbInit().then(function (x) { return x; }, function () { return null; }).then(function (x) {
           /* Two copies: the owner dashboard (kosherFeedback) and the shared inbox.
              It counts as sent if either one gets through. */
-          var main1 = window.KA_sendFeedback ? Promise.resolve().then(function () { return window.KA_sendFeedback(text || "[Voice note]", FLAG_RE.test(text || ""), audio); }) : Promise.reject(new Error("no account code"));
-          var inbox = !x ? Promise.reject(new Error("inbox offline")) : (x.auth.currentUser ? Promise.resolve() : x.U.signInAnonymously(x.auth)).then(function () { return fbRest(x, text, audio); });
+          var main1 = window.KA_sendFeedback ? Promise.resolve().then(function () { return window.KA_sendFeedback(text || "[Voice note]", FLAG_RE.test((text || "") + " " + transcript), audio, transcript); }) : Promise.reject(new Error("no account code"));
+          var inbox = !x ? Promise.reject(new Error("inbox offline")) : (x.auth.currentUser ? Promise.resolve() : x.U.signInAnonymously(x.auth)).then(function () { return fbRest(x, text, audio, transcript); });
           var settle = function (p) { return p.then(function () { return true; }, function (e) { try { console.warn("feedback copy failed", e && e.message); } catch (er) {} return false; }); };
           return Promise.all([settle(main1), settle(inbox)]).then(function (ok) {
             if (!ok[0] && !ok[1]) throw new Error("feedback not sent");
@@ -4958,6 +4989,24 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
   function pushName(u) { return (u && u.displayName) || storedName() || (u && u.email ? u.email.split("@")[0] : ""); }
 
   var FB = null, userRef = null, countsRef = null, pushTimer = null, countedUid = "";
+  var KA_AUTH_EMAIL_API = "https://jewdio-auth-api.mg85.workers.dev";
+  var kaTurnstileToken = "", kaTurnstileWidget = null;
+  function kaEnsureTurnstile() {
+    var box = document.getElementById("kaTurnstile"); if (!box || box.dataset.done) return;
+    function render() { if (!window.turnstile || box.dataset.done) return; box.dataset.done = "1"; kaTurnstileWidget = window.turnstile.render(box, { sitekey: "0x4AAAAAAHL3Q7y5NSTM_qvf", action: "jewdio-password-reset", callback: function (t) { kaTurnstileToken = t; }, "expired-callback": function () { kaTurnstileToken = ""; }, "error-callback": function () { kaTurnstileToken = ""; } }); }
+    if (window.turnstile) { render(); return; }
+    if (!document.getElementById("kaTurnstileScript")) { var sc = document.createElement("script"); sc.id = "kaTurnstileScript"; sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true; sc.onload = render; document.head.appendChild(sc); }
+  }
+  function kaAuthEmail(path, email, idToken, turnstileToken) {
+    var headers = { "content-type": "application/json" };
+    if (idToken) headers.authorization = "Bearer " + idToken;
+    return fetch(KA_AUTH_EMAIL_API + path, { method: "POST", headers: headers, body: JSON.stringify({ email: email, turnstileToken: turnstileToken || "" }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.message || "send"); return d; }); });
+  }
+  function kaSendVerify(user) {
+    if (!user || !user.email || user.emailVerified) return Promise.resolve();
+    return user.getIdToken().then(function (t) { return kaAuthEmail("/api/auth/verify-email", user.email, t); });
+  }
   var draft = { name: storedName(), email: "", pass: "" };
   var acctMsg = "", acctStatus = "", paintedFor = null;
   function status(t) {
@@ -5050,11 +5099,14 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
       if (res[8]) res[8].forEach(function (d) { if (d.data().status === "new") newSponsor++; });
       var feedbackCount = 0; if(res[5]){ var seenFb=[]; try{seenFb=JSON.parse(localStorage.getItem("kaFeedbackSeenIds")||"[]");}catch(e){} var allFbIds=[]; res[5].forEach(function(d){ allFbIds.push(d.id); if(seenFb.indexOf(d.id)===-1) feedbackCount++; }); try{localStorage.setItem("kaFeedbackSeenIds", JSON.stringify(allFbIds));}catch(e){} }
       var hidden = res[3] ? res[3].size : 0;
+      var hiddenIds=[]; if(res[3]) res[3].forEach(function(d){hiddenIds.push(d.id);});
+      var hiddenNew=0; try{var seenH=JSON.parse(localStorage.getItem("kaHiddenSeenIds")||"null"); if(seenH){hiddenIds.forEach(function(id){if(seenH.indexOf(id)===-1)hiddenNew++;});} localStorage.setItem("kaHiddenSeenIds",JSON.stringify(hiddenIds));}catch(e){}
+      window.KA_hiddenNew=hiddenNew;
       var cat = window.KA_catalog || {};
       var titles = cat.titles || {};
       var num = function (n, label) { return '<div class="ownnum"><b>' + Number(n || 0).toLocaleString() + '</b><span>' + label + '</span></div>'; };
       var statRow = function (label, n) { return '<div class="ownrow"><span>' + label + '</span><span><b>' + Number(n || 0).toLocaleString() + '</b></span></div>'; };
-      var h = '<p class="ownh">Needs you</p><div class="needs"><button type="button" data-dashjump="kaReports"><b>' + newReports + '</b><span>Reports</span></button><button type="button" data-dashjump="kaSponsorReqs"><b>' + newSponsor + '</b><span>Sponsor requests</span></button><button type="button" data-dashjump="kaClaims"><b>' + newClaims + '</b><span>Producer claims</span></button><button type="button" data-dashjump="kaFeedbackCard"><b>' + feedbackCount + '</b><span>Feedback</span></button></div>' + '<div class="ownhero">' + num(plays, "plays") + num(counts.visits, "visits") + num(counts.accounts, "accounts") + '</div>' +
+      var h = '<p class="ownh">Needs you</p><div class="needs"><button type="button" class="'+(newReports?'hasnew':'')+'" data-dashjump="kaReports"><b>' + newReports + '</b><span>Reports</span></button><button type="button" class="'+(newSponsor?'hasnew':'')+'" data-dashjump="kaSponsorReqs"><b>' + newSponsor + '</b><span>Sponsor requests</span></button><button type="button" class="'+(newClaims?'hasnew':'')+'" data-dashjump="kaClaims"><b>' + newClaims + '</b><span>Producer claims</span></button><button type="button" class="'+(feedbackCount?'hasnew':'')+'" data-dashjump="kaFeedbackCard"><b>' + feedbackCount + '</b><span>Feedback</span></button><button type="button" class="'+(hiddenNew?'hasnew':'')+'" data-dashjump="kaHiddenSec"><b>'+hiddenNew+'</b><span>Hidden</span></button><button type="button" data-dashjump="kaAccountsCard"><b id="kaAcctNewN">0</b><span>New accounts</span></button></div>' + '<div class="ownhero">' + num(plays, "plays") + num(counts.visits, "visits") + num(counts.accounts, "accounts") + '</div>' +
         '<div class="owncard"><p class="ownh">Catalog</p>' +
         statRow("Shows", cat.shows) + statRow("Episodes", cat.episodes) +
         statRow("Show views", views) + statRow("New reports", newReports) +
@@ -5099,7 +5151,9 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
       var accounts = [];
       if (res[4]) res[4].forEach(function (d) { var v = d.data(); accounts.push({ name: v.name || "", email: v.email || "", updated: v.updated || 0 }); });
       accounts.sort(function (a, b) { return b.updated - a.updated; });
-      h += '</div><div class="owncard"><p class="ownh">Accounts <span class="cnt">(' + accounts.length + ')</span></p>';
+      var acctKeys=accounts.map(function(a){return a.email||a.name;});
+      var accountsNew=0; try{var seenA=JSON.parse(localStorage.getItem("kaAcctSeenKeys")||"null"); if(seenA){acctKeys.forEach(function(k){if(k&&seenA.indexOf(k)===-1)accountsNew++;});} localStorage.setItem("kaAcctSeenKeys",JSON.stringify(acctKeys));}catch(e){}
+      h += '</div><div class="owncard" id="kaAccountsCard"><p class="ownh">Accounts <span class="cnt">(' + accounts.length + ')</span></p>';
       h += accounts.length ? accounts.map(function (a) {
         return '<div class="ownrow"><span>' + escH(a.name || "No name") + (a.email ? ' · ' + escH(a.email) : '') + '</span><span>' + (a.updated ? new Date(a.updated).toLocaleDateString() : "") + '</span></div>';
       }).join('') : '<p class="acctnote">No accounts yet.</p>';
@@ -5113,6 +5167,7 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
         return '<div class="acctcard" style="margin-bottom:10px"><p class="acctwho">' + (isNewFb ? '<span class="newpill">NEW</span>' : '') + 'From: <b>' + escH(f.name || "Unknown") + '</b>' + (f.email ? ' · ' + escH(f.email) : '') + (when ? ' · ' + when : '') + '</p>' +
           '<p class="acctnote">' + escH(f.text || "") + '</p>' +
           (f.audio ? '<audio controls src="' + f.audio + '" style="width:100%;margin-bottom:8px"></audio>' : '') +
+          (f.transcript ? '<p class="acctnote"><b>Transcript:</b> ' + escH(f.transcript) + '</p>' : '') +
           '<div class="acctrow"><button type="button" class="gbtn" data-fbdel="' + escH(f.id) + '">Delete</button></div></div>';
       }).join('') : '<p class="acctnote">No feedback yet.</p>';
       var todayD = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -5131,6 +5186,12 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
         var d=document.createElement('details'); d.className='dashsec'; if(openSecs[t.textContent.replace(/\s*\(\d+\)\s*$/,"")] || (t.textContent.indexOf('Check any show')!==-1 && (window.KA_featured||[]).length)) d.open=true;
         var s=document.createElement('summary'); s.textContent=t.textContent; t.remove();
         c.parentNode.insertBefore(d,c); d.appendChild(s); d.appendChild(c);
+      });
+      var acctN=document.getElementById("kaAcctNewN"); if(acctN){acctN.textContent=accountsNew; if(accountsNew>0&&acctN.parentElement)acctN.parentElement.classList.add("hasnew");}
+      el.querySelectorAll('details.dashsec>summary').forEach(function(sm){
+        var t=sm.textContent, n=0;
+        if(t.indexOf('Feedback')===0)n=feedbackCount; else if(t.indexOf('Accounts')===0)n=accountsNew; else if(t.indexOf('Sponsor line')===0)n=newSponsor;
+        if(n>0){var pill=document.createElement('span');pill.className='newpill';pill.textContent=n+' NEW';sm.appendChild(pill);}
       });
       el.querySelectorAll('[data-dashjump]').forEach(function(b){ b.addEventListener('click',function(){ var x=document.getElementById(b.dataset.dashjump); if(x){ var d=x.closest('details'); if(d) d.open=true; x.scrollIntoView({behavior:'smooth'}); } }); });
       el.querySelectorAll("[data-featremove]").forEach(function (b) {
@@ -5309,7 +5370,8 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
     window.KA_ownerReports().then(function (data) {
       var slot2 = document.getElementById("kaReports"); if (!slot2) return;
       var open = data.reports.filter(function (r) { return r.status === "new"; });
-      var h = '<div class="owncard"><p class="ownh">Reports <span class="cnt">(' + open.length + ' new)</span></p>';
+      var repWasOpen = !!(slot2.querySelector('#kaReportsSec') && slot2.querySelector('#kaReportsSec').open);
+      var h = '<details class="dashsec" id="kaReportsSec"' + (repWasOpen ? ' open' : '') + '><summary>Reports' + (open.length ? '<span class="newpill">' + open.length + ' NEW</span>' : '') + '</summary><div class="owncard">';
       if (!open.length) h += '<p class="acctnote">No new reports.</p>';
       open.forEach(function (r) {
         h += '<div class="acctcard"><p class="acctwho"><span class="newpill">NEW</span>' + escH(r.type === "show" ? "Show" : "Episode") + ': <b>' + escH(r.targetTitle || r.targetId) + '</b></p>' +
@@ -5318,18 +5380,22 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
           '<div class="acctrow"><button type="button" class="gbtn" data-repact="dismiss" data-repid="' + escH(r.id) + '">Dismiss</button>' +
           '<button type="button" class="gbtn" data-repact="hide" data-repid="' + escH(r.id) + '" style="color:#e5232f;border-color:#e5232f">Hide it</button></div></div>';
       });
-      if (data.hidden.length) {
-        h += '<p class="ownh" style="margin-top:16px">Hidden <span class="cnt">(' + data.hidden.length + ')</span></p>';
-        data.hidden.forEach(function (x) {
-          h += '<div class="acctcard"><p class="acctwho">' + escH(x.type === "show" ? "Show" : "Episode") + ': <b>' + escH(x.title || x.id) + '</b></p>' +
-            '<div class="acctrow"><button type="button" class="gbtn" data-repact="unhide" data-repid="' + escH(x.id) + '">Unhide</button><button type="button" class="gbtn" data-repact="remove" data-repid="' + escH(x.id) + '" style="background:#e5232f;color:#fff;border-color:#e5232f">Remove forever</button></div></div>';
-        });
-      }
-      slot2.innerHTML = h + '</div><div id="kaClaims"></div>';
+      h += '</div></details>';
+      /* Hidden stays closed until Mendel taps it. Approve = unhide it;
+         Remove forever = keep it out for good. */
+      var hiddenWasOpen = !!(slot2.querySelector("#kaHiddenSec") && slot2.querySelector("#kaHiddenSec").open);
+      h += '<details class="dashsec" id="kaHiddenSec"' + (hiddenWasOpen ? ' open' : '') + '><summary>Hidden (' + data.hidden.length + ')' + (window.KA_hiddenNew ? '<span class="newpill">' + window.KA_hiddenNew + ' NEW</span>' : '') + '</summary><div class="owncard">';
+      if (!data.hidden.length) h += '<p class="acctnote">Nothing hidden.</p>';
+      data.hidden.forEach(function (x) {
+        h += '<div class="acctcard"><p class="acctwho">' + escH(x.type === "show" ? "Show" : "Episode") + ': <b>' + escH(x.title || x.id) + '</b></p>' +
+          '<div class="acctrow"><button type="button" class="gbtn" data-repact="unhide" data-repid="' + escH(x.id) + '">Approve (unhide)</button><button type="button" class="gbtn" data-repact="remove" data-repid="' + escH(x.id) + '" style="background:#e5232f;color:#fff;border-color:#e5232f">Remove forever</button></div></div>';
+      });
+      h += '</div></details>';
+      slot2.innerHTML = h + '<div id="kaClaims"></div>';
       if (window.KA_ownerClaims) window.KA_ownerClaims().then(function (claims) {
         var cs = document.getElementById("kaClaims"); if (!cs) return;
         var openC = claims.filter(function (c) { return c.status === "new"; });
-        var ch = '<div class="owncard"><p class="ownh">Producer claims <span class="cnt">(' + openC.length + ' new)</span></p>';
+        var ch = '<details class="dashsec" id="kaClaimsSec"><summary>Producer claims' + (openC.length ? '<span class="newpill">' + openC.length + ' NEW</span>' : '') + '</summary><div class="owncard">';
         if (!openC.length) ch += '<p class="acctnote">No new claims.</p>';
         openC.forEach(function (c) {
           ch += '<div class="acctcard"><p class="acctwho"><span class="newpill">NEW</span>Show: <b>' + escH(c.showTitle || c.showId) + '</b></p>' +
@@ -5338,7 +5404,7 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
             '<div class="acctrow"><button type="button" class="gbtn" data-claimact="approve" data-claimid="' + escH(c.id) + '">Approve</button>' +
             '<button type="button" class="gbtn" data-claimact="reject" data-claimid="' + escH(c.id) + '" style="color:#e5232f;border-color:#e5232f">Reject</button></div></div>';
         });
-        cs.innerHTML = ch + '</div>';
+        cs.innerHTML = ch + '</div></details>';
         cs.querySelectorAll("[data-claimact]").forEach(function (b) {
           b.addEventListener("click", function () {
             var claim = claims.find(function (c) { return c.id === b.dataset.claimid; });
@@ -5352,7 +5418,7 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
       slot2.querySelectorAll("[data-repact]").forEach(function (b) {
         b.addEventListener("click", function () {
           var act = b.dataset.repact, id = b.dataset.repid; if(act==="remove" && !confirm("Remove forever? Nobody will see it again.")) return;
-          var report = data.reports.find(function (r) { return r.id === id; }) || { id: id, targetId: id };
+          var hid = data.hidden.find(function (x) { return x.id === id; }); var report = data.reports.find(function (r) { return r.id === id; }) || { id: id, targetId: id, targetTitle: hid && hid.title, targetType: hid && hid.type };
           b.disabled = true;
           window.KA_reportAction(act, report).then(function () { paintReports(); })
             .catch(function () { b.disabled = false; msg("Could not do that. Please try again."); });
@@ -5375,6 +5441,8 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
         '<label class="acctlbl" for="kaProfileName">Your name in Jewdio</label>' +
         '<div class="acctnamerow"><input id="kaProfileName" type="text" maxlength="40" autocomplete="off" placeholder="' + escH((u.displayName || "Your name").split(" ")[0]) + '" value="' + escH(window.KA_profileName || "") + '"><button type="button" class="acctsave" id="kaSaveName">Save</button></div>' +
         '<div class="acctmsg" id="kaAcctMsg">' + escH(acctMsg) + '</div>' +
+        (u.email && !u.emailVerified && (u.providerData || []).some(function (p) { return p.providerId === "password"; })
+          ? '<p class="acctnote">Please confirm your email address.</p><button type="button" class="gbtn" id="kaVerifyEmail">Confirm email</button>' : '') +
         '<button type="button" class="acctout" id="kaSignOut">Sign out</button>' +
         '<button type="button" class="acctdel" id="kaDeleteAcct">Delete account</button>' +
         '<div class="acctmsg" id="kaAcctStatus" hidden>' + escH(acctStatus) + "</div>" +
@@ -5435,6 +5503,13 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
         });
       });
       document.getElementById("kaSignOut").addEventListener("click", function () { if (FB) FB.A.signOut(FB.auth); try { if (window.KA_NATIVE && window.Capacitor.Plugins.FirebaseAuthentication) window.Capacitor.Plugins.FirebaseAuthentication.signOut(); } catch (e) {} });
+      var verifyBtn = document.getElementById("kaVerifyEmail");
+      if (verifyBtn) verifyBtn.addEventListener("click", function () {
+        verifyBtn.disabled = true; msg("Sending confirmation email...");
+        kaSendVerify(u).then(function () { msg("Confirmation email sent. Check your spam folder too."); })
+          .catch(function () { msg("Could not send the email. Please try again."); })
+          .finally(function () { verifyBtn.disabled = false; });
+      });
       var delBtn = document.getElementById("kaDeleteAcct");
       if (delBtn) delBtn.addEventListener("click", function () {
         if (!confirm("Delete your account and all your Jewdio data? This cannot be undone.")) return;
@@ -5468,9 +5543,11 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
       '<div class="acctrow"><button type="button" class="bigbtn" id="kaSignIn">Sign in</button>' +
       '<button type="button" class="gbtn" id="kaSignUp">Create account</button></div>' +
       '<div class="ordiv"><span>or</span></div><button type="button" class="gbtn gfull" id="kaGoogle"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 01-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.8 0-5.2-1.9-6-4.5H2.4v2.800A11 11 0 0012 23z"/><path fill="#FBBC05" d="M6 14.100a6.600 6.600 0 010-4.200V7.100H2.400a11 11 0 000 9.800z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3 .6 4.100 1.600l3.100-3.100A10.900 10.900 0 0012 1 11 11 0 002.400 7.100L6 9.900c.8-2.600 3.200-4.500 6-4.500z"/></svg>Continue with Google</button>' +
+      '<div id="kaTurnstile" style="margin-top:12px"></div>' +
       '<div style="margin-top:6px"><button type="button" class="fblink" id="kaForgot">Forgot password</button></div>' +
       '<div class="acctmsg" id="kaAcctMsg">' + escH(acctMsg) + '</div>' +
       '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div></div>";
+    kaEnsureTurnstile();
     function setAcMode(m) {
       draft.mode = m;
       var up = m === "up";
@@ -5528,6 +5605,12 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
             setStoredName(n);
             try { FB.A.updateProfile(c.user, { displayName: n }); } catch (e) {}
           }
+          msg("Account created. Sending a confirmation email...");
+          return kaSendVerify(c.user).then(function () {
+            msg("Account created. We sent a confirmation email. Check your spam folder too.");
+          }).catch(function () {
+            msg("Account created. In Account, tap Confirm email to send the confirmation email.");
+          });
         })
         .catch(function (e) { msg(cleanErr(e)); });
     });
@@ -5570,9 +5653,12 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
       if (needFb()) return;
       var em = draft.email.trim();
       if (!em) { msg("Type your email above first, then tap Forgot password."); return; }
-      FB.A.sendPasswordResetEmail(FB.auth, em)
-        .then(function () { msg("Reset email sent. Check your spam folder too."); })
-        .catch(function (e) { msg(cleanErr(e)); });
+      if (!kaTurnstileToken) { kaEnsureTurnstile(); msg("Please complete the check above, then tap Forgot password again."); return; }
+      msg("Sending...");
+      kaAuthEmail("/api/auth/password-reset", em, null, kaTurnstileToken)
+        .then(function () { msg("If an account exists for that email, we sent a password-reset email. Check your spam folder too."); })
+        .catch(function () { msg("Could not send. Please check your connection and try again."); })
+        .finally(function () { kaTurnstileToken = ""; if (window.turnstile && kaTurnstileWidget !== null) window.turnstile.reset(kaTurnstileWidget); });
     });
   }
   var mainEl = document.getElementById("main");
@@ -5823,7 +5909,7 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
           return { reports: reports, hidden: hidden };
         });
       };
-      window.KA_sendFeedback = function (text, flagged, audio) {
+      window.KA_sendFeedback = function (text, flagged, audio, transcript) {
         var u = auth.currentUser;
         var docData = {
           text: String(text || "").slice(0, 1000),
@@ -5834,8 +5920,15 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
         };
         if (flagged) docData.flagged = true;
         if (audio && audio.length <= 750000) docData.audio = audio;
-        try{var last=+localStorage.getItem("kaFbAt")||0; if(Date.now()-last<8000) return Promise.resolve("skip"); localStorage.setItem("kaFbAt",String(Date.now()));}catch(e){}
-        return F.addDoc(F.collection(db, "kosherFeedback"), docData);
+        if (transcript) docData.transcript = String(transcript).slice(0, 2000);
+        return F.addDoc(F.collection(db, "kosherFeedback"), docData).then(function (ref) {
+          /* Dashboard copy is saved first. Also email support@jewdio.app through
+             the Jewdio worker, with the voice note attached when there is one. */
+          return fetch("https://jewdio-auth-api.mg85.workers.dev/api/feedback", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ feedbackId: ref.id, text: docData.text, name: docData.name, email: docData.email, page: docData.page, flagged: !!docData.flagged, voiceNote: !!docData.audio, transcript: docData.transcript || "", audio: docData.audio || "", website: "" })
+          }).then(function (r) { if (!r.ok) throw new Error("feedback email " + r.status); return ref; });
+        });
       };
       window.KA_reportAction = function (action, report) {
         var ref = F.doc(db, "kosherReports", report.id);
@@ -5992,7 +6085,14 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
     screen("Welcome to the Jewdio app", "Bring over your follows, progress, playlists, bookmarks, settings and Kids mode from the old app.",
       '<button type="button" class="kamv-b" id="kaMvGo">Bring them over</button><button type="button" class="kamv-l" id="kaMvFresh">Start fresh</button>');
     document.getElementById("kaMvGo").onclick = start;
-    document.getElementById("kaMvFresh").onclick = function(){ A.setTransferState({state:"fresh"}).then(done); };
+    document.getElementById("kaMvFresh").onclick = confirmFresh;
+  }
+  // "Start fresh" never happens by accident: a second screen says what will be left behind.
+  function confirmFresh(){
+    screen("Start fresh?", "<b>Kids mode and its PIN will not come over.</b> Your follows, progress, playlists, bookmarks and settings from the old app will not come over either.<br><br>If you signed in on the old app, signing in here brings back what's saved to your account.",
+      '<button type="button" class="kamv-b" id="kaMvBackToMove">Bring them over instead</button><button type="button" class="kamv-l kamv-warn" id="kaMvFreshYes">Start fresh anyway</button>');
+    document.getElementById("kaMvBackToMove").onclick = start;
+    document.getElementById("kaMvFreshYes").onclick = function(){ A.setTransferState({state:"fresh"}).then(done); };
   }
   function done(){ try{ localStorage.setItem("kaMoveChecked", "1"); }catch(e){} var d = document.getElementById("kaMoveScreen"); if(d) d.remove(); document.documentElement.classList.remove("ka-moving"); }
   var polling = 0;
@@ -6013,7 +6113,7 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
     screen("Could not bring it over", "Nothing was deleted. You can try again, or sign in to get everything from your account.",
       '<button type="button" class="kamv-b" id="kaMvGo">Try again</button><button type="button" class="kamv-l" id="kaMvFresh">Start fresh</button>');
     document.getElementById("kaMvGo").onclick = start;
-    document.getElementById("kaMvFresh").onclick = function(){ A.setTransferState({state:"fresh"}).then(done); };
+    document.getElementById("kaMvFresh").onclick = confirmFresh;
   }
   A.info().then(function(i){
     if(i.transferState !== "new"){ done(); return; }

@@ -145,7 +145,13 @@ async function main() {
     const moveShown = await p.evaluate(() => !!document.getElementById("kaMoveScreen"));
     res("First open asks to bring over the old app's data", moveShown);
     if (moveShown) {
-      await p.click("#kaMvGo"); log("tapped Bring them over");
+      // "Start fresh" must warn first, and offer a way back
+      await p.click("#kaMvFresh"); await sleep(800); await shot("02b-start-fresh-warning");
+      const warn = await p.evaluate(() => { const d = document.getElementById("kaMoveScreen"); return d ? d.innerText : ""; });
+      res("Start fresh shows a warning that Kids mode won't come over", /Kids mode and its PIN will not come over/.test(warn) && !!document, warn.slice(0, 80).replace(/\n/g, " "));
+      const still = await p.evaluate(async () => { const i = await Capacitor.Plugins.JewdioApp.info(); return i.transferState; });
+      res("Nothing decided yet after the warning", still === "new", still);
+      await p.click("#kaMvBackToMove"); log("tapped Bring them over instead");
       await sleep(6000); await shot("03a-chrome-side");
       for (let i = 0; i < 30; i++) { await sleep(3000); try { ({ b, p } = await webview()); const t = await p.evaluate(() => { const d = document.getElementById("kaMoveScreen"); return d ? d.innerText.slice(0, 60) : "gone"; }); log("move screen: " + t.replace(/\n/g, " ")); if (t === "gone" || /Could not/.test(t)) break; } catch (e) {} }
       await shot("03-after-move");
