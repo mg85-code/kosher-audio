@@ -4835,6 +4835,24 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   function pushName(u) { return (u && u.displayName) || storedName() || (u && u.email ? u.email.split("@")[0] : ""); }
 
   var FB = null, userRef = null, countsRef = null, pushTimer = null, countedUid = "";
+  var KA_AUTH_EMAIL_API = "https://jewdio-auth-api.mg85.workers.dev";
+  var kaTurnstileToken = "", kaTurnstileWidget = null;
+  function kaEnsureTurnstile() {
+    var box = document.getElementById("kaTurnstile"); if (!box || box.dataset.done) return;
+    function render() { if (!window.turnstile || box.dataset.done) return; box.dataset.done = "1"; kaTurnstileWidget = window.turnstile.render(box, { sitekey: "0x4AAAAAAHL3Q7y5NSTM_qvf", action: "jewdio-password-reset", callback: function (t) { kaTurnstileToken = t; }, "expired-callback": function () { kaTurnstileToken = ""; }, "error-callback": function () { kaTurnstileToken = ""; } }); }
+    if (window.turnstile) { render(); return; }
+    if (!document.getElementById("kaTurnstileScript")) { var sc = document.createElement("script"); sc.id = "kaTurnstileScript"; sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true; sc.onload = render; document.head.appendChild(sc); }
+  }
+  function kaAuthEmail(path, email, idToken, turnstileToken) {
+    var headers = { "content-type": "application/json" };
+    if (idToken) headers.authorization = "Bearer " + idToken;
+    return fetch(KA_AUTH_EMAIL_API + path, { method: "POST", headers: headers, body: JSON.stringify({ email: email, turnstileToken: turnstileToken || "" }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.message || "send"); return d; }); });
+  }
+  function kaSendVerify(user) {
+    if (!user || !user.email || user.emailVerified) return Promise.resolve();
+    return user.getIdToken().then(function (t) { return kaAuthEmail("/api/auth/verify-email", user.email, t); });
+  }
   var draft = { name: storedName(), email: "", pass: "" };
   var acctMsg = "", acctStatus = "", paintedFor = null;
   function status(t) {
@@ -5252,6 +5270,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         '<label class="acctlbl" for="kaProfileName">Your name in Jewdio</label>' +
         '<div class="acctnamerow"><input id="kaProfileName" type="text" maxlength="40" autocomplete="off" placeholder="' + escH((u.displayName || "Your name").split(" ")[0]) + '" value="' + escH(window.KA_profileName || "") + '"><button type="button" class="acctsave" id="kaSaveName">Save</button></div>' +
         '<div class="acctmsg" id="kaAcctMsg">' + escH(acctMsg) + '</div>' +
+        (u.email && !u.emailVerified && (u.providerData || []).some(function (p) { return p.providerId === "password"; })
+          ? '<p class="acctnote">Please confirm your email address.</p><button type="button" class="gbtn" id="kaVerifyEmail">Confirm email</button>' : '') +
         '<button type="button" class="acctout" id="kaSignOut">Sign out</button>' +
         '<button type="button" class="acctdel" id="kaDeleteAcct">Delete account</button>' +
         '<div class="acctmsg" id="kaAcctStatus" hidden>' + escH(acctStatus) + "</div>" +
@@ -5312,6 +5332,13 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         });
       });
       document.getElementById("kaSignOut").addEventListener("click", function () { if (FB) FB.A.signOut(FB.auth); });
+      var verifyBtn = document.getElementById("kaVerifyEmail");
+      if (verifyBtn) verifyBtn.addEventListener("click", function () {
+        verifyBtn.disabled = true; msg("Sending confirmation email...");
+        kaSendVerify(u).then(function () { msg("Confirmation email sent. Check your spam folder too."); })
+          .catch(function () { msg("Could not send the email. Please try again."); })
+          .finally(function () { verifyBtn.disabled = false; });
+      });
       var delBtn = document.getElementById("kaDeleteAcct");
       if (delBtn) delBtn.addEventListener("click", function () {
         if (!confirm("Delete your account and all your Jewdio data? This cannot be undone.")) return;
@@ -5345,9 +5372,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       '<div class="acctrow"><button type="button" class="bigbtn" id="kaSignIn">Sign in</button>' +
       '<button type="button" class="gbtn" id="kaSignUp">Create account</button></div>' +
       '<div class="ordiv"><span>or</span></div><button type="button" class="gbtn gfull" id="kaGoogle"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 01-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.8 0-5.2-1.9-6-4.5H2.4v2.800A11 11 0 0012 23z"/><path fill="#FBBC05" d="M6 14.100a6.600 6.600 0 010-4.200V7.100H2.400a11 11 0 000 9.800z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3 .6 4.100 1.600l3.100-3.100A10.900 10.900 0 0012 1 11 11 0 002.400 7.100L6 9.900c.8-2.600 3.200-4.500 6-4.500z"/></svg>Continue with Google</button>' +
+      '<div id="kaTurnstile" style="margin-top:12px"></div>' +
       '<div style="margin-top:6px"><button type="button" class="fblink" id="kaForgot">Forgot password</button></div>' +
       '<div class="acctmsg" id="kaAcctMsg">' + escH(acctMsg) + '</div>' +
       '<div class="acctmsg" id="kaAcctStatus">' + escH(acctStatus) + "</div></div>";
+    kaEnsureTurnstile();
     function setAcMode(m) {
       draft.mode = m;
       var up = m === "up";
@@ -5405,6 +5434,12 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             setStoredName(n);
             try { FB.A.updateProfile(c.user, { displayName: n }); } catch (e) {}
           }
+          msg("Account created. Sending a confirmation email...");
+          return kaSendVerify(c.user).then(function () {
+            msg("Account created. We sent a confirmation email. Check your spam folder too.");
+          }).catch(function () {
+            msg("Account created. In Account, tap Confirm email to send the confirmation email.");
+          });
         })
         .catch(function (e) { msg(cleanErr(e)); });
     });
@@ -5433,9 +5468,12 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (needFb()) return;
       var em = draft.email.trim();
       if (!em) { msg("Type your email above first, then tap Forgot password."); return; }
-      FB.A.sendPasswordResetEmail(FB.auth, em)
-        .then(function () { msg("Reset email sent. Check your spam folder too."); })
-        .catch(function (e) { msg(cleanErr(e)); });
+      if (!kaTurnstileToken) { kaEnsureTurnstile(); msg("Please complete the check above, then tap Forgot password again."); return; }
+      msg("Sending...");
+      kaAuthEmail("/api/auth/password-reset", em, null, kaTurnstileToken)
+        .then(function () { msg("If an account exists for that email, we sent a password-reset email. Check your spam folder too."); })
+        .catch(function () { msg("Could not send. Please check your connection and try again."); })
+        .finally(function () { kaTurnstileToken = ""; if (window.turnstile && kaTurnstileWidget !== null) window.turnstile.reset(kaTurnstileWidget); });
     });
   }
   var mainEl = document.getElementById("main");
