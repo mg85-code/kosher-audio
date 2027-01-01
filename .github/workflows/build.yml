@@ -1,0 +1,46 @@
+# Rebuild the Jewdio Android app with the current Bubblewrap. Unsigned:
+# signing happens privately, the key never comes here.
+name: Android build
+on:
+  push:
+    branches: [apk9]
+    paths: ['android/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Bubblewrap
+        run: |
+          npm i -g @bubblewrap/cli@latest
+          bubblewrap --version | tee ver.txt || true
+          mkdir -p ~/.bubblewrap
+          echo "{\"jdkPath\":\"$JAVA_HOME_17_X64\",\"androidSdkPath\":\"$ANDROID_HOME\"}" > ~/.bubblewrap/config.json
+          mkdir -p proj && cp android/twa-manifest.json proj/
+          cd proj && yes "" | bubblewrap update --skipVersionUpgrade 2>&1 | tail -30
+          ls
+      - name: Keep the current icons
+        run: |
+          cd proj/app/src/main/res
+          for d in ../../../../../android/res/*; do n=$(basename $d); mkdir -p $n; cp $d/* $n/; done
+          find . -name "ic_launcher*" -o -name "ic_maskable*" -o -name "splash*" | sort
+      - name: Build (unsigned)
+        run: |
+          cd proj
+          export JAVA_HOME=$JAVA_HOME_17_X64
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease assembleRelease 2>&1 | tail -20
+          find . -name "*.aab" -o -name "*.apk" | grep -i release
+          grep -rn "androidbrowserhelper" app/build.gradle | tee ../abh.txt
+          grep -n "targetSdkVersion\|compileSdkVersion\|versionCode" app/build.gradle | tee -a ../abh.txt
+      - name: Save
+        run: |
+          mkdir -p /tmp/o && cp proj/app/build/outputs/bundle/release/*.aab /tmp/o/jewdio-9-unsigned.aab && cp proj/app/build/outputs/apk/release/*.apk /tmp/o/jewdio-9-unsigned.apk && cp ver.txt abh.txt /tmp/o/ && cp proj/app/build.gradle /tmp/o/
+          cp -r proj/app/src/main/AndroidManifest.xml proj/app/src/main/java /tmp/o/ || true
+          cd /tmp/o && git init -q && git config user.name bot && git config user.email bot@users.noreply.github.com && git checkout -q -b r && git add -A && git commit -qm build && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:apk9-build
