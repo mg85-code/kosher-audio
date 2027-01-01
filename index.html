@@ -4679,7 +4679,7 @@ async function loadCatalog(){
       (async ()=>{ for(const id of todo){ try{ await downloadEp(id); }catch(e){} } })();
     }
   }catch(e){
-    catalogState = "error";
+    catalogState = "error"; window.KA_catalogErr = String(e && (e.stack || e.message) || e).slice(0, 300);
     if(!menuOpen) renderCatalogStatus();
   }finally{ main.removeAttribute("aria-busy"); }
 }
