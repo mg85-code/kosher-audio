@@ -1,0 +1,49 @@
+[21:43:53] host kosher-audio--nativetest-ab3ebb46.web.app, scenario nobrowser, android 14
+[21:43:59] disable Chrome: Package com.android.chrome new state: disabled-user
+[21:43:59] PASS Phone has no browser
+[21:44:04] PASS Version 10 installs over version 9 (same app) — Success
+[21:44:16] PASS App opens the website inside — https://kosher-audio--nativetest-ab3ebb46.web.app/
+[21:44:16] PASS Phone features available to the page
+[21:44:16] webview: Chrome/113.0.5672.136
+[21:44:16] PASS Podcasts load in the app
+[21:44:17] player check: state {"id":"","playing":false,"playWhenReady":false,"buffering":false,"ended":false,"position":0,"duration":0,"rate":1} | audio is proxy: true | share fn: function plugin: object
+[21:44:17] playing {"id":"chabad-chassidus:6510350249","dur":1631,"title":"Why Did God Allow Christianity and Islam? Rabbi Tovia Singer on Mashiach | Mashiach Series Special"}
+[21:44:29] after play: {"cur":true,"paused":false,"err":null,"t":10.391,"toast":"Undo"}
+[21:44:29] PASS Episode plays — {"state":"PLAYING","pos":8702}
+[21:44:29] PASS Lock-screen / notification player shown
+[21:44:29] screen off
+[21:45:29] PASS Keeps playing with the phone locked (1 minute) — 8702 -> 67513
+[21:45:59] PASS Keeps playing in battery saving (Doze) — 67513 -> 99097
+[21:46:04] PASS Forward 30 button — 99097 -> 132646
+[21:46:07] PASS Back 15 button — 132646 -> 120011
+[21:46:09] PASS Pause from headphones / lock screen
+[21:46:12] PASS Play from headphones / lock screen
+[21:46:13] call state 1 (1 = ringing, 2 = in call)
+[21:46:21] PASS Pauses for a phone call — PAUSED
+[21:46:21] PASS Resumes after the call — PLAYING
+[21:46:24] PASS Pauses when headphones/Bluetooth disconnect — PAUSED
+[21:46:32] PASS Player keeps working after leaving the app with Back
+[21:46:38] PASS Coming back to the app shows what's playing — {"playing":true,"cur":true}
+[21:46:41] PASS Download saved on the phone — {"exists":true,"size":26106983}
+[21:46:41] catalog copy: saved true | quota 3737MB used 10MB | sw true
+[21:47:01] load log [time,native,online,sw,noSW]: 47 [["21:44:09",1,1,0,0],["21:46:47",1,0,1,0]]
+[21:47:01] PASS Opens with no internet
+[21:47:01] PASS Plays a downloaded episode with no internet
+[21:47:14] load log after offline [time,native,online,sw,noSW]: [["21:44:09",1,1,0,0],["21:46:47",1,0,1,0],["21:47:09",1,1,1,0]]
+[21:47:17] PASS Share opens the phone's share sheet — topResumedActivity=ActivityRecord{b4f95b4 u0 com.android.intentresolver/.ChooserActivity t10}
+[21:47:19] microphone check: ok
+[21:47:24] PASS Voice note records and stops — {"rec":true,"ready":true}
+[21:47:24] PASS Alerts: phone gets a notification token — android:eRj0
+[21:47:26] push send: 200 {
+  "name": "projects/learning-tracker-ca12f/messages/0:1798840046271249%5f900eab5f900eab"
+}
+
+[21:47:29] PASS Alert arrives on the phone (app in background)
+[21:47:45] link hash #/show/https-anchor-fm-s-10c50ff98-podcast-rss
+[21:47:45] PASS Shared Jewdio link opens inside the app — topResumedActivity=ActivityRecord{ef7f655 u0 app.jewdio.twa/.MainActivity t10}
+[21:47:54] PASS Opens on slow internet — 7s
+[21:47:56] PASS Plays on slow internet
+[21:48:13] storage after fill: /dev/block/dm-40 5.8G 5.7G   16M 100% /mnt/pass_through/0/emulated
+[21:48:18] PASS Full storage: download fails cleanly (no broken file, app fine) — {"has":false,"files":1,"meta":false,"toast":""}
+[21:48:20] PASS App still running after full storage
+[21:48:20] done
