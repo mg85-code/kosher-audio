@@ -131,6 +131,7 @@ async function main() {
     kill();
   }
 
+  if (SCEN === "nobrowser") { log("disable Chrome: " + adb("shell pm disable-user --user 0 com.android.chrome").trim()); res("Phone has no browser", !/com\.android\.chrome/.test(adb("shell pm list packages -e"))); }
   // 2. New app over the old one
   const inst = adb("install -r v10-test.apk", 120000);
   res("Version 10 installs over version 9 (same app)", /Success/.test(inst), inst.trim().split("\n").pop());
