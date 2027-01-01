@@ -12,4 +12,4 @@ for attempt in range(6):
             subprocess.run(["adb","shell","input","tap",str((x1+x2)//2),str((y1+y2)//2)])
             print("tapped", repr(t or d)); sys.exit(0)
     time.sleep(3)
-print("NOT FOUND", sys.argv[1]); open("out/ui-last.xml","w").write(xml)
+print("NOT FOUND", sys.argv[1]); open((sys.argv[2] if len(sys.argv)>2 else "out")+"/ui-last.xml","w").write(xml)
