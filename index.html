@@ -4622,7 +4622,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   var CFG = {"projectId":"my-apps-33331","appId":"1:894812263925:web:2eadad69b340f4141efcbc","apiKey":"AIzaSyBOGMesB7arLJa3SxAsqnMeVs1LjyZmBsI","authDomain":"ai-finds.web.app"};
   function $(id) { return document.getElementById(id); }
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var fbRec = null, fbBlob = null, fbTimer = null, fbStream = null, fbChunks = [], fbSec = 0, fbSending = false, fbSR = null, fbTranscript = "";
+  var fbRec = null, fbBlob = null, fbTimer = null, fbStream = null, fbChunks = [], fbSec = 0, fbSending = false, fbSR = null, fbTranscript = "", fbTrBase = "", fbSRWant = false;
   var fbp = null;
   function fbInit() {
     if (fbp) return fbp;
@@ -4705,14 +4705,26 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   }
   function recStart() {
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      fbStream = stream; fbChunks = []; fbSec = 0; fbTranscript = "";
+      fbStream = stream; fbChunks = []; fbSec = 0; fbTranscript = ""; fbTrBase = "";
       /* Free live transcription where the browser supports it (Chrome/Android).
          If unavailable, the voice note still sends with its audio. */
+      /* Android Chrome ends recognition after each phrase even with
+         continuous=true, and resets e.results on every restart, so keep a
+         running base and restart while still recording. */
       try { var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SR) { fbSR = new SR(); fbSR.continuous = true; fbSR.interimResults = true; fbSR.lang = navigator.language || "en-US";
-          fbSR.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + " "; fbTranscript = t.trim().slice(0, 2000); };
-          fbSR.onerror = function () {}; fbSR.start(); }
-      } catch (e) { fbSR = null; }
+        if (SR) { fbSRWant = true;
+          var srStart = function () {
+            if (!fbSRWant) return;
+            try { fbSR = new SR(); fbSR.continuous = true; fbSR.interimResults = true; fbSR.lang = navigator.language || "en-US";
+              fbSR.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + " ";
+                fbTranscript = (fbTrBase + " " + t).trim().slice(0, 2000); };
+              fbSR.onerror = function () {};
+              fbSR.onend = function () { fbTrBase = fbTranscript; if (fbSRWant) setTimeout(srStart, 250); };
+              fbSR.start();
+            } catch (e) { if (fbSRWant) setTimeout(srStart, 600); }
+          };
+          srStart(); }
+      } catch (e) { fbSR = null; fbSRWant = false; }
       fbRec = new MediaRecorder(stream, { audioBitsPerSecond: 24000 });
       fbRec.ondataavailable = function (e) { if (e.data && e.data.size) fbChunks.push(e.data); };
       fbRec.onstop = function () {
@@ -4731,8 +4743,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     }).catch(function () { fbRec = null; recUI(); addBub("bot", "Could not use the microphone."); });
   }
   function recStop(discard) {
-    if (fbSR) { try { fbSR.stop(); } catch (e) {} fbSR = null; }
-    if (discard) fbTranscript = "";
+    fbSRWant = false;
+    if (fbSR) { var sr = fbSR; try { sr.stop(); } catch (e) {}
+      /* Keep the handler alive briefly so the final words still land. */
+      setTimeout(function () { if (fbSR === sr) fbSR = null; }, 1200); }
+    if (discard) { fbTranscript = ""; fbTrBase = ""; }
     if (fbRec && fbRec.state !== "inactive") { fbRec._keep = !discard; try { fbRec.stop(); } catch (e) {} }
     else { clearInterval(fbTimer); if (discard && fbStream) { fbStream.getTracks().forEach(function (x) { x.stop(); }); fbStream = null; } fbRec = null; if (discard) recUI(); }
   }
@@ -4761,7 +4776,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     if (fbSending) return;
     if ($("fh").value) { closeFb(); return; }
     fbSending = true;
-    Promise.resolve().then(function () { if (fbRec) { recStop(false); return new Promise(function (r) { setTimeout(r, 450); }); } }).then(function () {
+    Promise.resolve().then(function () { if (fbRec) { recStop(false); return new Promise(function (r) { setTimeout(r, 1000); }); } }).then(function () {
       var text = ft.value.trim().slice(0, 900);
       if (!text && !fbBlob) { addBub("bot", "Write a message or record a voice note first."); fbSending = false; return; }
       var audio = null, tooBig = false;
@@ -5763,7 +5778,6 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         if (flagged) docData.flagged = true;
         if (audio && audio.length <= 750000) docData.audio = audio;
         if (transcript) docData.transcript = String(transcript).slice(0, 2000);
-        try{var last=+localStorage.getItem("kaFbAt")||0; if(Date.now()-last<8000) return Promise.resolve("skip"); localStorage.setItem("kaFbAt",String(Date.now()));}catch(e){}
         return F.addDoc(F.collection(db, "kosherFeedback"), docData).then(function (ref) {
           /* Dashboard copy is saved first. Also email support@jewdio.app through
              the Jewdio worker, with the voice note attached when there is one. */
