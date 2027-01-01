@@ -1,0 +1,27 @@
+[
+ {
+  "name": "Version 10 installs over version 9 (same app)",
+  "ok": true,
+  "note": "Success"
+ },
+ {
+  "name": "App opens the website inside",
+  "ok": true,
+  "note": "https://kosher-audio--nativetest-ab3ebb46.web.app/"
+ },
+ {
+  "name": "Phone features available to the page",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "Long episode starts",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "Whole long episode played to the end with the phone locked (real speed)",
+  "ok": true,
+  "note": "{\"end\":\"STOPPED\",\"reached\":3638,\"dur\":3638,\"stalls\":0,\"played\":true,\"prog\":0}"
+ }
+]
