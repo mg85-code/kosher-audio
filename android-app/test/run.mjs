@@ -223,10 +223,12 @@ async function main() {
   kill(); await sleep(1500); await launch(); await shot("08-offline-open");
   let offlineOk = false, played = false;
   try { ({ b, p } = await webview()); for (let i = 0; i < 15 && !offlineOk; i++) { offlineOk = await p.evaluate(() => !!document.querySelector("nav.tabs") && typeof DATA !== "undefined" && DATA.shows.length > 0).catch(() => false); if (!offlineOk) await sleep(1000); } await p.evaluate((id) => playEp(id), pick.id); await sleep(8000); played = mediaState().state === "PLAYING"; } catch (e) { log("offline " + e.message); }
+  log("load log [time,native,online,sw,noSW]: " + adb(`shell run-as ${PKG} ls`).length + " " + await p.evaluate(() => localStorage.getItem("kaLoadLog")).catch((e) => "page " + e.message));
   if (!offlineOk) log("offline catalog error: " + await p.evaluate(() => window.KA_catalogErr || "none").catch((e) => e.message));
   res("Opens with no internet", offlineOk); res("Plays a downloaded episode with no internet", played);
   adb("shell cmd connectivity airplane-mode disable"); await sleep(5000);
   kill(); await sleep(1000); await launch(); try { ({ b, p } = await webview()); for (let i = 0; i < 20 && !(await p.evaluate(() => typeof DATA !== "undefined" && DATA.shows.length > 0).catch(() => false)); i++) await sleep(1000); } catch (e) {}
+  log("load log after offline [time,native,online,sw,noSW]: " + await p.evaluate(() => localStorage.getItem("kaLoadLog")).catch((e) => "page " + e.message));
 
   // 9. Share link
   await p.evaluate(() => { navigator.share({ title: "Jewdio", text: "test", url: "https://jewdio.app/" }).catch(() => {}); }).catch((e) => log("share error " + e.message)); await sleep(3000);
