@@ -232,7 +232,7 @@ async function main() {
 
   // 9. Share link
   await p.evaluate(() => { navigator.share({ title: "Jewdio", text: "test", url: "https://jewdio.app/" }).catch(() => {}); }).catch((e) => log("share error " + e.message)); await sleep(3000);
-  const top = adb("shell dumpsys activity activities | grep -E 'topResumedActivity'");
+  const top = adb("shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity'");
   res("Share opens the phone's share sheet", /Chooser|ResolverActivity|intentresolver/i.test(top), top.trim());
   adb("shell input keyevent 4"); await sleep(1500);
 
@@ -259,7 +259,7 @@ async function main() {
   adb("shell input keyevent 3"); await sleep(1000);
   const sid = await p.evaluate(() => DATA.shows.find((s) => inSection(s)).id).catch(() => "");
   adb(`shell am start -a android.intent.action.VIEW -d 'https://${HOST}/#/show/${sid}'`); await sleep(6000);
-  const topA = adb("shell dumpsys activity activities | grep -E 'topResumedActivity'");
+  const topA = adb("shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity'");
   let linkOk = /app\.jewdio\.twa/.test(topA);
   try { ({ b, p } = await webview()); const h = await p.evaluate(() => location.hash); linkOk = linkOk && h.includes(sid); log("link hash " + h); } catch (e) { linkOk = false; }
   res("Shared Jewdio link opens inside the app", linkOk, topA.trim()); await shot("11c-link");
