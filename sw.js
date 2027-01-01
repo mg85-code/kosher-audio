@@ -2,7 +2,7 @@
 /* Jewdio service worker: app shell cache + offline downloads.
    Versioned shell cache; the downloads cache (ka-downloads-v1) is owned by
    the page and is never deleted here. */
-const SHELL = "ka-shell-v330";
+const SHELL = "ka-shell-v331";
 const DL = "ka-downloads-v1";
 const DATA = "ka-data-v1";
 let trimming = false;

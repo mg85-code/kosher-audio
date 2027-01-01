@@ -5736,7 +5736,14 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         if (flagged) docData.flagged = true;
         if (audio && audio.length <= 750000) docData.audio = audio;
         try{var last=+localStorage.getItem("kaFbAt")||0; if(Date.now()-last<8000) return Promise.resolve("skip"); localStorage.setItem("kaFbAt",String(Date.now()));}catch(e){}
-        return F.addDoc(F.collection(db, "kosherFeedback"), docData);
+        return F.addDoc(F.collection(db, "kosherFeedback"), docData).then(function (ref) {
+          /* Dashboard copy is saved first. Also email support@jewdio.app through
+             the Jewdio worker; never send the voice-note audio data by email. */
+          return fetch("https://jewdio-auth-api.mg85.workers.dev/api/feedback", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ feedbackId: ref.id, text: docData.text, name: docData.name, email: docData.email, page: docData.page, flagged: !!docData.flagged, voiceNote: !!docData.audio, website: "" })
+          }).then(function (r) { if (!r.ok) throw new Error("feedback email " + r.status); return ref; });
+        });
       };
       window.KA_reportAction = function (action, report) {
         var ref = F.doc(db, "kosherReports", report.id);
