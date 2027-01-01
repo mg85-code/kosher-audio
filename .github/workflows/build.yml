@@ -3,7 +3,7 @@
 name: Android build
 on:
   push:
-    branches: [apk9]
+    branches: [twa-fallback]
     paths: ['android/**', '.github/workflows/build.yml']
   workflow_dispatch:
 permissions:
@@ -41,6 +41,6 @@ jobs:
           grep -n "targetSdkVersion\|compileSdkVersion\|versionCode" app/build.gradle | tee -a ../abh.txt
       - name: Save
         run: |
-          mkdir -p /tmp/o && cp proj/app/build/outputs/bundle/release/*.aab /tmp/o/jewdio-9-unsigned.aab && cp proj/app/build/outputs/apk/release/*.apk /tmp/o/jewdio-9-unsigned.apk && cp ver.txt abh.txt /tmp/o/ && cp proj/app/build.gradle /tmp/o/
+          mkdir -p /tmp/o && cp proj/app/build/outputs/bundle/release/*.aab /tmp/o/jewdio-11-unsigned.aab && cp proj/app/build/outputs/apk/release/*.apk /tmp/o/jewdio-11-unsigned.apk && cp ver.txt abh.txt /tmp/o/ && cp proj/app/build.gradle /tmp/o/
           cp -r proj/app/src/main/AndroidManifest.xml proj/app/src/main/java /tmp/o/ || true
-          cd /tmp/o && git init -q && git config user.name bot && git config user.email bot@users.noreply.github.com && git checkout -q -b r && git add -A && git commit -qm build && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:apk9-build
+          cd /tmp/o && git init -q && git config user.name bot && git config user.email bot@users.noreply.github.com && git checkout -q -b r && git add -A && git commit -qm build && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:twa-fallback-build

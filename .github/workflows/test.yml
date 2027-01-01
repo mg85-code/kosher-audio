@@ -3,7 +3,7 @@
 name: Android test
 on:
   push:
-    branches: [apk9]
+    branches: [apk9-never]
     paths: ['dl/**', '.github/workflows/test.yml']
   workflow_dispatch:
 permissions:
