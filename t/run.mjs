@@ -60,7 +60,8 @@ async function chromePage(url) {
   }
   throw new Error("no chrome page");
 }
-const mediaState = () => { const d = adb("shell dumpsys media_session"); const m = d.match(/package=app\.jewdio\.twa[\s\S]*?state=PlaybackState \{state=(\w+)\((\d+)\), position=(\d+)/); return m ? { state: m[1], pos: +m[3] } : { state: "none", pos: 0 }; };
+const ST = { 0: "NONE", 1: "STOPPED", 2: "PAUSED", 3: "PLAYING", 6: "BUFFERING", 7: "ERROR" };
+const mediaState = () => { const d = adb("shell dumpsys media_session"); const m = d.match(/package=app\.jewdio\.twa[\s\S]*?state=PlaybackState \{state=(?:(\w+)\((\d+)\)|(\d+)), position=(\d+)/); return m ? { state: m[1] || ST[m[3]] || m[3], pos: +m[4] } : { state: "none", pos: 0 }; };
 const launch = async () => { adb(`shell am start -W -n ${PKG}/.MainActivity`); await sleep(6000); };
 const kill = () => adb(`shell am force-stop ${PKG}`);
 
@@ -213,6 +214,8 @@ async function main() {
   // 8. Download, then no internet
   const dl = await p.evaluate(async (id) => { try { await downloadEp(id); } catch (e) {} const h = await Capacitor.Plugins.JewdioDownloads.has({ id }); return h; }, pick.id);
   res("Download saved on the phone", dl.exists && dl.size > 100000, JSON.stringify(dl));
+  log("catalog copy: " + await p.evaluate(async () => { const out = []; try { const c = await caches.open("ka-native-catalog"); const r = await c.match("/episodes.json"); out.push("saved " + !!r); if (!r) { try { const f = await fetch("episodes.json"); await c.put("/episodes.json", f); out.push("manual put ok"); } catch (e) { out.push("manual put err " + e.name + " " + e.message); } } } catch (e) { out.push("err " + e.message); }
+    try { const est = await navigator.storage.estimate(); out.push("quota " + Math.round(est.quota / 1e6) + "MB used " + Math.round(est.usage / 1e6) + "MB"); } catch (e) {} out.push("sw " + !!(navigator.serviceWorker && navigator.serviceWorker.controller)); return out.join(" | "); }).catch((e) => e.message));
   adb("shell cmd connectivity airplane-mode enable"); await sleep(3000);
   kill(); await sleep(1500); await launch(); await shot("08-offline-open");
   let offlineOk = false, played = false;
