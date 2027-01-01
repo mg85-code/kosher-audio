@@ -6013,12 +6013,10 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
    The link carries only the random code: no sign-in details and no personal information.
    If anything fails, nothing is deleted and you can try again. */
 (function(){
-  var KEY = "AIzaSyBOGMesB7arLJa3SxAsqnMeVs1LjyZmBsI", PROJ = "my-apps-33331";
+  var KEY = "AIzaSyBJjCZcFEtLb2XbntweJBIxOs2kgQFA0uU", PROJ = "learning-tracker-ca12f";
   var SKIP = /^(firebase:|kaPop$|kaHebcal$|kaHebHol$|kaSplashDay$|kaOpenMode$|kaBadgeSeen$|kaFbAt$|kaSpAt$|kaFeedbackSeenIds$|kosherAudioLibUpdated$)/;
   function docUrl(code){ return "https://firestore.googleapis.com/v1/projects/" + PROJ + "/databases/(default)/documents/jewdioMoves/" + code; }
-  var tokP = null;
-  function token(){ if(tokP) return tokP; tokP = fetchToken().catch(function(e){ tokP = null; throw e; }); return tokP; }
-  function fetchToken(){ return fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + KEY, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({returnSecureToken:true})}).then(function(r){ return r.json(); }).then(function(j){ if(!j.idToken) throw new Error("auth"); return j.idToken; }); }
+  function token(){ return Promise.resolve(""); } // no sign-in: the random code is the key
   function screen(title, text, btns){
     var d = document.getElementById("kaMoveScreen");
     if(!d){ d = document.createElement("div"); d.id = "kaMoveScreen"; document.body.appendChild(d); }
@@ -6040,7 +6038,7 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
       var json = JSON.stringify({v:1, at:Date.now(), data:data});
       if(json.length > 850000){ delete data.kaSearchHist; json = JSON.stringify({v:1, at:Date.now(), data:data}); }
       token().then(function(t){
-        return fetch(docUrl(code) + "?currentDocument.exists=false", {method:"PATCH", headers:{"Content-Type":"application/json", Authorization:"Bearer " + t},
+        return fetch(docUrl(code) + "?currentDocument.exists=false", {method:"PATCH", headers:{"Content-Type":"application/json"},
           body: JSON.stringify({fields:{data:{stringValue:json}, at:{integerValue:String(Date.now())}, expireAt:{timestampValue:new Date(Date.now() + 3600000).toISOString()}}})});
       }).then(function(r){ if(!r.ok) throw new Error("save " + r.status);
         screen("Done", "Going back to the Jewdio app\u2026", '<button type="button" class="kamv-b" id="kaMvBack">Back to the app</button>');
@@ -6068,18 +6066,18 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
   var A = window.Capacitor.Plugins.JewdioApp;
   function importMove(code){
     return token().then(function(t){
-      return fetch(docUrl(code), {headers:{Authorization:"Bearer " + t}}).then(function(r){
+      return fetch(docUrl(code), {headers:(t ? {Authorization:"Bearer " + t} : {})}).then(function(r){
         if(r.status === 404) return null;
         if(!r.ok) throw new Error("read " + r.status);
         return r.json().then(function(j){
           // A saved move is only good for one hour: an old one is refused and removed.
           var exp = j.fields.expireAt && Date.parse(j.fields.expireAt.timestampValue), at = j.fields.at && Number(j.fields.at.integerValue);
-          if(!(exp > Date.now()) || !(at > Date.now() - 3600000)){ fetch(docUrl(code), {method:"DELETE", headers:{Authorization:"Bearer " + t}}).catch(function(){}); return null; }
+          if(!(exp > Date.now()) || !(at > Date.now() - 3600000)){ fetch(docUrl(code), {method:"DELETE", headers:(t ? {Authorization:"Bearer " + t} : {})}).catch(function(){}); return null; }
           var payload = JSON.parse(j.fields.data.stringValue), d = payload.data || {};
           // Downloads can't move (the files stay in Chrome); remember them so they can be downloaded again.
           try{ var dl = JSON.parse(d.kosherAudioDownloads || "{}"); var ids = Object.keys(dl); if(ids.length) d.kaRedownload = JSON.stringify(dl); delete d.kosherAudioDownloads; }catch(e){ delete d.kosherAudioDownloads; }
           Object.keys(d).forEach(function(k){ try{ localStorage.setItem(k, d[k]); }catch(e){} });
-          return fetch(docUrl(code), {method:"DELETE", headers:{Authorization:"Bearer " + t}}).catch(function(){}).then(function(){ return true; });
+          return fetch(docUrl(code), {method:"DELETE", headers:(t ? {Authorization:"Bearer " + t} : {})}).catch(function(){}).then(function(){ return true; });
         });
       });
     });
