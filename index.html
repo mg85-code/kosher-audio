@@ -2695,6 +2695,10 @@ function arcMeta(){ if(!arcMetaP) arcMetaP = fetch(ARC_BASE + "meta.json?d=" + d
 function arcFile(m, w){ const name = m.split.includes(w.slice(0,2)) ? w.slice(0,3) : w.slice(0,2);
   if(!arcFiles.has(name)) arcFiles.set(name, arcJSON("w/" + encodeURIComponent(name) + ".json", m.v).catch(()=>{ arcFiles.delete(name); return {}; }));
   return arcFiles.get(name); }
+const arcD = new Map();
+function arcDFile(m, w){ const name = (m.dsplit||[]).includes(w.slice(0,2)) ? w.slice(0,3) : w.slice(0,2);
+  if(!arcD.has(name)) arcD.set(name, arcJSON("d/" + encodeURIComponent(name) + ".json", m.v).catch(()=>{ arcD.delete(name); return {}; }));
+  return arcD.get(name); }
 const arcSk = new Map();
 function arcSkFile(m, k){ if(!arcSk.has(k.slice(0,2))) arcSk.set(k.slice(0,2), arcJSON("k/" + encodeURIComponent(k.slice(0,2)) + ".json", m.v).catch(()=>{ arcSk.delete(k.slice(0,2)); return {}; })); return arcSk.get(k.slice(0,2)); }
 function arcDecode(str){ const out = []; let prev = -1; for(const p of str.split(",")){ prev += parseInt(p, 36) + 1; out.push(prev); } return out; }
@@ -2702,20 +2706,24 @@ async function arcSearch(q){
   const m = await arcMeta();
   const terms = [...new Set(searchWords(q))].filter(t=>t.length >= 2 && !m.stop.includes(t)).slice(0, 6);
   if(!terms.length) return [];
-  let hit = null, direct = null;
+  let hit = null, direct = null, tit = null;
   for(const t of terms){
     const d = await arcFile(m, t), ids = new Set();
     for(const w in d) if(w === t || (t.length >= 3 && w.startsWith(t))) for(const n of arcDecode(d[w])) ids.add(n);
     const own = new Set(ids);
     // Same sound in the other alphabet (Altein = אלטיין).
     if(m.skel && !/\p{N}/u.test(t)){ const k = skel(t); if(k.length >= 3){ const kd = await arcSkFile(m, k), e = kd[k]; if(e) for(const n of arcDecode(isHebWord(t) ? e.l : e.h)) ids.add(n); } }
-    hit = hit ? new Set([...hit].filter(n=>ids.has(n))) : ids;
+    // Also the episode descriptions (searched after titles).
+    const all = new Set(ids);
+    if(m.d && t.length >= 3){ const dd = await arcDFile(m, t); for(const w in dd) if(w === t || (t.length >= 4 && w.startsWith(t))) for(const n of arcDecode(dd[w])) all.add(n); }
+    hit = hit ? new Set([...hit].filter(n=>all.has(n))) : all;
+    tit = tit ? new Set([...tit].filter(n=>ids.has(n))) : ids;
     direct = direct ? new Set([...direct].filter(n=>own.has(n))) : own;
     if(!hit.size) return [];
   }
-  // Exact spelling first, then the other alphabet; newest first in each.
-  const a = [...direct].sort((x,y)=>y-x), b = [...hit].filter(n=>!direct.has(n)).sort((x,y)=>y-x);
-  return a.concat(b).slice(0, 600);
+  // Exact spelling in the title first, then the other alphabet, then the description; newest first in each.
+  const a = [...direct].sort((x,y)=>y-x), b = [...tit].filter(n=>!direct.has(n)).sort((x,y)=>y-x), c = [...hit].filter(n=>!tit.has(n)).sort((x,y)=>y-x);
+  return a.concat(b, c).slice(0, 600);
 }
 async function arcRows(m, nums){
   const need = [...new Set(nums.map(n=>Math.floor(n / m.block)))];

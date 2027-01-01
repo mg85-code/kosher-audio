@@ -8,8 +8,9 @@ Reads episodes.json and archives/<show>.json and writes search/:
 
 Episode numbers count from the oldest episode (0) to the newest, so each day's
 build only adds to the end and old files stay the same (small daily commits).
-Show numbers are kept from the previous build for the same reason. Only titles are indexed (descriptions
-would make the index several times bigger). Hosted free on GitHub Pages next
+Show numbers are kept from the previous build for the same reason. Words from the (short)
+archive descriptions go in a separate d/ index, searched after titles; very common words are left out
+of it to keep it small. Hosted free on GitHub Pages next
 to the archives. Run after every catalog update:  python3 tools/build_search.py
 """
 import json, os, re, shutil, sys, time, unicodedata
@@ -21,6 +22,14 @@ SPLIT_AT = 120_000  # bytes; bigger 2-letter shards are split into 3-letter ones
 # Words so common that they find nothing useful (the app ignores them too).
 STOP = set("""a an and the of in on to for with by from at is are be as or ep episode part pt
 shiur shiurim rabbi rav r reb harav hagaon""".split())
+
+# Description index: also skip everyday words, and any word in more than DCAP episodes.
+DSTOP = set("""this that with from your you our we his her their they them about what how why who when where which
+will can all more new join listen today week weekly class lecture series learn learning talk discuss discusses
+discussed discussion episode episodes podcast podcasts please visit website www com org http https subscribe support
+sponsored dedicated dedication refuah shleima nishmat nishmas leiluy leilui לעילוי נשמת also into than then there
+here have has had was were been being not but just like get got one two three first last next part lesson""".split())
+DCAP = 20000
 
 WORD = re.compile(r"[^\W_]+", re.UNICODE)
 
@@ -108,13 +117,20 @@ def main():
     os.makedirs(os.path.join(tmp, "t"))
     os.makedirs(os.path.join(tmp, "w"))
     os.makedirs(os.path.join(tmp, "k"))
+    os.makedirs(os.path.join(tmp, "d"))
 
-    post = {}
+    post, dpost = {}, {}
     for n, (si, e) in enumerate(order):
-        for w in set(words(e.get("title"))):
+        tw = set(words(e.get("title")))
+        for w in tw:
             if len(w) < 2 or w in STOP:
                 continue
             post.setdefault(w, []).append(n)
+        for w in set(words(re.sub(r"<[^>]+>|https?://\S+", " ", e.get("description") or ""))) - tw:
+            if len(w) < 3 or w in STOP or w in DSTOP or w.isdigit():
+                continue
+            dpost.setdefault(w, []).append(n)
+    dpost = {w: ids for w, ids in dpost.items() if len(ids) <= DCAP}
     for b in range(0, len(order), BLOCK):
         rows = [[si, e.get("title") or "", e.get("date") or "", int(e.get("duration") or 0), e["id"].split(":", 1)[1]]
                 for si, e in order[b:b + BLOCK]]
@@ -137,6 +153,20 @@ def main():
         with open(os.path.join(tmp, "w", name + ".json"), "w") as f:
             json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
 
+    dshards, dsplit = {}, []
+    for w, ids in dpost.items():
+        dshards.setdefault(w[:2], {})[w] = enc(ids)
+    for p2, d in list(dshards.items()):
+        if len(json.dumps(d, ensure_ascii=False)) > SPLIT_AT:
+            dsplit.append(p2)
+            del dshards[p2]
+            for w, v in d.items():
+                dshards.setdefault("3_" + w[:3], {})[w] = v
+    for key, d in dshards.items():
+        name = key[2:] if key.startswith("3_") else key
+        with open(os.path.join(tmp, "d", name + ".json"), "w") as f:
+            json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+
     # Spelling bridge between Hebrew letters and English letters (Altein = אלטיין).
     sk = {}
     for w, ids in post.items():
@@ -156,7 +186,8 @@ def main():
             json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
 
     meta = {"v": time.strftime("%Y%m%d%H%M"), "n": len(order), "block": BLOCK,
-            "shows": show_ids, "split": sorted(split), "stop": sorted(STOP), "skel": 1}
+            "shows": show_ids, "split": sorted(split), "stop": sorted(STOP), "skel": 1,
+            "d": 1, "dsplit": sorted(dsplit)}
     with open(os.path.join(tmp, "meta.json"), "w") as f:
         json.dump(meta, f, ensure_ascii=False, separators=(",", ":"))
     shutil.rmtree(OUT, ignore_errors=True)
