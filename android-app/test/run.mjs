@@ -223,9 +223,10 @@ async function main() {
   if (!offlineOk) log("offline catalog error: " + await p.evaluate(() => window.KA_catalogErr || "none").catch((e) => e.message));
   res("Opens with no internet", offlineOk); res("Plays a downloaded episode with no internet", played);
   adb("shell cmd connectivity airplane-mode disable"); await sleep(5000);
+  kill(); await sleep(1000); await launch(); try { ({ b, p } = await webview()); for (let i = 0; i < 20 && !(await p.evaluate(() => typeof DATA !== "undefined" && DATA.shows.length > 0).catch(() => false)); i++) await sleep(1000); } catch (e) {}
 
   // 9. Share link
-  await p.evaluate(() => { navigator.share({ title: "Jewdio", text: "test", url: "https://jewdio.app/" }).catch(() => {}); }); await sleep(3000);
+  await p.evaluate(() => { navigator.share({ title: "Jewdio", text: "test", url: "https://jewdio.app/" }).catch(() => {}); }).catch((e) => log("share error " + e.message)); await sleep(3000);
   const top = adb("shell dumpsys activity activities | grep -E 'topResumedActivity'");
   res("Share opens the phone's share sheet", /Chooser|ResolverActivity|intentresolver/i.test(top), top.trim());
   adb("shell input keyevent 4"); await sleep(1500);
@@ -233,7 +234,8 @@ async function main() {
   // 10. Voice note (microphone)
   adb(`shell pm grant ${PKG} android.permission.RECORD_AUDIO`);
   log("microphone check: " + await p.evaluate(async () => { try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach((t) => t.stop()); return "ok"; } catch (e) { return e.name + " " + e.message; } }));
-  const vn = await p.evaluate(async () => { document.querySelector("[data-beta]") && document.querySelector("[data-beta]").click(); await new Promise((r) => setTimeout(r, 800)); document.getElementById("fm").click(); await new Promise((r) => setTimeout(r, 3000)); const rec = !!document.querySelector(".recbar.rec"); const st = document.getElementById("rstop"); if (st) st.click(); await new Promise((r) => setTimeout(r, 1200)); return { rec, ready: !!document.querySelector(".recbar.ready audio") }; });
+  try { ({ b, p } = await webview()); } catch (e) {}
+  const vn = await p.evaluate(async () => { document.querySelector("[data-beta]") && document.querySelector("[data-beta]").click(); await new Promise((r) => setTimeout(r, 800)); document.getElementById("fm").click(); await new Promise((r) => setTimeout(r, 3000)); const rec = !!document.querySelector(".recbar.rec"); const st = document.getElementById("rstop"); if (st) st.click(); await new Promise((r) => setTimeout(r, 1200)); return { rec, ready: !!document.querySelector(".recbar.ready audio") }; }).catch((e) => ({ err: e.message }));
   res("Voice note records and stops", vn.rec && vn.ready, JSON.stringify(vn));
 
   // 11. Alerts: phone registers for notifications
