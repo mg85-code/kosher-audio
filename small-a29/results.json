@@ -1,0 +1,147 @@
+[
+ {
+  "name": "Version 10 installs over version 9 (same app)",
+  "ok": true,
+  "note": "Success"
+ },
+ {
+  "name": "App opens the website inside",
+  "ok": true,
+  "note": "https://kosher-audio--nativetest-ab3ebb46.web.app/"
+ },
+ {
+  "name": "Phone features available to the page",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "Podcasts load in the app",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "Episode plays",
+  "ok": true,
+  "note": "{\"state\":\"PLAYING\",\"pos\":9051}"
+ },
+ {
+  "name": "Lock-screen / notification player shown",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "Keeps playing with the phone locked (1 minute)",
+  "ok": true,
+  "note": "9051 -> 69552"
+ },
+ {
+  "name": "Keeps playing in battery saving (Doze)",
+  "ok": true,
+  "note": "69552 -> 99082"
+ },
+ {
+  "name": "Forward 30 button",
+  "ok": true,
+  "note": "99082 -> 134154"
+ },
+ {
+  "name": "Back 15 button",
+  "ok": true,
+  "note": "134154 -> 121636"
+ },
+ {
+  "name": "Pause from headphones / lock screen",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "Play from headphones / lock screen",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "Pauses for a phone call",
+  "ok": true,
+  "note": "PAUSED"
+ },
+ {
+  "name": "Resumes after the call",
+  "ok": true,
+  "note": "PLAYING"
+ },
+ {
+  "name": "Pauses when headphones/Bluetooth disconnect",
+  "ok": true,
+  "note": "PAUSED"
+ },
+ {
+  "name": "Player keeps working after leaving the app with Back",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "Coming back to the app shows what's playing",
+  "ok": true,
+  "note": "{\"playing\":true,\"cur\":true}"
+ },
+ {
+  "name": "Download saved on the phone",
+  "ok": true,
+  "note": "{\"exists\":true,\"size\":26106983}"
+ },
+ {
+  "name": "Opens with no internet",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "name": "Plays a downloaded episode with no internet",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "name": "Share opens the phone's share sheet",
+  "ok": true,
+  "note": "mResumedActivity: ActivityRecord{51e5fb3 u0 android/com.android.internal.app.ChooserActivity t8}"
+ },
+ {
+  "name": "Voice note records and stops",
+  "ok": true,
+  "note": "{\"rec\":true,\"ready\":true}"
+ },
+ {
+  "name": "Alerts: phone gets a notification token",
+  "ok": true,
+  "note": "android:fUCC"
+ },
+ {
+  "name": "Alert arrives on the phone (app in background)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "Shared Jewdio link opens inside the app",
+  "ok": false,
+  "note": "mResumedActivity: ActivityRecord{3381001 u0 android/com.android.internal.app.ResolverActivity t9}"
+ },
+ {
+  "name": "Opens on slow internet",
+  "ok": true,
+  "note": "7s"
+ },
+ {
+  "name": "Plays on slow internet",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "name": "Full storage: download fails cleanly (no broken file, app fine)",
+  "ok": true,
+  "note": "{\"has\":false,\"files\":1,\"meta\":false,\"toast\":\"\"}"
+ },
+ {
+  "name": "App still running after full storage",
+  "ok": true,
+  "note": ""
+ }
+]
