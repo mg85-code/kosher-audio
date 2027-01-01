@@ -1030,6 +1030,7 @@ header.top{padding-top:14px}
 #sortMenu [data-sortcheck]{color:var(--accent); font-weight:700}
 /* Text size (Settings > Appearance): scales the page content; the fixed bars keep their size and place. */
 header.top, #main{zoom:var(--kaz, .94)}
+@media (min-width:1000px){ header.top, #main{zoom:var(--kaz, 1)} }
 .contlist .ep .t{-webkit-line-clamp:1!important}
 /* Mini player: the whole bar opens the player (the thin line only shows progress). */
 @media (max-width:999px){ #player .seekrow{pointer-events:none} }
@@ -2238,7 +2239,7 @@ function applySection(next){
 let intFirst = false;
 /* Text size (Settings > Appearance): the whole app a little smaller or larger. */
 function kaTextSize(){ try{ const v = localStorage.getItem("kaTextSize"); return v === "s" || v === "l" ? v : "m"; }catch(e){ return "m"; } }
-function kaApplyTextSize(){ const z = {s:0.88, m:0.94, l:1.04}[kaTextSize()]; document.documentElement.style.setProperty("--kaz", String(z)); }
+function kaApplyTextSize(){ const t = kaTextSize(); if(t === "m") document.documentElement.style.removeProperty("--kaz"); else document.documentElement.style.setProperty("--kaz", String({s:0.88, l:1.04}[t])); }
 kaApplyTextSize();
 function intStep(n){
   $("#intStep1").hidden = n !== 1; $("#intStep2").hidden = n !== 2; $("#intBack").hidden = n !== 2 || !intFirst;
