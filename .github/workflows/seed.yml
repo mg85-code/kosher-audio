@@ -1,13 +1,12 @@
-name: Access check
+name: Cleanup test
 on: { push: { branches: [ttl-seed] } }
 jobs:
-  check:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node access.mjs
+      - run: node android-app/test/cleanup-test.mjs
         env:
-          A: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          B: ${{ secrets.FIREBASE_SA_LEARNING }}
+          FIREBASE_SA_LEARNING: ${{ secrets.FIREBASE_SA_LEARNING }}
