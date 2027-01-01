@@ -7,7 +7,7 @@ const t = async (name, expectOk, p) => { const r = await p; const ok = expectOk 
 const H = { "Content-Type": "application/json" };
 const rnd = () => [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const code = rnd(), wrong = rnd();
-const body = (v) => JSON.stringify({ fields: { data: { stringValue: v }, at: { integerValue: String(Date.now()) }, expireAt: { timestampValue: new Date(Date.now() + 86400000).toISOString() } } });
+const body = (v) => JSON.stringify({ fields: { data: { stringValue: v }, at: { integerValue: String(Date.now()) }, expireAt: { timestampValue: new Date(Date.now() + 3600000).toISOString() } } });
 await t("Save a move with a real code", true, fetch(`${base}/jewdioMoves/${code}?currentDocument.exists=false`, { method: "PATCH", headers: H, body: body("robot test") }));
 await t("List all saved moves (must be refused)", false, fetch(`${base}/jewdioMoves`, { headers: H }));
 await t("Search saved moves (must be refused)", false, fetch(`${base}:runQuery`, { method: "POST", headers: H, body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "jewdioMoves" }], limit: 5 } }) }));
