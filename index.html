@@ -1022,6 +1022,19 @@ header.top{padding-top:14px}
 .searchrow input{min-height:46px; padding-top:10px; padding-bottom:10px}
 .greet{font-size:clamp(22px, 6.6vw, 27px); margin:14px 0 10px}
 /* Polish, Jan 2027: sizes in line with Spotify / Apple Podcasts. */
+/* Topics sheet: fits a phone, one line per topic, no cut-off list */
+#intSheet .intbox{max-height:min(88dvh,680px)!important; padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))!important}
+#intSheet h2{font-size:20px!important; margin:4px 0 12px!important}
+#intSheet .intscroll .intgrid{gap:8px!important}
+#intSheet .intscroll .intgrid button{min-height:44px!important; padding:8px 12px!important; font-size:14px!important; border-radius:12px!important; line-height:1.25}
+#intSheet .intscroll .intgrid button .ck{width:18px; height:18px}
+#intSheet .intgo{margin-top:12px}
+.intaudlist button{min-height:50px}
+/* Home rows: even spacing between sections */
+#main .hrowh{margin-top:22px}
+#main .hrowh .sec{margin:0 0 10px}
+#main .hrowh:first-child{margin-top:4px}
+#main .greet+.hrowh, #main .greet+*+.hrowh{margin-top:16px}
 #epSheet .sh-act{min-height:46px; font-size:15px}
 #epSheet .sh-act .shi{width:20px; height:20px}
 #epSheet .sh-act, #plSheet .sh-act, #lrnSheet .sh-act, #siySheet .sh-act, #shareSheet .sh-act{min-height:46px}
@@ -1132,9 +1145,9 @@ header.top{padding-top:14px}
 .setgrp .libsec.setacc>summary{min-height:52px!important; padding:8px 14px!important; font-size:15.5px; font-weight:600}
 .libsec>summary::after{border-color:var(--muted)!important; width:8px; height:8px; border-right-width:2px; border-bottom-width:2px}
 .set-hero h1{font-size:clamp(21px, 6vw, 24px)!important}
-header.top{padding-top:calc(env(safe-area-inset-top, 0px) + 18px)}
+header.top{padding-top:calc(env(safe-area-inset-top, 0px) + 26px)}
 .brand h1.wm img{height:36px}
-.betatag{margin-left:4px!important; transform:translateY(-5px); font-size:9.5px; padding:2px 7px 1px; letter-spacing:.08em}
+.betatag{margin-left:12px!important; transform:translateY(2px); align-self:center; font-size:9.5px; padding:2px 7px 1px; letter-spacing:.08em}
 .topav{width:36px; height:36px; font-size:15px; font-weight:700; line-height:36px; letter-spacing:0; box-shadow:none; background:rgba(255,71,87,.14); color:var(--accent); font-family:inherit}
 .topgear.signed{width:36px; height:36px}
 .searchrow{margin-top:14px}
@@ -1497,7 +1510,7 @@ nav.tabs button svg{width:22px; height:22px}
       <button type="button" class="bigbtn intgo" id="intNext">Continue</button>
     </div>
     <div class="intstep" id="intStep2" hidden>
-      <h2 id="intTopQ">What do you like to listen to?</h2>
+      <h2 id="intTopQ">Pick your topics</h2>
       <div class="intscroll"><div class="intgrid" id="intGrid" aria-labelledby="intTopQ"></div></div>
       <button type="button" class="bigbtn intgo" id="intGo">Use the default Home</button>
     </div>
@@ -2180,12 +2193,12 @@ function hebcalToday(){
 }
 /* Topics the person picks (first visit, or Settings). Home shows these. */
 const INTERESTS = [
-  {k:"daf", label:"Daf Yomi"}, {k:"parsha", label:"This week's Parsha", cat:"Parsha"},
+  {k:"daf", label:"Daf Yomi"}, {k:"parsha", label:"Parsha", cat:"Parsha"},
   {k:"shiurim", label:"Shiurim", cat:"Shiurim"}, {k:"halacha", label:"Halacha", cat:"Halacha"},
   {k:"chassidus", label:"Chassidus", cat:"Chassidus"}, {k:"hashkafa", label:"Hashkafa & Musar", cat:"Hashkafa"},
   {k:"inspiration", label:"Inspiration", cat:"Inspiration"}, {k:"stories", label:"Stories", cat:"Stories"},
   {k:"life", label:"Jewish Life", cat:"Jewish Life"}, {k:"history", label:"History", cat:"History"},
-  {k:"chinuch", label:"Chinuch & Parenting", cat:"Chinuch"}, {k:"interviews", label:"Interviews", cat:"Interviews"},
+  {k:"chinuch", label:"Chinuch", cat:"Chinuch"}, {k:"interviews", label:"Interviews", cat:"Interviews"},
   {k:"kids", label:"Kids", cat:"Kids"}
 ];
 function myInterests(){ return Array.isArray(lib.prefs.interests) ? lib.prefs.interests : []; }
