@@ -1,4 +1,4 @@
-name: Cleanup test
+name: Rules and cleanup test
 on: { push: { branches: [ttl-seed] } }
 jobs:
   test:
@@ -7,6 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: node android-app/test/rules-test.mjs
       - run: node android-app/test/cleanup-test.mjs
         env:
           FIREBASE_SA_LEARNING: ${{ secrets.FIREBASE_SA_LEARNING }}
