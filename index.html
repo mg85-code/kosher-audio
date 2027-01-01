@@ -167,7 +167,7 @@ main>h2.sec:first-child{margin-top:14px}
 .linkbtn{background:none; border:none; padding:0; color:var(--accent); font:inherit; font-weight:600; cursor:pointer}
 .showcard img, .ep img, .showhead img, .lrntile img{opacity:0; transition:opacity .15s ease}
 .showcard img.ld, .ep img.ld, .showhead img.ld, .lrntile img.ld{opacity:1}
-main.kafx{animation:kaview .2s ease-out both}
+main.kafx{animation:kaview .2s ease-out backwards}
 @keyframes kaview{from{opacity:.35; transform:translateY(5px)} to{opacity:1; transform:none}}
 @media (prefers-reduced-motion: reduce){ .showcard img, .ep img, .showhead img{transition:none} main.kafx{animation:none} }
 details.epmore>summary{list-style:none; cursor:pointer; color:var(--accent); font-weight:600; font-size:14px; padding:2px 0 12px 76px}
@@ -1037,6 +1037,8 @@ header.top{padding-top:14px}
 .redl b{font-size:15px; color:var(--head)} .redl span{font-size:13px; color:var(--muted)}
 .redl div{display:flex; gap:8px; margin-top:8px} .redl .bigbtn,.redl .gbtn{flex:1; min-height:40px; margin:0}
 html.ka-moving body>*:not(#kaMoveScreen){visibility:hidden}
+/* Player title: tall symbols like | from the hidden third line peeked under the second line. Hide just that sliver. */
+#fp .fp-t{-webkit-mask-image:linear-gradient(#000 calc(100% - .11em), transparent calc(100% - .11em)); mask-image:linear-gradient(#000 calc(100% - .11em), transparent calc(100% - .11em))}
 /* One-time move screen (app) */
 #kaMoveScreen{position:fixed; inset:0; z-index:300; background:var(--bg); display:grid; place-items:center; padding:24px; text-align:center}
 #kaMoveScreen .kamv{max-width:340px}
@@ -3505,6 +3507,25 @@ $("#speedTicks").addEventListener("click", e=>{
   applySpeed(parseFloat(b.dataset.speed), true);
 });
 $("#speedDone").addEventListener("click", ()=>$("#speedSheet").classList.add("hidden"));
+/* Opening or closing the speed / sleep panel resizes the player. Slide the picture and text to their new
+   places instead of jumping (remember where they were just before the tap, then animate from there). */
+(function(){
+  const sel = ["#fpImg","#fpTitle","#fpShow",".fp-seekrow",".fp-ctl"];
+  let before = null;
+  const grab = ()=>{ const fp = document.getElementById("fp"); if(!fp || !fp.classList.contains("show")) { before = null; return; }
+    before = sel.map(q=>{ const el = fp.querySelector(q); return el ? [el, el.getBoundingClientRect()] : null; }).filter(Boolean); };
+  document.addEventListener("click", grab, true);
+  const mo = new MutationObserver(()=>{
+    if(!before || matchMedia("(prefers-reduced-motion: reduce)").matches){ before = null; return; }
+    const list = before; before = null;
+    list.forEach(([el, r0])=>{ const r1 = el.getBoundingClientRect(); if(!r1.width || !r0.width) return;
+      const dx = r0.left - r1.left, dy = r0.top - r1.top, sx = r0.width / r1.width, sy = r0.height / r1.height;
+      if(Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < .01 && Math.abs(sy - 1) < .01) return;
+      el.animate([{transformOrigin:"0 0", transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`},{transformOrigin:"0 0", transform:"none"}],{duration:260, easing:"cubic-bezier(.22,.9,.28,1)", composite:"add"});
+    });
+  });
+  ["speedSheet","sleepSheet"].forEach(id=>{ const el = document.getElementById(id); if(el) mo.observe(el, {attributes:true, attributeFilter:["class"]}); });
+})();
 // tapping the big speed number goes straight back to normal speed
 $("#speedVal").addEventListener("click", ()=>{ applySpeed(1, true); });
 document.addEventListener("click", e=>{
@@ -4434,7 +4455,7 @@ try{ history.scrollRestoration = "manual"; }catch(e){} // the app puts you back 
  "openClaim","closeClaim","openPlSheet","closePlSheet","closeShare","openLearnPick","closeLearnPick","openSiyumStart","closeSiyumStart",
  "showSiyumDone","openCar","closeCar","openEpPage","closeEpPage","switchTab","enterShow","backFromShow"].forEach(name=>{
   const fn = window[name]; if(typeof fn !== "function" || fn.__kaBack) return;
-  const fx = ["switchTab","enterShow","backFromShow"].includes(name);
+  const fx = ["enterShow","backFromShow"].includes(name); // switchTab has its own slide; two animations at once made it jump
   const w = function(){ const r = fn.apply(this, arguments); try{ kaSyncBack(); kaMarkLoaded(); if(fx && !window.__kaNoFx) kaViewFx(); }catch(e){} return r; };
   w.__kaBack = true; window[name] = w;
 });
@@ -4480,7 +4501,10 @@ function switchTab(name, dir, fromX){
     main.getAnimations().forEach(a=>a.cancel());
     const kzs = parseFloat(getComputedStyle(main).zoom) || 1;
     const from = (fromX!==undefined && fromX!==null) ? 'translate3d(' + (fromX/kzs) + 'px,0,0)' : dir ? 'translateX(' + (dir>0?Math.min(innerWidth*0.55,320):-Math.min(innerWidth*0.55,320)) + 'px)' : 'translateY(5px)';
-    main.style.transform=from; requestAnimationFrame(()=>requestAnimationFrame(()=>{ main.style.transform=''; main.animate([{transform:from},{transform:'translate3d(0,0,0)'}],{duration:(fromX!==undefined&&fromX!==null)?300:320,easing:'cubic-bezier(.22,.9,.28,1)'}); }));
+    const gen = ++kaSwGen; main.classList.remove("kafx"); main.style.transform=from;
+    // Start the slide right away (no empty frames); the start position is held until it begins.
+    const an = main.animate([{transform:from},{transform:'translate3d(0,0,0)'}],{duration:(fromX!==undefined&&fromX!==null)?300:320,easing:'cubic-bezier(.22,.9,.28,1)',fill:'backwards'});
+    an.ready.then(()=>{ if(gen === kaSwGen) main.style.transform=''; }).catch(()=>{ if(gen === kaSwGen) main.style.transform=''; });
   }
 }
 $("#tabs").addEventListener("click", e=>{
@@ -4489,8 +4513,17 @@ $("#tabs").addEventListener("click", e=>{
 });
 /* Swipe left/right to move between tabs. Vertical scrolling, chip rows,
    inputs, the player, sheets and open shows keep their own gestures. */
-let tabSwipe = null;
+let tabSwipe = null; var kaSwGen = 0, kaSwTimer = 0;
+/* A new swipe while the last one is still sliding: finish the old slide at once, so nothing jumps. */
+function kaSettleSwipe(){
+  kaSwGen++; clearTimeout(kaSwTimer);
+  main.getAnimations().forEach(a=>{ try{ a.finish(); }catch(e){ a.cancel(); } });
+  document.querySelectorAll(".kaSwClone").forEach(c=>c.remove());
+  main.classList.remove("kafx");
+  main.style.transition=""; main.style.transform=""; main.style.opacity="";
+}
 document.addEventListener("touchstart", e=>{
+  if(tabSwipe && tabSwipe.raf) cancelAnimationFrame(tabSwipe.raf);
   tabSwipe = null;
   if(e.touches.length !== 1) return;
   if(menuOpen || openShowId || openPlaylistId || query) return;
@@ -4502,6 +4535,7 @@ document.addEventListener("touchstart", e=>{
   const t = e.touches[0];
   // Sideways rows (podcast rows on Home etc.): the row scrolls first; at its end the swipe moves to the next tab.
   const row = e.target.closest("[data-noswipe],.chips,.hrow");
+  if(document.querySelector(".kaSwClone") || main.getAnimations().length || main.style.transform) kaSettleSwipe();
   tabSwipe = {x:t.clientX, y:t.clientY, at:Date.now(), dx:0, locked:false, row};
 }, {passive:true});
 document.addEventListener("touchmove", e=>{
@@ -4521,7 +4555,7 @@ document.addEventListener("touchmove", e=>{
     tabSwipe.dx = dx;
     const order = tabOrder(); const i = order.indexOf(tab);
     const atEdge = (dx > 0 && i === 0) || (dx < 0 && i === order.length - 1);
-    const move = atEdge ? dx * 0.3 : dx; main.style.willChange = "transform";
+    const move = atEdge ? dx * 0.3 : dx; main.style.willChange = "transform"; if(main.classList.contains("kafx")) main.classList.remove("kafx");
     tabSwipe.move=move; if(!tabSwipe.raf) tabSwipe.raf=requestAnimationFrame(()=>{ if(tabSwipe){tabSwipe.raf=0; main.style.transform="translate3d("+(tabSwipe.move/(parseFloat(getComputedStyle(main).zoom)||1))+"px,0,0)";} });
     
   }
@@ -4537,18 +4571,18 @@ function endTabSwipe(e){
   if(!locked || dt > 1200 || (Math.abs(dx) < 64 && !flick) || next < 0 || next >= order.length){
     main.style.transition = "transform .28s cubic-bezier(.22,.9,.28,1)";
     main.style.transform = "translate3d(0,0,0)"; main.style.opacity = "";
-    setTimeout(()=>{ main.style.transition = ""; main.style.transform=""; main.style.willChange=""; }, 300);
+    clearTimeout(kaSwTimer); kaSwTimer = setTimeout(()=>{ main.style.transition = ""; main.style.transform=""; main.style.willChange=""; }, 300);
     return;
   }
   const W = main.offsetWidth || innerWidth, rect = main.getBoundingClientRect();
-  const clone = main.cloneNode(true); clone.removeAttribute("id");
+  const clone = main.cloneNode(true); clone.removeAttribute("id"); clone.classList.add("kaSwClone");
   const kz = parseFloat(getComputedStyle(main).zoom) || 1;
   clone.style.cssText = "position:fixed;left:"+(rect.left/kz)+"px;top:"+(rect.top/kz)+"px;width:"+(rect.width/kz)+"px;height:"+(innerHeight/kz)+"px;zoom:"+kz+";overflow:hidden;contain:layout paint;margin:0;z-index:40;pointer-events:none;background:var(--bg);will-change:transform;transform:translate3d("+(dx/kz)+"px,0,0)";
   document.body.appendChild(clone);
   main.style.transition = ""; main.style.transform = ""; main.style.opacity = "";
   switchTab(order[next], dx < 0 ? 1 : -1, dx + (dx < 0 ? W : -W));
   const endX = dx < 0 ? -W : W;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{ clone.animate([{transform:"translate3d("+(dx/kz)+"px,0,0)"},{transform:"translate3d("+(endX/kz)+"px,0,0)"}],{duration:300,easing:"cubic-bezier(.22,.9,.28,1)"}).onfinish = ()=>clone.remove(); }));
+  clone.animate([{transform:"translate3d("+(dx/kz)+"px,0,0)"},{transform:"translate3d("+(endX/kz)+"px,0,0)"}],{duration:300,easing:"cubic-bezier(.22,.9,.28,1)",fill:"forwards"}).onfinish = ()=>clone.remove();
   setTimeout(()=>clone.remove(), 420);
 }
 document.addEventListener("touchend", endTabSwipe, {passive:true});
