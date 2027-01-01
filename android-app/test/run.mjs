@@ -210,8 +210,9 @@ async function main() {
   res("Play from headphones / lock screen", mediaState().state === "PLAYING");
 
   // 5. Phone call pauses and resumes
-  sh("adb emu gsm call 5551234"); await sleep(6000);
-  const during = mediaState().state;
+  sh("adb emu gsm call 5551234"); let during = "PLAYING", callState = "";
+  for (let i = 0; i < 15 && during === "PLAYING"; i++) { await sleep(1000); during = mediaState().state; callState = (adb("shell dumpsys telephony.registry").match(/mCallState=(\d)/) || [])[1]; }
+  log("call state " + callState + " (1 = ringing, 2 = in call)");
   sh("adb emu gsm cancel 5551234"); await sleep(8000);
   const after = mediaState().state;
   res("Pauses for a phone call", during !== "PLAYING", during); res("Resumes after the call", after === "PLAYING", after);
