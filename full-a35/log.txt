@@ -1,0 +1,88 @@
+[21:43:52] host kosher-audio--nativetest-ab3ebb46.web.app, scenario full, android 15
+[21:44:01] Performing Streamed Install
+Success
+
+[21:44:41] PASS New website works in Chrome (what the old app uses)
+[21:44:46] PASS Old app data prepared in Chrome
+[21:44:51] PASS Version 10 installs over version 9 (same app) — Success
+[21:45:04] PASS App opens the website inside — https://kosher-audio--nativetest-ab3ebb46.web.app/
+[21:45:04] PASS Phone features available to the page
+[21:45:04] PASS First open asks to bring over the old app's data
+[21:45:05] PASS Start fresh shows a warning that Kids mode won't come over — Start fresh?  Kids mode and its PIN will not come over. Your follows, progress, 
+[21:45:05] PASS Nothing decided yet after the warning — new
+[21:45:05] tapped Bring them over instead
+[21:45:17] move screen: gone
+[21:45:20] after move {"follows":3,"bookmarks":1,"saved":1,"playlists":1,"progress":1,"kids":"4321","theme":"dark","size":"l","dev":"robotdevice1","redl":true,"screen":false,"kidsOn":true}
+[21:45:20] PASS Follows moved
+[21:45:20] PASS Bookmarks moved
+[21:45:20] PASS Favorites moved
+[21:45:20] PASS Playlists moved
+[21:45:20] PASS Listening progress moved
+[21:45:20] PASS Kids mode and PIN moved (Kids mode stays on)
+[21:45:20] PASS Settings moved (Night, text size)
+[21:45:20] PASS Same phone id (no double alerts)
+[21:45:20] PASS Old downloads offered to download again
+[21:45:22] PASS An expired saved move (over 1 hour) is refused and removed — {"saved":200,"imported":null,"applied":null,"gone":404}
+[21:45:27] webview: Chrome/124.0.6367.219
+[21:45:27] PASS Podcasts load in the app
+[21:45:27] player check: state {"id":"","playing":false,"playWhenReady":false,"buffering":false,"ended":false,"position":0,"duration":0,"rate":1} | audio is proxy: true | share fn: function plugin: object
+[21:45:27] playing {"id":"chabad-chassidus:6510350249","dur":1631,"title":"Why Did God Allow Christianity and Islam? Rabbi Tovia Singer on Mashiach | Mashiach Series Special"}
+[21:45:39] after play: {"cur":true,"paused":false,"err":null,"t":10.459999999999999,"toast":"Undo"}
+[21:45:39] PASS Episode plays — {"state":"PLAYING","pos":8743}
+[21:45:40] PASS Lock-screen / notification player shown
+[21:45:40] screen off
+[21:46:40] PASS Keeps playing with the phone locked (1 minute) — 8743 -> 69591
+[21:47:10] PASS Keeps playing in battery saving (Doze) — 69591 -> 99052
+[21:47:15] PASS Forward 30 button — 99052 -> 133911
+[21:47:18] PASS Back 15 button — 133911 -> 121286
+[21:47:20] PASS Pause from headphones / lock screen
+[21:47:23] PASS Play from headphones / lock screen
+[21:47:24] call state 1 (1 = ringing, 2 = in call)
+[21:47:32] PASS Pauses for a phone call — PAUSED
+[21:47:32] PASS Resumes after the call — PLAYING
+[21:47:36] PASS Pauses when headphones/Bluetooth disconnect — PAUSED
+[21:47:43] PASS Player keeps working after leaving the app with Back
+[21:47:49] PASS Coming back to the app shows what's playing — {"playing":true,"cur":true}
+[21:47:52] PASS Download saved on the phone — {"exists":true,"size":26106983}
+[21:47:52] catalog copy: saved true | quota 3737MB used 20MB | sw true
+[21:48:13] load log [time,native,online,sw,noSW]: 47 [["21:44:57",1,1,0,0],["21:45:14",1,1,1,0],["21:45:22",1,1,1,0],["21:47:59",1,0,1,0]]
+[21:48:13] PASS Opens with no internet
+[21:48:13] PASS Plays a downloaded episode with no internet
+[21:48:27] load log after offline [time,native,online,sw,noSW]: [["21:44:57",1,1,0,0],["21:45:14",1,1,1,0],["21:45:22",1,1,1,0],["21:47:59",1,0,1,0],["21:48:22",1,1,1,0]]
+[21:48:30] PASS Share opens the phone's share sheet — topResumedActivity=ActivityRecord{7a22dd4 u0 com.android.intentresolver/.ChooserActivityLauncher t8}
+[21:48:32] microphone check: ok
+[21:48:37] PASS Voice note records and stops — {"rec":true,"ready":true}
+[21:48:37] PASS Alerts: phone gets a notification token — android:djnF
+[21:48:39] push send: 200 {
+  "name": "projects/learning-tracker-ca12f/messages/0:1798840118964160%5f900eab5f900eab"
+}
+
+[21:48:42] PASS Alert arrives on the phone (app in background)
+[21:49:00] link hash #/show/https-anchor-fm-s-10c50ff98-podcast-rss
+[21:49:00] PASS Shared Jewdio link opens inside the app — topResumedActivity=ActivityRecord{3f50ba0 u0 app.jewdio.twa/.MainActivity t8}
+[21:49:10] PASS Opens on slow internet — 8s
+[21:49:12] PASS Plays on slow internet
+[21:49:21] storage after fill: /dev/block/dm-46 5.8G 5.7G   16M 100% /mnt/pass_through/0/emulated
+[21:49:28] PASS Full storage: download fails cleanly (no broken file, app fine) — {"has":false,"files":1,"meta":false,"toast":""}
+[21:49:29] PASS App still running after full storage
+[21:49:53] PASS Speed 3x works — 33590 -> 60581
+[21:50:23] long play PLAYING 144s
+[21:50:53] long play PLAYING 239s
+[21:51:23] long play PLAYING 332s
+[21:51:53] long play PLAYING 418s
+[21:52:23] long play PLAYING 510s
+[21:52:53] long play PLAYING 603s
+[21:53:23] long play PLAYING 689s
+[21:53:53] long play PLAYING 782s
+[21:54:23] long play PLAYING 865s
+[21:54:53] long play PLAYING 960s
+[21:55:23] long play PLAYING 1053s
+[21:55:53] long play PLAYING 1139s
+[21:56:23] long play PLAYING 1231s
+[21:56:53] long play PLAYING 1324s
+[21:57:23] long play PLAYING 1410s
+[21:57:53] long play PLAYING 1503s
+[21:58:24] long play PLAYING 1595s
+[21:58:54] long play STOPPED 1632s
+[21:58:54] PASS Whole long episode played with the phone locked, to the end — {"endState":"STOPPED","played":true,"pos":0}
+[21:58:55] done
