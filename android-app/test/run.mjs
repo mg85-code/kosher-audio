@@ -110,7 +110,9 @@ async function main() {
         localStorage.setItem("kaDeviceId", "robotdevice1");
         if (ep) localStorage.setItem("kosherAudioDownloads", JSON.stringify({ [ep.id]: { size: 1, title: ep.title, audio: ep.audio } }));
       });
-      seeded = true; pg.close(); adb("shell am force-stop com.android.chrome");
+      await sleep(4000);
+      const check = await pg.evaluate(() => localStorage.getItem("kaKidsPin"));
+      seeded = check === "4321"; pg.close(); adb("shell input keyevent 3"); await sleep(5000);
     } catch (e) { log("seed error " + e.message); }
     res("Old app data prepared in Chrome", seeded);
     kill();
@@ -245,7 +247,9 @@ async function main() {
   // 12. Full long episode, locked, start to finish (at 3x speed to fit the test time)
   if (SCEN === "full") {
     await p.evaluate((id) => { playEp(id); }, pick.id); await sleep(4000);
-    await p.evaluate((d) => { audio.playbackRate = 3; audio.currentTime = 5; }, pick.dur);
+    await p.evaluate(() => { applySpeed(3); audio.currentTime = 5; });
+    await sleep(10000); const r1 = mediaState(); await sleep(10000); const r2 = mediaState();
+    res("Speed 3x works", r2.pos - r1.pos > 24000, `${r1.pos} -> ${r2.pos}`);
     adb("shell input keyevent 26");
     const t0 = Date.now(); let endState = "";
     while (Date.now() - t0 < (pick.dur / 3 + 180) * 1000) { await sleep(30000); const s = mediaState(); log(`long play ${s.state} ${Math.round(s.pos / 1000)}s`); endState = s.state; if (s.state !== "PLAYING") break; }

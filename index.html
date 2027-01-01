@@ -3219,7 +3219,7 @@ window.KA_setLocalUpdated = function(ms){ try{ localStorage.setItem("kosherAudio
 function kaNativeAudio(){
   const P = window.Capacitor.Plugins.JewdioPlayer, T = new EventTarget();
   const fire = n=>{ try{ T.dispatchEvent(new Event(n)); }catch(e){} };
-  let src = "", paused = true, pos = 0, dur = NaN, rate = 1, err = null, ready = 0, at = 0, playing = false, vol = 1, endedSent = false, id = "";
+  let rateAt = 0, src = "", paused = true, pos = 0, dur = NaN, rate = 1, err = null, ready = 0, at = 0, playing = false, vol = 1, endedSent = false, id = "";
   P.addListener("state", s=>{
     if(s.id && id && s.id !== id) return;
     if(s.error){ err = {code:4, message:String(s.error)}; ready = 0; fire("error"); return; }
@@ -3232,7 +3232,7 @@ function kaNativeAudio(){
     const p = !s.playWhenReady;
     if(p !== paused){ paused = p; fire(p ? "pause" : "play"); }
     if(playing) fire("playing");
-    if(typeof s.rate === "number" && Math.abs(s.rate - rate) > 0.001){ rate = s.rate; fire("ratechange"); }
+    if(typeof s.rate === "number" && Date.now() - rateAt > 2000 && Math.abs(s.rate - rate) > 0.001){ rate = s.rate; fire("ratechange"); }
     fire("timeupdate");
     if(s.ended && !endedSent){ endedSent = true; paused = true; fire("pause"); fire("ended"); }
   });
@@ -3249,7 +3249,7 @@ function kaNativeAudio(){
     get currentTime(){ return playing ? pos + (Date.now() - at) / 1000 * rate : pos; },
     set currentTime(v){ v = Math.max(0, +v || 0); pos = v; at = Date.now(); endedSent = false; P.seek({position:v}).catch(()=>{}); fire("seeked"); fire("timeupdate"); },
     get duration(){ return dur; },
-    get playbackRate(){ return rate; }, set playbackRate(v){ v = +v || 1; if(Math.abs(v - rate) < 0.001) return; rate = v; P.setRate({rate:v}).catch(()=>{}); fire("ratechange"); },
+    get playbackRate(){ return rate; }, set playbackRate(v){ v = +v || 1; if(Math.abs(v - rate) < 0.001) return; rate = v; rateAt = Date.now(); P.setRate({rate:v}).catch(()=>{}); fire("ratechange"); },
     get defaultPlaybackRate(){ return rate; }, set defaultPlaybackRate(v){},
     get volume(){ return vol; }, set volume(v){ vol = v; },
     get error(){ return err; }, get readyState(){ return ready; },
