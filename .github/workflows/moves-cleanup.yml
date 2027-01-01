@@ -1,0 +1,19 @@
+# Deletes expired one-time moves (jewdioMoves) a few times a day. Free; no Google billing needed.
+name: Clean up expired moves
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/cleanup_moves.mjs
+        env:
+          FIREBASE_SA_LEARNING: ${{ secrets.FIREBASE_SA_LEARNING }}

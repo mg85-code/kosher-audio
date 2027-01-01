@@ -85,19 +85,29 @@ async function main() {
       url = "./#/new";
     }
     if (DRY) { sent++; continue; }
-    const res = await getMessaging().sendEachForMulticast({
-      tokens: live,
-      data: { title, body: String(body).slice(0, 200), url },
-      webpush: { headers: { Urgency: "normal", TTL: "43200" } },
-    });
-    res.responses.forEach((r, i) => {
+    // Tokens from the Android app start with "android:" and get a normal Android notification.
+    // Each phone has one token (saved under its device id), so nobody gets the same alert twice.
+    const web = live.filter((t) => !t.startsWith("android:"));
+    const app = live.filter((t) => t.startsWith("android:"));
+    const record = (res, list) => res.responses.forEach((r, i) => {
       if (r.success) sent++;
       else {
         failed++;
         const code = (r.error && r.error.code) || "";
-        if (/registration-token-not-registered|invalid-registration-token|invalid-argument/.test(code)) bad.add(live[i]);
+        if (/registration-token-not-registered|invalid-registration-token|invalid-argument/.test(code)) bad.add(list[i]);
       }
     });
+    if (web.length) record(await getMessaging().sendEachForMulticast({
+      tokens: web,
+      data: { title, body: String(body).slice(0, 200), url },
+      webpush: { headers: { Urgency: "normal", TTL: "43200" } },
+    }), web);
+    if (app.length) record(await getMessaging().sendEachForMulticast({
+      tokens: app.map((t) => t.slice(8)),
+      notification: { title, body: String(body).slice(0, 200) },
+      data: { url },
+      android: { priority: "normal", ttl: 43200000, notification: { channelId: "new_episodes", color: "#FF4757", icon: "ic_notification_icon" } },
+    }), app);
     await stateRef.set({ last: today, bad: [...bad].slice(-20) }, { merge: true });
   }
   console.log(`${DRY ? "DRY RUN: " : ""}${people} people with alerts on, ${sent} alerts ${DRY ? "would be " : ""}sent, ${failed} failed, ${skipped} already sent today.`);

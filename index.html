@@ -22,6 +22,9 @@
 <meta name="twitter:description" content="The only free Frum podcasts app. 2,400+ frum podcasts and 640,000+ episodes: shiurim, Chassidus, halacha, history and interviews, with men's and women's sections.">
 <meta name="twitter:image" content="https://jewdio.app/og-card.jpg">
 <meta name="theme-color" content="#ffffff" id="themeMeta">
+<script>window.KA_NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());try{if(/JewdioApp\//.test(navigator.userAgent)){var LL=JSON.parse(localStorage.getItem("kaLoadLog")||"[]");LL.push([new Date().toISOString().slice(11,19),window.KA_NATIVE?1:0,navigator.onLine?1:0,!!(navigator.serviceWorker&&navigator.serviceWorker.controller)?1:0,localStorage.getItem("kaNoSW")||0]);localStorage.setItem("kaLoadLog",JSON.stringify(LL.slice(-12)));}}catch(e){}
+if(/JewdioApp\//.test(navigator.userAgent)&&!window.KA_NATIVE){/* In the app, but an old Android WebView opened a saved copy without the app's phone features: stop using saved copies in this app and reload. */try{localStorage.setItem("kaNoSW","1");if(navigator.onLine&&navigator.serviceWorker&&!sessionStorage.getItem("kaSwFix")){sessionStorage.setItem("kaSwFix","1");navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister();}));}).then(function(){location.reload();});}}catch(e){}}
+if(window.KA_NATIVE){document.documentElement.classList.add("ka-native");try{if(localStorage.getItem("kaMoveChecked")!=="1")document.documentElement.classList.add("ka-moving");}catch(e){}try{var SH=window.Capacitor.Plugins.Share;if(SH)navigator.share=function(d){d=d||{};return SH.share({title:d.title||"Jewdio",text:d.text||"",url:d.url||"",dialogTitle:"Share"});};}catch(e){}}</script>
 <script>(function(){try{var t=localStorage.getItem("kaTheme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){}})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -164,7 +167,7 @@ main>h2.sec:first-child{margin-top:14px}
 .linkbtn{background:none; border:none; padding:0; color:var(--accent); font:inherit; font-weight:600; cursor:pointer}
 .showcard img, .ep img, .showhead img, .lrntile img{opacity:0; transition:opacity .15s ease}
 .showcard img.ld, .ep img.ld, .showhead img.ld, .lrntile img.ld{opacity:1}
-main.kafx{animation:kaview .2s ease-out both}
+main.kafx{animation:kaview .2s ease-out backwards}
 @keyframes kaview{from{opacity:.35; transform:translateY(5px)} to{opacity:1; transform:none}}
 @media (prefers-reduced-motion: reduce){ .showcard img, .ep img, .showhead img{transition:none} main.kafx{animation:none} }
 details.epmore>summary{list-style:none; cursor:pointer; color:var(--accent); font-weight:600; font-size:14px; padding:2px 0 12px 76px}
@@ -1026,6 +1029,25 @@ header.top{padding-top:14px}
 .searchrow input{min-height:46px; padding-top:10px; padding-bottom:10px}
 .greet{font-size:clamp(22px, 6.6vw, 27px); margin:14px 0 10px}
 /* Polish, Jan 2027: sizes in line with Spotify / Apple Podcasts. */
+.mvrem{position:relative; display:flex; flex-direction:column; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 40px 14px 14px; margin:6px 0 4px}
+.mvrem b{display:block; font-size:15px; color:var(--head)} .mvrem span{display:block; font-size:13px; color:var(--muted); margin-top:2px}
+.mvrem .bigbtn{align-self:flex-start; min-height:38px; padding:0 18px; margin:0}
+.mvrem .mvx{position:absolute; top:6px; right:6px; width:34px; height:34px; border:0; background:none; color:var(--muted); font-size:20px}
+.redl{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin:0 0 12px; display:flex; flex-direction:column; gap:4px}
+.redl b{font-size:15px; color:var(--head)} .redl span{font-size:13px; color:var(--muted)}
+.redl div{display:flex; gap:8px; margin-top:8px} .redl .bigbtn,.redl .gbtn{flex:1; min-height:40px; margin:0}
+html.ka-moving body>*:not(#kaMoveScreen){visibility:hidden}
+/* Player title: tall symbols like | from the hidden third line peeked under the second line. Hide just that sliver. */
+#fp .fp-t{-webkit-mask-image:linear-gradient(#000 calc(100% - .11em), transparent calc(100% - .11em)); mask-image:linear-gradient(#000 calc(100% - .11em), transparent calc(100% - .11em))}
+/* One-time move screen (app) */
+#kaMoveScreen{position:fixed; inset:0; z-index:300; background:var(--bg); display:grid; place-items:center; padding:24px; text-align:center}
+#kaMoveScreen .kamv{max-width:340px}
+#kaMoveScreen .kamv-i{font-size:21px; font-weight:800; color:var(--head); margin-bottom:8px}
+#kaMoveScreen p{color:var(--muted); font-size:14.5px; line-height:1.5; margin:0 0 20px}
+#kaMoveScreen .kamv-b{display:block; width:100%; min-height:46px; border:0; border-radius:999px; background:var(--accent); color:#fff; font:inherit; font-size:15px; font-weight:600; margin:0 0 8px}
+#kaMoveScreen p b{color:var(--head)}
+#kaMoveScreen .kamv-warn{color:var(--accent); font-weight:600}
+#kaMoveScreen .kamv-l{display:block; width:100%; min-height:42px; border:0; background:none; color:var(--muted); font:inherit; font-size:14.5px}
 /* Sort menu */
 #sortMenu{top:34px!important; min-width:176px!important; padding:5px!important; border-radius:12px!important; box-shadow:0 10px 30px rgba(0,0,0,.14)!important}
 #sortMenu button{align-items:center; min-height:40px; padding:8px 12px!important; border-radius:8px; font-size:14px!important; font-weight:500}
@@ -1787,8 +1809,28 @@ function mixBody(){
 /* ---------- New-episode alerts (opt-in, signed-in, never on Shabbos or Yom Tov) ---------- */
 const KA_VAPID = "BJrkztdS9Dqm8RJvHJ6y-0RmqOVBds45zQhG25ypVmK_BNGM-MPFNq98D1K-Th8AD48mEgwPSJjOPJ7IFpgZ6UE"; // Web Push public key from Firebase (Learning Tracker > Cloud Messaging). Empty = alerts hidden.
 function deviceId(){ try{ let d = localStorage.getItem("kaDeviceId"); if(!d){ d = Math.random().toString(36).slice(2,12) + Date.now().toString(36); localStorage.setItem("kaDeviceId", d); } return d; }catch(e){ return "web"; } }
-function pushSupported(){ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
-function pushOnHere(){ const t = (lib.prefs.pushTokens || {})[deviceId()]; return !!t && typeof Notification !== "undefined" && Notification.permission === "granted"; }
+const KA_PN = ()=> window.KA_NATIVE && window.Capacitor.Plugins.PushNotifications;
+function pushSupported(){ return !!KA_PN() || ("serviceWorker" in navigator && "PushManager" in window && "Notification" in window); }
+function pushOnHere(){ const t = (lib.prefs.pushTokens || {})[deviceId()]; if(KA_PN()) return !!t && String(t).indexOf("android:") === 0; return !!t && typeof Notification !== "undefined" && Notification.permission === "granted"; }
+/* App alerts: Android notifications. The token is saved under this phone's id, so it replaces
+   any old Chrome alert for the same phone (no double alerts). */
+async function pushTurnOnNative(){
+  const PN = KA_PN();
+  try{
+    let p = await PN.checkPermissions(); if(p.receive !== "granted") p = await PN.requestPermissions();
+    if(p.receive !== "granted"){ kaToast("Alerts are blocked. Allow notifications for Jewdio in your phone settings."); return; }
+    try{ await PN.createChannel({id:"new_episodes", name:"New episodes", description:"One alert a day for podcasts you follow. Never on Shabbos.", importance:3}); }catch(e){}
+    const token = await new Promise((res, rej)=>{ let done = false;
+      PN.addListener("registration", t=>{ if(!done){ done = true; res(t.value); } });
+      PN.addListener("registrationError", e=>{ if(!done){ done = true; rej(e); } });
+      PN.register(); setTimeout(()=>{ if(!done){ done = true; rej(new Error("timeout")); } }, 15000); });
+    lib.prefs.pushTokens = Object.assign({}, lib.prefs.pushTokens || {}, {[deviceId()]: "android:" + token});
+    store.set(lib); kaToast("Alerts are on."); render();
+  }catch(e){ kaToast("Could not turn on alerts here. Please try again."); }
+}
+if(window.KA_NATIVE && window.Capacitor.Plugins.PushNotifications){ try{
+  window.Capacitor.Plugins.PushNotifications.addListener("pushNotificationActionPerformed", a=>{ const u = a && a.notification && a.notification.data && a.notification.data.url; if(u && /^\.?\/?#\//.test(u)){ location.hash = u.replace(/^\.?\/?/, ""); } });
+}catch(e){} }
 function alertsBody(){
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   if(!pushSupported()) return `<p class="sethint">${ios && !standalone ? "On iPhone, first add Jewdio to your Home Screen (tap Share, then Add to Home Screen), open it from there, and turn alerts on." : "This browser can't receive alerts."}</p>`;
@@ -1797,6 +1839,7 @@ function alertsBody(){
   return `<p class="sethint">One alert a day for podcasts you follow. Never on Shabbos.</p><button type="button" class="bigbtn" data-pushon="1">Turn on alerts</button>`;
 }
 async function pushTurnOn(){
+  if(KA_PN()) return pushTurnOnNative();
   try{
     if(!window.KA_pushToken) throw new Error("not ready");
     const perm = await Notification.requestPermission();
@@ -1811,7 +1854,8 @@ async function pushTurnOn(){
 async function pushTurnOff(){
   const t = Object.assign({}, lib.prefs.pushTokens || {}); delete t[deviceId()];
   lib.prefs.pushTokens = t; store.set(lib);
-  try{ if(window.KA_pushToken) await window.KA_pushToken(KA_VAPID, await navigator.serviceWorker.ready, true); }catch(e){}
+  if(KA_PN()){ try{ await KA_PN().unregister(); }catch(e){} }
+  else try{ if(window.KA_pushToken) await window.KA_pushToken(KA_VAPID, await navigator.serviceWorker.ready, true); }catch(e){}
   kaToast("Alerts are off."); render();
 }
 /* Android app download. Paused while a fixed app is built (the current one crashes on open). */
@@ -1977,7 +2021,8 @@ function isDownloaded(id){ return !!dlMeta[id]; }
 function downloadEp(id){
   const x = epById(id); if(!x) return Promise.resolve(false);
   if(dlMeta[id]){ kaToast("Already downloaded. Find it in your Library."); return Promise.resolve(true); }
-  if(!("caches" in window) || !window.fetch){ kaToast("Downloads are not available in this browser."); return Promise.resolve(false); }
+  const ND = window.KA_NATIVE && window.Capacitor.Plugins.JewdioDownloads;
+  if(!ND && (!("caches" in window) || !window.fetch)){ kaToast("Downloads are not available in this browser."); return Promise.resolve(false); }
   const t = x.ep.title.length > 42 ? x.ep.title.slice(0, 42) + "\u2026" : x.ep.title;
   kaToast("Downloading: " + t);
   const done = size=>{
@@ -1986,6 +2031,8 @@ function downloadEp(id){
     kaToast("Downloaded. It will play offline.");
     return true;
   };
+  // In the app, episodes are saved by the phone itself, so they play with no internet.
+  if(ND) return ND.download({id, url: kaSecureAudio(x.ep.audio)}).then(r=> done(r && r.size || 0)).catch(()=>{ kaToast("This episode could not be downloaded. Please try again."); return false; });
   return fetch(kaSecureAudio(x.ep.audio)).then(r=>{ if(!r.ok) throw new Error("http " + r.status); return r.blob(); })
     .then(blob=> caches.open(DL_CACHE)
       .then(c=> c.put(x.ep.audio, new Response(blob, {headers: {"Content-Type": blob.type || "audio/mpeg"}})))
@@ -2000,11 +2047,13 @@ function deleteDownload(id){
   const m = dlMeta[id];
   delete dlMeta[id]; dlSave();
   const done = ()=>{ syncDlUI(); render(); kaToast("Download deleted."); };
+  if(window.KA_NATIVE && window.Capacitor.Plugins.JewdioDownloads){ window.Capacitor.Plugins.JewdioDownloads.remove({id}).then(done, done); return; }
   if(m && m.audio && "caches" in window){
     caches.open(DL_CACHE).then(c=> c.delete(m.audio)).then(done, done);
   } else done();
 }
 function dlResolveSrc(ep){
+  if(window.KA_NATIVE) return Promise.resolve(ep.audio); // the app's player finds the saved file by itself
   if(!dlMeta[ep.id] || !("caches" in window)) return Promise.resolve(ep.audio);
   const savedAudio = dlMeta[ep.id].audio;
   if(!/^https?:\/\//i.test(savedAudio || '')) return Promise.resolve(ep.audio);
@@ -2112,7 +2161,7 @@ function applyHash(){
   if(m[1] === "show"){ const s0 = showById(m[2]); if(s0 && inSection(s0)) openShowId = m[2]; else if(!s0 || s0.hidden) setTimeout(()=>kaToast("This podcast is no longer available."), 600); }
   else {
     const s = showById(episodeShowId(m[2])); if(s && inSection(s)) openShowId=s.id;
-    const ready = epById(m[2]) ? Promise.resolve(true) : loadArchive(s?.id);
+    const ready = epById(m[2]) ? Promise.resolve(true) : loadArchive(s && s.id);
     ready.then(()=>{
       const x = epById(m[2]); if(!x && epKnownGone(m[2])){ kaToast("This episode is no longer available."); return; }
       if(!x || openShowId !== x.show.id || !visibleEp(x.show, x.ep)) return;
@@ -2419,6 +2468,19 @@ function homeRow(title, shows, cat){
   shows = other.slice(0,3).concat(daf.slice(0,1), other.slice(3,7), daf.slice(1), other.slice(7));
   return `<div class="hrowh"><h2 class="sec">${esc(title)}</h2>${cat ? `<button type="button" class="seeall" data-gocat="${esc(cat)}">See all</button>` : ""}</div><div class="hrow" data-noswipe>` + shows.slice(0,12).map(s=>showCard(s)).join("") + `</div>`;
 }
+/* Before the new app comes out: remind people who use the old app without signing in.
+   Off until KA_MOVE_REMIND_FROM (or kaForceRemind=1 for testing). */
+const KA_MOVE_REMIND_FROM = "2099-01-01";
+function kaMoveReminder(){
+  try{
+    if(window.KA_NATIVE || window.KA_signedIn || kidsMode()) return "";
+    const force = localStorage.getItem("kaForceRemind") === "1";
+    if(!force && new Date().toISOString().slice(0,10) < KA_MOVE_REMIND_FROM) return "";
+    if(!/Android/i.test(navigator.userAgent) || localStorage.getItem("kaRemindOff") === "1") return "";
+    if(!(lib.follows.length || lib.recent.length || (lib.playlists || []).length)) return "";
+    return `<div class="mvrem"><div><b>A new Jewdio app is coming</b><span>Sign in so your follows and progress are saved to your account.</span></div><button type="button" class="bigbtn" data-signinrow="1">Sign in</button><button type="button" class="mvx" data-remindoff="1" aria-label="Hide">\u00D7</button></div>`;
+  }catch(e){ return ""; }
+}
 function renderHome(){
   const hydrateHome = loadEpisodeArchives(lib.recent); if(hydrateHome) hydrateHome.then(()=>{ if(tab==="home" && !openShowId && !query && !menuOpen) renderHome(); });
   const cont = lib.recent.map(id=>epById(id)).filter(x=>x && visibleEp(x.show, x.ep) && isInProgress(x.ep.id)).slice(0,4);
@@ -2440,6 +2502,7 @@ function renderHome(){
     const ep = shortcutEp;
     h += `<button type="button" class="newline" data-play="${ep.id}">${esc(shortcut.title)} · ${esc(ep.title)}</button>`;
   }
+  h += kaMoveReminder();
   if(cont.length){ h += `<div class="hrowh"><h2 class="sec">Continue Listening</h2></div><div class="eplist contlist">` +
     cont.map(x=>epRow(x.show,x.ep,{nodesc:true,removable:true})).join("") + `</div>`; }
   h += mixCard();
@@ -2468,7 +2531,7 @@ function renderHome(){
   h += holidayRow();
   if(!kidsMode()) h += `<button type="button" class="hometopics" data-intopen="1">${ints.length ? "Change your topics" : "Choose your topics"}</button>`;
   if(!noSponsor()) h += `<button type="button" class="sponsorline sponsorcta2" data-sponsoropen="1"><span class="st" style="margin-top:0">Sponsor a day</span></button>`;
-  if(KA_APK_READY && /Android/i.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches && !document.referrer.startsWith("android-app://")) h += `<a class="dlapp" href="dl/jewdio.apk"><span class="dlic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span><span class="dlt"><b>Download the app</b><small>Free for Android</small></span></a>`;
+  if(!window.KA_NATIVE && KA_APK_READY && /Android/i.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches && !document.referrer.startsWith("android-app://")) h += `<a class="dlapp" href="dl/jewdio.apk"><span class="dlic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span><span class="dlt"><b>Download the app</b><small>Free for Android</small></span></a>`;
   main.innerHTML = h;
   maybeAskInterests();
 }
@@ -2532,8 +2595,8 @@ function renderNew(){
 let openSet = "";
 function savedSetName(){ return (window.KA_profileName || "").slice(0,40).trim(); }
 function settingsAccountName(){
-  const u=window.KASYNC?.user;
-  if(!u?.uid||typeof u.displayName!=="string")return "";
+  const u=window.KASYNC && window.KASYNC.user;
+  if(!(u && u.uid)||typeof u.displayName!=="string")return "";
   const name=u.displayName.trim().split(/\s+/u)[0]||"";
   return name.includes("@")?"":Array.from(name).slice(0,40).join("");
 }
@@ -2611,7 +2674,7 @@ function renderMenu(){
   
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://");
-  if(/Android/i.test(navigator.userAgent) && !inApp) G.push(["help", acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app.</p><a class="bigbtn" href="dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`)]);
+  if(/Android/i.test(navigator.userAgent) && !inApp && !window.KA_NATIVE) G.push(["help", acc("apk","Android App", KA_APK_READY ? `<div class="setplain"><div class="apkcard"><p class="acctnote">Free Android app.</p><a class="bigbtn" href="dl/jewdio.apk">Get the Android app</a></div></div>` : `<div class="setplain"><div class="apkcard"><p class="acctnote">A new version of the Android app is on its way.</p>${installHint()}</div></div>`)]);
   if(!noSponsor()) G.push(["help", acc("sup","Support Jewdio", `<p class="acctnote">Sponsor a day or a week of Jewdio.</p><button class="bigbtn" type="button" data-sponsoropen="1">Sponsor a day</button>`)]);
   G.push(["help", acc("fb","Feedback", `<button class="bigbtn" type="button" data-feedback="1">Send Feedback</button>`)]);
   const GROUPS = [["listen","Listening"],["look","Look and feel"],["dl","Downloads and alerts"],["family","Family"],["help","Help and info"]];
@@ -2703,6 +2766,10 @@ function renderLibrary(){
   const sec = (title, body, open) => { const key = Object.keys(LICONS).find(k=>title.startsWith(k)) || "";
     return `<details class="libsec"${open?" open":""}><summary><span class="lic">${LICONS[key]||""}</span><span>${title}</span><span class="lchev" aria-hidden="true">\u203a</span></summary><div class="libbody">${body}</div></details>`; };
   let h = `<div class="greet" style="margin-top:10px">Library</div><button type="button" class="libsettings libacct" data-libsettings="1"><span class="libacct-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><circle cx="12" cy="9.8" r="3.3"/><path d="M5.9 18.6c1.4-2.3 3.5-3.4 6.1-3.4s4.7 1.1 6.1 3.4"/></svg></span><span class="stxt"><b>Account and settings</b><small id="libAcctSub">${window.KA_signedIn ? "Signed in" + (window.KASYNC && window.KASYNC.user && window.KASYNC.user.email ? " as " + esc(window.KASYNC.user.email) : "") : "Not signed in"}</small></span><span class="chev" aria-hidden="true">\u203a</span></button>`;
+  // Downloads from the old app (Chrome) can't move; offer to download them again.
+  let redl = {}; try{ redl = JSON.parse(localStorage.getItem("kaRedownload") || "{}"); }catch(e){}
+  const redlIds = Object.keys(redl).filter(id=>!dlMeta[id]);
+  if(window.KA_NATIVE && redlIds.length) h += `<div class="redl"><b>${redlIds.length} download${redlIds.length===1?"":"s"} from the old app</b><span>Download them again to play offline.</span><div><button type="button" class="bigbtn" data-redl="go">Download again</button><button type="button" class="gbtn" data-redl="no">Not now</button></div></div>`;
   const sy = siyumSection();
   if(sy) h += sec("My Siyumim <span class=\"cnt\">(" + (lib.siyumim||[]).filter(y=>!y.fin).length + " going)</span>", sy, true);
   const lst = learningStats();
@@ -3065,7 +3132,7 @@ function refreshShowArchive(id){
     const search = document.getElementById('showSearch');
     const focused = document.activeElement === search;
     renderShow(id,true);
-    if(focused) document.getElementById('showSearch')?.focus({preventScroll:true});
+    if(focused) (document.getElementById('showSearch')||{focus:function(){}}).focus({preventScroll:true});
   });
 }
 // Updating episode actions should not navigate or reset a show's current position.
@@ -3073,9 +3140,9 @@ function renderEpisodeMutation(){
   if(!openShowId || menuOpen){render();return;}
   const y=window.scrollY, active=document.activeElement;
   const attrs=['data-save','data-menu','data-play'];
-  const attr=attrs.find(a=>active?.hasAttribute(a));
-  const sel=active?.id==='showSearch' ? '#showSearch' : attr ? '['+attr+'="'+CSS.escape(active.getAttribute(attr))+'"]' : '';
-  const selection=active?.id==='showSearch' ? [active.selectionStart,active.selectionEnd] : null;
+  const attr=attrs.find(a=>active && active.hasAttribute(a));
+  const sel=(active && active.id)==='showSearch' ? '#showSearch' : attr ? '['+attr+'="'+CSS.escape(active.getAttribute(attr))+'"]' : '';
+  const selection=(active && active.id)==='showSearch' ? [active.selectionStart,active.selectionEnd] : null;
   renderShow(openShowId,true);
   const next=sel && main.querySelector(sel);
   if(next){next.focus({preventScroll:true});if(selection && selection[0]!==null)next.setSelectionRange(...selection);}
@@ -3156,7 +3223,51 @@ window.KA_localUpdated = function(){ try{ return parseInt(localStorage.getItem("
 window.KA_setLocalUpdated = function(ms){ try{ localStorage.setItem("kosherAudioLibUpdated", String(ms)); }catch(e){} };
 
 /* ---------- player ---------- */
-const audio = $("#audio");
+/* In the Jewdio Android app, audio plays in the phone's own player (locked screen,
+   lock-screen buttons, Bluetooth, calls). This object behaves like the <audio> element
+   so the rest of the page works the same. Everywhere else the normal <audio> is used. */
+function kaNativeAudio(){
+  const P = window.Capacitor.Plugins.JewdioPlayer, T = new EventTarget();
+  const fire = n=>{ try{ T.dispatchEvent(new Event(n)); }catch(e){} };
+  let rateAt = 0, src = "", paused = true, pos = 0, dur = NaN, rate = 1, err = null, ready = 0, at = 0, playing = false, vol = 1, endedSent = false, id = "";
+  P.addListener("state", s=>{
+    if(s.id && id && s.id !== id) return;
+    if(s.error){ err = {code:4, message:String(s.error)}; ready = 0; fire("error"); return; }
+    const hadDur = dur > 0;
+    if(s.duration > 0) dur = s.duration;
+    if(typeof s.position === "number"){ pos = s.position; at = Date.now(); }
+    playing = !!s.playing;
+    if(dur > 0 && !hadDur){ ready = 4; fire("loadedmetadata"); fire("durationchange"); }
+    if(s.buffering) ready = Math.min(ready || 2, 2); else if(dur > 0) ready = 4;
+    const p = !s.playWhenReady;
+    if(p !== paused){ paused = p; fire(p ? "pause" : "play"); }
+    if(playing) fire("playing");
+    if(typeof s.rate === "number" && Date.now() - rateAt > 2000 && Math.abs(s.rate - rate) > 0.001){ rate = s.rate; fire("ratechange"); }
+    fire("timeupdate");
+    if(s.ended && !endedSent){ endedSent = true; paused = true; fire("pause"); fire("ended"); }
+  });
+  const meta = ()=>{ try{ const x = cur; if(!x) return {}; const art = x.ep.image || x.show.image || ""; return {id:x.ep.id, title:x.ep.title || "", artist:x.show.title || "", artwork: art ? thumb(art, 600) : ""}; }catch(e){ return {}; } };
+  const o = {
+    addEventListener:(n,f,opt)=>T.addEventListener(n,f,opt), removeEventListener:(n,f,opt)=>T.removeEventListener(n,f,opt),
+    get src(){ return src; },
+    set src(v){ src = String(v || ""); err = null; ready = 1; pos = 0; dur = NaN; paused = true; endedSent = false; const m = meta(); id = m.id || src;
+      P.load({id, url:src, title:m.title || "", artist:m.artist || "", artwork:m.artwork || "", position:0, rate, autoplay:false}).then(()=>{ if(ready < 2) ready = 2; }).catch(()=>{ err = {code:4, message:"load"}; fire("error"); }); },
+    load(){ if(src){ const keep = pos; o.src = src; if(keep > 0) o.currentTime = keep; } },
+    play(){ endedSent = false; if(paused){ paused = false; fire("play"); } return P.play().catch(()=>{}); },
+    pause(){ if(!paused){ paused = true; fire("pause"); } P.pause().catch(()=>{}); },
+    get paused(){ return paused; },
+    get currentTime(){ return playing ? pos + (Date.now() - at) / 1000 * rate : pos; },
+    set currentTime(v){ v = Math.max(0, +v || 0); pos = v; at = Date.now(); endedSent = false; P.seek({position:v}).catch(()=>{}); fire("seeked"); fire("timeupdate"); },
+    get duration(){ return dur; },
+    get playbackRate(){ return rate; }, set playbackRate(v){ v = +v || 1; if(Math.abs(v - rate) < 0.001) return; rate = v; rateAt = Date.now(); P.setRate({rate:v}).catch(()=>{}); fire("ratechange"); },
+    get defaultPlaybackRate(){ return rate; }, set defaultPlaybackRate(v){},
+    get volume(){ return vol; }, set volume(v){ vol = v; },
+    get error(){ return err; }, get readyState(){ return ready; },
+    buffered:{ get length(){ return dur > 0 ? 1 : 0; }, end(){ return dur > 0 ? dur : 0; }, start(){ return 0; } }
+  };
+  return o;
+}
+const audio = window.KA_NATIVE && window.Capacitor.Plugins && window.Capacitor.Plugins.JewdioPlayer ? kaNativeAudio() : $("#audio");
 let cur = null; // {show, ep}
 let curSpeed = (typeof lib.speed === "number" && lib.speed >= 0.5 && lib.speed <= 3) ? lib.speed : 1;
 function fmtSpeed(v){ return (Math.round(v * 100) / 100).toFixed(2).replace(/0$/, "") + "x"; }
@@ -3396,6 +3507,25 @@ $("#speedTicks").addEventListener("click", e=>{
   applySpeed(parseFloat(b.dataset.speed), true);
 });
 $("#speedDone").addEventListener("click", ()=>$("#speedSheet").classList.add("hidden"));
+/* Opening or closing the speed / sleep panel resizes the player. Slide the picture and text to their new
+   places instead of jumping (remember where they were just before the tap, then animate from there). */
+(function(){
+  const sel = ["#fpImg","#fpTitle","#fpShow",".fp-seekrow",".fp-ctl"];
+  let before = null;
+  const grab = ()=>{ const fp = document.getElementById("fp"); if(!fp || !fp.classList.contains("show")) { before = null; return; }
+    before = sel.map(q=>{ const el = fp.querySelector(q); return el ? [el, el.getBoundingClientRect()] : null; }).filter(Boolean); };
+  document.addEventListener("click", grab, true);
+  const mo = new MutationObserver(()=>{
+    if(!before || matchMedia("(prefers-reduced-motion: reduce)").matches){ before = null; return; }
+    const list = before; before = null;
+    list.forEach(([el, r0])=>{ const r1 = el.getBoundingClientRect(); if(!r1.width || !r0.width) return;
+      const dx = r0.left - r1.left, dy = r0.top - r1.top, sx = r0.width / r1.width, sy = r0.height / r1.height;
+      if(Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < .01 && Math.abs(sy - 1) < .01) return;
+      el.animate([{transformOrigin:"0 0", transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`},{transformOrigin:"0 0", transform:"none"}],{duration:260, easing:"cubic-bezier(.22,.9,.28,1)", composite:"add"});
+    });
+  });
+  ["speedSheet","sleepSheet"].forEach(id=>{ const el = document.getElementById(id); if(el) mo.observe(el, {attributes:true, attributeFilter:["class"]}); });
+})();
 // tapping the big speed number goes straight back to normal speed
 $("#speedVal").addEventListener("click", ()=>{ applySpeed(1, true); });
 document.addEventListener("click", e=>{
@@ -3546,7 +3676,7 @@ document.addEventListener("pointerdown", e=>{
   const op = t.closest("[data-open]"); if(op){ loadArchive(op.dataset.open); return; }
   const er = t.closest(".ep, .eptile, [data-play]"); if(er){ const pb = er.matches("[data-play]") ? er : er.querySelector("[data-play]"); const x = pb && epById(pb.dataset.play); if(x && x.ep.audio) kaWarmHost(x.ep.audio); if(x){ const a = x.ep.image || x.show.image; if(a) (new Image()).src = thumb(a, 600); } }
 }, {passive:true, capture:true});
-document.getElementById("search")?.addEventListener("focus", ()=>{ try{ arcMeta().catch(()=>{}); }catch(e){} }, {once:true});
+(document.getElementById("search")||{addEventListener:function(){}}).addEventListener("focus", ()=>{ try{ arcMeta().catch(()=>{}); }catch(e){} }, {once:true});
 // When the phone is idle and on a good connection, fetch the full episode lists of the
 // podcasts you follow, so opening them is instant. Skipped on Data Saver or slow networks.
 setTimeout(function warmFollowed(){
@@ -3885,7 +4015,7 @@ function openSheet(id, trigger){
   $("#shPlayNext").focus({preventScroll:true});
 }
 function closeSheet(){
-  if(sheetTrigger?.isConnected) sheetTrigger.focus({preventScroll:true});
+  if(sheetTrigger && sheetTrigger.isConnected) sheetTrigger.focus({preventScroll:true});
   sheetTrigger = null;
   $("#epSheet").classList.remove("show");
   $("#epSheet").setAttribute("aria-hidden", "true");
@@ -4165,6 +4295,13 @@ document.addEventListener("click", e=>{
     lib.prefs.hidePlayed = !lib.prefs.hidePlayed;
     showShown = 20; store.set(lib); render(); return; }
   const rm = e.target.closest("[data-remove]"); if(rm){ removeFromRecent(rm.dataset.remove); return; }
+  if(e.target.closest("[data-remindoff]")){ try{ localStorage.setItem("kaRemindOff", "1"); }catch(err){} tabCache.home = null; render(); return; }
+  const rdl = e.target.closest("[data-redl]"); if(rdl){
+    let redl = {}; try{ redl = JSON.parse(localStorage.getItem("kaRedownload") || "{}"); }catch(err){}
+    try{ localStorage.removeItem("kaRedownload"); }catch(err){}
+    if(rdl.dataset.redl === "go"){ const ids = Object.keys(redl).filter(id=>!dlMeta[id]); kaToast("Downloading " + ids.length + " episode" + (ids.length===1?"":"s") + "\u2026");
+      (async()=>{ for(const id of ids){ const x = epById(id); if(x) await downloadEp(id); } })(); }
+    render(); return; }
   const tsb = e.target.closest("[data-textsize]"); if(tsb){
     try{ localStorage.setItem("kaTextSize", tsb.dataset.textsize); }catch(err){} kaApplyTextSize();
     document.querySelectorAll("#textSeg button").forEach(x=>{ x.classList.toggle("on", x===tsb); x.setAttribute("aria-pressed", x===tsb); }); return; }
@@ -4233,7 +4370,7 @@ document.addEventListener("click", e=>{
   const hb = e.target.closest("[data-hist]"); if(hb){ query = hb.dataset.hist; const si2 = document.getElementById("search"); if(si2) si2.value = query; render(); return; }
   if(e.target.closest("[data-sponsoropen]")){ openSponsor(); return; }
   if(e.target.closest("[data-gohome]")){ e.preventDefault(); goHome(); return; }
-  if(e.target.closest("[data-beta]")){ if(kidsMode()) kaToast("Jewdio is in beta."); else document.querySelector("[data-feedback]")?.click(); return; }
+  if(e.target.closest("[data-beta]")){ if(kidsMode()) kaToast("Jewdio is in beta."); else (document.querySelector("[data-feedback]")||{click:function(){}}).click(); return; }
   if(e.target.closest("[data-sponsorclose]") || e.target.closest("#spCancel")){ closeSponsor(); return; }
   const sk = e.target.closest("[data-spkind]"); if(sk){ spKind = sk.dataset.spkind;
     document.querySelectorAll("[data-spkind]").forEach(b=>b.classList.toggle("on", b===sk));
@@ -4318,7 +4455,7 @@ try{ history.scrollRestoration = "manual"; }catch(e){} // the app puts you back 
  "openClaim","closeClaim","openPlSheet","closePlSheet","closeShare","openLearnPick","closeLearnPick","openSiyumStart","closeSiyumStart",
  "showSiyumDone","openCar","closeCar","openEpPage","closeEpPage","switchTab","enterShow","backFromShow"].forEach(name=>{
   const fn = window[name]; if(typeof fn !== "function" || fn.__kaBack) return;
-  const fx = ["switchTab","enterShow","backFromShow"].includes(name);
+  const fx = ["enterShow","backFromShow"].includes(name); // switchTab has its own slide; two animations at once made it jump
   const w = function(){ const r = fn.apply(this, arguments); try{ kaSyncBack(); kaMarkLoaded(); if(fx && !window.__kaNoFx) kaViewFx(); }catch(e){} return r; };
   w.__kaBack = true; window[name] = w;
 });
@@ -4364,7 +4501,10 @@ function switchTab(name, dir, fromX){
     main.getAnimations().forEach(a=>a.cancel());
     const kzs = parseFloat(getComputedStyle(main).zoom) || 1;
     const from = (fromX!==undefined && fromX!==null) ? 'translate3d(' + (fromX/kzs) + 'px,0,0)' : dir ? 'translateX(' + (dir>0?Math.min(innerWidth*0.55,320):-Math.min(innerWidth*0.55,320)) + 'px)' : 'translateY(5px)';
-    main.style.transform=from; requestAnimationFrame(()=>requestAnimationFrame(()=>{ main.style.transform=''; main.animate([{transform:from},{transform:'translate3d(0,0,0)'}],{duration:(fromX!==undefined&&fromX!==null)?300:320,easing:'cubic-bezier(.22,.9,.28,1)'}); }));
+    const gen = ++kaSwGen; main.classList.remove("kafx"); main.style.transform=from;
+    // Start the slide right away (no empty frames); the start position is held until it begins.
+    const an = main.animate([{transform:from},{transform:'translate3d(0,0,0)'}],{duration:(fromX!==undefined&&fromX!==null)?300:320,easing:'cubic-bezier(.22,.9,.28,1)',fill:'backwards'});
+    an.ready.then(()=>{ if(gen === kaSwGen) main.style.transform=''; }).catch(()=>{ if(gen === kaSwGen) main.style.transform=''; });
   }
 }
 $("#tabs").addEventListener("click", e=>{
@@ -4373,8 +4513,17 @@ $("#tabs").addEventListener("click", e=>{
 });
 /* Swipe left/right to move between tabs. Vertical scrolling, chip rows,
    inputs, the player, sheets and open shows keep their own gestures. */
-let tabSwipe = null;
+let tabSwipe = null; var kaSwGen = 0, kaSwTimer = 0;
+/* A new swipe while the last one is still sliding: finish the old slide at once, so nothing jumps. */
+function kaSettleSwipe(){
+  kaSwGen++; clearTimeout(kaSwTimer);
+  main.getAnimations().forEach(a=>{ try{ a.finish(); }catch(e){ a.cancel(); } });
+  document.querySelectorAll(".kaSwClone").forEach(c=>c.remove());
+  main.classList.remove("kafx");
+  main.style.transition=""; main.style.transform=""; main.style.opacity="";
+}
 document.addEventListener("touchstart", e=>{
+  if(tabSwipe && tabSwipe.raf) cancelAnimationFrame(tabSwipe.raf);
   tabSwipe = null;
   if(e.touches.length !== 1) return;
   if(menuOpen || openShowId || openPlaylistId || query) return;
@@ -4386,6 +4535,7 @@ document.addEventListener("touchstart", e=>{
   const t = e.touches[0];
   // Sideways rows (podcast rows on Home etc.): the row scrolls first; at its end the swipe moves to the next tab.
   const row = e.target.closest("[data-noswipe],.chips,.hrow");
+  if(document.querySelector(".kaSwClone") || main.getAnimations().length || main.style.transform) kaSettleSwipe();
   tabSwipe = {x:t.clientX, y:t.clientY, at:Date.now(), dx:0, locked:false, row};
 }, {passive:true});
 document.addEventListener("touchmove", e=>{
@@ -4400,12 +4550,12 @@ document.addEventListener("touchmove", e=>{
     }
     tabSwipe.locked = true;
   }
-  if(tabSwipe && tabSwipe.row && !tabSwipe.locked && tabSwipe.row.scrollLeft !== (tabSwipe.sl0 ?? (tabSwipe.sl0 = tabSwipe.row.scrollLeft))) tabSwipe.rowMoved = true;
+  if(tabSwipe && tabSwipe.row && !tabSwipe.locked && tabSwipe.row.scrollLeft !== (tabSwipe.sl0 != null ? tabSwipe.sl0 : (tabSwipe.sl0 = tabSwipe.row.scrollLeft))) tabSwipe.rowMoved = true;
   if(tabSwipe.locked){
     tabSwipe.dx = dx;
     const order = tabOrder(); const i = order.indexOf(tab);
     const atEdge = (dx > 0 && i === 0) || (dx < 0 && i === order.length - 1);
-    const move = atEdge ? dx * 0.3 : dx; main.style.willChange = "transform";
+    const move = atEdge ? dx * 0.3 : dx; main.style.willChange = "transform"; if(main.classList.contains("kafx")) main.classList.remove("kafx");
     tabSwipe.move=move; if(!tabSwipe.raf) tabSwipe.raf=requestAnimationFrame(()=>{ if(tabSwipe){tabSwipe.raf=0; main.style.transform="translate3d("+(tabSwipe.move/(parseFloat(getComputedStyle(main).zoom)||1))+"px,0,0)";} });
     
   }
@@ -4421,18 +4571,18 @@ function endTabSwipe(e){
   if(!locked || dt > 1200 || (Math.abs(dx) < 64 && !flick) || next < 0 || next >= order.length){
     main.style.transition = "transform .28s cubic-bezier(.22,.9,.28,1)";
     main.style.transform = "translate3d(0,0,0)"; main.style.opacity = "";
-    setTimeout(()=>{ main.style.transition = ""; main.style.transform=""; main.style.willChange=""; }, 300);
+    clearTimeout(kaSwTimer); kaSwTimer = setTimeout(()=>{ main.style.transition = ""; main.style.transform=""; main.style.willChange=""; }, 300);
     return;
   }
   const W = main.offsetWidth || innerWidth, rect = main.getBoundingClientRect();
-  const clone = main.cloneNode(true); clone.removeAttribute("id");
+  const clone = main.cloneNode(true); clone.removeAttribute("id"); clone.classList.add("kaSwClone");
   const kz = parseFloat(getComputedStyle(main).zoom) || 1;
   clone.style.cssText = "position:fixed;left:"+(rect.left/kz)+"px;top:"+(rect.top/kz)+"px;width:"+(rect.width/kz)+"px;height:"+(innerHeight/kz)+"px;zoom:"+kz+";overflow:hidden;contain:layout paint;margin:0;z-index:40;pointer-events:none;background:var(--bg);will-change:transform;transform:translate3d("+(dx/kz)+"px,0,0)";
   document.body.appendChild(clone);
   main.style.transition = ""; main.style.transform = ""; main.style.opacity = "";
   switchTab(order[next], dx < 0 ? 1 : -1, dx + (dx < 0 ? W : -W));
   const endX = dx < 0 ? -W : W;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{ clone.animate([{transform:"translate3d("+(dx/kz)+"px,0,0)"},{transform:"translate3d("+(endX/kz)+"px,0,0)"}],{duration:300,easing:"cubic-bezier(.22,.9,.28,1)"}).onfinish = ()=>clone.remove(); }));
+  clone.animate([{transform:"translate3d("+(dx/kz)+"px,0,0)"},{transform:"translate3d("+(endX/kz)+"px,0,0)"}],{duration:300,easing:"cubic-bezier(.22,.9,.28,1)",fill:"forwards"}).onfinish = ()=>clone.remove();
   setTimeout(()=>clone.remove(), 420);
 }
 document.addEventListener("touchend", endTabSwipe, {passive:true});
@@ -4538,8 +4688,17 @@ async function loadCatalog(){
   catalogState = "loading";
   if(!menuOpen) renderCatalogStatus();
   try{
-    const response = await fetch("episodes.json", {cache:"no-cache"});
-    if(!response.ok) throw Error("catalog");
+    let response;
+    try{
+      response = await fetch("episodes.json", {cache:"no-cache"});
+      if(!response.ok) throw Error("catalog");
+      // In the app: keep our own copy of the catalog so it opens, and downloads play, with no internet.
+      if(window.KA_NATIVE && "caches" in window){ const copy = response.clone(); caches.open("ka-native-catalog").then(c=>c.put("/episodes.json", copy)).catch(()=>{}); }
+    }catch(err){
+      const hit = window.KA_NATIVE && "caches" in window ? await caches.open("ka-native-catalog").then(c=>c.match("/episodes.json")).catch(()=>null) : null;
+      if(!hit) throw err;
+      response = hit;
+    }
     const d = await response.json();
     if(!Array.isArray(d.shows) || !d.shows.length) throw Error("catalog");
     DATA=d; for(const s of d.shows){ s.title=catalogText(s.title); s.author=catalogText(s.author); s.description=catalogText(s.description); for(const e of s.episodes){ e.title=catalogText(e.title); e.description=catalogText(e.description); } }
@@ -4562,14 +4721,14 @@ async function loadCatalog(){
       (async ()=>{ for(const id of todo){ try{ await downloadEp(id); }catch(e){} } })();
     }
   }catch(e){
-    catalogState = "error";
+    catalogState = "error"; window.KA_catalogErr = String(e && (e.stack || e.message) || e).slice(0, 300);
     if(!menuOpen) renderCatalogStatus();
   }finally{ main.removeAttribute("aria-busy"); }
 }
 loadCatalog();
 
 /* ---------- service worker (app shell + offline) ---------- */
-if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
+if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getItem("kaNoSW") === "1"; }catch(e){ return false; } })() && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
   window.addEventListener("load", ()=>{
     let swWanted = false, nextWorker = null, offered = false;
     const alreadyControlled = !!navigator.serviceWorker.controller;
@@ -5377,7 +5536,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           });
         });
       });
-      document.getElementById("kaSignOut").addEventListener("click", function () { if (FB) FB.A.signOut(FB.auth); });
+      document.getElementById("kaSignOut").addEventListener("click", function () { if (FB) FB.A.signOut(FB.auth); try { if (window.KA_NATIVE && window.Capacitor.Plugins.FirebaseAuthentication) window.Capacitor.Plugins.FirebaseAuthentication.signOut(); } catch (e) {} });
       var verifyBtn = document.getElementById("kaVerifyEmail");
       if (verifyBtn) verifyBtn.addEventListener("click", function () {
         verifyBtn.disabled = true; msg("Sending confirmation email...");
@@ -5491,6 +5650,20 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     });
     document.getElementById("kaGoogle").addEventListener("click", function () {
       if (needFb()) return;
+      // In the Jewdio app: Android's own Google sign-in (Google blocks sign-in inside app web views).
+      var NA = window.KA_NATIVE && window.Capacitor.Plugins.FirebaseAuthentication;
+      if (NA) {
+        msg("Opening Google...");
+        NA.signInWithGoogle().then(function (r) {
+          var tok = r && r.credential && r.credential.idToken;
+          if (!tok) throw new Error("Sign-in was cancelled.");
+          return FB.A.signInWithCredential(FB.auth, FB.A.GoogleAuthProvider.credential(tok));
+        }).then(function () { msg(""); }).catch(function (e) {
+          var t = String((e && (e.message || e.code)) || "");
+          msg(/cancel/i.test(t) ? "Sign-in was cancelled." : cleanErr(e));
+        });
+        return;
+      }
       var ua = navigator.userAgent || "";
       if (/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|; wv\)/i.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari|CriOS|FxiOS/.test(ua) && !matchMedia("(display-mode: standalone)").matches)) {
         msg("Google does not allow sign-in inside this app's browser. Open Jewdio in Chrome or Safari, or use email.");
@@ -5864,6 +6037,129 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       status("Sync unavailable on this device");
     }
   })();
+})();
+</script>
+
+<script>
+/* ---------- One-time move from the old Jewdio app (Chrome) to the new Jewdio app ----------
+   Chrome side (?kaMove=<random code>): saves this phone's Jewdio data under that code and
+   sends you back to the app. App side: reads it with the same code, then deletes it.
+   The link carries only the random code: no sign-in details and no personal information.
+   If anything fails, nothing is deleted and you can try again. */
+(function(){
+  var KEY = "AIzaSyBJjCZcFEtLb2XbntweJBIxOs2kgQFA0uU", PROJ = "learning-tracker-ca12f";
+  var SKIP = /^(firebase:|kaPop$|kaHebcal$|kaHebHol$|kaSplashDay$|kaOpenMode$|kaBadgeSeen$|kaFbAt$|kaSpAt$|kaFeedbackSeenIds$|kosherAudioLibUpdated$)/;
+  function docUrl(code){ return "https://firestore.googleapis.com/v1/projects/" + PROJ + "/databases/(default)/documents/jewdioMoves/" + code; }
+  function token(){ return Promise.resolve(""); } // no sign-in: the random code is the key
+  function screen(title, text, btns){
+    var d = document.getElementById("kaMoveScreen");
+    if(!d){ d = document.createElement("div"); d.id = "kaMoveScreen"; document.body.appendChild(d); }
+    d.innerHTML = '<div class="kamv"><div class="kamv-i">' + title + '</div><p>' + text + '</p>' + (btns || "") + '</div>';
+    return d;
+  }
+  window.KA_moveScreen = screen;
+
+  // Chrome side
+  var qs = new URLSearchParams(location.search), code = qs.get("kaMove");
+  if(code && !window.KA_NATIVE){
+    if(!/^[0-9a-f]{48}$/.test(code)) return;
+    window.KA_MOVING_OUT = true;
+    var back = function(){ location.href = "intent://move#Intent;scheme=jewdio;package=app.jewdio.twa;end"; };
+    var go = function(){
+      screen("Moving to the new app\u2026", "Bringing your follows, progress, playlists, bookmarks and settings.");
+      var data = {};
+      try{ for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(!SKIP.test(k)) data[k] = localStorage.getItem(k); } }catch(e){}
+      var json = JSON.stringify({v:1, at:Date.now(), data:data});
+      if(json.length > 850000){ delete data.kaSearchHist; json = JSON.stringify({v:1, at:Date.now(), data:data}); }
+      token().then(function(t){
+        return fetch(docUrl(code) + "?currentDocument.exists=false", {method:"PATCH", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({fields:{data:{stringValue:json}, at:{integerValue:String(Date.now())}, expireAt:{timestampValue:new Date(Date.now() + 3600000).toISOString()}}})});
+      }).then(function(r){ if(!r.ok) throw new Error("save " + r.status);
+        screen("Done", "Going back to the Jewdio app\u2026", '<button type="button" class="kamv-b" id="kaMvBack">Back to the app</button>');
+        document.getElementById("kaMvBack").onclick = back; setTimeout(back, 700);
+      }).catch(function(){
+        screen("Could not move", "Nothing was deleted. Go back to the Jewdio app and tap Try again.", '<button type="button" class="kamv-b" id="kaMvBack">Back to the app</button>');
+        document.getElementById("kaMvBack").onclick = back;
+      });
+    };
+    if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+    return;
+  }
+
+  // App side
+  if(!window.KA_NATIVE || !window.Capacitor.Plugins.JewdioApp){ document.documentElement.classList.remove("ka-moving"); return; }
+  // Never leave the app hidden: if the check takes too long, show the app.
+  setTimeout(function(){ if(!document.getElementById("kaMoveScreen")) document.documentElement.classList.remove("ka-moving"); }, 8000);
+  // Status bar icons follow Day/Night.
+  try{ var SB = window.Capacitor.Plugins.SystemBars; if(SB){ var setBars = function(){ SB.setStyle({style: document.documentElement.dataset.theme === "dark" ? "DARK" : "LIGHT"}).catch(function(){}); };
+    setBars(); new MutationObserver(setBars).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]}); } }catch(e){}
+  try{ if(sessionStorage.getItem("kaMovedNow")){ sessionStorage.removeItem("kaMovedNow"); setTimeout(function(){ if(window.kaToast) kaToast("Everything from the old app is here.");
+    // Had new-episode alerts in the old app: move them to the app, so the same phone never gets them twice.
+    try{ var t = (lib.prefs.pushTokens || {})[deviceId()]; if(t && String(t).indexOf("android:") !== 0 && typeof pushTurnOnNative === "function") setTimeout(function(){ pushTurnOnNative().catch(function(){}); }, 2500); }catch(e){}
+  }, 1500); } }catch(e){}
+  var A = window.Capacitor.Plugins.JewdioApp;
+  function importMove(code){
+    return token().then(function(t){
+      return fetch(docUrl(code), {headers:(t ? {Authorization:"Bearer " + t} : {})}).then(function(r){
+        if(r.status === 404) return null;
+        if(!r.ok) throw new Error("read " + r.status);
+        return r.json().then(function(j){
+          // A saved move is only good for one hour: an old one is refused and removed.
+          var exp = j.fields.expireAt && Date.parse(j.fields.expireAt.timestampValue), at = j.fields.at && Number(j.fields.at.integerValue);
+          if(!(exp > Date.now()) || !(at > Date.now() - 3600000)){ fetch(docUrl(code), {method:"DELETE", headers:(t ? {Authorization:"Bearer " + t} : {})}).catch(function(){}); return null; }
+          var payload = JSON.parse(j.fields.data.stringValue), d = payload.data || {};
+          // Downloads can't move (the files stay in Chrome); remember them so they can be downloaded again.
+          try{ var dl = JSON.parse(d.kosherAudioDownloads || "{}"); var ids = Object.keys(dl); if(ids.length) d.kaRedownload = JSON.stringify(dl); delete d.kosherAudioDownloads; }catch(e){ delete d.kosherAudioDownloads; }
+          Object.keys(d).forEach(function(k){ try{ localStorage.setItem(k, d[k]); }catch(e){} });
+          return fetch(docUrl(code), {method:"DELETE", headers:(t ? {Authorization:"Bearer " + t} : {})}).catch(function(){}).then(function(){ return true; });
+        });
+      });
+    });
+  }
+  window.KA_moveTest = {importMove: importMove, token: token, docUrl: docUrl};
+  function askStart(){
+    screen("Welcome to the Jewdio app", "Bring over your follows, progress, playlists, bookmarks, settings and Kids mode from the old app.",
+      '<button type="button" class="kamv-b" id="kaMvGo">Bring them over</button><button type="button" class="kamv-l" id="kaMvFresh">Start fresh</button>');
+    document.getElementById("kaMvGo").onclick = start;
+    document.getElementById("kaMvFresh").onclick = confirmFresh;
+  }
+  // "Start fresh" never happens by accident: a second screen says what will be left behind.
+  function confirmFresh(){
+    screen("Start fresh?", "<b>Kids mode and its PIN will not come over.</b> Your follows, progress, playlists, bookmarks and settings from the old app will not come over either.<br><br>If you signed in on the old app, signing in here brings back what's saved to your account.",
+      '<button type="button" class="kamv-b" id="kaMvBackToMove">Bring them over instead</button><button type="button" class="kamv-l kamv-warn" id="kaMvFreshYes">Start fresh anyway</button>');
+    document.getElementById("kaMvBackToMove").onclick = start;
+    document.getElementById("kaMvFreshYes").onclick = function(){ A.setTransferState({state:"fresh"}).then(done); };
+  }
+  function done(){ try{ localStorage.setItem("kaMoveChecked", "1"); }catch(e){} var d = document.getElementById("kaMoveScreen"); if(d) d.remove(); document.documentElement.classList.remove("ka-moving"); }
+  var polling = 0;
+  function start(){
+    A.openTransfer().then(function(r){
+      screen("Moving\u2026", "One moment. Chrome is sending your Jewdio data to the app.", '<button type="button" class="kamv-l" id="kaMvCancel">Cancel</button>');
+      document.getElementById("kaMvCancel").onclick = function(){ clearInterval(polling); failed(); };
+      var tries = 0; clearInterval(polling);
+      polling = setInterval(function(){
+        if(++tries > 60){ clearInterval(polling); failed(); return; }
+        importMove(r.code).then(function(ok){ if(!ok) return; clearInterval(polling);
+          A.setTransferState({state:"done"}).then(function(){ try{ localStorage.setItem("kaMoveChecked", "1"); }catch(e){} sessionStorage.setItem("kaMovedNow", "1"); location.reload(); });
+        }).catch(function(){});
+      }, 2000);
+    }).catch(function(){ A.setTransferState({state:"fresh"}).then(done); });
+  }
+  function failed(){
+    screen("Could not bring it over", "Nothing was deleted. You can try again, or sign in to get everything from your account.",
+      '<button type="button" class="kamv-b" id="kaMvGo">Try again</button><button type="button" class="kamv-l" id="kaMvFresh">Start fresh</button>');
+    document.getElementById("kaMvGo").onclick = start;
+    document.getElementById("kaMvFresh").onclick = confirmFresh;
+  }
+  A.info().then(function(i){
+    if(i.transferState !== "new"){ done(); return; }
+    if(!i.hasBrowser || i.upgraded === false){ A.setTransferState({state:"fresh"}).then(done); return; }
+    // Someone who already used the app (or signed in) doesn't need the move.
+    var has = false; try{ var l = JSON.parse(localStorage.getItem("kosherAudioLib") || "{}"); has = (l.follows || []).length > 0 || !!localStorage.getItem("kaKidsPin"); }catch(e){}
+    if(has){ A.setTransferState({state:"fresh"}).then(done); return; }
+    document.documentElement.classList.add("ka-moving");
+    askStart();
+  }).catch(done);
 })();
 </script>
 </body>

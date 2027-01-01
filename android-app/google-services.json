@@ -1,0 +1,63 @@
+{
+  "project_info": {
+    "project_number": "823203705737",
+    "project_id": "learning-tracker-ca12f",
+    "storage_bucket": "learning-tracker-ca12f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:823203705737:android:dca16ce5350373af21a758",
+        "android_client_info": {
+          "package_name": "app.jewdio.twa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "823203705737-couv64u2520ndmk032vuh3l23o5q87nr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.jewdio.twa",
+            "certificate_hash": "36b688e33a274262307026d9b06bdd419f94fadd"
+          }
+        },
+        {
+          "client_id": "823203705737-ku9j430lg513dhsb143805bj01gpvbb2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.jewdio.twa",
+            "certificate_hash": "be41b2f48f43794ee0254bb2f5271af55199bf3d"
+          }
+        },
+        {
+          "client_id": "823203705737-ptvtli6i26jvv2cbf6rhjeagapqj3ai3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.jewdio.twa",
+            "certificate_hash": "e9eac04ddd493d6851565d7dedb017fb8a0a15fd"
+          }
+        },
+        {
+          "client_id": "823203705737-0llh10uolmm8edic7188eegn4o9qua96.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAd4ENiYBcf8BdJqCiBmn1VYipAeYKccyg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "823203705737-0llh10uolmm8edic7188eegn4o9qua96.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

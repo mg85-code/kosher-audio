@@ -1,0 +1,47 @@
+# Builds the Jewdio Android app (Capacitor + native Media3 player), unsigned.
+# The signing key never comes here; the file is signed privately.
+name: Android native build
+on:
+  push:
+    branches: [native-app]
+    paths: ['android-app/**', '.github/workflows/android-native.yml']
+  workflow_dispatch:
+    inputs:
+      webHost:
+        description: 'Website the app opens (jewdio.app, or a test copy)'
+        default: 'jewdio.app'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Prepare
+        working-directory: android-app
+        env:
+          WEB_HOST: ${{ inputs.webHost || vars.NATIVE_TEST_HOST || 'jewdio.app' }}
+        run: |
+          npm ci --no-audit --no-fund
+          node -e "const f='capacitor.config.json',c=require('./'+f);c.server.url='https://'+process.env.WEB_HOST;c.server.allowNavigation=[process.env.WEB_HOST];c.android.webContentsDebuggingEnabled=(process.env.WEB_HOST!=='jewdio.app');require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+          sed -i "s#https://jewdio.app/#https://$WEB_HOST/#g" www/offline.html www/index.html && npx cap sync android
+          echo "WEB_HOST=$WEB_HOST" >> $GITHUB_ENV
+      - name: Build (unsigned)
+        working-directory: android-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon -PwebHost=$WEB_HOST bundleRelease assembleRelease 2>&1 | tail -60
+          ls -la app/build/outputs/bundle/release app/build/outputs/apk/release
+      - name: Save
+        if: always()
+        run: |
+          mkdir -p /tmp/o
+          cp android-app/android/app/build/outputs/bundle/release/*.aab /tmp/o/jewdio-10-unsigned.aab 2>/dev/null || true
+          cp android-app/android/app/build/outputs/apk/release/*.apk /tmp/o/jewdio-10-unsigned.apk 2>/dev/null || true
+          echo "$WEB_HOST" > /tmp/o/webhost.txt
+          cd /tmp/o && git init -q && git config user.name bot && git config user.email bot@users.noreply.github.com && git checkout -q -b r && git add -A && git commit -qm "native build" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:native-build-${{ env.WEB_HOST == 'jewdio.app' && 'live' || 'test' }}
