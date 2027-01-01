@@ -1,0 +1,43 @@
+# Robot test of the new Jewdio app on Android emulators. Test key only (not the real signing key).
+name: Native app test
+on:
+  push:
+    branches: [native-test]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: full-a35, api: 35, scen: full, profile: pixel_7 }
+          - { name: long-a35, api: 35, scen: long, profile: pixel_7 }
+          - { name: small-a29, api: 29, scen: basic, profile: Nexus One }
+          - { name: basic-a36, api: 36, scen: basic, profile: pixel_7 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Setup
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          cd t && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i playwright@1.49.1 >/dev/null
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot
+          script: cd t && node run.mjs "$(cat ../host.txt)" ../out/${{ matrix.name }} ${{ matrix.scen }}
+      - name: Save results
+        if: always()
+        run: |
+          mkdir -p /tmp/res && cp -r out/* /tmp/res/ || true
+          cd /tmp/res && git init -q && git config user.name bot && git config user.email bot@users.noreply.github.com && git checkout -q -b r && git add -A && git commit -qm "${{ matrix.name }}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:native-test-results-${{ matrix.name }}
