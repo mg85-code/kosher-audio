@@ -148,7 +148,7 @@ async function main() {
       // "Start fresh" must warn first, and offer a way back
       await p.click("#kaMvFresh"); await sleep(800); await shot("02b-start-fresh-warning");
       const warn = await p.evaluate(() => { const d = document.getElementById("kaMoveScreen"); return d ? d.innerText : ""; });
-      res("Start fresh shows a warning that Kids mode won't come over", /Kids mode and its PIN will not come over/.test(warn) && !!document, warn.slice(0, 80).replace(/\n/g, " "));
+      res("Start fresh shows a warning that Kids mode won't come over", /Kids mode and its PIN will not come over/.test(warn), warn.slice(0, 80).replace(/\n/g, " "));
       const still = await p.evaluate(async () => { const i = await Capacitor.Plugins.JewdioApp.info(); return i.transferState; });
       res("Nothing decided yet after the warning", still === "new", still);
       await p.click("#kaMvBackToMove"); log("tapped Bring them over instead");
@@ -163,6 +163,14 @@ async function main() {
       res("Settings moved (Night, text size)", st.theme === "dark" && st.size === "l");
       res("Same phone id (no double alerts)", st.dev === "robotdevice1");
       res("Old downloads offered to download again", st.redl);
+      // A saved move older than one hour must be refused (and removed)
+      const exp = await p.evaluate(async () => { const M = window.KA_moveTest, t = await M.token(); const code = Array.from(crypto.getRandomValues(new Uint8Array(24))).map((b) => b.toString(16).padStart(2, "0")).join("");
+        const old = Date.now() - 2 * 3600000;
+        const w = await fetch(M.docUrl(code) + "?currentDocument.exists=false", { method: "PATCH", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ fields: { data: { stringValue: JSON.stringify({ v: 1, data: { kaTheme: "light", kaExpiredTest: "1" } }) }, at: { integerValue: String(old) }, expireAt: { timestampValue: new Date(old + 3600000).toISOString() } } }) });
+        const r = await M.importMove(code); await new Promise((x) => setTimeout(x, 1500));
+        const gone = (await fetch(M.docUrl(code), { headers: { Authorization: "Bearer " + t } })).status;
+        return { saved: w.status, imported: r, applied: localStorage.getItem("kaExpiredTest"), gone }; });
+      res("An expired saved move (over 1 hour) is refused and removed", exp.saved === 200 && !exp.imported && !exp.applied && exp.gone === 404, JSON.stringify(exp));
       // turn Kids mode off for the rest of the test (with the PIN)
       await p.evaluate(() => { localStorage.removeItem("kaKidsPin"); location.reload(); }); await sleep(5000);
     }
