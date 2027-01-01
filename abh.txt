@@ -1,0 +1,4 @@
+211:        implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+54:    compileSdkVersion 36
+59:        targetSdkVersion 36
+60:        versionCode 9
