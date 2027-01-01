@@ -1,0 +1,4 @@
+NOT FOUND Swipe up to open|Open Jewdio
+tapped 'Skip'
+tapped-first-tile
+NOT FOUND ^Resume$|^Listen$

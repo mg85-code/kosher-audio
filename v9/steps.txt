@@ -1,0 +1,4 @@
+NOT FOUND Swipe up to open|Open Jewdio
+NOT FOUND ^Skip$
+tapped-first-tile
+tapped 'Resume'

@@ -1,0 +1,300 @@
+I/IntentFilterIntentOp( 1399): Verifying IntentFilter. verificationId:5 scheme:"https" hosts:"g.co" package:"com.android.wallpaper". [CONTEXT service_id=244 ]
+I/ActivityManager(  559): Force stopping app.jewdio.twa appid=10209 user=0: from pid 2846
+I/AppsFilter(  559): interaction: PackageSetting{b1db1eb com.android.microdroid.empty_payload/10204} -> PackageSetting{e9c8b48 app.jewdio.twa/10209} BLOCKED
+D/PackageUpdatedTask( 1182): Package updated: mOp=ADD packages=[app.jewdio.twa]
+D/PackageUpdatedTask( 1182): Package updated: mOp=UPDATE packages=[app.jewdio.twa]
+I/AppLinksUtilsV1( 1399): Legacy cross-profile verification enabled [CONTEXT service_id=244 ]
+I/AiAiEcho( 1412): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is added.].
+I/AiAiEcho( 1412): AppFetcherImpl onPackageChanged app.jewdio.twa.
+I/AiAiEcho( 1412): AppIndexer Package:[app.jewdio.twa] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1412): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is updated.].
+W/GetConfigSnapshotOp( 1220): Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox [CONTEXT service_id=51 ]
+I/ActivityTaskManager(  559): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+V/WindowManagerShell(  907): Transition requested (#10): android.os.BinderProxy@1a062ba TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=44290 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@53ae56b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{7bc78c8 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 10 }
+I/AppsFilter(  559): interaction: PackageSetting{b1db1eb com.android.microdroid.empty_payload/10204} -> PackageSetting{bfda87 app.jewdio.twa/10209} BLOCKED
+I/TopTaskTracker( 1182): onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity }
+I/ActivityManager(  559): Start proc 2869:app.jewdio.twa/u0a209 for next-top-activity {app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+I/AppWidgetServiceImpl(  559): Updating package stopped masked state for uid 10209 package app.jewdio.twa isStopped false
+I/AppWidgetServiceImpl(  559): Updating package stopped masked state for uid 10209 package app.jewdio.twa isStopped false
+I/app.jewdio.twa( 2869): Using CollectorTypeCMC GC.
+W/app.jewdio.twa( 2869): Unexpected CPU variant for x86: x86_64.
+W/app.jewdio.twa( 2869): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+E/app.jewdio.twa( 2869): Not starting debugger since process cannot load the jdwp agent.
+W/ziparchive( 2869): Unable to open '/data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.dm': No such file or directory
+W/ziparchive( 2869): Unable to open '/data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.dm': No such file or directory
+W/app.jewdio.twa( 2869): Entry not found
+W/ziparchive( 2869): Unable to open '/data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.dm': No such file or directory
+W/ziparchive( 2869): Unable to open '/data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.dm': No such file or directory
+W/app.jewdio.twa( 2869): Entry not found
+D/nativeloader( 2869): Configuring clns-7 for other apk /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk:/data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk:/data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.jewdio.twa
+D/BatterySettingsMigrateChecker( 1079): invoke verifySaverConfiguration()
+D/BatterySettingsMigrateChecker( 1079): invoke verifyOptimizationModes()
+I/HeterodyneSyncScheduler( 1220): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+D/TWALauncherActivity( 2869): Using url from Manifest: https://jewdio.app/
+W/GetConfigSnapshotOp( 1220): Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=51 ]
+D/ShortcutService(  559): rescanPackageIfNeeded 0@app.jewdio.twa, forceRescan=false , isNewApp=false
+D/ShortcutService(  559): Package app.jewdio.twa has 0 manifest shortcut(s), and 0 share target(s)
+D/ShortcutService(  559): Package app.jewdio.twa updated, version -1 -> 8
+D/ShortcutService(  559): Package app.jewdio.twa: publishing manifest shortcuts
+D/ShortcutService(  559): app.jewdio.twa: last reset=0, now=1798769459102, last=1798769439417: resetting
+D/CoreBackPreview(  559): Window{ca72361 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9fba55, mPriority=0, mIsAnimationCallback=false}
+D/ShortcutService(  559): Getting shortcuts for launcher= com.android.systemuiuser=0 pkg=app.jewdio.twa
+D/ShortcutService(  559): Saving package item app.jewdio.twa to /data/system_ce/0/shortcut_service/packages/app.jewdio.twa.xml
+D/ShortcutService(  559): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+D/ShortcutService(  559): Getting shortcuts for launcher= com.google.android.apps.nexuslauncheruser=0 pkg=app.jewdio.twa
+I/ImeTracker(  559): app.jewdio.twa:12133b78: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+I/ImeTracker(  559): app.jewdio.twa:12133b78: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/ActivityTaskManager(  559): Displayed app.jewdio.twa/.LauncherActivity for user 0: +727ms
+V/WindowManager(  559): Sent Transition (#10) createdAt=01-01 02:10:58.742 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=44290 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5c75c42 Task{b13b908 #8 type=standard A=10209:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{10a9453 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 10 }
+V/WindowManager(  559):         {WCT{RemoteToken{5c75c42 Task{b13b908 #8 type=standard A=10209:app.jewdio.twa}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=8)/@0x3d54d2e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 taskParent=-1}
+I/GoogleInputMethodService( 1325): GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=app.jewdio.twa, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+W/PackageConfigPersister(  559): App-specific configuration not found for packageName: app.jewdio.twa and userId: 0
+D/TwaLauncher( 2869): Storing delegation token for established TWA session (provider=com.android.chrome).
+W/gle.android.gms( 1399): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 2 weak references
+W/gle.android.gms( 1399): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 2 weak references
+W/gle.android.gms( 1399): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 2 weak references
+I/IntentFilterIntentOp( 1399): Verifying IntentFilter. verificationId:6 scheme:"https" hosts:"jewdio.app" package:"app.jewdio.twa". [CONTEXT service_id=244 ]
+I/AppLinksUtilsV1( 1399): Legacy cross-profile verification enabled [CONTEXT service_id=244 ]
+D/TwaLauncher( 2869): Launching Trusted Web Activity.
+V/WindowManagerShell(  907): Transition requested (#11): android.os.BinderProxy@f04cbb1 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=2 lastActiveTime=45665 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@700d896} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{75e1c17 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+I/ActivityTaskManager(  559): START u0 {act=android.intent.action.VIEW dat=https://jewdio.app/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10209 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+D/CarrierSvcBindHelper( 1077): onPackageAdded: app.jewdio.twa
+D/ImsResolver( 1077): maybeAddedImsService, packageName: app.jewdio.twa
+D/CarrierSvcBindHelper( 1077): onPackageModified: app.jewdio.twa
+D/ImsResolver( 1077): maybeAddedImsService, packageName: app.jewdio.twa
+D/CarrierSvcBindHelper( 1077): onHandleForceStop: [app.jewdio.twa]
+I/ActivityTaskManager(  559): START u0 {act=android.intent.action.VIEW dat=https://jewdio.app/... flg=0x810000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity (has extras)} with LAUNCH_MULTIPLE from uid 10145 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+W/ogle.android.as( 1412): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/ogle.android.as( 1412): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/ogle.android.as( 1412): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+I/SafetyLabelChangedBroadcastReceiver(  918): received broadcast packageName: app.jewdio.twa, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+V/WindowManagerShell(  907): onTransitionReady (#11) android.os.BinderProxy@f04cbb1: {id=11 t=OPEN f=0x0 trk=0 opt={t=CUSTOM enterResId=0 exitResId=0} r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{8374951 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x889752b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1 bc=ffffffff component=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{9fb18fa u0 app.jewdio.twa/.LauncherActivity)/@0xe7c2d88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 bc=ffffffff component=app.jewdio.twa/.LauncherActivity}]}
+V/WindowManagerShell(  907): Transition doesn't have explicit remote, search filters for match for {id=11 t=OPEN f=0x0 trk=0 opt={t=CUSTOM enterResId=0 exitResId=0} r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{8374951 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x889752b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1 bc=ffffffff component=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{9fb18fa u0 app.jewdio.twa/.LauncherActivity)/@0xe7c2d88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 bc=ffffffff component=app.jewdio.twa/.LauncherActivity}]}
+V/WindowManagerShell(  907): start default transition animation, info = {id=11 t=OPEN f=0x0 trk=0 opt={t=CUSTOM enterResId=0 exitResId=0} r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{8374951 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x889752b sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1 bc=ffffffff component=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{9fb18fa u0 app.jewdio.twa/.LauncherActivity)/@0xe7c2d88 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 bc=ffffffff component=app.jewdio.twa/.LauncherActivity}]}
+V/WindowManager(  559): Sent Transition (#11) createdAt=01-01 02:11:00.124 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=2 lastActiveTime=45665 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5c75c42 Task{b13b908 #8 type=standard A=10209:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{ab32ab0 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=true appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+V/WindowManager(  559):         {null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{9fb18fa u0 app.jewdio.twa/.LauncherActivity)/@0xcaa346f sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 bc=ffffffff component=app.jewdio.twa/.LauncherActivity}
+D/CoreBackPreview(  559): Window{ca72361 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback null
+W/InputManager-JNI(  559): Input channel object 'ca72361 app.jewdio.twa/app.jewdio.twa.LauncherActivity (client)' was disposed without first being removed with the input manager!
+I/TWAConnectionPool( 2916): Found app.jewdio.twa.DelegationService to handle request for https://jewdio.app/
+I/Blockstore( 1399): [DataStoreImpl] Clearing Blockstore Data for package app.jewdio.twa [CONTEXT service_id=258 ]
+D/ShortcutService(  559): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+I/AppsFilter(  559): interaction: PackageSetting{b1db1eb com.android.microdroid.empty_payload/10204} -> PackageSetting{2ccfcf8 app.jewdio.twa/10209} BLOCKED
+D/ProfileInstaller( 2869): Installing profile for app.jewdio.twa
+I/AiAiEcho( 1412): AppFetcherImpl onPackageChanged app.jewdio.twa.
+I/AiAiEcho( 1412): AppIndexer Package:[app.jewdio.twa] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1412): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is updated.].
+W/gle.android.gms( 1399): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/gle.android.gms( 1399): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/gle.android.gms( 1399): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+D/ShortcutService(  559): changing package: app.jewdio.twa userId0
+D/ShortcutService(  559): handlePackageChanged: app.jewdio.twa user=0
+D/ShortcutService(  559): rescanPackageIfNeeded 0@app.jewdio.twa, forceRescan=true , isNewApp=false
+D/ShortcutService(  559): Package app.jewdio.twa has 0 manifest shortcut(s), and 0 share target(s)
+D/ShortcutService(  559): Package app.jewdio.twa updated, version 8 -> 8
+D/ShortcutService(  559): Package app.jewdio.twa: publishing manifest shortcuts
+D/CarrierSvcBindHelper( 1077): onPackageModified: app.jewdio.twa
+D/PackageUpdatedTask( 1182): Package updated: mOp=UPDATE packages=[app.jewdio.twa]
+D/ShortcutService(  559): Saving package item app.jewdio.twa to /data/system_ce/0/shortcut_service/packages/app.jewdio.twa.xml
+W/s.nexuslauncher( 1182): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/s.nexuslauncher( 1182): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/s.nexuslauncher( 1182): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+I/artd    (  709): /data/app/~~HwN-oFGFMGk9kH5EfKgkgw==/com.android.chrome-bRaWnWmI2zFMD7y8GUMpOg==/oat/x86_64/Chrome.odex is kOatUpToDate with filter verify
+D/ImsResolver( 1077): maybeAddedImsService, packageName: app.jewdio.twa
+D/ShortcutService(  559): Getting shortcuts for launcher= com.android.systemuiuser=0 pkg=app.jewdio.twa
+D/ShortcutService(  559): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+D/ShortcutService(  559): Getting shortcuts for launcher= com.google.android.apps.nexuslauncheruser=0 pkg=app.jewdio.twa
+I/ModuleSetMgr( 1399): Download of container feature kids_get_parent_verification_intent is disabled.
+I/PhenotypeBackgroundRecv( 1505): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+I/PhenotypeBackgroundRecv( 1325): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+W/ndroid.settings( 1079): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/ndroid.settings( 1079): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/ndroid.settings( 1079): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+W/ndroid.settings( 1079): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/.android.chrome( 2916): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/.android.chrome( 2916): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/.android.chrome( 2916): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+D/ShortcutService(  559): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+D/ShortcutService(  559): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=app.jewdio.twa
+I/PhenotypeBackgroundRecv( 1505): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+I/ModuleSetMgr( 1399): Download of container feature kids_get_parent_verification_intent is disabled.
+I/PhenotypeBackgroundRecv( 1325): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+I/Phlogger( 3469): Unable to retrieve flag snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging, using defaults.
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 2 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 2 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 2 weak references
+I/Phlogger( 3829): Unable to retrieve flag snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging, using defaults.
+W/SliceDataConverter( 1079): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1079): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1079): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1079): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1079): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+E/HardwareInfoFeatureProviderImpl( 1079): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1079): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+W/SliceDataConverter( 1079): 	at com.android.settings.slices.SlicesDatabaseAccessor.verifyIndexing(SlicesDatabaseAccessor.java:197)
+I/ModuleSetMgr( 1399): Download of container feature kids_get_parent_verification_intent is disabled.
+I/ModuleSetMgr( 1399): Download of container feature kids_get_parent_verification_intent is disabled.
+W/GetConfigSnapshotOp( 1220): Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.tts [CONTEXT service_id=51 ]
+I/HeterodyneSyncScheduler( 1220): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.tts) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+W/GetConfigSnapshotOp( 1220): Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing [CONTEXT service_id=51 ]
+I/HeterodyneSyncScheduler( 1220): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+I/PhenotypeBackgroundRecv( 1505): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+I/PhenotypeBackgroundRecv( 1325): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+W/GetConfigSnapshotOp( 1220): Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.apps.safetyhub [CONTEXT service_id=51 ]
+I/HeterodyneSyncScheduler( 1220): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.apps.safetyhub) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+W/GetConfigSnapshotOp( 1220): Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.apps.messaging [CONTEXT service_id=51 ]
+I/HeterodyneSyncScheduler( 1220): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.apps.messaging) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+W/app.jewdio.twa( 2869): Cleared Reference was only reachable from finalizer (only reported once)
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+D/AndroidRuntime( 3941): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 3941): Using default boot image
+I/AndroidRuntime( 3941): Leaving lock profiling enabled
+D/AndroidRuntime( 3941): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 3941): Shutting down VM
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4520)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4520)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4520)
+I/PhenotypeBackgroundRecv( 1505): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+I/PhenotypeBackgroundRecv( 1325): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+I/PhenotypeBackgroundRecv( 1363): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+I/PhenotypeBackgroundRecv( 3469): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging
+I/PhenotypeBackgroundRecv( 2369): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4520)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4520)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+E/AppOps  (  559): 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4520)
+I/PhenotypeBackgroundRecv( 1363): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing
+I/PhenotypeBackgroundRecv( 3469): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging
+I/PhenotypeBackgroundRecv( 1505): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+I/PhenotypeBackgroundRecv( 1554): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.partnersetup
+W/ndroid.settings( 1079): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/ndroid.settings( 1079): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/ndroid.settings( 1079): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+I/PhenotypeBackgroundRecv( 2369): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+I/PhenotypeBackgroundRecv( 1325): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+D/AndroidRuntime( 4189): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4189): Using default boot image
+I/AndroidRuntime( 4189): Leaving lock profiling enabled
+D/AndroidRuntime( 4189): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4189): Shutting down VM
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+D/AndroidRuntime( 4279): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4279): Using default boot image
+I/AndroidRuntime( 4279): Leaving lock profiling enabled
+D/AndroidRuntime( 4279): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4279): Shutting down VM
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+D/AndroidRuntime( 4376): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4376): Using default boot image
+I/AndroidRuntime( 4376): Leaving lock profiling enabled
+D/AndroidRuntime( 4376): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4376): Shutting down VM
+W/PlatformConfigurator( 1220): Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+W/PlatformConfigurator( 1220): daaf: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+W/PlatformConfigurator( 1220): Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+W/PlatformConfigurator( 1220): daaf: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+W/ProximityAuth( 1220): [GetSyncedDevices] Attestation: No devices out of 0 passed verification.
+W/ProximityAuth( 1220): [GetSyncedDevices] Attestation: No devices out of 0 passed verification.
+D/AndroidRuntime( 4421): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4421): Using default boot image
+I/AndroidRuntime( 4421): Leaving lock profiling enabled
+D/AndroidRuntime( 4421): Calling main entry com.android.commands.uiautomator.Launcher
+I/ModuleSetMgr( 1399): Download of container feature kids_get_parent_verification_intent is disabled.
+D/AndroidRuntime( 4421): Shutting down VM
+W/PlatformConfigurator( 1220): Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+W/PlatformConfigurator( 1220): daaf: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+W/PlatformConfigurator( 1220): Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+W/PlatformConfigurator( 1220): daaf: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+W/ProximityAuth( 1220): [GetSyncedDevices] Attestation: No devices out of 0 passed verification.
+W/PlatformConfigurator( 1220): Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+W/PlatformConfigurator( 1220): daaf: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+W/ProximityAuth( 1220): [GetSyncedDevices] Attestation: No devices out of 0 passed verification.
+W/ProximityAuth( 1220): [GetSyncedDevices] Attestation: No devices out of 0 passed verification.
+D/AndroidRuntime( 4452): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4452): Using default boot image
+I/AndroidRuntime( 4452): Leaving lock profiling enabled
+D/AndroidRuntime( 4452): Calling main entry com.android.commands.uiautomator.Launcher
+W/ProximityAuth( 1220): [GetSyncedDevices] Attestation: No devices out of 0 passed verification.
+D/AndroidRuntime( 4452): Shutting down VM
+D/AndroidRuntime( 4507): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4507): Using default boot image
+I/AndroidRuntime( 4507): Leaving lock profiling enabled
+D/AndroidRuntime( 4507): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4507): Shutting down VM
+W/ThreadPoolForeg( 4542): type=1400 audit(0.0:73): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-46" ino=377045 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file permissive=0
+W/ThreadPoolForeg( 4577): type=1400 audit(0.0:79): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-46" ino=377059 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file permissive=0
+W/ThreadPoolForeg( 4639): type=1400 audit(0.0:86): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-46" ino=377078 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file permissive=0
+W/ThreadPoolForeg( 4657): type=1400 audit(0.0:90): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-46" ino=377085 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file permissive=0
+W/ThreadPoolForeg( 4674): type=1400 audit(0.0:94): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-46" ino=377092 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file permissive=0
+W/ThreadPoolForeg( 4697): type=1400 audit(0.0:98): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-46" ino=377100 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file permissive=0
+D/AndroidRuntime( 4740): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4740): Using default boot image
+I/AndroidRuntime( 4740): Leaving lock profiling enabled
+D/AndroidRuntime( 4740): Calling main entry com.android.commands.uiautomator.Launcher
+W/ThreadPoolForeg( 4793): type=1400 audit(0.0:111): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-46" ino=385038 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c145,c256,c512,c768 tclass=file permissive=0
+D/AndroidRuntime( 4740): Shutting down VM
+D/AndroidRuntime( 4889): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4889): Using default boot image
+I/AndroidRuntime( 4889): Leaving lock profiling enabled
+D/AndroidRuntime( 4889): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4889): Shutting down VM
+D/AndroidRuntime( 4905): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4905): Using default boot image
+I/AndroidRuntime( 4905): Leaving lock profiling enabled
+D/AndroidRuntime( 4905): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4905): Shutting down VM
+D/AndroidRuntime( 4922): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4922): Using default boot image
+I/AndroidRuntime( 4922): Leaving lock profiling enabled
+D/AndroidRuntime( 4922): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4922): Shutting down VM
+D/AndroidRuntime( 4942): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4942): Using default boot image
+I/AndroidRuntime( 4942): Leaving lock profiling enabled
+D/AndroidRuntime( 4942): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4942): Shutting down VM
+D/AndroidRuntime( 4957): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4957): Using default boot image
+I/AndroidRuntime( 4957): Leaving lock profiling enabled
+D/AndroidRuntime( 4957): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4957): Shutting down VM
+D/AndroidRuntime( 4973): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 4973): Using default boot image
+I/AndroidRuntime( 4973): Leaving lock profiling enabled
+D/AndroidRuntime( 4973): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4973): Shutting down VM
+W/gle.android.gms( 1399): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/gle.android.gms( 1399): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/gle.android.gms( 1399): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+V/WindowManager(  559):         {WCT{RemoteToken{5c75c42 Task{b13b908 #8 type=standard A=10209:app.jewdio.twa}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x3d54d2e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 taskParent=-1},
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/base.apk' with 1 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.en.apk' with 1 weak references
+W/.apps.wellbeing( 1363): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cjj1EUPVN54lKCNYLCpFiw==/app.jewdio.twa-LUJ2iLIUT8oxha72ArKKkg==/split_config.mdpi.apk' with 1 weak references
+V/WindowManagerShell(  907): Transition requested (#26): android.os.BinderProxy@b466db4 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=168446 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@fa1bddd} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{5a55d52 org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 26 }
+I/ActivityTaskManager(  559): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+I/TopTaskTracker( 1182): onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity }
+V/WindowManager(  559): Sent Transition (#26) createdAt=01-01 02:13:04.925 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=168446 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5c75c42 Task{b13b908 #8 type=standard A=10209:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{f11b893 org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 26 }
+V/WindowManager(  559):         {WCT{RemoteToken{5c75c42 Task{b13b908 #8 type=standard A=10209:app.jewdio.twa}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0x3d54d2e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 taskParent=-1},
