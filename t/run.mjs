@@ -166,9 +166,9 @@ async function main() {
       // A saved move older than one hour must be refused (and removed)
       const exp = await p.evaluate(async () => { const M = window.KA_moveTest, t = await M.token(); const code = Array.from(crypto.getRandomValues(new Uint8Array(24))).map((b) => b.toString(16).padStart(2, "0")).join("");
         const old = Date.now() - 2 * 3600000;
-        const w = await fetch(M.docUrl(code) + "?currentDocument.exists=false", { method: "PATCH", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ fields: { data: { stringValue: JSON.stringify({ v: 1, data: { kaTheme: "light", kaExpiredTest: "1" } }) }, at: { integerValue: String(old) }, expireAt: { timestampValue: new Date(old + 3600000).toISOString() } } }) });
+        const w = await fetch(M.docUrl(code) + "?currentDocument.exists=false", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { data: { stringValue: JSON.stringify({ v: 1, data: { kaTheme: "light", kaExpiredTest: "1" } }) }, at: { integerValue: String(old) }, expireAt: { timestampValue: new Date(old + 3600000).toISOString() } } }) });
         const r = await M.importMove(code); await new Promise((x) => setTimeout(x, 1500));
-        const gone = (await fetch(M.docUrl(code), { headers: { Authorization: "Bearer " + t } })).status;
+        const gone = (await fetch(M.docUrl(code))).status;
         return { saved: w.status, imported: r, applied: localStorage.getItem("kaExpiredTest"), gone }; });
       res("An expired saved move (over 1 hour) is refused and removed", exp.saved === 200 && !exp.imported && !exp.applied && exp.gone === 404, JSON.stringify(exp));
       // turn Kids mode off for the rest of the test (with the PIN)
