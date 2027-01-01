@@ -2,7 +2,7 @@
 /* Jewdio service worker: app shell cache + offline downloads.
    Versioned shell cache; the downloads cache (ka-downloads-v1) is owned by
    the page and is never deleted here. */
-const SHELL = "ka-shell-v326";
+const SHELL = "ka-shell-v328";
 const DL = "ka-downloads-v1";
 const DATA = "ka-data-v1";
 let trimming = false;
@@ -60,6 +60,17 @@ self.addEventListener("fetch", function (e) {
     e.respondWith((async function () {
       let cache;
       try { cache = await caches.open(SHELL); } catch (err) {}
+      // The app page itself: get the newest version first (so updates show on the next open),
+      // but never wait more than 2.5 seconds; then use the saved copy.
+      if (nav) {
+        try {
+          const r = await Promise.race([
+            fetch(req, {cache: "no-cache"}),
+            new Promise(function (_, rej) { setTimeout(function () { rej(new Error("slow")); }, 2500); })
+          ]);
+          if (r && r.ok) { if (cache) { try { await cache.put(key, r.clone()); } catch (err) {} } return r; }
+        } catch (err) {}
+      }
       if (cache) {
         const hit = await cache.match(key);
         if (hit) {

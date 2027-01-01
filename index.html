@@ -1022,6 +1022,34 @@ header.top{padding-top:14px}
 .searchrow input{min-height:46px; padding-top:10px; padding-bottom:10px}
 .greet{font-size:clamp(22px, 6.6vw, 27px); margin:14px 0 10px}
 /* Polish, Jan 2027: sizes in line with Spotify / Apple Podcasts. */
+/* Sort menu */
+#sortMenu{top:34px!important; min-width:176px!important; padding:5px!important; border-radius:12px!important; box-shadow:0 10px 30px rgba(0,0,0,.14)!important}
+#sortMenu button{align-items:center; min-height:40px; padding:8px 12px!important; border-radius:8px; font-size:14px!important; font-weight:500}
+#sortMenu button:active{background:var(--tile, rgba(127,127,127,.1))!important}
+#sortMenu button.on{color:var(--accent)!important; font-weight:600}
+#sortMenu [data-sortcheck]{color:var(--accent); font-weight:700}
+/* Text size (Settings > Appearance): scales the page content; the fixed bars keep their size and place. */
+header.top, #main{zoom:var(--kaz, .94)}
+.contlist .ep .t{-webkit-line-clamp:1!important}
+/* Mini player: the whole bar opens the player (the thin line only shows progress). */
+@media (max-width:999px){ #player .seekrow{pointer-events:none} }
+/* After swiping the mini player away, the small play button stays exactly where the bar's button was. */
+#miniFloat{left:auto!important; right:16px!important; bottom:calc(63px + env(safe-area-inset-bottom))!important; width:40px!important; height:40px!important; box-shadow:0 4px 14px rgba(0,0,0,.22)!important}
+#miniFloat svg{width:16px; height:16px}
+/* New tab: no empty 'New From Podcasts You Follow' box before you follow anything */
+/* Topics sheet: fits a phone, one line per topic, no cut-off list */
+#intSheet .intbox{max-height:min(88dvh,680px)!important; padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))!important}
+#intSheet h2{font-size:20px!important; margin:4px 0 12px!important}
+#intSheet .intscroll .intgrid{gap:8px!important}
+#intSheet .intscroll .intgrid button{min-height:44px!important; padding:8px 12px!important; font-size:14px!important; border-radius:12px!important; line-height:1.25}
+#intSheet .intscroll .intgrid button .ck{width:18px; height:18px}
+#intSheet .intgo{margin-top:12px}
+.intaudlist button{min-height:50px}
+/* Home rows: even spacing between sections */
+#main .hrowh{margin-top:22px}
+#main .hrowh .sec{margin:0 0 10px}
+#main .hrowh:first-child{margin-top:4px}
+#main .greet+.hrowh, #main .greet+*+.hrowh{margin-top:16px}
 #epSheet .sh-act{min-height:46px; font-size:15px}
 #epSheet .sh-act .shi{width:20px; height:20px}
 #epSheet .sh-act, #plSheet .sh-act, #lrnSheet .sh-act, #siySheet .sh-act, #shareSheet .sh-act{min-height:46px}
@@ -1093,7 +1121,10 @@ header.top{padding-top:14px}
 #epPage .ept-d{font-size:14.5px}
 /* Full player: actions sit at the bottom */
 #fp .fp-ctl{padding-bottom:10px!important}
-.fp-acts{padding:8px 2px calc(10px + env(safe-area-inset-bottom))!important}
+.fp-acts{padding:6px 2px calc(6px + env(safe-area-inset-bottom))!important; margin-top:auto!important}
+.fp-acts button{gap:1px!important}
+.fp-acts button svg{width:40px!important; height:40px!important; padding:9px!important}
+.fp-acts button small{font-size:11px!important}
 
 /* Controls sized for a phone (inputs keep 16px text so iPhones don't zoom in). */
 .empty{font-size:13.5px; line-height:1.5}
@@ -1132,9 +1163,9 @@ header.top{padding-top:14px}
 .setgrp .libsec.setacc>summary{min-height:52px!important; padding:8px 14px!important; font-size:15.5px; font-weight:600}
 .libsec>summary::after{border-color:var(--muted)!important; width:8px; height:8px; border-right-width:2px; border-bottom-width:2px}
 .set-hero h1{font-size:clamp(21px, 6vw, 24px)!important}
-header.top{padding-top:calc(env(safe-area-inset-top, 0px) + 18px)}
+header.top{padding-top:calc(env(safe-area-inset-top, 0px) + 26px)}
 .brand h1.wm img{height:36px}
-.betatag{margin-left:4px!important; transform:translateY(-5px); font-size:9.5px; padding:2px 7px 1px; letter-spacing:.08em}
+.betatag{margin-left:12px!important; transform:translateY(2px); align-self:center; font-size:9.5px; padding:2px 7px 1px; letter-spacing:.08em}
 .topav{width:36px; height:36px; font-size:15px; font-weight:700; line-height:36px; letter-spacing:0; box-shadow:none; background:rgba(255,71,87,.14); color:var(--accent); font-family:inherit}
 .topgear.signed{width:36px; height:36px}
 .searchrow{margin-top:14px}
@@ -1497,7 +1528,7 @@ nav.tabs button svg{width:22px; height:22px}
       <button type="button" class="bigbtn intgo" id="intNext">Continue</button>
     </div>
     <div class="intstep" id="intStep2" hidden>
-      <h2 id="intTopQ">What do you like to listen to?</h2>
+      <h2 id="intTopQ">Pick your topics</h2>
       <div class="intscroll"><div class="intgrid" id="intGrid" aria-labelledby="intTopQ"></div></div>
       <button type="button" class="bigbtn intgo" id="intGo">Use the default Home</button>
     </div>
@@ -2180,12 +2211,12 @@ function hebcalToday(){
 }
 /* Topics the person picks (first visit, or Settings). Home shows these. */
 const INTERESTS = [
-  {k:"daf", label:"Daf Yomi"}, {k:"parsha", label:"This week's Parsha", cat:"Parsha"},
+  {k:"daf", label:"Daf Yomi"}, {k:"parsha", label:"Parsha", cat:"Parsha"},
   {k:"shiurim", label:"Shiurim", cat:"Shiurim"}, {k:"halacha", label:"Halacha", cat:"Halacha"},
   {k:"chassidus", label:"Chassidus", cat:"Chassidus"}, {k:"hashkafa", label:"Hashkafa & Musar", cat:"Hashkafa"},
   {k:"inspiration", label:"Inspiration", cat:"Inspiration"}, {k:"stories", label:"Stories", cat:"Stories"},
   {k:"life", label:"Jewish Life", cat:"Jewish Life"}, {k:"history", label:"History", cat:"History"},
-  {k:"chinuch", label:"Chinuch & Parenting", cat:"Chinuch"}, {k:"interviews", label:"Interviews", cat:"Interviews"},
+  {k:"chinuch", label:"Chinuch", cat:"Chinuch"}, {k:"interviews", label:"Interviews", cat:"Interviews"},
   {k:"kids", label:"Kids", cat:"Kids"}
 ];
 function myInterests(){ return Array.isArray(lib.prefs.interests) ? lib.prefs.interests : []; }
@@ -2207,7 +2238,7 @@ function applySection(next){
 let intFirst = false;
 /* Text size (Settings > Appearance): the whole app a little smaller or larger. */
 function kaTextSize(){ try{ const v = localStorage.getItem("kaTextSize"); return v === "s" || v === "l" ? v : "m"; }catch(e){ return "m"; } }
-function kaApplyTextSize(){ const z = {s:0.9, m:1, l:1.1}[kaTextSize()]; document.documentElement.style.zoom = z === 1 ? "" : String(z); }
+function kaApplyTextSize(){ const z = {s:0.88, m:0.94, l:1.04}[kaTextSize()]; document.documentElement.style.setProperty("--kaz", String(z)); }
 kaApplyTextSize();
 function intStep(n){
   $("#intStep1").hidden = n !== 1; $("#intStep2").hidden = n !== 2; $("#intBack").hidden = n !== 2 || !intFirst;
@@ -2404,7 +2435,7 @@ function renderHome(){
     const ep = shortcutEp;
     h += `<button type="button" class="newline" data-play="${ep.id}">${esc(shortcut.title)} · ${esc(ep.title)}</button>`;
   }
-  if(cont.length){ h += `<div class="hrowh"><h2 class="sec">Continue Listening</h2></div><div class="eplist">` +
+  if(cont.length){ h += `<div class="hrowh"><h2 class="sec">Continue Listening</h2></div><div class="eplist contlist">` +
     cont.map(x=>epRow(x.show,x.ep,{nodesc:true,removable:true})).join("") + `</div>`; }
   h += mixCard();
   if(nfy.length){ h += `<div class="hrowh"><h2 class="sec">New From Your Podcasts</h2><button type="button" class="seeall" data-gonew="1">See all</button></div><div class="eplist">` +
@@ -2485,12 +2516,12 @@ function renderNew(){
   const seenS = {}, latest = [];
   const todayS = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   for(const x of allEpisodes()){ if(x.ep.date && x.ep.date > todayS) continue; if(seenS[x.show.id]) continue; seenS[x.show.id] = 1; latest.push(x); if(latest.length >= 15) break; }
-  let h = `<h2 class="sec">New From Podcasts You Follow</h2>`;
-  h += news.length ? `<div class="eplist">` + groupedRows(news, {markNew:true,nodesc:true}) + `</div>`
+  let h = lib.follows.length ? `<h2 class="sec">From Podcasts You Follow</h2>` : "";
+  if(lib.follows.length) h += news.length ? `<div class="eplist">` + groupedRows(news, {markNew:true,nodesc:true}) + `</div>`
     : (lib.follows.length ? (()=>{ const rec = allEpisodes().filter(x=> lib.follows.includes(x.show.id) && !(x.ep.date && x.ep.date > todayS0)).sort((a,b)=> (b.ep.date||"").localeCompare(a.ep.date||"")).slice(0,6);
         return `<p class="empty">You're all caught up. Here are the latest from podcasts you follow.</p>` + (rec.length ? `<div class="eplist">` + groupedRows(rec, {nodesc:true}) + `</div>` : ""); })()
-      : `<p class="empty">Follow some podcasts and their newest episodes will appear here.</p>`);
-  h += `<h2 class="sec">Just Added</h2><div class="eplist">` + latest.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`;
+      : "");
+  h += `<h2 class="sec"${lib.follows.length ? "" : ' style="margin-top:14px"'}>Just Added</h2><div class="eplist">` + latest.map(x=>epRow(x.show,x.ep,{nodesc:true})).join("") + `</div>`;
   main.innerHTML = h;
 }
 let openSet = "";
@@ -3337,7 +3368,7 @@ function saveProgress(finished){
 $("#pPlay").addEventListener("click", togglePlay);
 var _px=0,_py=0,_pdrag=false; $("#player").addEventListener("touchstart",function(e){_px=e.touches[0].clientX;_py=e.touches[0].clientY;_pdrag=true; $("#player").style.transition="none";},{passive:true});
 $("#player").addEventListener("touchmove",function(e){ if(!_pdrag) return; var dx=e.touches[0].clientX-_px, dy=Math.abs(e.touches[0].clientY-_py); if(Math.abs(dx)>12 && dy<60) $("#player").style.transform="translateX("+dx+"px)"; },{passive:true});
-$("#player").addEventListener("touchend",function(e){ _pdrag=false; var dx=e.changedTouches[0].clientX-_px, dy=Math.abs(e.changedTouches[0].clientY-_py); var pl=$("#player"); pl.style.transition="transform .28s ease"; if(Math.abs(dx)>70 && dy<60){ pl.style.transform="translateX("+(dx>0?innerWidth:-innerWidth)+"px)"; setTimeout(function(){ pl.classList.add("hidden"); pl.style.transform=""; document.body.classList.remove("has-player"); var mf=document.getElementById("miniFloat"); if(mf) mf.style.display="flex"; },280); } else { pl.style.transform=""; } },{passive:true});
+$("#player").addEventListener("touchend",function(e){ _pdrag=false; var dx=e.changedTouches[0].clientX-_px, dy=Math.abs(e.changedTouches[0].clientY-_py); var pl=$("#player"); pl.style.transition="transform .28s ease"; if(Math.abs(dx)>70 && dy<60){ pl.style.transform="translateX("+(dx>0?innerWidth:-innerWidth)+"px)"; setTimeout(function(){ try{ audio.pause(); }catch(err){} pl.classList.add("hidden"); pl.style.transform=""; document.body.classList.remove("has-player"); kaToast("Player closed. Your place is saved in Continue Listening."); },280); } else { pl.style.transform=""; } },{passive:true});
 document.getElementById("miniFloat").addEventListener("click", function(){ this.style.display="none"; $("#player").classList.remove("hidden"); document.body.classList.add("has-player"); });
 
 $("#pBack").addEventListener("click", ()=>{ audio.currentTime = Math.max(0, audio.currentTime - 15); });
@@ -4046,7 +4077,7 @@ window.__kaPlayerTest = {
 };
 
 /* ---------- events ---------- */
-document.addEventListener("click", e=>{ var sb=e.target.closest("#sortBtn"); var so=e.target.closest("[data-sortopt]"); if(so){ browseSort=so.dataset.sortopt; browseShown=18; render(); return; } if(sb){ var m=document.getElementById("sortMenu"); if(m){ var open=m.style.display!=="none"; m.style.display=open?"none":"block"; m.querySelectorAll("[data-sortcheck]").forEach(function(c){c.textContent=c.dataset.sortcheck===browseSort?"\u2713":"";}); } return; } var m2=document.getElementById("sortMenu"); if(m2) m2.style.display="none"; });
+document.addEventListener("click", e=>{ var sb=e.target.closest("#sortBtn"); var so=e.target.closest("[data-sortopt]"); if(so){ browseSort=so.dataset.sortopt; browseShown=18; render(); return; } if(sb){ var m=document.getElementById("sortMenu"); if(m){ var open=m.style.display!=="none"; m.style.display=open?"none":"block"; m.querySelectorAll("[data-sortcheck]").forEach(function(c){c.textContent=c.dataset.sortcheck===browseSort?"\u2713":""; c.parentNode.classList.toggle("on", c.dataset.sortcheck===browseSort);}); } return; } var m2=document.getElementById("sortMenu"); if(m2) m2.style.display="none"; });
 document.addEventListener("click", e=>{
   if(lpFiredAt && Date.now() - lpFiredAt < 900){ lpFiredAt = 0; return; }
   const plb = e.target.closest("[data-plback]"); if(plb){ openPlaylistId = null; render(); return; }
@@ -4326,7 +4357,8 @@ function switchTab(name, dir, fromX){
   inSwitch=false; restoreListScroll(tabScroll[tab]||0); window.scrollTo(0,tabScroll[tab]||0);
   if(switched && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     main.getAnimations().forEach(a=>a.cancel());
-    const from = (fromX!==undefined && fromX!==null) ? 'translate3d(' + fromX + 'px,0,0)' : dir ? 'translateX(' + (dir>0?Math.min(innerWidth*0.55,320):-Math.min(innerWidth*0.55,320)) + 'px)' : 'translateY(5px)';
+    const kzs = parseFloat(getComputedStyle(main).zoom) || 1;
+    const from = (fromX!==undefined && fromX!==null) ? 'translate3d(' + (fromX/kzs) + 'px,0,0)' : dir ? 'translateX(' + (dir>0?Math.min(innerWidth*0.55,320):-Math.min(innerWidth*0.55,320)) + 'px)' : 'translateY(5px)';
     main.style.transform=from; requestAnimationFrame(()=>requestAnimationFrame(()=>{ main.style.transform=''; main.animate([{transform:from},{transform:'translate3d(0,0,0)'}],{duration:(fromX!==undefined&&fromX!==null)?300:320,easing:'cubic-bezier(.22,.9,.28,1)'}); }));
   }
 }
@@ -4369,7 +4401,7 @@ document.addEventListener("touchmove", e=>{
     const order = tabOrder(); const i = order.indexOf(tab);
     const atEdge = (dx > 0 && i === 0) || (dx < 0 && i === order.length - 1);
     const move = atEdge ? dx * 0.3 : dx; main.style.willChange = "transform";
-    tabSwipe.move=move; if(!tabSwipe.raf) tabSwipe.raf=requestAnimationFrame(()=>{ if(tabSwipe){tabSwipe.raf=0; main.style.transform="translate3d("+tabSwipe.move+"px,0,0)";} });
+    tabSwipe.move=move; if(!tabSwipe.raf) tabSwipe.raf=requestAnimationFrame(()=>{ if(tabSwipe){tabSwipe.raf=0; main.style.transform="translate3d("+(tabSwipe.move/(parseFloat(getComputedStyle(main).zoom)||1))+"px,0,0)";} });
     
   }
 }, {passive:true});
@@ -4389,12 +4421,13 @@ function endTabSwipe(e){
   }
   const W = main.offsetWidth || innerWidth, rect = main.getBoundingClientRect();
   const clone = main.cloneNode(true); clone.removeAttribute("id");
-  clone.style.cssText = "position:fixed;left:"+rect.left+"px;top:"+rect.top+"px;width:"+W+"px;height:"+innerHeight+"px;overflow:hidden;contain:layout paint;margin:0;z-index:40;pointer-events:none;background:var(--bg);will-change:transform;transform:translate3d("+dx+"px,0,0)";
+  const kz = parseFloat(getComputedStyle(main).zoom) || 1;
+  clone.style.cssText = "position:fixed;left:"+(rect.left/kz)+"px;top:"+(rect.top/kz)+"px;width:"+(rect.width/kz)+"px;height:"+(innerHeight/kz)+"px;zoom:"+kz+";overflow:hidden;contain:layout paint;margin:0;z-index:40;pointer-events:none;background:var(--bg);will-change:transform;transform:translate3d("+(dx/kz)+"px,0,0)";
   document.body.appendChild(clone);
   main.style.transition = ""; main.style.transform = ""; main.style.opacity = "";
   switchTab(order[next], dx < 0 ? 1 : -1, dx + (dx < 0 ? W : -W));
   const endX = dx < 0 ? -W : W;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{ clone.animate([{transform:"translate3d("+dx+"px,0,0)"},{transform:"translate3d("+endX+"px,0,0)"}],{duration:300,easing:"cubic-bezier(.22,.9,.28,1)"}).onfinish = ()=>clone.remove(); }));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ clone.animate([{transform:"translate3d("+(dx/kz)+"px,0,0)"},{transform:"translate3d("+(endX/kz)+"px,0,0)"}],{duration:300,easing:"cubic-bezier(.22,.9,.28,1)"}).onfinish = ()=>clone.remove(); }));
   setTimeout(()=>clone.remove(), 420);
 }
 document.addEventListener("touchend", endTabSwipe, {passive:true});
@@ -4566,7 +4599,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       let lastCheck = Date.now();
       function check(force){
         if(document.visibilityState !== "visible") return;
-        if(nextWorker && nextWorker.state === "activated") offerReload();
+        // Coming back to the app with an update waiting and nothing playing: just load the new version.
+        if(nextWorker && nextWorker.state === "activated"){ if(audio.paused && !document.querySelector(".fchat.show")){ location.reload(); return; } offerReload(); }
         if(!force && Date.now()-lastCheck < 60000) return;
         lastCheck = Date.now();
         reg.update().catch(()=>{});
