@@ -1,0 +1,150 @@
+I/ActivityManager(  521): Force stopping app.jewdio.twa appid=10193 user=0: from pid 7738
+I/AiAiEcho( 1628): AppFetcherImpl onPackageChanged app.jewdio.twa.
+I/AiAiEcho( 1628): AppIndexer Package:[app.jewdio.twa] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1628): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is updated.].
+D/ImsResolver( 1054): maybeAddedImsService, packageName: app.jewdio.twa
+D/CarrierSvcBindHelper( 1054): onHandleForceStop: [app.jewdio.twa]
+V/WindowManagerShell(  832): Transition requested: android.os.BinderProxy@61e4b TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=306470 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8d7f028} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{60da141 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+I/ActivityTaskManager(  521): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+I/ActivityManager(  521): Start proc 7753:app.jewdio.twa/u0a193 for next-top-activity {app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+I/AppLinksAsyncVerifierV2( 5758): Verification result: checking for a statement with source https://jewdio.app, relation delegate_permission/common.handle_all_urls, and target app.jewdio.twa --> true. [CONTEXT service_id=244 ]
+I/AppLinksHostsVerifierV2( 5758): Verification app.jewdio.twa complete. Successful hosts: jewdio.app. Failed hosts: . Error hosts: . [CONTEXT service_id=244 ]
+I/app.jewdio.twa( 7753): Using CollectorTypeCC GC.
+W/app.jewdio.twa( 7753): Unexpected CPU variant for x86: x86_64.
+W/app.jewdio.twa( 7753): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+I/AppLinksUtilsV1( 5758): Legacy cross-profile verification enabled [CONTEXT service_id=244 ]
+E/app.jewdio.twa( 7753): Not starting debugger since process cannot load the jdwp agent.
+W/ziparchive( 7753): Unable to open '/data/app/~~OBEZ4OL67URxFZr-e--2NA==/app.jewdio.twa-bmreovSksH59nNRRYA9yDw==/split_config.en.dm': No such file or directory
+W/ziparchive( 7753): Unable to open '/data/app/~~OBEZ4OL67URxFZr-e--2NA==/app.jewdio.twa-bmreovSksH59nNRRYA9yDw==/split_config.en.dm': No such file or directory
+W/app.jewdio.twa( 7753): Entry not found
+W/ziparchive( 7753): Unable to open '/data/app/~~OBEZ4OL67URxFZr-e--2NA==/app.jewdio.twa-bmreovSksH59nNRRYA9yDw==/split_config.mdpi.dm': No such file or directory
+W/ziparchive( 7753): Unable to open '/data/app/~~OBEZ4OL67URxFZr-e--2NA==/app.jewdio.twa-bmreovSksH59nNRRYA9yDw==/split_config.mdpi.dm': No such file or directory
+W/app.jewdio.twa( 7753): Entry not found
+D/nativeloader( 7753): Configuring clns-6 for other apk /data/app/~~OBEZ4OL67URxFZr-e--2NA==/app.jewdio.twa-bmreovSksH59nNRRYA9yDw==/base.apk:/data/app/~~OBEZ4OL67URxFZr-e--2NA==/app.jewdio.twa-bmreovSksH59nNRRYA9yDw==/split_config.en.apk:/data/app/~~OBEZ4OL67URxFZr-e--2NA==/app.jewdio.twa-bmreovSksH59nNRRYA9yDw==/split_config.mdpi.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~OBEZ4OL67URxFZr-e--2NA==/app.jewdio.twa-bmreovSksH59nNRRYA9yDw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.jewdio.twa
+V/GraphicsEnvironment( 7753): ANGLE GameManagerService for app.jewdio.twa: false
+V/GraphicsEnvironment( 7753): app.jewdio.twa is not listed in per-application setting
+D/TWALauncherActivity( 7753): Using url from Manifest: https://jewdio.app/
+D/CoreBackPreview(  521): Window{4f1b4c6 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b585fdd, mPriority=0, mIsAnimationCallback=false}
+I/ActivityTaskManager(  521): Displayed app.jewdio.twa/.LauncherActivity for user 0: +384ms
+V/WindowManager(  521): Sent Transition #17 createdAt=01-01 01:32:12.975 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=306470 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f53d27b Task{c58a851 #11 type=standard A=10193:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{6f44898 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521):     info={id=17 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f53d27b Task{c58a851 #11 type=standard A=10193:app.jewdio.twa}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=11)/@0xabefdac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+I/ImeTracker(  521): app.jewdio.twa:f25f038e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  521): app.jewdio.twa:f25f038e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1516): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.jewdio.twa fieldId=0 fieldName=null extras=null}, false)
+I/ProximityAuth( 5675): [RecentAppsMediator] Package added: (user=UserHandle{0}) app.jewdio.twa
+I/BlockstoreStorage( 5758): Clearing Blockstore Data for package app.jewdio.twa [CONTEXT service_id=258 ]
+D/TwaLauncher( 7753): Storing delegation token for established TWA session (provider=com.android.chrome).
+D/TwaLauncher( 7753): Launching Trusted Web Activity.
+V/WindowManagerShell(  832): Transition requested: android.os.BinderProxy@8743779 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=2 lastActiveTime=306984 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@2f8acbe} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{177a11f com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+I/ActivityTaskManager(  521): START u0 {act=android.intent.action.VIEW dat=https://jewdio.app/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10193 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+I/ActivityTaskManager(  521): START u0 {act=android.intent.action.VIEW dat=https://jewdio.app/... flg=0x810000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity (has extras)} with LAUNCH_MULTIPLE from uid 10149 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+V/WindowManagerShell(  832): onTransitionReady android.os.BinderProxy@8743779: {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{f0ae857 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x877d235 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{b7b6adb u0 app.jewdio.twa/.LauncherActivity)/@0x70ed6ca sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+V/WindowManager(  521): Sent Transition #18 createdAt=01-01 01:32:13.486 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=2 lastActiveTime=306984 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f53d27b Task{c58a851 #11 type=standard A=10193:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{144a94 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManagerShell(  832): Transition doesn't have explicit remote, search filters for match for {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{f0ae857 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x877d235 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{b7b6adb u0 app.jewdio.twa/.LauncherActivity)/@0x70ed6ca sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+V/WindowManager(  521):     info={id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{f0ae857 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x80e8e01 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{b7b6adb u0 app.jewdio.twa/.LauncherActivity)/@0x34997e8 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+V/WindowManagerShell(  832): start default transition animation, info = {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{f0ae857 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x877d235 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{b7b6adb u0 app.jewdio.twa/.LauncherActivity)/@0x70ed6ca sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+D/CoreBackPreview(  521): Window{4f1b4c6 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback null
+W/InputManager-JNI(  521): Input channel object '4f1b4c6 app.jewdio.twa/app.jewdio.twa.LauncherActivity (client)' was disposed without first being removed with the input manager!
+D/CarrierSvcBindHelper( 1054): onPackageModified: app.jewdio.twa
+D/ImsResolver( 1054): maybeAddedImsService, packageName: app.jewdio.twa
+I/AiAiEcho( 1628): AppFetcherImpl onPackageChanged app.jewdio.twa.
+I/AiAiEcho( 1628): AppIndexer Package:[app.jewdio.twa] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1628): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is updated.].
+I/TWAConnectionPool( 7773): Found app.jewdio.twa.DelegationService to handle request for https://jewdio.app/
+D/ProfileInstaller( 7753): Installing profile for app.jewdio.twa
+D/AndroidRuntime( 7968): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 7968): Using default boot image
+I/AndroidRuntime( 7968): Leaving lock profiling enabled
+D/AndroidRuntime( 7968): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 7968): Shutting down VM
+D/AndroidRuntime( 7996): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 7996): Using default boot image
+I/AndroidRuntime( 7996): Leaving lock profiling enabled
+D/AndroidRuntime( 7996): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 7996): Shutting down VM
+D/AndroidRuntime( 8035): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8035): Using default boot image
+I/AndroidRuntime( 8035): Leaving lock profiling enabled
+D/AndroidRuntime( 8035): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8035): Shutting down VM
+W/app.jewdio.twa( 7753): Cleared Reference was only reachable from finalizer (only reported once)
+D/AndroidRuntime( 8057): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8057): Using default boot image
+I/AndroidRuntime( 8057): Leaving lock profiling enabled
+D/AndroidRuntime( 8057): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8057): Shutting down VM
+D/AndroidRuntime( 8075): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8075): Using default boot image
+I/AndroidRuntime( 8075): Leaving lock profiling enabled
+D/AndroidRuntime( 8075): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8075): Shutting down VM
+D/AndroidRuntime( 8093): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8093): Using default boot image
+I/AndroidRuntime( 8093): Leaving lock profiling enabled
+D/AndroidRuntime( 8093): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8093): Shutting down VM
+D/AndroidRuntime( 8111): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8111): Using default boot image
+I/AndroidRuntime( 8111): Leaving lock profiling enabled
+D/AndroidRuntime( 8111): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8111): Shutting down VM
+D/AndroidRuntime( 8130): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8130): Using default boot image
+I/AndroidRuntime( 8130): Leaving lock profiling enabled
+D/AndroidRuntime( 8130): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8130): Shutting down VM
+D/AndroidRuntime( 8152): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8152): Using default boot image
+I/AndroidRuntime( 8152): Leaving lock profiling enabled
+D/AndroidRuntime( 8152): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8152): Shutting down VM
+D/AndroidRuntime( 8171): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8171): Using default boot image
+I/AndroidRuntime( 8171): Leaving lock profiling enabled
+D/AndroidRuntime( 8171): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8171): Shutting down VM
+D/AndroidRuntime( 8188): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8188): Using default boot image
+I/AndroidRuntime( 8188): Leaving lock profiling enabled
+D/AndroidRuntime( 8188): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8188): Shutting down VM
+D/AndroidRuntime( 8207): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8207): Using default boot image
+I/AndroidRuntime( 8207): Leaving lock profiling enabled
+D/AndroidRuntime( 8207): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8207): Shutting down VM
+D/AndroidRuntime( 8321): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8321): Using default boot image
+I/AndroidRuntime( 8321): Leaving lock profiling enabled
+D/AndroidRuntime( 8321): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8321): Shutting down VM
+D/AndroidRuntime( 8352): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8352): Using default boot image
+I/AndroidRuntime( 8352): Leaving lock profiling enabled
+D/AndroidRuntime( 8352): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8352): Shutting down VM
+D/AndroidRuntime( 8379): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8379): Using default boot image
+I/AndroidRuntime( 8379): Leaving lock profiling enabled
+D/AndroidRuntime( 8379): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8379): Shutting down VM
+D/AndroidRuntime( 8406): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8406): Using default boot image
+I/AndroidRuntime( 8406): Leaving lock profiling enabled
+D/AndroidRuntime( 8406): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8406): Shutting down VM
+D/AndroidRuntime( 8423): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8423): Using default boot image
+I/AndroidRuntime( 8423): Leaving lock profiling enabled
+D/AndroidRuntime( 8423): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8423): Shutting down VM
+D/AndroidRuntime( 8441): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8441): Using default boot image
+I/AndroidRuntime( 8441): Leaving lock profiling enabled
+D/AndroidRuntime( 8441): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8441): Shutting down VM
+V/WindowManager(  521):     info={id=19 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{81c290d Task{824b1a #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x73ae87f sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{f53d27b Task{c58a851 #11 type=standard A=10193:app.jewdio.twa}}} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0xabefdac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{c9cbeb8 token=android.os.Binder@97651cc})/@0x80ba5c4 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+I/ActivityTaskManager(  521): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+V/WindowManagerShell(  832): Transition requested: android.os.BinderProxy@8011653 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=439954 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@475fb90} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a422c89 org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521): Sent Transition #20 createdAt=01-01 01:34:28.483 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=439954 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f53d27b Task{c58a851 #11 type=standard A=10193:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a42ec88 org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521):     info={id=20 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f53d27b Task{c58a851 #11 type=standard A=10193:app.jewdio.twa}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=11)/@0xabefdac sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{81c290d Task{824b1a #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x73ae87f sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}

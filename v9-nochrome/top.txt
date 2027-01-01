@@ -1,0 +1,1 @@
+    topResumedActivity=ActivityRecord{5364fa3 u0 app.jewdio.twa/.LauncherActivity t13}

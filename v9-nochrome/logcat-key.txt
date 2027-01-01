@@ -1,0 +1,146 @@
+I/ActivityManager(  521): Force stopping app.jewdio.twa appid=10193 user=0: from pid 8610
+D/CarrierSvcBindHelper( 1054): onHandleForceStop: [app.jewdio.twa]
+V/WindowManagerShell(  832): Transition requested: android.os.BinderProxy@efc0efa TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=449880 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d3ebcab} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8749f08 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+I/ActivityTaskManager(  521): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+I/ActivityManager(  521): Start proc 8623:app.jewdio.twa/u0a193 for next-top-activity {app.jewdio.twa/app.jewdio.twa.LauncherActivity}
+I/app.jewdio.twa( 8623): Using CollectorTypeCC GC.
+W/app.jewdio.twa( 8623): Unexpected CPU variant for x86: x86_64.
+W/app.jewdio.twa( 8623): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/app.jewdio.twa( 8623): Not starting debugger since process cannot load the jdwp agent.
+I/app.jewdio.twa( 8623): Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~OBEZ4OL67URxFZr-e--2NA==/app.jewdio.twa-bmreovSksH59nNRRYA9yDw==/base.apk (canonical path /data/app/~~OBEZ4OL67URxFZr-e--2NA==/app.jewdio.twa-bmreovSksH59nNRRYA9yDw==/base.apk) in OatFile /data/app/~~pqcZHnVv6KsJ5V9wF2YVow==/app.jewdio.twa--nWKWqBdZoOcggEzNfjzjA==/oat/x86_64/base.odex
+W/ziparchive( 8623): Unable to open '/data/app/~~pqcZHnVv6KsJ5V9wF2YVow==/app.jewdio.twa--nWKWqBdZoOcggEzNfjzjA==/split_config.en.dm': No such file or directory
+W/ziparchive( 8623): Unable to open '/data/app/~~pqcZHnVv6KsJ5V9wF2YVow==/app.jewdio.twa--nWKWqBdZoOcggEzNfjzjA==/split_config.en.dm': No such file or directory
+W/app.jewdio.twa( 8623): Entry not found
+W/ziparchive( 8623): Unable to open '/data/app/~~pqcZHnVv6KsJ5V9wF2YVow==/app.jewdio.twa--nWKWqBdZoOcggEzNfjzjA==/split_config.mdpi.dm': No such file or directory
+W/ziparchive( 8623): Unable to open '/data/app/~~pqcZHnVv6KsJ5V9wF2YVow==/app.jewdio.twa--nWKWqBdZoOcggEzNfjzjA==/split_config.mdpi.dm': No such file or directory
+W/app.jewdio.twa( 8623): Entry not found
+D/nativeloader( 8623): Configuring clns-6 for other apk /data/app/~~pqcZHnVv6KsJ5V9wF2YVow==/app.jewdio.twa--nWKWqBdZoOcggEzNfjzjA==/base.apk:/data/app/~~pqcZHnVv6KsJ5V9wF2YVow==/app.jewdio.twa--nWKWqBdZoOcggEzNfjzjA==/split_config.en.apk:/data/app/~~pqcZHnVv6KsJ5V9wF2YVow==/app.jewdio.twa--nWKWqBdZoOcggEzNfjzjA==/split_config.mdpi.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~pqcZHnVv6KsJ5V9wF2YVow==/app.jewdio.twa--nWKWqBdZoOcggEzNfjzjA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.jewdio.twa
+V/GraphicsEnvironment( 8623): ANGLE GameManagerService for app.jewdio.twa: false
+V/GraphicsEnvironment( 8623): app.jewdio.twa is not listed in per-application setting
+D/TWALauncherActivity( 8623): Using url from Manifest: https://jewdio.app/
+D/TwaLauncher( 8623): Clearing delegation token (provider=null, launchMode=2): no Trusted Web Activity session was established. Notification delegation and Play Billing are suspended until the next successful TWA-mode launch.
+D/CoreBackPreview(  521): Window{7312ce6 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eef5035, mPriority=0, mIsAnimationCallback=false}
+I/ProximityAuth( 5675): [RecentAppsMediator] Package added: (user=UserHandle{0}) app.jewdio.twa
+W/SQLiteLog( 5758): (28) double-quoted string literal: "app.jewdio.twa"
+D/CoreBackPreview(  521): Window{d1ef2be u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5feb812, mPriority=0, mIsAnimationCallback=false}
+I/ActivityTaskManager(  521): Displayed app.jewdio.twa/.LauncherActivity for user 0: +506ms
+V/WindowManager(  521): Sent Transition #22 createdAt=01-01 01:34:36.386 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=449880 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{6f38d1f Task{6fdbd37 #12 type=standard A=10193:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{facb86c app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521):     info={id=22 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{6f38d1f Task{6fdbd37 #12 type=standard A=10193:app.jewdio.twa}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=12)/@0x7382c28 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+D/CarrierSvcBindHelper( 1054): onPackageModified: app.jewdio.twa
+D/ImsResolver( 1054): maybeAddedImsService, packageName: app.jewdio.twa
+I/AiAiEcho( 1628): AppFetcherImpl onPackageChanged app.jewdio.twa.
+I/AiAiEcho( 1628): AppIndexer Package:[app.jewdio.twa] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1628): AppFetcherImplV2 updateApps package:[app.jewdio.twa], userId:[0], reason:[package is updated.].
+D/ProfileInstaller( 8623): Installing profile for app.jewdio.twa
+D/CoreBackPreview(  521): Window{7312ce6 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback null
+W/InputManager-JNI(  521): Input channel object '7312ce6 app.jewdio.twa/app.jewdio.twa.LauncherActivity (client)' was disposed without first being removed with the input manager!
+V/WindowManagerShell(  832): Transition requested: android.os.BinderProxy@688829e TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=0 lastActiveTime=449926 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@41ff17f} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521): Sent Transition #23 createdAt=01-01 01:34:54.489 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=0 lastActiveTime=449926 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{6f38d1f Task{6fdbd37 #12 type=standard A=10193:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521):     info={id=23 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{6f38d1f Task{6fdbd37 #12 type=standard A=10193:app.jewdio.twa}}} m=CLOSE f=TRANSLUCENT leash=Surface(name=Task=12)/@0x7382c28 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+W/InputManager-JNI(  521): Input channel object 'd1ef2be app.jewdio.twa/app.jewdio.twa.LauncherActivity (client)' was disposed without first being removed with the input manager!
+D/CoreBackPreview(  521): Window{d1ef2be u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity EXITING}: Setting back callback null
+D/AndroidRuntime( 8684): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8684): Using default boot image
+I/AndroidRuntime( 8684): Leaving lock profiling enabled
+D/AndroidRuntime( 8684): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8684): Shutting down VM
+D/AndroidRuntime( 8703): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8703): Using default boot image
+I/AndroidRuntime( 8703): Leaving lock profiling enabled
+D/AndroidRuntime( 8703): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8703): Shutting down VM
+D/ActivityManager(  521): freezing 8623 app.jewdio.twa
+D/AndroidRuntime( 8721): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8721): Using default boot image
+I/AndroidRuntime( 8721): Leaving lock profiling enabled
+D/AndroidRuntime( 8721): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8721): Shutting down VM
+D/AndroidRuntime( 8738): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8738): Using default boot image
+I/AndroidRuntime( 8738): Leaving lock profiling enabled
+D/AndroidRuntime( 8738): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8738): Shutting down VM
+D/AndroidRuntime( 8755): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8755): Using default boot image
+I/AndroidRuntime( 8755): Leaving lock profiling enabled
+D/AndroidRuntime( 8755): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8755): Shutting down VM
+D/AndroidRuntime( 8775): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8775): Using default boot image
+I/AndroidRuntime( 8775): Leaving lock profiling enabled
+D/AndroidRuntime( 8775): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8775): Shutting down VM
+D/AndroidRuntime( 8793): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8793): Using default boot image
+I/AndroidRuntime( 8793): Leaving lock profiling enabled
+D/AndroidRuntime( 8793): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8793): Shutting down VM
+D/AndroidRuntime( 8811): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8811): Using default boot image
+I/AndroidRuntime( 8811): Leaving lock profiling enabled
+D/AndroidRuntime( 8811): Calling main entry com.android.commands.uiautomator.Launcher
+I/DialerCountryCodeProvider( 2508): com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+I/DialerCachedVerifiedNumberProvider( 2508): com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+E/constellation( 5758): [api_verify_phone_operation] Failed to generate Client Signature
+W/DialerVerifiedNumberProvider( 2508): com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+D/AndroidRuntime( 8811): Shutting down VM
+D/AndroidRuntime( 8837): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8837): Using default boot image
+I/AndroidRuntime( 8837): Leaving lock profiling enabled
+D/AndroidRuntime( 8837): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8837): Shutting down VM
+D/AndroidRuntime( 8855): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8855): Using default boot image
+I/AndroidRuntime( 8855): Leaving lock profiling enabled
+D/AndroidRuntime( 8855): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8855): Shutting down VM
+D/AndroidRuntime( 8873): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8873): Using default boot image
+I/AndroidRuntime( 8873): Leaving lock profiling enabled
+D/AndroidRuntime( 8873): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8873): Shutting down VM
+D/AndroidRuntime( 8890): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8890): Using default boot image
+I/AndroidRuntime( 8890): Leaving lock profiling enabled
+D/AndroidRuntime( 8890): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8890): Shutting down VM
+D/AndroidRuntime( 8912): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8912): Using default boot image
+I/AndroidRuntime( 8912): Leaving lock profiling enabled
+D/AndroidRuntime( 8912): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8912): Shutting down VM
+D/AndroidRuntime( 8931): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8931): Using default boot image
+I/AndroidRuntime( 8931): Leaving lock profiling enabled
+D/AndroidRuntime( 8931): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8931): Shutting down VM
+D/AndroidRuntime( 8953): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8953): Using default boot image
+I/AndroidRuntime( 8953): Leaving lock profiling enabled
+D/AndroidRuntime( 8953): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8953): Shutting down VM
+D/AndroidRuntime( 8971): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8971): Using default boot image
+I/AndroidRuntime( 8971): Leaving lock profiling enabled
+D/AndroidRuntime( 8971): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8971): Shutting down VM
+D/AndroidRuntime( 8989): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 8989): Using default boot image
+I/AndroidRuntime( 8989): Leaving lock profiling enabled
+D/AndroidRuntime( 8989): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 8989): Shutting down VM
+D/AndroidRuntime( 9007): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 9007): Using default boot image
+I/AndroidRuntime( 9007): Leaving lock profiling enabled
+D/AndroidRuntime( 9007): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 9007): Shutting down VM
+V/WindowManagerShell(  832): Transition requested: android.os.BinderProxy@6d049c3 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=584984 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@cfb0240} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{f0fa579 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+I/ActivityTaskManager(  521): START u0 {flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+D/ActivityManager(  521): sync unfroze 8623 app.jewdio.twa for 1
+D/TWALauncherActivity( 8623): Using url from Manifest: https://jewdio.app/
+D/TwaLauncher( 8623): Clearing delegation token (provider=null, launchMode=2): no Trusted Web Activity session was established. Notification delegation and Play Billing are suspended until the next successful TWA-mode launch.
+D/CoreBackPreview(  521): Window{88468cc u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d7992f7, mPriority=0, mIsAnimationCallback=false}
+D/CoreBackPreview(  521): Window{efcef91 u0 app.jewdio.twa/app.jewdio.twa.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8817482, mPriority=0, mIsAnimationCallback=false}
+I/ActivityTaskManager(  521): Displayed app.jewdio.twa/.LauncherActivity for user 0: +388ms
+V/WindowManager(  521): Sent Transition #25 createdAt=01-01 01:36:51.490 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=app.jewdio.twa/.LauncherActivity } baseActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} topActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.jewdio.twa/app.jewdio.twa.LauncherActivity} numActivities=1 lastActiveTime=584984 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{c599cfc Task{f75c2a0 #13 type=standard A=10193:app.jewdio.twa}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{6e4cf85 app.jewdio.twa.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521):     info={id=25 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{c599cfc Task{f75c2a0 #13 type=standard A=10193:app.jewdio.twa}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=13)/@0xf94ffc9 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
