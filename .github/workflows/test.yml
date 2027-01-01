@@ -28,6 +28,8 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           cd t && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i playwright@1.49.1 >/dev/null
       - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          FCM_SA: ${{ secrets.FIREBASE_SA_LEARNING }}
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
