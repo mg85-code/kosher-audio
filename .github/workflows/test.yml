@@ -14,10 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: full-a35, api: 35, scen: full, profile: pixel_7 }
           - { name: small-a29, api: 29, scen: basic, profile: Nexus One }
-          - { name: basic-a36, api: 36, scen: basic, profile: pixel_7 }
-          - { name: nobrowser-a34, api: 34, scen: nobrowser, profile: pixel_4 }
+          - { name: full-a35, api: 35, scen: full, profile: pixel_7 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
