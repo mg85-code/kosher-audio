@@ -6,16 +6,13 @@
 <h1>No internet connection</h1><p>Connect once so Jewdio can load. After that, downloads play offline.</p>
 <button id="b" type="button">Try again</button><div id="w"></div></div>
 <script>
-var HOME = "https://jewdio.app/", busy = false;
-function tryOpen(show){
-  if(busy) return; busy = true; if(show) document.getElementById("w").textContent = "Connecting\u2026";
-  fetch(HOME + "manifest.webmanifest?x=" + Date.now(), {mode:"no-cors", cache:"no-store"})
-    .then(function(){ location.replace(HOME); })
-    .catch(function(){ busy = false; if(show) document.getElementById("w").textContent = "Still no connection."; });
-}
-document.getElementById("b").onclick = function(){ tryOpen(true); };
-window.addEventListener("online", function(){ tryOpen(false); });
-// A short hiccup on the first try shouldn't leave you here: keep checking quietly.
-setTimeout(function(){ tryOpen(false); }, 1500);
-setInterval(function(){ if(navigator.onLine) tryOpen(false); }, 5000);
+var HOME = "https://jewdio.app/", K = "jwTry";
+function tries(){ try{ var n = Date.now(); return JSON.parse(sessionStorage.getItem(K) || "[]").filter(function(t){ return n - t < 60000; }); }catch(e){ return []; } }
+function go(){ var a = tries(); a.push(Date.now()); try{ sessionStorage.setItem(K, JSON.stringify(a)); }catch(e){} document.getElementById("w").textContent = "Connecting\u2026"; location.replace(HOME); }
+document.getElementById("b").onclick = go;
+window.addEventListener("online", go);
+// The app keeps a saved copy, so try opening it again (at most twice a minute without a tap, so this page never loops).
+if(tries().length < 2) setTimeout(go, 1200);
+setInterval(function(){ if(!navigator.onLine || tries().length >= 6) return;
+  fetch(HOME + "manifest.webmanifest?x=" + Date.now(), {mode:"no-cors", cache:"no-store"}).then(go).catch(function(){}); }, 5000);
 </script></body></html>
