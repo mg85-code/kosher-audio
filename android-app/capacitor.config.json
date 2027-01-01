@@ -1,0 +1,20 @@
+{
+  "appId": "app.jewdio.twa",
+  "appName": "Jewdio",
+  "webDir": "www",
+  "server": {
+    "url": "https://jewdio.app",
+    "androidScheme": "https",
+    "allowNavigation": ["jewdio.app"],
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "FirebaseAuthentication": { "skipNativeAuth": true, "providers": ["google.com"] },
+    "PushNotifications": { "presentationOptions": ["alert", "sound"] }
+  }
+}
