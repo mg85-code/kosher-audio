@@ -5,16 +5,29 @@
   "server": {
     "url": "https://jewdio.app",
     "androidScheme": "https",
-    "allowNavigation": ["jewdio.app"],
+    "allowNavigation": [
+      "jewdio.app"
+    ],
     "errorPath": "offline.html"
   },
   "android": {
     "allowMixedContent": false,
     "captureInput": false,
-    "webContentsDebuggingEnabled": false
+    "webContentsDebuggingEnabled": false,
+    "appendUserAgent": "JewdioApp/10"
   },
   "plugins": {
-    "FirebaseAuthentication": { "skipNativeAuth": true, "providers": ["google.com"] },
-    "PushNotifications": { "presentationOptions": ["alert", "sound"] }
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": [
+        "google.com"
+      ]
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "alert",
+        "sound"
+      ]
+    }
   }
 }
