@@ -1,0 +1,17 @@
+PASS - Save a move with a real code → 200
+PASS - List all saved moves (must be refused) → 403
+PASS - Search saved moves (must be refused) → 403
+PASS - Save extra fields someone could misuse (must be refused) → 403
+PASS - Save a move that lasts longer than 1 hour (must be refused) → 403
+PASS - Look at other Jewdio data (must be refused) → 403
+PASS - Search all collections for moves (must be refused) → 403
+PASS - Change an existing move (must be refused) → 403
+PASS - Overwrite an existing move (must be refused) → 403
+PASS - Read with the wrong code (must get nothing) → 404
+PASS - Delete with the wrong code (must do nothing) → 404
+PASS - Save with a short/guessable code (must be refused) → 403
+PASS - Read with the exact code → 200
+   content unchanged: true
+PASS - Delete with the exact code → 200
+PASS - Gone after delete → 404
+16 / 16 passed
