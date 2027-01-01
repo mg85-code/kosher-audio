@@ -149,6 +149,9 @@ async function main() {
   }
 
   if (SCEN === "long") return longPlay(p);
+  log("webview: " + await p.evaluate(() => navigator.userAgent.match(/Chrome\/[\d.]+/)[0]));
+  for (let i = 0; i < 30 && !(await p.evaluate(() => typeof DATA !== "undefined" && DATA.shows.length > 0).catch(() => false)); i++) await sleep(1000);
+  res("Podcasts load in the app", await p.evaluate(() => typeof DATA !== "undefined" && DATA.shows.length > 0).catch(() => false));
   // 3. Play, lock the phone, keep playing
   await p.evaluate(() => { localStorage.setItem("kaSplashDay", "x"); });
   const pick = await p.evaluate(() => { const ok = (e) => /^https:/.test(e.audio) && (e.duration || 0) > 1500 && e.duration < 3000; const s = DATA.shows.find((x) => inSection(x) && x.episodes && x.episodes.some(ok)); const e = s.episodes.find(ok); playEp(e.id); return { id: e.id, dur: e.duration, title: e.title }; });
@@ -197,7 +200,7 @@ async function main() {
   adb("shell cmd connectivity airplane-mode enable"); await sleep(3000);
   kill(); await sleep(1500); await launch(); await shot("08-offline-open");
   let offlineOk = false, played = false;
-  try { ({ b, p } = await webview()); offlineOk = await p.evaluate(() => !!document.querySelector("nav.tabs")); await p.evaluate((id) => playEp(id), pick.id); await sleep(8000); played = mediaState().state === "PLAYING"; } catch (e) { log("offline " + e.message); }
+  try { ({ b, p } = await webview()); for (let i = 0; i < 15 && !offlineOk; i++) { offlineOk = await p.evaluate(() => !!document.querySelector("nav.tabs") && typeof DATA !== "undefined" && DATA.shows.length > 0).catch(() => false); if (!offlineOk) await sleep(1000); } await p.evaluate((id) => playEp(id), pick.id); await sleep(8000); played = mediaState().state === "PLAYING"; } catch (e) { log("offline " + e.message); }
   res("Opens with no internet", offlineOk); res("Plays a downloaded episode with no internet", played);
   adb("shell cmd connectivity airplane-mode disable"); await sleep(5000);
 
@@ -209,6 +212,7 @@ async function main() {
 
   // 10. Voice note (microphone)
   adb(`shell pm grant ${PKG} android.permission.RECORD_AUDIO`);
+  log("microphone check: " + await p.evaluate(async () => { try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach((t) => t.stop()); return "ok"; } catch (e) { return e.name + " " + e.message; } }));
   const vn = await p.evaluate(async () => { document.querySelector("[data-beta]") && document.querySelector("[data-beta]").click(); await new Promise((r) => setTimeout(r, 800)); document.getElementById("fm").click(); await new Promise((r) => setTimeout(r, 3000)); const rec = !!document.querySelector(".recbar.rec"); const st = document.getElementById("rstop"); if (st) st.click(); await new Promise((r) => setTimeout(r, 1200)); return { rec, ready: !!document.querySelector(".recbar.ready audio") }; });
   res("Voice note records and stops", vn.rec && vn.ready, JSON.stringify(vn));
 
@@ -236,7 +240,7 @@ async function main() {
     res("Full storage: download fails cleanly (no broken file, app fine)", !r.has && !r.meta, JSON.stringify(r)); await shot("12b-full-storage");
   } catch (e) { res("Full storage: download fails cleanly (no broken file, app fine)", false, e.message); }
   adb("shell rm -f /data/local/tmp/fill");
-  res("App still running after full storage", /app\.jewdio\.twa/.test(adb("shell pidof app.jewdio.twa; ps -A | grep jewdio")));
+  res("App still running after full storage", /\d/.test(adb("shell pidof app.jewdio.twa")));
 
   // 12. Full long episode, locked, start to finish (at 3x speed to fit the test time)
   if (SCEN === "full") {

@@ -2151,7 +2151,7 @@ function applyHash(){
   if(m[1] === "show"){ const s0 = showById(m[2]); if(s0 && inSection(s0)) openShowId = m[2]; else if(!s0 || s0.hidden) setTimeout(()=>kaToast("This podcast is no longer available."), 600); }
   else {
     const s = showById(episodeShowId(m[2])); if(s && inSection(s)) openShowId=s.id;
-    const ready = epById(m[2]) ? Promise.resolve(true) : loadArchive(s?.id);
+    const ready = epById(m[2]) ? Promise.resolve(true) : loadArchive(s && s.id);
     ready.then(()=>{
       const x = epById(m[2]); if(!x && epKnownGone(m[2])){ kaToast("This episode is no longer available."); return; }
       if(!x || openShowId !== x.show.id || !visibleEp(x.show, x.ep)) return;
@@ -2585,8 +2585,8 @@ function renderNew(){
 let openSet = "";
 function savedSetName(){ return (window.KA_profileName || "").slice(0,40).trim(); }
 function settingsAccountName(){
-  const u=window.KASYNC?.user;
-  if(!u?.uid||typeof u.displayName!=="string")return "";
+  const u=window.KASYNC && window.KASYNC.user;
+  if(!(u && u.uid)||typeof u.displayName!=="string")return "";
   const name=u.displayName.trim().split(/\s+/u)[0]||"";
   return name.includes("@")?"":Array.from(name).slice(0,40).join("");
 }
@@ -3122,7 +3122,7 @@ function refreshShowArchive(id){
     const search = document.getElementById('showSearch');
     const focused = document.activeElement === search;
     renderShow(id,true);
-    if(focused) document.getElementById('showSearch')?.focus({preventScroll:true});
+    if(focused) (document.getElementById('showSearch')||{focus:function(){}}).focus({preventScroll:true});
   });
 }
 // Updating episode actions should not navigate or reset a show's current position.
@@ -3130,9 +3130,9 @@ function renderEpisodeMutation(){
   if(!openShowId || menuOpen){render();return;}
   const y=window.scrollY, active=document.activeElement;
   const attrs=['data-save','data-menu','data-play'];
-  const attr=attrs.find(a=>active?.hasAttribute(a));
-  const sel=active?.id==='showSearch' ? '#showSearch' : attr ? '['+attr+'="'+CSS.escape(active.getAttribute(attr))+'"]' : '';
-  const selection=active?.id==='showSearch' ? [active.selectionStart,active.selectionEnd] : null;
+  const attr=attrs.find(a=>active && active.hasAttribute(a));
+  const sel=(active && active.id)==='showSearch' ? '#showSearch' : attr ? '['+attr+'="'+CSS.escape(active.getAttribute(attr))+'"]' : '';
+  const selection=(active && active.id)==='showSearch' ? [active.selectionStart,active.selectionEnd] : null;
   renderShow(openShowId,true);
   const next=sel && main.querySelector(sel);
   if(next){next.focus({preventScroll:true});if(selection && selection[0]!==null)next.setSelectionRange(...selection);}
@@ -3647,7 +3647,7 @@ document.addEventListener("pointerdown", e=>{
   const op = t.closest("[data-open]"); if(op){ loadArchive(op.dataset.open); return; }
   const er = t.closest(".ep, .eptile, [data-play]"); if(er){ const pb = er.matches("[data-play]") ? er : er.querySelector("[data-play]"); const x = pb && epById(pb.dataset.play); if(x && x.ep.audio) kaWarmHost(x.ep.audio); if(x){ const a = x.ep.image || x.show.image; if(a) (new Image()).src = thumb(a, 600); } }
 }, {passive:true, capture:true});
-document.getElementById("search")?.addEventListener("focus", ()=>{ try{ arcMeta().catch(()=>{}); }catch(e){} }, {once:true});
+(document.getElementById("search")||{addEventListener:function(){}}).addEventListener("focus", ()=>{ try{ arcMeta().catch(()=>{}); }catch(e){} }, {once:true});
 // When the phone is idle and on a good connection, fetch the full episode lists of the
 // podcasts you follow, so opening them is instant. Skipped on Data Saver or slow networks.
 setTimeout(function warmFollowed(){
@@ -3986,7 +3986,7 @@ function openSheet(id, trigger){
   $("#shPlayNext").focus({preventScroll:true});
 }
 function closeSheet(){
-  if(sheetTrigger?.isConnected) sheetTrigger.focus({preventScroll:true});
+  if(sheetTrigger && sheetTrigger.isConnected) sheetTrigger.focus({preventScroll:true});
   sheetTrigger = null;
   $("#epSheet").classList.remove("show");
   $("#epSheet").setAttribute("aria-hidden", "true");
@@ -4341,7 +4341,7 @@ document.addEventListener("click", e=>{
   const hb = e.target.closest("[data-hist]"); if(hb){ query = hb.dataset.hist; const si2 = document.getElementById("search"); if(si2) si2.value = query; render(); return; }
   if(e.target.closest("[data-sponsoropen]")){ openSponsor(); return; }
   if(e.target.closest("[data-gohome]")){ e.preventDefault(); goHome(); return; }
-  if(e.target.closest("[data-beta]")){ if(kidsMode()) kaToast("Jewdio is in beta."); else document.querySelector("[data-feedback]")?.click(); return; }
+  if(e.target.closest("[data-beta]")){ if(kidsMode()) kaToast("Jewdio is in beta."); else (document.querySelector("[data-feedback]")||{click:function(){}}).click(); return; }
   if(e.target.closest("[data-sponsorclose]") || e.target.closest("#spCancel")){ closeSponsor(); return; }
   const sk = e.target.closest("[data-spkind]"); if(sk){ spKind = sk.dataset.spkind;
     document.querySelectorAll("[data-spkind]").forEach(b=>b.classList.toggle("on", b===sk));
@@ -4508,7 +4508,7 @@ document.addEventListener("touchmove", e=>{
     }
     tabSwipe.locked = true;
   }
-  if(tabSwipe && tabSwipe.row && !tabSwipe.locked && tabSwipe.row.scrollLeft !== (tabSwipe.sl0 ?? (tabSwipe.sl0 = tabSwipe.row.scrollLeft))) tabSwipe.rowMoved = true;
+  if(tabSwipe && tabSwipe.row && !tabSwipe.locked && tabSwipe.row.scrollLeft !== (tabSwipe.sl0 != null ? tabSwipe.sl0 : (tabSwipe.sl0 = tabSwipe.row.scrollLeft))) tabSwipe.rowMoved = true;
   if(tabSwipe.locked){
     tabSwipe.dx = dx;
     const order = tabOrder(); const i = order.indexOf(tab);
@@ -4646,8 +4646,17 @@ async function loadCatalog(){
   catalogState = "loading";
   if(!menuOpen) renderCatalogStatus();
   try{
-    const response = await fetch("episodes.json", {cache:"no-cache"});
-    if(!response.ok) throw Error("catalog");
+    let response;
+    try{
+      response = await fetch("episodes.json", {cache:"no-cache"});
+      if(!response.ok) throw Error("catalog");
+      // In the app: keep our own copy of the catalog so it opens, and downloads play, with no internet.
+      if(window.KA_NATIVE && "caches" in window){ const copy = response.clone(); caches.open("ka-native-catalog").then(c=>c.put("/episodes.json", copy)).catch(()=>{}); }
+    }catch(err){
+      const hit = window.KA_NATIVE && "caches" in window ? await caches.open("ka-native-catalog").then(c=>c.match("/episodes.json")).catch(()=>null) : null;
+      if(!hit) throw err;
+      response = hit;
+    }
     const d = await response.json();
     if(!Array.isArray(d.shows) || !d.shows.length) throw Error("catalog");
     DATA=d; for(const s of d.shows){ s.title=catalogText(s.title); s.author=catalogText(s.author); s.description=catalogText(s.description); for(const e of s.episodes){ e.title=catalogText(e.title); e.description=catalogText(e.description); } }
