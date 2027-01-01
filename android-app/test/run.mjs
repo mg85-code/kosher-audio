@@ -165,10 +165,13 @@ async function main() {
   log("webview: " + await p.evaluate(() => navigator.userAgent.match(/Chrome\/[\d.]+/)[0]));
   for (let i = 0; i < 30 && !(await p.evaluate(() => typeof DATA !== "undefined" && DATA.shows.length > 0).catch(() => false)); i++) await sleep(1000);
   res("Podcasts load in the app", await p.evaluate(() => typeof DATA !== "undefined" && DATA.shows.length > 0).catch(() => false));
+  log("player check: " + await p.evaluate(async () => { const P = Capacitor.Plugins.JewdioPlayer; const out = []; try { out.push("state " + JSON.stringify(await P.getState())); } catch (e) { out.push("getState err " + (e.message || e)); }
+    out.push("audio is proxy: " + (audio && !audio.tagName)); out.push("share fn: " + typeof navigator.share + " plugin: " + typeof (Capacitor.Plugins.Share)); return out.join(" | "); }).catch((e) => e.message));
   // 3. Play, lock the phone, keep playing
   await p.evaluate(() => { localStorage.setItem("kaSplashDay", "x"); });
   const pick = await p.evaluate(() => { const ok = (e) => /^https:/.test(e.audio) && (e.duration || 0) > 1500 && e.duration < 3000; const s = DATA.shows.find((x) => inSection(x) && x.episodes && x.episodes.some(ok)); const e = s.episodes.find(ok); playEp(e.id); return { id: e.id, dur: e.duration, title: e.title }; });
   log("playing " + JSON.stringify(pick)); await sleep(12000);
+  log("after play: " + await p.evaluate(() => JSON.stringify({ cur: !!cur, paused: audio.paused, err: audio.error, t: audio.currentTime, toast: (document.querySelector(".toast,#toast") || {}).textContent || "" })).catch((e) => e.message));
   let m1 = mediaState(); res("Episode plays", m1.state === "PLAYING", JSON.stringify(m1));
   const notif = adb("shell dumpsys notification --noredact");
   res("Lock-screen / notification player shown", /app\.jewdio\.twa[\s\S]{0,4000}MediaStyle|mediaSession/i.test(notif));
