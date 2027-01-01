@@ -39,6 +39,13 @@ public class JewdioAppPlugin extends Plugin {
         r.put("versionCode", BuildConfig.VERSION_CODE);
         r.put("transferState", prefs().getString("transferState", "new"));
         r.put("hasBrowser", CustomTabsClient.getPackageName(getContext(), null) != null);
+        // Updated from the old app (version 9 or earlier) vs. a brand-new install.
+        boolean upgraded = false;
+        try {
+            android.content.pm.PackageInfo pi = getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), 0);
+            upgraded = pi.lastUpdateTime - pi.firstInstallTime > 1000;
+        } catch (Exception ignored) {}
+        r.put("upgraded", upgraded);
         call.resolve(r);
     }
 

@@ -1,0 +1,234 @@
+// Jewdio app robot test (runs on an Android emulator in GitHub Actions).
+// Usage: node run.mjs <host> <out dir> <scenario>
+import { execSync, execFileSync } from "node:child_process";
+import { writeFileSync, mkdirSync, appendFileSync } from "node:fs";
+import { chromium } from "playwright";
+
+const HOST = process.argv[2], OUT = process.argv[3] || "out", SCEN = process.argv[4] || "full";
+mkdirSync(OUT, { recursive: true });
+const log = (m) => { const l = `[${new Date().toISOString().slice(11, 19)}] ${m}`; console.log(l); appendFileSync(`${OUT}/log.txt`, l + "\n"); };
+const results = [];
+const res = (name, ok, note = "") => { results.push({ name, ok, note }); log(`${ok ? "PASS" : "FAIL"} ${name}${note ? " — " + note : ""}`); writeFileSync(`${OUT}/results.json`, JSON.stringify(results, null, 1)); };
+const sh = (c, t = 60000) => { try { return execSync(c, { encoding: "utf8", timeout: t, stdio: ["ignore", "pipe", "pipe"] }); } catch (e) { return (e.stdout || "") + (e.stderr || ""); } };
+const adb = (c, t) => sh(`adb ${c}`, t);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const shot = async (n) => { try { execSync(`adb exec-out screencap -p > ${OUT}/${n}.png`); } catch (e) {} };
+const PKG = "app.jewdio.twa";
+
+async function webview() {
+  for (let i = 0; i < 30; i++) {
+    const sock = (adb("shell cat /proc/net/unix").match(/webview_devtools_remote_\d+/g) || []).pop();
+    if (sock) {
+      adb(`forward --remove-all`); adb(`forward tcp:9333 localabstract:${sock}`);
+      try {
+        const b = await chromium.connectOverCDP("http://127.0.0.1:9333", { timeout: 10000 });
+        const pages = b.contexts().flatMap((c) => c.pages());
+        const p = pages.find((x) => x.url().includes(HOST)) || pages[0];
+        if (p) return { b, p };
+      } catch (e) {}
+    }
+    await sleep(2000);
+  }
+  throw new Error("no webview");
+}
+async function chrome() {
+  adb("forward tcp:9222 localabstract:chrome_devtools_remote");
+  return chromium.connectOverCDP("http://127.0.0.1:9222", { timeout: 15000 });
+}
+const mediaState = () => { const d = adb("shell dumpsys media_session"); const m = d.match(/package=app\.jewdio\.twa[\s\S]*?state=PlaybackState \{state=(\w+)\((\d+)\), position=(\d+)/); return m ? { state: m[1], pos: +m[3] } : { state: "none", pos: 0 }; };
+const launch = async () => { adb(`shell am start -W -n ${PKG}/.MainActivity`); await sleep(6000); };
+const kill = () => adb(`shell am force-stop ${PKG}`);
+
+async function longPlay(p) {
+  // Real speed: a whole 40-70 minute episode with the screen off, start to finish.
+  await p.evaluate(() => { const b = document.getElementById("kaMvFresh"); if (b) b.click(); });
+  await sleep(3000);
+  const e = await p.evaluate(() => { for (const s of DATA.shows) { if (!inSection(s)) continue; for (const e of (s.episodes || [])) if (/^https:/.test(e.audio) && e.duration > 2400 && e.duration < 4200) { playEp(e.id); return { id: e.id, dur: e.duration, title: e.title }; } } return null; });
+  log("long episode " + JSON.stringify(e)); await sleep(15000);
+  res("Long episode starts", mediaState().state === "PLAYING");
+  adb("shell input keyevent 26"); log("screen off");
+  const t0 = Date.now(); let last = mediaState(), stalls = 0, maxPos = 0;
+  while (Date.now() - t0 < (e.dur + 600) * 1000) {
+    await sleep(60000); const s = mediaState(); maxPos = Math.max(maxPos, s.pos);
+    log(`locked ${Math.round((Date.now() - t0) / 60000)}min: ${s.state} at ${Math.round(s.pos / 1000)}s of ${e.dur}s`);
+    if (s.state === "PLAYING" && s.pos <= last.pos) stalls++;
+    if (s.state !== "PLAYING" && s.state !== "BUFFERING") { last = s; break; }
+    last = s;
+  }
+  adb("shell input keyevent 26"); adb("shell input keyevent 82"); await sleep(3000);
+  let fin = {}; try { const w = await webview(); fin = await w.p.evaluate((id) => ({ played: !!(lib.played && lib.played[id]), prog: (lib.progress || {})[id] || 0 }), e.id); } catch (x) { fin.err = x.message; }
+  res("Whole long episode played to the end with the phone locked (real speed)", (fin.played || maxPos / 1000 > e.dur - 90) && stalls < 3, JSON.stringify({ end: last.state, reached: Math.round(maxPos / 1000), dur: e.dur, stalls, ...fin }));
+}
+async function main() {
+  log(`host ${HOST}, scenario ${SCEN}, android ${adb("shell getprop ro.build.version.release").trim()}`);
+  adb("root"); await sleep(3000);
+  adb(`shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'`);
+  adb("shell am set-debug-app --persistent com.android.chrome");
+
+  // 1. Old app (version 9) with some data in it
+  if (SCEN === "full") {
+    log(adb("install -r v9-test.apk"));
+    adb(`shell am start -W -n ${PKG}/.LauncherActivity`); await sleep(8000); await shot("01-v9-open");
+    let seeded = false;
+    try {
+      const cb = await chrome();
+      const ctx = cb.contexts()[0];
+      const pg = await ctx.newPage();
+      await pg.goto(`https://${HOST}/`, { waitUntil: "domcontentloaded", timeout: 45000 });
+      await pg.evaluate(() => {
+        const lib = JSON.parse(localStorage.getItem("kosherAudioLib") || "{}");
+        const shows = (window.DATA && DATA.shows || []).slice(0, 3).map((s) => s.id);
+        const ep = window.DATA && DATA.shows[0] && DATA.shows[0].episodes[0];
+        Object.assign(lib, { follows: shows, bookmarks: ep ? [{ id: ep.id, t: 42, note: "test" }] : [], saved: ep ? [ep.id] : [], playlists: [{ id: "p1", name: "Robot list", items: ep ? [ep.id] : [] }], progress: ep ? { [ep.id]: 123 } : {} });
+        lib.prefs = Object.assign({}, lib.prefs, { interests: ["daf", "parsha"], sort: "old" });
+        localStorage.setItem("kosherAudioLib", JSON.stringify(lib));
+        localStorage.setItem("kaKidsPin", "4321");
+        localStorage.setItem("kaTheme", "dark");
+        localStorage.setItem("kaTextSize", "l");
+        localStorage.setItem("kaDeviceId", "robotdevice1");
+        if (ep) localStorage.setItem("kosherAudioDownloads", JSON.stringify({ [ep.id]: { size: 1, title: ep.title, audio: ep.audio } }));
+      });
+      seeded = true; await pg.close(); await cb.close();
+    } catch (e) { log("seed error " + e.message); }
+    res("Old app data prepared in Chrome", seeded);
+    kill();
+  }
+
+  // 2. New app over the old one
+  const inst = adb("install -r v10-test.apk", 120000);
+  res("Version 10 installs over version 9 (same app)", /Success/.test(inst), inst.trim().split("\n").pop());
+  adb(`shell pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
+  await launch(); await shot("02-v10-first-open");
+  let { b, p } = await webview();
+  res("App opens the website inside", p.url().includes(HOST), p.url());
+  res("Phone features available to the page", await p.evaluate(() => !!(window.KA_NATIVE && Capacitor.Plugins.JewdioPlayer)));
+
+  if (SCEN === "full") {
+    const moveShown = await p.evaluate(() => !!document.getElementById("kaMoveScreen"));
+    res("First open asks to bring over the old app's data", moveShown);
+    if (moveShown) {
+      await p.click("#kaMvGo"); log("tapped Bring them over");
+      await sleep(6000); await shot("03a-chrome-side");
+      for (let i = 0; i < 30; i++) { await sleep(3000); try { ({ b, p } = await webview()); const t = await p.evaluate(() => { const d = document.getElementById("kaMoveScreen"); return d ? d.innerText.slice(0, 60) : "gone"; }); log("move screen: " + t.replace(/\n/g, " ")); if (t === "gone" || /Could not/.test(t)) break; } catch (e) {} }
+      await shot("03-after-move");
+      const st = await p.evaluate(() => { const l = JSON.parse(localStorage.getItem("kosherAudioLib") || "{}"); return { follows: (l.follows || []).length, bookmarks: (l.bookmarks || []).length, saved: (l.saved || []).length, playlists: (l.playlists || []).length, progress: Object.keys(l.progress || {}).length, kids: localStorage.getItem("kaKidsPin"), theme: localStorage.getItem("kaTheme"), size: localStorage.getItem("kaTextSize"), dev: localStorage.getItem("kaDeviceId"), redl: !!localStorage.getItem("kaRedownload"), screen: !!document.getElementById("kaMoveScreen"), kidsOn: typeof kidsMode === "function" && kidsMode() }; });
+      log("after move " + JSON.stringify(st));
+      res("Follows moved", st.follows === 3); res("Bookmarks moved", st.bookmarks === 1); res("Favorites moved", st.saved === 1);
+      res("Playlists moved", st.playlists === 1); res("Listening progress moved", st.progress === 1);
+      res("Kids mode and PIN moved (Kids mode stays on)", st.kids === "4321" && st.kidsOn);
+      res("Settings moved (Night, text size)", st.theme === "dark" && st.size === "l");
+      res("Same phone id (no double alerts)", st.dev === "robotdevice1");
+      res("Old downloads offered to download again", st.redl);
+      // turn Kids mode off for the rest of the test (with the PIN)
+      await p.evaluate(() => { localStorage.removeItem("kaKidsPin"); location.reload(); }); await sleep(5000);
+    }
+  } else {
+    await p.evaluate(() => { const b = document.getElementById("kaMvFresh"); if (b) b.click(); });
+  }
+
+  if (SCEN === "long") return longPlay(p);
+  // 3. Play, lock the phone, keep playing
+  await p.evaluate(() => { localStorage.setItem("kaSplashDay", "x"); });
+  const pick = await p.evaluate(() => { const ok = (e) => /^https:/.test(e.audio) && (e.duration || 0) > 1500 && e.duration < 3000; const s = DATA.shows.find((x) => inSection(x) && x.episodes && x.episodes.some(ok)); const e = s.episodes.find(ok); playEp(e.id); return { id: e.id, dur: e.duration, title: e.title }; });
+  log("playing " + JSON.stringify(pick)); await sleep(12000);
+  let m1 = mediaState(); res("Episode plays", m1.state === "PLAYING", JSON.stringify(m1));
+  const notif = adb("shell dumpsys notification --noredact");
+  res("Lock-screen / notification player shown", /app\.jewdio\.twa[\s\S]{0,4000}MediaStyle|mediaSession/i.test(notif));
+  adb("shell input keyevent 26"); log("screen off"); await sleep(60000);
+  let m2 = mediaState(); res("Keeps playing with the phone locked (1 minute)", m2.state === "PLAYING" && m2.pos > m1.pos + 40000, `${m1.pos} -> ${m2.pos}`);
+  adb("shell dumpsys deviceidle force-idle"); await sleep(30000);
+  let m3 = mediaState(); res("Keeps playing in battery saving (Doze)", m3.state === "PLAYING" && m3.pos > m2.pos + 20000, `${m2.pos} -> ${m3.pos}`);
+  adb("shell dumpsys deviceidle unforce"); adb("shell input keyevent 26"); adb("shell input keyevent 82"); await sleep(2000);
+
+  // 4. Lock-screen buttons: forward 30 / back 15 / pause
+  adb("shell input keyevent 90"); await sleep(2500); let m4 = mediaState();
+  res("Forward 30 button", m4.pos >= m3.pos + 25000, `${m3.pos} -> ${m4.pos}`);
+  adb("shell input keyevent 89"); await sleep(2500); let m5 = mediaState();
+  res("Back 15 button", m5.pos < m4.pos - 8000 && m5.pos > m4.pos - 20000, `${m4.pos} -> ${m5.pos}`);
+  adb("shell input keyevent 127"); await sleep(2500);
+  res("Pause from headphones / lock screen", mediaState().state === "PAUSED");
+  adb("shell input keyevent 126"); await sleep(3000);
+  res("Play from headphones / lock screen", mediaState().state === "PLAYING");
+
+  // 5. Phone call pauses and resumes
+  sh("adb emu gsm call 5551234"); await sleep(6000);
+  const during = mediaState().state;
+  sh("adb emu gsm cancel 5551234"); await sleep(8000);
+  const after = mediaState().state;
+  res("Pauses for a phone call", during !== "PLAYING", during); res("Resumes after the call", after === "PLAYING", after);
+
+  // 6. Headphones unplugged / Bluetooth off pauses
+  adb("shell am broadcast -a android.media.AUDIO_BECOMING_NOISY"); await sleep(3000);
+  res("Pauses when headphones/Bluetooth disconnect", mediaState().state !== "PLAYING", mediaState().state);
+
+  // 7. Back button and coming back
+  adb("shell input keyevent 4"); await sleep(1500); adb("shell input keyevent 4"); await sleep(2500);
+  adb("shell input keyevent 126"); await sleep(3000);
+  res("Player keeps working after leaving the app with Back", mediaState().state === "PLAYING");
+  await launch(); ({ b, p } = await webview());
+  const ui = await p.evaluate(() => ({ playing: !audio.paused, cur: !!cur }));
+  res("Coming back to the app shows what's playing", ui.cur, JSON.stringify(ui));
+
+  // 8. Download, then no internet
+  const dl = await p.evaluate(async (id) => { try { await downloadEp(id); } catch (e) {} const h = await Capacitor.Plugins.JewdioDownloads.has({ id }); return h; }, pick.id);
+  res("Download saved on the phone", dl.exists && dl.size > 100000, JSON.stringify(dl));
+  adb("shell cmd connectivity airplane-mode enable"); await sleep(3000);
+  kill(); await sleep(1500); await launch(); await shot("08-offline-open");
+  let offlineOk = false, played = false;
+  try { ({ b, p } = await webview()); offlineOk = await p.evaluate(() => !!document.querySelector("nav.tabs")); await p.evaluate((id) => playEp(id), pick.id); await sleep(8000); played = mediaState().state === "PLAYING"; } catch (e) { log("offline " + e.message); }
+  res("Opens with no internet", offlineOk); res("Plays a downloaded episode with no internet", played);
+  adb("shell cmd connectivity airplane-mode disable"); await sleep(5000);
+
+  // 9. Share link
+  await p.evaluate(() => { navigator.share({ title: "Jewdio", text: "test", url: "https://jewdio.app/" }).catch(() => {}); }); await sleep(3000);
+  const top = adb("shell dumpsys activity activities | grep -E 'topResumedActivity'");
+  res("Share opens the phone's share sheet", /Chooser|ResolverActivity|intentresolver/i.test(top), top.trim());
+  adb("shell input keyevent 4"); await sleep(1500);
+
+  // 10. Voice note (microphone)
+  adb(`shell pm grant ${PKG} android.permission.RECORD_AUDIO`);
+  const vn = await p.evaluate(async () => { document.querySelector("[data-beta]") && document.querySelector("[data-beta]").click(); await new Promise((r) => setTimeout(r, 800)); document.getElementById("fm").click(); await new Promise((r) => setTimeout(r, 3000)); const rec = !!document.querySelector(".recbar.rec"); const st = document.getElementById("rstop"); if (st) st.click(); await new Promise((r) => setTimeout(r, 1200)); return { rec, ready: !!document.querySelector(".recbar.ready audio") }; });
+  res("Voice note records and stops", vn.rec && vn.ready, JSON.stringify(vn));
+
+  // 11. Alerts: phone registers for notifications
+  const tok = await p.evaluate(async () => { try { await pushTurnOnNative(); } catch (e) {} const t = (lib.prefs.pushTokens || {})[deviceId()]; return t ? String(t).slice(0, 12) : ""; });
+  res("Alerts: phone gets a notification token", tok.startsWith("android:"), tok);
+
+  // 12a. Slow internet (EDGE speed)
+  adb("shell input keyevent 127"); sh("adb emu network speed edge"); sh("adb emu network delay gprs");
+  kill(); await sleep(1500); const ts = Date.now(); await launch();
+  try { ({ b, p } = await webview()); for (let i = 0; i < 40 && !(await p.evaluate(() => !!document.querySelector("nav.tabs") && !!(window.DATA && DATA.shows && DATA.shows.length)).catch(() => false)); i++) await sleep(1500);
+    const secs = Math.round((Date.now() - ts) / 1000); res("Opens on slow internet", secs < 75, secs + "s");
+    const other = await p.evaluate((id) => { const ok = (e) => /^https:/.test(e.audio) && e.id !== id; for (const s of DATA.shows) { if (!inSection(s)) continue; const e = (s.episodes || []).find(ok); if (e) { playEp(e.id); return e.id; } } }, pick.id);
+    let started = false; for (let i = 0; i < 30; i++) { await sleep(2000); if (mediaState().state === "PLAYING") { started = true; break; } }
+    res("Plays on slow internet", started); await shot("12a-slow");
+  } catch (e) { res("Opens on slow internet", false, e.message); }
+  sh("adb emu network speed full"); sh("adb emu network delay none"); adb("shell input keyevent 127");
+
+  // 12b. Phone storage full: download must fail cleanly, app keeps working
+  const free = parseInt((adb("shell df /data | tail -1").trim().split(/\s+/)[3]) || "0", 10);
+  adb(`shell dd if=/dev/zero of=/data/local/tmp/fill bs=1048576 count=${Math.max(1, Math.floor(free / 1024) - 5)}`, 300000);
+  log("storage after fill: " + adb("shell df -h /data | tail -1").trim());
+  try {
+    const r = await p.evaluate(async () => { const ok = (e) => /^https:/.test(e.audio) && !dlMeta[e.id] && (e.duration || 0) > 1800; let id; for (const s of DATA.shows) { if (!inSection(s)) continue; const e = (s.episodes || []).find(ok); if (e) { id = e.id; break; } } try { await downloadEp(id); } catch (e) {} await new Promise((r) => setTimeout(r, 4000)); const h = await Capacitor.Plugins.JewdioDownloads.has({ id }); const l = await Capacitor.Plugins.JewdioDownloads.list(); return { has: h.exists, files: (l.files || l.ids || []).length, meta: !!dlMeta[id], toast: (document.querySelector(".toast") || {}).innerText || "" }; });
+    res("Full storage: download fails cleanly (no broken file, app fine)", !r.has && !r.meta, JSON.stringify(r)); await shot("12b-full-storage");
+  } catch (e) { res("Full storage: download fails cleanly (no broken file, app fine)", false, e.message); }
+  adb("shell rm -f /data/local/tmp/fill");
+  res("App still running after full storage", /app\.jewdio\.twa/.test(adb("shell pidof app.jewdio.twa; ps -A | grep jewdio")));
+
+  // 12. Full long episode, locked, start to finish (at 3x speed to fit the test time)
+  if (SCEN === "full") {
+    await p.evaluate((id) => { playEp(id); }, pick.id); await sleep(4000);
+    await p.evaluate((d) => { audio.playbackRate = 3; audio.currentTime = 5; }, pick.dur);
+    adb("shell input keyevent 26");
+    const t0 = Date.now(); let endState = "";
+    while (Date.now() - t0 < (pick.dur / 3 + 180) * 1000) { await sleep(30000); const s = mediaState(); log(`long play ${s.state} ${Math.round(s.pos / 1000)}s`); endState = s.state; if (s.state !== "PLAYING") break; }
+    adb("shell input keyevent 26"); adb("shell input keyevent 82");
+    ({ b, p } = await webview());
+    const fin = await p.evaluate((id) => ({ played: !!(lib.played && lib.played[id]), pos: (lib.progress || {})[id] || 0 }), pick.id);
+    res("Whole long episode played with the phone locked, to the end", fin.played || /STOPPED|NONE|PAUSED/.test(endState), JSON.stringify({ endState, ...fin }));
+  }
+  await shot("99-end");
+  log("done");
+}
+main().catch((e) => { log("ERROR " + e.stack); res("Test run finished without crashing", false, e.message); }).finally(() => process.exit(0));

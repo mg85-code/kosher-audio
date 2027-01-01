@@ -5999,7 +5999,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   }
   A.info().then(function(i){
     if(i.transferState !== "new"){ done(); return; }
-    if(!i.hasBrowser){ A.setTransferState({state:"fresh"}).then(done); return; }
+    if(!i.hasBrowser || i.upgraded === false){ A.setTransferState({state:"fresh"}).then(done); return; }
     // Someone who already used the app (or signed in) doesn't need the move.
     var has = false; try{ var l = JSON.parse(localStorage.getItem("kosherAudioLib") || "{}"); has = (l.follows || []).length > 0 || !!localStorage.getItem("kaKidsPin"); }catch(e){}
     if(has){ A.setTransferState({state:"fresh"}).then(done); return; }
