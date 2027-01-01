@@ -5213,14 +5213,18 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           '<div class="acctrow"><button type="button" class="gbtn" data-repact="dismiss" data-repid="' + escH(r.id) + '">Dismiss</button>' +
           '<button type="button" class="gbtn" data-repact="hide" data-repid="' + escH(r.id) + '" style="color:#e5232f;border-color:#e5232f">Hide it</button></div></div>';
       });
-      if (data.hidden.length) {
-        h += '<p class="ownh" style="margin-top:16px">Hidden <span class="cnt">(' + data.hidden.length + ')</span></p>';
-        data.hidden.forEach(function (x) {
-          h += '<div class="acctcard"><p class="acctwho">' + escH(x.type === "show" ? "Show" : "Episode") + ': <b>' + escH(x.title || x.id) + '</b></p>' +
-            '<div class="acctrow"><button type="button" class="gbtn" data-repact="unhide" data-repid="' + escH(x.id) + '">Unhide</button><button type="button" class="gbtn" data-repact="remove" data-repid="' + escH(x.id) + '" style="background:#e5232f;color:#fff;border-color:#e5232f">Remove forever</button></div></div>';
-        });
-      }
-      slot2.innerHTML = h + '</div><div id="kaClaims"></div>';
+      h += '</div>';
+      /* Hidden stays closed until Mendel taps it. Approve = unhide it;
+         Remove forever = keep it out for good. */
+      var hiddenWasOpen = !!(slot2.querySelector("#kaHiddenSec") && slot2.querySelector("#kaHiddenSec").open);
+      h += '<details class="dashsec" id="kaHiddenSec"' + (hiddenWasOpen ? ' open' : '') + '><summary>Hidden (' + data.hidden.length + ')</summary><div class="owncard">';
+      if (!data.hidden.length) h += '<p class="acctnote">Nothing hidden.</p>';
+      data.hidden.forEach(function (x) {
+        h += '<div class="acctcard"><p class="acctwho">' + escH(x.type === "show" ? "Show" : "Episode") + ': <b>' + escH(x.title || x.id) + '</b></p>' +
+          '<div class="acctrow"><button type="button" class="gbtn" data-repact="unhide" data-repid="' + escH(x.id) + '">Approve (unhide)</button><button type="button" class="gbtn" data-repact="remove" data-repid="' + escH(x.id) + '" style="background:#e5232f;color:#fff;border-color:#e5232f">Remove forever</button></div></div>';
+      });
+      h += '</div></details>';
+      slot2.innerHTML = h + '<div id="kaClaims"></div>';
       if (window.KA_ownerClaims) window.KA_ownerClaims().then(function (claims) {
         var cs = document.getElementById("kaClaims"); if (!cs) return;
         var openC = claims.filter(function (c) { return c.status === "new"; });
@@ -5247,7 +5251,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       slot2.querySelectorAll("[data-repact]").forEach(function (b) {
         b.addEventListener("click", function () {
           var act = b.dataset.repact, id = b.dataset.repid; if(act==="remove" && !confirm("Remove forever? Nobody will see it again.")) return;
-          var report = data.reports.find(function (r) { return r.id === id; }) || { id: id, targetId: id };
+          var hid = data.hidden.find(function (x) { return x.id === id; }); var report = data.reports.find(function (r) { return r.id === id; }) || { id: id, targetId: id, targetTitle: hid && hid.title, targetType: hid && hid.type };
           b.disabled = true;
           window.KA_reportAction(act, report).then(function () { paintReports(); })
             .catch(function () { b.disabled = false; msg("Could not do that. Please try again."); });
