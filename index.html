@@ -4955,11 +4955,14 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (res[8]) res[8].forEach(function (d) { if (d.data().status === "new") newSponsor++; });
       var feedbackCount = 0; if(res[5]){ var seenFb=[]; try{seenFb=JSON.parse(localStorage.getItem("kaFeedbackSeenIds")||"[]");}catch(e){} var allFbIds=[]; res[5].forEach(function(d){ allFbIds.push(d.id); if(seenFb.indexOf(d.id)===-1) feedbackCount++; }); try{localStorage.setItem("kaFeedbackSeenIds", JSON.stringify(allFbIds));}catch(e){} }
       var hidden = res[3] ? res[3].size : 0;
+      var hiddenIds=[]; if(res[3]) res[3].forEach(function(d){hiddenIds.push(d.id);});
+      var hiddenNew=0; try{var seenH=JSON.parse(localStorage.getItem("kaHiddenSeenIds")||"null"); if(seenH){hiddenIds.forEach(function(id){if(seenH.indexOf(id)===-1)hiddenNew++;});} localStorage.setItem("kaHiddenSeenIds",JSON.stringify(hiddenIds));}catch(e){}
+      window.KA_hiddenNew=hiddenNew;
       var cat = window.KA_catalog || {};
       var titles = cat.titles || {};
       var num = function (n, label) { return '<div class="ownnum"><b>' + Number(n || 0).toLocaleString() + '</b><span>' + label + '</span></div>'; };
       var statRow = function (label, n) { return '<div class="ownrow"><span>' + label + '</span><span><b>' + Number(n || 0).toLocaleString() + '</b></span></div>'; };
-      var h = '<p class="ownh">Needs you</p><div class="needs"><button type="button" data-dashjump="kaReports"><b>' + newReports + '</b><span>Reports</span></button><button type="button" data-dashjump="kaSponsorReqs"><b>' + newSponsor + '</b><span>Sponsor requests</span></button><button type="button" data-dashjump="kaClaims"><b>' + newClaims + '</b><span>Producer claims</span></button><button type="button" data-dashjump="kaFeedbackCard"><b>' + feedbackCount + '</b><span>Feedback</span></button></div>' + '<div class="ownhero">' + num(plays, "plays") + num(counts.visits, "visits") + num(counts.accounts, "accounts") + '</div>' +
+      var h = '<p class="ownh">Needs you</p><div class="needs"><button type="button" data-dashjump="kaReports"><b>' + newReports + '</b><span>Reports</span></button><button type="button" data-dashjump="kaSponsorReqs"><b>' + newSponsor + '</b><span>Sponsor requests</span></button><button type="button" data-dashjump="kaClaims"><b>' + newClaims + '</b><span>Producer claims</span></button><button type="button" data-dashjump="kaFeedbackCard"><b>' + feedbackCount + '</b><span>Feedback</span></button><button type="button" data-dashjump="kaHiddenSec"><b>'+hiddenNew+'</b><span>Hidden</span></button><button type="button" data-dashjump="kaAccountsCard"><b id="kaAcctNewN">0</b><span>New accounts</span></button></div>' + '<div class="ownhero">' + num(plays, "plays") + num(counts.visits, "visits") + num(counts.accounts, "accounts") + '</div>' +
         '<div class="owncard"><p class="ownh">Catalog</p>' +
         statRow("Shows", cat.shows) + statRow("Episodes", cat.episodes) +
         statRow("Show views", views) + statRow("New reports", newReports) +
@@ -5004,7 +5007,9 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var accounts = [];
       if (res[4]) res[4].forEach(function (d) { var v = d.data(); accounts.push({ name: v.name || "", email: v.email || "", updated: v.updated || 0 }); });
       accounts.sort(function (a, b) { return b.updated - a.updated; });
-      h += '</div><div class="owncard"><p class="ownh">Accounts <span class="cnt">(' + accounts.length + ')</span></p>';
+      var acctKeys=accounts.map(function(a){return a.email||a.name;});
+      var accountsNew=0; try{var seenA=JSON.parse(localStorage.getItem("kaAcctSeenKeys")||"null"); if(seenA){acctKeys.forEach(function(k){if(k&&seenA.indexOf(k)===-1)accountsNew++;});} localStorage.setItem("kaAcctSeenKeys",JSON.stringify(acctKeys));}catch(e){}
+      h += '</div><div class="owncard" id="kaAccountsCard"><p class="ownh">Accounts <span class="cnt">(' + accounts.length + ')</span></p>';
       h += accounts.length ? accounts.map(function (a) {
         return '<div class="ownrow"><span>' + escH(a.name || "No name") + (a.email ? ' · ' + escH(a.email) : '') + '</span><span>' + (a.updated ? new Date(a.updated).toLocaleDateString() : "") + '</span></div>';
       }).join('') : '<p class="acctnote">No accounts yet.</p>';
@@ -5037,6 +5042,12 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         var d=document.createElement('details'); d.className='dashsec'; if(openSecs[t.textContent.replace(/\s*\(\d+\)\s*$/,"")] || (t.textContent.indexOf('Check any show')!==-1 && (window.KA_featured||[]).length)) d.open=true;
         var s=document.createElement('summary'); s.textContent=t.textContent; t.remove();
         c.parentNode.insertBefore(d,c); d.appendChild(s); d.appendChild(c);
+      });
+      var acctN=document.getElementById("kaAcctNewN"); if(acctN) acctN.textContent=accountsNew;
+      el.querySelectorAll('details.dashsec>summary').forEach(function(sm){
+        var t=sm.textContent, n=0;
+        if(t.indexOf('Feedback')===0)n=feedbackCount; else if(t.indexOf('Accounts')===0)n=accountsNew; else if(t.indexOf('Sponsor line')===0)n=newSponsor;
+        if(n>0){var pill=document.createElement('span');pill.className='newpill';pill.textContent=n+' NEW';sm.appendChild(pill);}
       });
       el.querySelectorAll('[data-dashjump]').forEach(function(b){ b.addEventListener('click',function(){ var x=document.getElementById(b.dataset.dashjump); if(x){ var d=x.closest('details'); if(d) d.open=true; x.scrollIntoView({behavior:'smooth'}); } }); });
       el.querySelectorAll("[data-featremove]").forEach(function (b) {
@@ -5215,7 +5226,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     window.KA_ownerReports().then(function (data) {
       var slot2 = document.getElementById("kaReports"); if (!slot2) return;
       var open = data.reports.filter(function (r) { return r.status === "new"; });
-      var h = '<div class="owncard"><p class="ownh">Reports <span class="cnt">(' + open.length + ' new)</span></p>';
+      var repWasOpen = !!(slot2.querySelector('#kaReportsSec') && slot2.querySelector('#kaReportsSec').open);
+      var h = '<details class="dashsec" id="kaReportsSec"' + (repWasOpen ? ' open' : '') + '><summary>Reports (' + open.length + ' new)' + (open.length ? '<span class="newpill">' + open.length + ' NEW</span>' : '') + '</summary><div class="owncard">';
       if (!open.length) h += '<p class="acctnote">No new reports.</p>';
       open.forEach(function (r) {
         h += '<div class="acctcard"><p class="acctwho"><span class="newpill">NEW</span>' + escH(r.type === "show" ? "Show" : "Episode") + ': <b>' + escH(r.targetTitle || r.targetId) + '</b></p>' +
@@ -5224,11 +5236,11 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           '<div class="acctrow"><button type="button" class="gbtn" data-repact="dismiss" data-repid="' + escH(r.id) + '">Dismiss</button>' +
           '<button type="button" class="gbtn" data-repact="hide" data-repid="' + escH(r.id) + '" style="color:#e5232f;border-color:#e5232f">Hide it</button></div></div>';
       });
-      h += '</div>';
+      h += '</div></details>';
       /* Hidden stays closed until Mendel taps it. Approve = unhide it;
          Remove forever = keep it out for good. */
       var hiddenWasOpen = !!(slot2.querySelector("#kaHiddenSec") && slot2.querySelector("#kaHiddenSec").open);
-      h += '<details class="dashsec" id="kaHiddenSec"' + (hiddenWasOpen ? ' open' : '') + '><summary>Hidden (' + data.hidden.length + ')</summary><div class="owncard">';
+      h += '<details class="dashsec" id="kaHiddenSec"' + (hiddenWasOpen ? ' open' : '') + '><summary>Hidden (' + data.hidden.length + ')' + (window.KA_hiddenNew ? '<span class="newpill">' + window.KA_hiddenNew + ' NEW</span>' : '') + '</summary><div class="owncard">';
       if (!data.hidden.length) h += '<p class="acctnote">Nothing hidden.</p>';
       data.hidden.forEach(function (x) {
         h += '<div class="acctcard"><p class="acctwho">' + escH(x.type === "show" ? "Show" : "Episode") + ': <b>' + escH(x.title || x.id) + '</b></p>' +
@@ -5239,7 +5251,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       if (window.KA_ownerClaims) window.KA_ownerClaims().then(function (claims) {
         var cs = document.getElementById("kaClaims"); if (!cs) return;
         var openC = claims.filter(function (c) { return c.status === "new"; });
-        var ch = '<div class="owncard"><p class="ownh">Producer claims <span class="cnt">(' + openC.length + ' new)</span></p>';
+        var ch = '<details class="dashsec" id="kaClaimsSec"><summary>Producer claims (' + openC.length + ' new)' + (openC.length ? '<span class="newpill">' + openC.length + ' NEW</span>' : '') + '</summary><div class="owncard">';
         if (!openC.length) ch += '<p class="acctnote">No new claims.</p>';
         openC.forEach(function (c) {
           ch += '<div class="acctcard"><p class="acctwho"><span class="newpill">NEW</span>Show: <b>' + escH(c.showTitle || c.showId) + '</b></p>' +
@@ -5248,7 +5260,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
             '<div class="acctrow"><button type="button" class="gbtn" data-claimact="approve" data-claimid="' + escH(c.id) + '">Approve</button>' +
             '<button type="button" class="gbtn" data-claimact="reject" data-claimid="' + escH(c.id) + '" style="color:#e5232f;border-color:#e5232f">Reject</button></div></div>';
         });
-        cs.innerHTML = ch + '</div>';
+        cs.innerHTML = ch + '</div></details>';
         cs.querySelectorAll("[data-claimact]").forEach(function (b) {
           b.addEventListener("click", function () {
             var claim = claims.find(function (c) { return c.id === b.dataset.claimid; });
