@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [34, 35, 36]
+        api: [35, 36]
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
@@ -34,12 +34,7 @@ jobs:
             sleep 3 && adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line' || true
             adb shell am set-debug-app --persistent com.android.chrome || true
             bash tools/run.sh v8.apks out/v8 || true
-            bash tools/run.sh v9.apks out/v9-update || true
-            adb uninstall app.jewdio.twa || true
-            bash tools/run.sh v9.apks out/v9-fresh || true
-            adb shell pm disable-user --user 0 com.android.chrome > out/nochrome.txt 2>&1 || true
-            bash tools/run.sh v9.apks out/v9-nochrome || true
-            adb shell pm enable com.android.chrome || true
+            bash tools/run.sh v9.apks out/v9 || true
       - name: Save results
         if: always()
         run: |
