@@ -1,0 +1,36 @@
+# Test copy of the website for the new app (Firebase preview channel). Never touches the live site.
+name: Native preview site
+on:
+  push:
+    branches: [native-app]
+    paths: ['index.html', 'sw.js', '.github/workflows/native-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install -g firebase-tools@13
+      - name: Prepare files (live catalog kept)
+        run: |
+          cp index.html sw.js manifest.webmanifest icon.svg og-card.jpg wordmark-dark.png wordmark-light.png privacy.html copyright.html terms.html public/
+          mkdir -p public/.well-known && cp .well-known/assetlinks.json public/.well-known/
+          rm -rf public/icons public/dl && cp -r icons dl public/
+          curl -sf https://kosher-audio.web.app/episodes.json -o public/episodes.json
+          curl -sf https://kosher-audio.web.app/catalog-totals.json -o public/catalog-totals.json
+      - name: Deploy to the test channel
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" firebase hosting:channel:deploy nativetest --only kosher-audio --project map-for-rabbi-goldstein --expires 30d --json > out.json
+          rm -f "$RUNNER_TEMP/sa.json"
+          python3 -c "import json;d=json.load(open('out.json'));r=d['result'];v=list(r.values())[0];print(v['url'])" | tee url.txt
+      - name: Save URL
+        run: |
+          mkdir -p /tmp/o && cp url.txt /tmp/o/ && cd /tmp/o && git init -q && git config user.name bot && git config user.email bot@users.noreply.github.com && git checkout -q -b r && git add -A && git commit -qm url && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:native-preview-url
