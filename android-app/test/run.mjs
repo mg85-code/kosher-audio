@@ -122,7 +122,8 @@ async function main() {
         localStorage.setItem("kaDeviceId", "robotdevice1");
         if (ep) localStorage.setItem("kosherAudioDownloads", JSON.stringify({ [ep.id]: { size: 1, title: ep.title, audio: ep.audio } }));
       });
-      await sleep(4000);
+      await sleep(4000); await shot("01b-new-website-in-chrome-old-app-engine");
+      res("New website works in Chrome (what the old app uses)", await pg.evaluate(() => !!document.querySelector("nav.tabs") && DATA.shows.length > 100 && !window.KA_NATIVE));
       const check = await pg.evaluate(() => localStorage.getItem("kaKidsPin"));
       seeded = check === "4321"; pg.close(); adb("shell input keyevent 3"); await sleep(5000);
     } catch (e) { log("seed error " + e.message); }
