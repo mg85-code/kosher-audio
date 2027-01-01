@@ -5923,7 +5923,9 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
   var KEY = "AIzaSyBOGMesB7arLJa3SxAsqnMeVs1LjyZmBsI", PROJ = "my-apps-33331";
   var SKIP = /^(firebase:|kaPop$|kaHebcal$|kaHebHol$|kaSplashDay$|kaOpenMode$|kaBadgeSeen$|kaFbAt$|kaSpAt$|kaFeedbackSeenIds$|kosherAudioLibUpdated$)/;
   function docUrl(code){ return "https://firestore.googleapis.com/v1/projects/" + PROJ + "/databases/(default)/documents/jewdioMoves/" + code; }
-  function token(){ return fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + KEY, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({returnSecureToken:true})}).then(function(r){ return r.json(); }).then(function(j){ if(!j.idToken) throw new Error("auth"); return j.idToken; }); }
+  var tokP = null;
+  function token(){ if(tokP) return tokP; tokP = fetchToken().catch(function(e){ tokP = null; throw e; }); return tokP; }
+  function fetchToken(){ return fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + KEY, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({returnSecureToken:true})}).then(function(r){ return r.json(); }).then(function(j){ if(!j.idToken) throw new Error("auth"); return j.idToken; }); }
   function screen(title, text, btns){
     var d = document.getElementById("kaMoveScreen");
     if(!d){ d = document.createElement("div"); d.id = "kaMoveScreen"; document.body.appendChild(d); }
@@ -5960,7 +5962,9 @@ if("serviceWorker" in navigator && !(function(){ try{ return localStorage.getIte
   }
 
   // App side
-  if(!window.KA_NATIVE || !window.Capacitor.Plugins.JewdioApp) return;
+  if(!window.KA_NATIVE || !window.Capacitor.Plugins.JewdioApp){ document.documentElement.classList.remove("ka-moving"); return; }
+  // Never leave the app hidden: if the check takes too long, show the app.
+  setTimeout(function(){ if(!document.getElementById("kaMoveScreen")) document.documentElement.classList.remove("ka-moving"); }, 8000);
   // Status bar icons follow Day/Night.
   try{ var SB = window.Capacitor.Plugins.SystemBars; if(SB){ var setBars = function(){ SB.setStyle({style: document.documentElement.dataset.theme === "dark" ? "DARK" : "LIGHT"}).catch(function(){}); };
     setBars(); new MutationObserver(setBars).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]}); } }catch(e){}
