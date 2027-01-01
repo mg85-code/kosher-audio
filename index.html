@@ -4622,7 +4622,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   var CFG = {"projectId":"my-apps-33331","appId":"1:894812263925:web:2eadad69b340f4141efcbc","apiKey":"AIzaSyBOGMesB7arLJa3SxAsqnMeVs1LjyZmBsI","authDomain":"ai-finds.web.app"};
   function $(id) { return document.getElementById(id); }
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var fbRec = null, fbBlob = null, fbTimer = null, fbStream = null, fbChunks = [], fbSec = 0, fbSending = false;
+  var fbRec = null, fbBlob = null, fbTimer = null, fbStream = null, fbChunks = [], fbSec = 0, fbSending = false, fbSR = null, fbTranscript = "";
   var fbp = null;
   function fbInit() {
     if (fbp) return fbp;
@@ -4634,25 +4634,26 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     fbp.catch(function () { fbp = null; });
     return fbp;
   }
-  function fbFields(text, audio) {
+  function fbFields(text, audio, transcript) {
     var dc = { text: String(text).slice(0, 1000), app: "kosher-audio", page: (location.pathname + location.hash).slice(0, 120) };
     var u = window.KASYNC && window.KASYNC.user, nm = u && (u.displayName || u.email || "");
     nm = String(nm || "").trim().slice(0, 40);
     if (nm) dc.name = nm; if (u && u.email) dc.email = u.email; if (u && u.uid) dc.uid = u.uid;
     if (audio) dc.audio = audio;
+    if (transcript) dc.transcript = String(transcript).slice(0, 2000);
     if (FLAG_RE.test(text)) dc.flagged = true;
     return dc;
   }
-  function fbPayload(x, text, audio) {
-    var dc = fbFields(text, audio);
+  function fbPayload(x, text, audio, transcript) {
+    var dc = fbFields(text, audio, transcript);
     dc.createdAt = x.F.serverTimestamp(); dc.ts = x.F.serverTimestamp();
     return dc;
   }
   /* The Firestore SDK write stream stalls silently in some browsers, so the
      feedback doc goes through the plain REST commit API (same rules, same
      doc shape, server timestamps) and reports a real success or failure. */
-  function fbRest(x, text, audio) {
-    var f = fbFields(text, audio), fields = {};
+  function fbRest(x, text, audio, transcript) {
+    var f = fbFields(text, audio, transcript), fields = {};
     Object.keys(f).forEach(function (k) {
       fields[k] = typeof f[k] === "boolean" ? { booleanValue: f[k] } : { stringValue: f[k] };
     });
@@ -4689,7 +4690,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     } else if (fbBlob) {
       bar.className = "recbar show ready";
       bar.innerHTML = '<button type="button" class="rtrash" id="rcx" aria-label="Delete voice note">' + IC_TRASH + '</button><audio controls src="' + URL.createObjectURL(fbBlob) + '"></audio><button type="button" class="rsend" id="rsend" aria-label="Send voice note">' + IC_SEND + '</button>';
-      $("rcx").onclick = function () { fbBlob = null; recUI(); syncBtns(); };
+      $("rcx").onclick = function () { fbBlob = null; fbTranscript = ""; recUI(); syncBtns(); };
       $("rsend").onclick = function () { $("fs").click(); };
     } else { bar.className = "recbar"; bar.innerHTML = ""; }
     if (fc) fc.classList.toggle("recmode", !!fbRec || !!fbBlob);
@@ -4704,7 +4705,14 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
   }
   function recStart() {
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      fbStream = stream; fbChunks = []; fbSec = 0;
+      fbStream = stream; fbChunks = []; fbSec = 0; fbTranscript = "";
+      /* Free live transcription where the browser supports it (Chrome/Android).
+         If unavailable, the voice note still sends with its audio. */
+      try { var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SR) { fbSR = new SR(); fbSR.continuous = true; fbSR.interimResults = true; fbSR.lang = navigator.language || "en-US";
+          fbSR.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + " "; fbTranscript = t.trim().slice(0, 2000); };
+          fbSR.onerror = function () {}; fbSR.start(); }
+      } catch (e) { fbSR = null; }
       fbRec = new MediaRecorder(stream, { audioBitsPerSecond: 24000 });
       fbRec.ondataavailable = function (e) { if (e.data && e.data.size) fbChunks.push(e.data); };
       fbRec.onstop = function () {
@@ -4723,6 +4731,8 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
     }).catch(function () { fbRec = null; recUI(); addBub("bot", "Could not use the microphone."); });
   }
   function recStop(discard) {
+    if (fbSR) { try { fbSR.stop(); } catch (e) {} fbSR = null; }
+    if (discard) fbTranscript = "";
     if (fbRec && fbRec.state !== "inactive") { fbRec._keep = !discard; try { fbRec.stop(); } catch (e) {} }
     else { clearInterval(fbTimer); if (discard && fbStream) { fbStream.getTracks().forEach(function (x) { x.stop(); }); fbStream = null; } fbRec = null; if (discard) recUI(); }
   }
@@ -4757,13 +4767,13 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
       var audio = null, tooBig = false;
       return (fbBlob ? blobUrl(fbBlob).then(function (u) { if (u.length <= 700000) audio = u; else tooBig = true; }, function () {}) : Promise.resolve()).then(function () {
         if (tooBig && !text) text = "[A voice note was too long to send]";
-        ft.value = ""; ft.style.height = "auto"; fbBlob = null; recUI();
+        var transcript = fbTranscript; ft.value = ""; ft.style.height = "auto"; fbBlob = null; fbTranscript = ""; recUI();
         addBub("me", (text ? esc(text) : "\uD83C\uDFA4 Voice note") + (audio ? '<audio controls src="' + audio + '"></audio>' : ""));
         return fbInit().then(function (x) { return x; }, function () { return null; }).then(function (x) {
           /* Two copies: the owner dashboard (kosherFeedback) and the shared inbox.
              It counts as sent if either one gets through. */
-          var main1 = window.KA_sendFeedback ? Promise.resolve().then(function () { return window.KA_sendFeedback(text || "[Voice note]", FLAG_RE.test(text || ""), audio); }) : Promise.reject(new Error("no account code"));
-          var inbox = !x ? Promise.reject(new Error("inbox offline")) : (x.auth.currentUser ? Promise.resolve() : x.U.signInAnonymously(x.auth)).then(function () { return fbRest(x, text, audio); });
+          var main1 = window.KA_sendFeedback ? Promise.resolve().then(function () { return window.KA_sendFeedback(text || "[Voice note]", FLAG_RE.test((text || "") + " " + transcript), audio, transcript); }) : Promise.reject(new Error("no account code"));
+          var inbox = !x ? Promise.reject(new Error("inbox offline")) : (x.auth.currentUser ? Promise.resolve() : x.U.signInAnonymously(x.auth)).then(function () { return fbRest(x, text, audio, transcript); });
           var settle = function (p) { return p.then(function () { return true; }, function (e) { try { console.warn("feedback copy failed", e && e.message); } catch (er) {} return false; }); };
           return Promise.all([settle(main1), settle(inbox)]).then(function (ok) {
             if (!ok[0] && !ok[1]) throw new Error("feedback not sent");
@@ -5008,6 +5018,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         return '<div class="acctcard" style="margin-bottom:10px"><p class="acctwho">' + (isNewFb ? '<span class="newpill">NEW</span>' : '') + 'From: <b>' + escH(f.name || "Unknown") + '</b>' + (f.email ? ' · ' + escH(f.email) : '') + (when ? ' · ' + when : '') + '</p>' +
           '<p class="acctnote">' + escH(f.text || "") + '</p>' +
           (f.audio ? '<audio controls src="' + f.audio + '" style="width:100%;margin-bottom:8px"></audio>' : '') +
+          (f.transcript ? '<p class="acctnote"><b>Transcript:</b> ' + escH(f.transcript) + '</p>' : '') +
           '<div class="acctrow"><button type="button" class="gbtn" data-fbdel="' + escH(f.id) + '">Delete</button></div></div>';
       }).join('') : '<p class="acctnote">No feedback yet.</p>';
       var todayD = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -5728,7 +5739,7 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
           return { reports: reports, hidden: hidden };
         });
       };
-      window.KA_sendFeedback = function (text, flagged, audio) {
+      window.KA_sendFeedback = function (text, flagged, audio, transcript) {
         var u = auth.currentUser;
         var docData = {
           text: String(text || "").slice(0, 1000),
@@ -5739,13 +5750,14 @@ if("serviceWorker" in navigator && (location.protocol === "https:" || location.h
         };
         if (flagged) docData.flagged = true;
         if (audio && audio.length <= 750000) docData.audio = audio;
+        if (transcript) docData.transcript = String(transcript).slice(0, 2000);
         try{var last=+localStorage.getItem("kaFbAt")||0; if(Date.now()-last<8000) return Promise.resolve("skip"); localStorage.setItem("kaFbAt",String(Date.now()));}catch(e){}
         return F.addDoc(F.collection(db, "kosherFeedback"), docData).then(function (ref) {
           /* Dashboard copy is saved first. Also email support@jewdio.app through
-             the Jewdio worker; never send the voice-note audio data by email. */
+             the Jewdio worker, with the voice note attached when there is one. */
           return fetch("https://jewdio-auth-api.mg85.workers.dev/api/feedback", {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ feedbackId: ref.id, text: docData.text, name: docData.name, email: docData.email, page: docData.page, flagged: !!docData.flagged, voiceNote: !!docData.audio, website: "" })
+            body: JSON.stringify({ feedbackId: ref.id, text: docData.text, name: docData.name, email: docData.email, page: docData.page, flagged: !!docData.flagged, voiceNote: !!docData.audio, transcript: docData.transcript || "", audio: docData.audio || "", website: "" })
           }).then(function (r) { if (!r.ok) throw new Error("feedback email " + r.status); return ref; });
         });
       };
