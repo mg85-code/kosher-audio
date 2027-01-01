@@ -14,9 +14,10 @@ W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); X=$(( ${W%x*} / 2 ))
 python3 tools/ui_tap.py 'Swipe up to open|Open Jewdio' $O > $O/steps.txt 2>&1; sleep 3
 python3 tools/ui_tap.py '^Skip$' $O >> $O/steps.txt 2>&1; sleep 4
 adb exec-out screencap -p > $O/3-home.png
-python3 tools/ui_tap.py 'Parsha Punch|Shemot' $O >> $O/steps.txt 2>&1; sleep 5
+python3 tools/ui_tap.py '^(Shemot, Part|Rabbi Gordon - Shemot|Shemot 2026)' $O >> $O/steps.txt 2>&1; sleep 5
 adb exec-out screencap -p > $O/3b-episode.png
-python3 tools/ui_tap.py '^(Play|Play episode|Play this episode)' $O >> $O/steps.txt 2>&1
+python3 tools/ui_tap.py '^(Play|Listen|Resume)' $O >> $O/steps.txt 2>&1
+adb shell uiautomator dump /sdcard/u2.xml >/dev/null 2>&1; adb shell cat /sdcard/u2.xml > $O/ui-after-play.xml
 sleep 20; adb exec-out screencap -p > $O/4-playing.png
 adb shell dumpsys media_session > $O/media-full.txt; grep -iE "state=PlaybackState" $O/media-full.txt | grep -c "PLAYING" > $O/media.txt
 adb shell dumpsys audio | grep -iE "AudioPlaybackConfiguration.*(started|state:started)" | head -10 > $O/audio.txt
