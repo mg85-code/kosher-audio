@@ -1,7 +1,7 @@
-# Podcast popularity (Apple Podcasts ratings), 2027-01-01
+# Podcast popularity (Apple Podcasts ratings), 2027-01-02
 
 - Looked up so far: 2467 of 2467 podcasts; found on Apple: 2421; with ratings: 1566
-- This run: 68 searches (68 found), 70 pages read, 0 errors
+- This run: 0 searches (0 found), 0 pages read, 0 errors
 
 ## Most popular
 
